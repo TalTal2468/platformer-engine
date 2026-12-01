@@ -4,7 +4,6 @@ extends Node
 @export var start_objects_faded := false
 @export var disable_object_hitbox_on_fade := true
 @export var fade_duration := 0.2
-
 var fade_tween: Tween = null
 
 func _ready() -> void:
