@@ -1,5 +1,4 @@
-class_name Pushable
-extends CharacterBody2D
+class_name Pushable extends CharacterBody2D
 
 @export var reset_on_player_death := true
 @export var scale_weight := 0.75

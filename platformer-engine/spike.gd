@@ -1,5 +1,4 @@
-class_name Spike
-extends Node2D
+class_name Spike extends Node2D
 
 @onready var pathFollow: PathFollow2D = $SpikePath/SpikePathFollow
 

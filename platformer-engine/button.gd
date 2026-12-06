@@ -1,16 +1,20 @@
 extends Area2D
 
 @onready var button_visual = $ButtonVisual
-@onready var player = get_tree().get_first_node_in_group("player")
-
-@export var kill_player := false
+@export var external_events: Array[Event] = []
 
 var height_animation_tween: Tween
 var pressed := false
+var unique_events = {}
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	for event in external_events:
+		if event: unique_events[event] = true
+	for button_child in get_children():
+		if button_child is Event:
+			unique_events[button_child] = true
 
 func _physics_process(_delta: float) -> void:
 	animate_height(15 if valid_presser() else 25)
@@ -19,17 +23,14 @@ func _physics_process(_delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if (body is Player or body is Pushable) and not pressed:
 		pressed = true
-		for button_child in get_children():
-			if button_child.has_method("on_press"):
-				button_child.on_press()
-		if kill_player: player.die()
+		for event in unique_events:
+			event.activate()
 
 func _on_body_exited(body: Node2D) -> void:
 	if (body is Player or body is Pushable) and not valid_presser() and pressed:
 		pressed = false
-		for button_child in get_children():
-			if button_child.has_method("on_release"):
-				button_child.on_release()
+		for event in unique_events:
+			event.deactivate()
 
 func valid_presser() -> bool:
 	var valid = false

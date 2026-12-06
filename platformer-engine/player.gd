@@ -1,5 +1,4 @@
-class_name Player
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 #region OnReady
 @onready var jump_particles = $"ParticleEffects/JumpParticles"
 @onready var wall_slide_particles = $"ParticleEffects/WallSlideParticles"
