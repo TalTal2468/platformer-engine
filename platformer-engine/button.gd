@@ -1,4 +1,4 @@
-extends Area2D
+class_name EventButton extends Area2D
 
 @onready var button_visual = $ButtonVisual
 @export var external_events: Array[Event] = []

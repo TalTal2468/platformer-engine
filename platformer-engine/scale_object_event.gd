@@ -10,7 +10,8 @@ var active_tweens: Array[Tween]
 func _ready() -> void:
 	original_scales.resize(connected_objects.size())
 	for i in range(connected_objects.size()):
-		original_scales[i] = connected_objects[i].scale
+		var object = connected_objects[i]
+		if object: original_scales[i] = object.scale
 
 func activate():
 	if connected_objects: scale_objects(new_scale)
@@ -32,8 +33,9 @@ func rescale_objects() -> void:
 	for tween in active_tweens: tween.kill()
 	active_tweens.clear()
 	for i in range(connected_objects.size()):
-		if connected_objects[i] is CanvasItem:
+		var object = connected_objects[i]
+		if object is CanvasItem:
 			var scale_tween = create_tween()
 			scale_tween.set_trans(Tween.TRANS_SINE)
-			scale_tween.tween_property(connected_objects[i], "scale", original_scales[i], scale_duration)
+			scale_tween.tween_property(object, "scale", original_scales[i], scale_duration)
 			active_tweens.append(scale_tween)
