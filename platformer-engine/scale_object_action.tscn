@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bekvc55v8p08y"]
-
-[ext_resource type="Script" uid="uid://qu3elc0geg4k" path="res://scale_object_action.gd" id="1_alwt2"]
-
-[node name="ScaleObjectAction" type="Node" unique_id=1127548708]
-script = ExtResource("1_alwt2")
