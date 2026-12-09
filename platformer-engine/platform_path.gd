@@ -1,5 +1,5 @@
 extends Path2D
-@export var pause_time := 1.0
+
 @export var line_color := Color.DIM_GRAY
 var line_width: float = 6.0
 var circle_radius: float = 8.0
@@ -35,4 +35,3 @@ func _draw() -> void:
 		draw_circle(start_point, inner_circle_radius, line_color)
 		draw_set_transform(Vector2.ZERO - scaled_end_point, 0.0, inverse_scale)
 		draw_circle(end_point, inner_circle_radius, line_color)
-	

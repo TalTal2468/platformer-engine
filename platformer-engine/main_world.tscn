@@ -3,6 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://bia2stu0ihjki" path="res://player.tscn" id="1_itk02"]
 [ext_resource type="PackedScene" uid="uid://bwdf1fw23nl17" path="res://platform.tscn" id="2_uoqbt"]
 [ext_resource type="PackedScene" uid="uid://bvouucd4vrvkk" path="res://spike.tscn" id="3_43o5b"]
+[ext_resource type="PackedScene" uid="uid://msor5s8flqan" path="res://box.tscn" id="4_3etub"]
+[ext_resource type="PackedScene" uid="uid://d47mwts2i4b7" path="res://button.tscn" id="5_whfra"]
+[ext_resource type="Script" uid="uid://bnt36dtrfovma" path="res://respawn_box_event.gd" id="6_ko8m6"]
+[ext_resource type="Script" uid="uid://c2tqwwalboaqi" path="res://fade_object_event.gd" id="7_8i6ae"]
+[ext_resource type="Script" uid="uid://cqsql512vox4p" path="res://move_object_event.gd" id="8_ko8m6"]
+[ext_resource type="Script" uid="uid://dcghmrai2m6pt" path="res://toggle_object_movement_event.gd" id="10_8i6ae"]
+[ext_resource type="Script" uid="uid://bocs4mqu4ltgk" path="res://scale_object_event.gd" id="11_v7yd6"]
+[ext_resource type="Script" uid="uid://cpndmcippdxx5" path="res://kill_player_event.gd" id="12_8i6ae"]
+[ext_resource type="Script" uid="uid://ckyftp2g5c45n" path="res://logic_gate.gd" id="12_v7yd6"]
+[ext_resource type="Script" uid="uid://bgvmawiqu2kgl" path="res://scale_player_event.gd" id="13_v7yd6"]
 
 [sub_resource type="Curve2D" id="Curve2D_43o5b"]
 bake_interval = 1.0
@@ -27,12 +37,8 @@ point_count = 2
 
 [node name="Main World" type="Node2D" unique_id=66409383]
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=28430417]
+[node name="Player" parent="." unique_id=934229367 instance=ExtResource("1_itk02")]
 position = Vector2(575, 300)
-
-[node name="Player" parent="." unique_id=934229367 node_paths=PackedStringArray("respawn_point") instance=ExtResource("1_itk02")]
-position = Vector2(575, 300)
-respawn_point = NodePath("../SpawnPoint")
 phase_rotate = true
 
 [node name="PlayerCamera" type="Camera2D" parent="Player" unique_id=117122120]
@@ -95,9 +101,6 @@ rotation = -1.5647964
 [node name="PlatformVisuals&Hitbox" parent="Platforms/Platform11" index="1" unique_id=1390017336]
 rotation = -1.5647964
 
-[node name="Platform Visual" parent="Platforms/Platform11/PlatformVisuals&Hitbox" index="1" unique_id=1897999183]
-texture_filter = 1
-
 [node name="Platform12" parent="Platforms" unique_id=19157776 instance=ExtResource("2_uoqbt")]
 position = Vector2(900, -75)
 scale = Vector2(3, 1)
@@ -106,33 +109,29 @@ speed = 0.5
 [node name="PlatformPath" parent="Platforms/Platform12" index="0" unique_id=768050403]
 curve = SubResource("Curve2D_3etub")
 
-[node name="Platform Visual" parent="Platforms/Platform12/PlatformVisuals&Hitbox" parent_id_path=PackedInt32Array(19157776, 1390017336) index="1" unique_id=1897999183]
-texture_filter = 1
-
 [node name="Platform13" parent="Platforms" unique_id=1678461570 instance=ExtResource("2_uoqbt")]
 position = Vector2(815, 10)
 scale = Vector2(2, 1)
 
 [node name="Platform14" parent="Platforms" unique_id=249457576 instance=ExtResource("2_uoqbt")]
-modulate = Color(1, 0.2901961, 0.047058824, 1)
-position = Vector2(578, 377)
-scale = Vector2(2, 2)
+position = Vector2(575, 350)
+scale = Vector2(4, 1)
 
 [node name="Platform15" parent="Platforms" unique_id=1400487626 instance=ExtResource("2_uoqbt")]
-position = Vector2(494, 272)
-scale = Vector2(2, 2)
+position = Vector2(500, 275)
+scale = Vector2(1, 2)
 
 [node name="Platform16" parent="Platforms" unique_id=551322297 instance=ExtResource("2_uoqbt")]
-position = Vector2(659, 272)
-scale = Vector2(2, 2)
+position = Vector2(650, 275)
+scale = Vector2(1, 2)
 
-[node name="Platform17" parent="Platforms" unique_id=1543793294 instance=ExtResource("2_uoqbt")]
-position = Vector2(655, 175)
-scale = Vector2(2, 2)
-
-[node name="Platform18" parent="Platforms" unique_id=1213054912 instance=ExtResource("2_uoqbt")]
+[node name="Platform17" parent="Platforms" unique_id=1213054912 instance=ExtResource("2_uoqbt")]
 position = Vector2(1650, -800)
 scale = Vector2(2, 2)
+
+[node name="Platform18" parent="Platforms" unique_id=1377751809 instance=ExtResource("2_uoqbt")]
+position = Vector2(500, -1450)
+scale = Vector2(10, 1)
 
 [node name="Spikes" type="Node2D" parent="." unique_id=1339103732]
 
@@ -145,6 +144,106 @@ rotation = 1.5707964
 
 [node name="SpikePath" parent="Spikes/Spike2" index="0" unique_id=513896751]
 curve = SubResource("Curve2D_whfra")
+
+[node name="Boxes" type="Node2D" parent="." unique_id=296948671]
+
+[node name="Box" parent="Boxes" unique_id=1462277712 instance=ExtResource("4_3etub")]
+position = Vector2(250, 400)
+
+[node name="Box2" parent="Boxes" unique_id=2059929073 instance=ExtResource("4_3etub")]
+position = Vector2(1420, 400)
+scale = Vector2(2, 2)
+
+[node name="Box3" parent="Boxes" unique_id=483831957 instance=ExtResource("4_3etub")]
+position = Vector2(1850, 320)
+scale = Vector2(5, 5)
+
+[node name="Box4" parent="Boxes" unique_id=1146582465 instance=ExtResource("4_3etub")]
+position = Vector2(950.00006, -1124.9999)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="OpenDoorButton" parent="." unique_id=2144425246 instance=ExtResource("5_whfra")]
+position = Vector2(500, 500)
+
+[node name="RespawnBoxEvent" type="Node" parent="OpenDoorButton" unique_id=355528500 node_paths=PackedStringArray("connected_boxes")]
+script = ExtResource("6_ko8m6")
+connected_boxes = [NodePath("../../ConnectedBoxes")]
+metadata/_custom_type_script = "uid://bnt36dtrfovma"
+
+[node name="FadeObjectEvent" type="Node" parent="OpenDoorButton" unique_id=1511042845 node_paths=PackedStringArray("connected_objects")]
+script = ExtResource("7_8i6ae")
+connected_objects = [NodePath("../../ConnectedDoor")]
+metadata/_custom_type_script = "uid://c2tqwwalboaqi"
+
+[node name="ConnectedBoxes" type="Node2D" parent="." unique_id=373544091]
+position = Vector2(500, 500)
+
+[node name="ConnectedBox" parent="ConnectedBoxes" unique_id=1101959888 instance=ExtResource("4_3etub")]
+position = Vector2(-525, -100)
+
+[node name="ConnectedBox2" parent="ConnectedBoxes" unique_id=864980645 instance=ExtResource("4_3etub")]
+position = Vector2(-650, -100)
+
+[node name="ConnectedBox3" parent="ConnectedBoxes" unique_id=1037213326 instance=ExtResource("4_3etub")]
+position = Vector2(-590, -350)
+
+[node name="ConnectedBox4" parent="ConnectedBoxes" unique_id=1715324658 instance=ExtResource("4_3etub")]
+position = Vector2(-590, -425)
+
+[node name="ConnectedDoor" parent="." unique_id=2006744283 instance=ExtResource("2_uoqbt")]
+position = Vector2(-87.5, 225)
+scale = Vector2(4.5, 1)
+color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+
+[node name="ElevatorButton" parent="." unique_id=1705144191 instance=ExtResource("5_whfra")]
+position = Vector2(825, -850)
+
+[node name="MoveObjectEvent" type="Node" parent="ElevatorButton" unique_id=1786591757 node_paths=PackedStringArray("connected_objects")]
+script = ExtResource("8_ko8m6")
+connected_objects = [NodePath("../../ConnectedMovingPlatform")]
+offset = Vector2(0, -400)
+metadata/_custom_type_script = "uid://cqsql512vox4p"
+
+[node name="ConnectedMovingPlatform" parent="." unique_id=1109994983 instance=ExtResource("2_uoqbt")]
+position = Vector2(975, -1050)
+scale = Vector2(3, 1)
+
+[node name="StopMovingPlatformButton" parent="." unique_id=1323999067 instance=ExtResource("5_whfra")]
+position = Vector2(1050, 500)
+
+[node name="ToggleObjectMovementEvent" type="Node" parent="StopMovingPlatformButton" unique_id=1477108461 node_paths=PackedStringArray("connected_objects")]
+script = ExtResource("10_8i6ae")
+connected_objects = [NodePath("../../Platforms/Platform11"), NodePath("../../Spikes/Spike2")]
+metadata/_custom_type_script = "uid://dcghmrai2m6pt"
+
+[node name="ScaleObjectEvent" type="Node" parent="StopMovingPlatformButton" unique_id=1568744230 node_paths=PackedStringArray("connected_objects")]
+script = ExtResource("11_v7yd6")
+connected_objects = [NodePath("../../Spikes/Spike")]
+new_scale = Vector2(2, 2)
+metadata/_custom_type_script = "uid://bocs4mqu4ltgk"
+
+[node name="KillPlayerButton" parent="." unique_id=39954898 instance=ExtResource("5_whfra")]
+position = Vector2(75, 200)
+
+[node name="KillPlayerEvent" type="Node" parent="KillPlayerButton" unique_id=990374218]
+script = ExtResource("12_8i6ae")
+metadata/_custom_type_script = "uid://cpndmcippdxx5"
+
+[node name="ScaleLogicGate" type="Node" parent="." unique_id=1966147733]
+script = ExtResource("12_v7yd6")
+target_buttons_and_gates = Array[NodePath]([NodePath("../ElevatorButton"), NodePath("../StopMovingPlatformButton")])
+metadata/_custom_type_script = "uid://ckyftp2g5c45n"
+
+[node name="ScaleObjectEvent" type="Node" parent="ScaleLogicGate" unique_id=780604154 node_paths=PackedStringArray("connected_objects")]
+script = ExtResource("11_v7yd6")
+connected_objects = [NodePath("../../Boxes/Box")]
+new_scale = Vector2(2, 2)
+metadata/_custom_type_script = "uid://bocs4mqu4ltgk"
+
+[node name="ScalePlayerEvent" type="Node" parent="ScaleLogicGate" unique_id=1534556186]
+script = ExtResource("13_v7yd6")
+new_scale = 2.0
+metadata/_custom_type_script = "uid://bgvmawiqu2kgl"
 
 [editable path="Platforms/Platform11"]
 [editable path="Platforms/Platform12"]

@@ -1,12 +1,10 @@
-class_name Player
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 #region OnReady
 @onready var jump_particles = $"ParticleEffects/JumpParticles"
 @onready var wall_slide_particles = $"ParticleEffects/WallSlideParticles"
 @onready var dash_particles = $"ParticleEffects/DashParticles"
 @onready var camera = $PlayerCamera
 @onready var player_visuals = $PlayerVisuals
-@onready var anim = $PlayerVisuals/AnimatedSprite2D
 
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
@@ -31,15 +29,14 @@ var hitbox_height: float
 #endregion
 #region Exports
 @export_group("Core Settings")
-@export var respawn_point: Marker2D
 @export var can_move := true
 @export var can_die := true
-@export var base_zoom := 1.5
+@export var base_zoom := 0.9
 
 @export_group("Basic Movement")
-@export var base_speed := 300
+@export var base_speed := 400
 @export var gravity := 1800
-@export var base_acceleration := 1200
+@export var base_acceleration := 2000
 @export var base_max_speedX := 800
 @export var base_max_speedY := 1000
 
@@ -138,6 +135,8 @@ var wall_slide_timer := 0.0
 var tap_timer := 0.0
 
 # Death
+signal player_death
+signal player_respawned
 var is_dead := false
 var just_respawned := true
 var has_flashed_red := false
@@ -147,7 +146,7 @@ var active_flash_box: ColorRect = null
 var changing_size := false
 #endregion
 #region Memory Cleanup
-# This is all just-in-case memory cleanup, but I think they're generally not really needed
+# Most of this is just-in-case memory cleanup
 func cleanup_phase_copy() -> void:
 	if is_instance_valid(phase_copy):
 		phase_copy.queue_free()
@@ -168,6 +167,8 @@ func cleanup_size_change_tween() -> void:
 #endregion
 #region Engine Callbacks
 func _ready() -> void:
+	add_to_group("player")
+	$PlayerSpawnPoint.global_position = global_position
 	original_hitbox_height = get_hitbox_height()
 	hitbox_height = get_hitbox_height()
 	for child in get_children():
@@ -202,10 +203,12 @@ func _physics_process(delta: float) -> void:
 	handle_jump_input()
 	handle_horizontal_movement(delta, input_direction)
 	handle_size_change(delta)
+	var pre_move_vel_x = velocity.x
 	move_and_slide()
-	update_animation()
+	reset_velocity_x(pre_move_vel_x)
 	if move_and_collide(Vector2.ZERO, true):
 		die()
+	push_stuff(delta)
 	resize_camera()
 	if Input.is_action_just_pressed("restart"):
 		die()
@@ -393,7 +396,7 @@ func sync_gravity_state() -> void:
 
 func set_children_y_offset(direction: int) -> void:
 	for child in get_children():
-		if child == $TestRect or child == active_flash_box:
+		if child == $PlayerNodeCenter or child == active_flash_box:
 			continue
 		if default_child_y_positions.has(child):
 			var default_y: float = default_child_y_positions[child]
@@ -433,7 +436,10 @@ func dash(delta: float) -> void:
 		velocity.x = clamp(velocity.x, -max_speedX, max_speedX)
 		stop_dash_effect(0.2)
 		
+	var pre_move_vel_x = velocity.x
 	move_and_slide()
+	reset_velocity_x(pre_move_vel_x)
+	push_stuff(delta)
 
 func start_dash(direction: float) -> void:
 	is_dashing = true
@@ -486,25 +492,44 @@ func initiate_size_change(target_scale_multiplier: float, custom_duration: float
 		var size_difference = abs(target_scale_multiplier - start_scale[0])
 		var dynamic_growth_rate = pow(size_difference, (1.0/3.0)) * growth_rate
 		var active_growth_rate = max(growth_rate, dynamic_growth_rate)
-		duration = size_difference / active_growth_rate
+		duration = size_difference / active_growth_rate / 2
 	changing_size = true
 	size_change_tween = create_tween()
 	size_change_tween.tween_method(
-		func(progress): _apply_scale_step(progress, start_scale, target_scale), 0.0, 1.0, duration)
+		func(progress): apply_scale_step(progress, start_scale, target_scale), 0.0, 1.0, duration)
 	size_change_tween.set_trans(Tween.TRANS_CUBIC)
 	size_change_tween.set_ease(Tween.EASE_OUT)
 	size_change_tween.tween_callback(func(): changing_size = false)
 
-func _apply_scale_step(progress, start_scale, target_scale):
+func apply_scale_step(progress, start_scale, target_scale):
 	var next_scale = start_scale.lerp(target_scale, progress)
-	$PlayerHitbox.shape.size *= (next_scale / scale)
-	if next_scale.x > scale.x and not is_dead and move_and_collide(Vector2.ZERO, true):
+	if next_scale.x > scale.x and not is_dead:
+		$PlayerHitbox.shape.size *= (next_scale / scale)
+		var colliding = move_and_collide(Vector2.ZERO, true)
 		$PlayerHitbox.shape.size /= (next_scale / scale)
-		cleanup_size_change_tween()
-		changing_size = false
-		return
-	$PlayerHitbox.shape.size /= (next_scale / scale)
-	scale = next_scale
+		if colliding:
+			_apply_scale(find_max_valid_scale(scale.x, next_scale.x))
+			cleanup_size_change_tween()
+			changing_size = false
+			return
+	_apply_scale(next_scale.x)
+
+# This function does a binary search to find a scale in between current and target that doesn't collide
+# It only repeats 4 times because more may find a scale slightly too big
+func find_max_valid_scale(current_scale: float, target_scale: float) -> float:
+	var best_scale = current_scale
+	for i in range(4):
+		var middle_val = (current_scale + target_scale) / 2
+		var test_scale_vector = Vector2(middle_val, middle_val)
+		$PlayerHitbox.shape.size *= (test_scale_vector / scale)
+		var colliding = move_and_collide(Vector2.ZERO, true)
+		$PlayerHitbox.shape.size /= (test_scale_vector / scale)
+		if not colliding: best_scale = middle_val; current_scale = middle_val
+		else: target_scale = middle_val
+	return best_scale
+
+func _apply_scale(new_scale_val: float) -> void:
+	scale = Vector2(new_scale_val, new_scale_val)
 	hitbox_height = original_hitbox_height * scale[1]
 	stats_multiplier = lerp(1.0, scale[0], stats_multiplier_weight)
 	update_movement_stats()
@@ -520,6 +545,23 @@ func update_movement_stats() -> void:
 	wall_pushback = base_wall_pushback * stats_multiplier
 	dash_speed = base_dash_speed * stats_multiplier
 #endregion
+#region Pushables
+func reset_velocity_x(pre_move_vel_x: float) -> void:
+	for i in get_slide_collision_count():
+		if get_slide_collision(i).get_collider() is Pushable:
+			if is_on_floor(): velocity.x = pre_move_vel_x
+			else: velocity.x = pre_move_vel_x * 0.8
+
+func push_stuff(delta) -> void:
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider := collision.get_collider()
+		if collider is Pushable and abs(collision.get_normal().x) == 1.0 and collision.get_normal().y == 0.0:
+			var size_ratio = min(scale[0] / collider.get_effective_scale(), 1.0)
+			var velocity_multiplier = lerp(1.0, size_ratio, collider.scale_weight)
+			var new_velocity = velocity.x * velocity_multiplier
+			global_position.x += collider.push(new_velocity, delta)
+#endregion
 #region Camera
 func resize_camera() -> void:
 	var delta = get_process_delta_time()
@@ -531,7 +573,7 @@ func resize_camera() -> void:
 	else:
 		camera.rotation = lerp_angle(camera.rotation, 0.0, 10.0 * delta)
 #endregion
-#region Player Health & Respawn
+#region Health & Respawn
 func die() -> void:
 	if is_dead or not can_die: return
 	if not has_flashed_red:
@@ -544,19 +586,17 @@ func die() -> void:
 	death_tween.tween_property(self, "modulate:a", 0, 0.4)
 	death_tween.chain().tween_callback(func():
 		just_respawned = true
+		player_death.emit()
 		reset_player()
-		if is_instance_valid(respawn_point):
-			global_position = respawn_point.global_position
-			if not starting_gravity_normal:
-				global_position.y -= hitbox_height
-		else:
-			push_warning("Respawn point is missing or invalid")
-			global_position = Vector2.ZERO
+		global_position = $PlayerSpawnPoint.global_position
+		if not starting_gravity_normal:
+			global_position.y -= hitbox_height
 	)
 	death_tween.set_parallel(true)
 	death_tween.tween_property(self, "modulate:a", 1, 0.6)
 	death_tween.tween_callback(func(): initiate_size_change(default_size, 0.4))
 	await death_tween.finished
+	player_respawned.emit()
 	has_flashed_red = false
 	is_dead = false
 
@@ -637,20 +677,3 @@ func reset_player() -> void:
 	sync_gravity_state()
 	resize_camera()
 #endregion
-
-func update_animation() -> void:
-	if pushing_against_wall_only and not is_on_floor():
-		anim.play("wall_slide")
-
-	elif not is_on_floor():
-		if velocity.y * gravity_direction < 0:
-			anim.play("jump")
-		else:
-			anim.play("fall")
-
-	elif abs(velocity.x) > 20:
-		anim.play("walk")
-		anim.speed_scale = clamp(abs(velocity.x) / 200.0, 0.8, 2.0)
-
-	else:
-		anim.play("idle")
