@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var dash_particles = $"ParticleEffects/DashParticles"
 @onready var camera = $PlayerCamera
 @onready var player_visuals = $PlayerVisuals
+@onready var anim = $PlayerVisuals/AnimatedSprite2D
 
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
@@ -33,12 +34,12 @@ var hitbox_height: float
 @export var respawn_point: Marker2D
 @export var can_move := true
 @export var can_die := true
-@export var base_zoom := 0.9
+@export var base_zoom := 1.5
 
 @export_group("Basic Movement")
-@export var base_speed := 400
+@export var base_speed := 300
 @export var gravity := 1800
-@export var base_acceleration := 2000
+@export var base_acceleration := 1200
 @export var base_max_speedX := 800
 @export var base_max_speedY := 1000
 
@@ -202,10 +203,11 @@ func _physics_process(delta: float) -> void:
 	handle_horizontal_movement(delta, input_direction)
 	handle_size_change(delta)
 	move_and_slide()
-	if test_move(global_transform, Vector2.ZERO): 
+	update_animation()
+	if move_and_collide(Vector2.ZERO, true):
 		die()
 	resize_camera()
-	if Input.is_action_just_pressed("restart"): 
+	if Input.is_action_just_pressed("restart"):
 		die()
 
 func handle_timers(delta: float) -> void:
@@ -462,9 +464,9 @@ func handle_tap(key: String) -> void:
 #endregion
 #region Size Change
 func handle_size_change(delta):
-	if not changing_size:
+	if can_change_size and not changing_size:
 		if Input.is_action_just_pressed("big scale up"):
-			initiate_size_change(2.0)
+			initiate_size_change(3.0)
 		elif Input.is_action_just_pressed("revert scale"):
 			initiate_size_change(default_size)
 		elif Input.is_action_pressed("grow"):
@@ -485,7 +487,6 @@ func initiate_size_change(target_scale_multiplier: float, custom_duration: float
 		var dynamic_growth_rate = pow(size_difference, (1.0/3.0)) * growth_rate
 		var active_growth_rate = max(growth_rate, dynamic_growth_rate)
 		duration = size_difference / active_growth_rate
-	
 	changing_size = true
 	size_change_tween = create_tween()
 	size_change_tween.tween_method(
@@ -493,10 +494,16 @@ func initiate_size_change(target_scale_multiplier: float, custom_duration: float
 	size_change_tween.set_trans(Tween.TRANS_CUBIC)
 	size_change_tween.set_ease(Tween.EASE_OUT)
 	size_change_tween.tween_callback(func(): changing_size = false)
-	
+
 func _apply_scale_step(progress, start_scale, target_scale):
 	var next_scale = start_scale.lerp(target_scale, progress)
-	### need to test clipping into platforms here
+	$PlayerHitbox.shape.size *= (next_scale / scale)
+	if next_scale.x > scale.x and not is_dead and move_and_collide(Vector2.ZERO, true):
+		$PlayerHitbox.shape.size /= (next_scale / scale)
+		cleanup_size_change_tween()
+		changing_size = false
+		return
+	$PlayerHitbox.shape.size /= (next_scale / scale)
 	scale = next_scale
 	hitbox_height = original_hitbox_height * scale[1]
 	stats_multiplier = lerp(1.0, scale[0], stats_multiplier_weight)
@@ -512,15 +519,6 @@ func update_movement_stats() -> void:
 	wall_slide_speed = base_wall_slide_speed * stats_multiplier
 	wall_pushback = base_wall_pushback * stats_multiplier
 	dash_speed = base_dash_speed * stats_multiplier
-
-### IMPT: make sure to set hitbox height and player scale and stuff to the starting size onReady
-### Stuff I still need to do:
-# Make sure particles are in the right places and are scaled
-# Make it so you stop growing when you gonna collide with platforms
-
-# Go into code version history and add stuff to work log for before I made it
-# possibly use getters instead of update_movement_stats
-
 #endregion
 #region Camera
 func resize_camera() -> void:
@@ -639,3 +637,20 @@ func reset_player() -> void:
 	sync_gravity_state()
 	resize_camera()
 #endregion
+
+func update_animation() -> void:
+	if pushing_against_wall_only and not is_on_floor():
+		anim.play("wall_slide")
+
+	elif not is_on_floor():
+		if velocity.y * gravity_direction < 0:
+			anim.play("jump")
+		else:
+			anim.play("fall")
+
+	elif abs(velocity.x) > 20:
+		anim.play("walk")
+		anim.speed_scale = clamp(abs(velocity.x) / 200.0, 0.8, 2.0)
+
+	else:
+		anim.play("idle")
