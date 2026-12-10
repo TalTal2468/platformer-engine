@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_06.wav" id="1_1tj8y"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_eirj1"]
+
+[resource]
+script = ExtResource("2_eirj1")
+audio = ExtResource("1_1tj8y")
+speaker = "ARRO Mission Control"
+text = "Excellent. Now let's learn how to use the gravity system in your suit. Press E to flip gravity, and you'll be able to walk on the roof. Up next is a series of obstacles that will test your use of these abilities."
+speech_delay = 1.08

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_07.wav" id="1_wug80"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_cf2as"]
+
+[resource]
+script = ExtResource("2_cf2as")
+audio = ExtResource("1_wug80")
+speaker = "ARRO Mission Control"
+text = "Amazing, you're really getting used to this. Continue using the techniques you've learned across this level, and move on to the next."
+speech_delay = 0.97

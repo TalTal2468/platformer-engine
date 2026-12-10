@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_01.wav" id="1_64eoa"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_4etgi"]
+
+[resource]
+script = ExtResource("2_4etgi")
+audio = ExtResource("1_64eoa")
+speaker = "ARRO Mission Control"
+text = "Hello, cadet, and welcome to ARRO, the Astral Rocketry and Research Organization. We are delighted to have you."
+speech_delay = 1.21

@@ -5,6 +5,7 @@ class_name Player extends CharacterBody2D
 @onready var dash_particles = $"ParticleEffects/DashParticles"
 @onready var camera = $PlayerCamera
 @onready var player_visuals = $PlayerVisuals
+@onready var anim = $PlayerVisuals/AnimatedSprite2D
 
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
@@ -12,6 +13,23 @@ var default_child_y_positions := {}
 var flash_tween: Tween = null
 var death_tween: Tween = null
 var size_change_tween: Tween = null
+
+func update_animations() -> void:
+	if pushing_against_wall_only and not is_on_floor() and (velocity.y * gravity_direction) > 0:
+		anim.play("wall_slide")
+	elif not is_on_floor():
+		if (velocity.y * gravity_direction) < 0:
+			anim.play("jump")
+		else:
+			anim.play("fall")
+	else:
+		if abs(velocity.x) > 20:
+			anim.play("walk")
+		else:
+			anim.play("idle")
+
+
+
 
 func get_hitbox_height() -> float:
 	for child in get_children():
@@ -42,12 +60,14 @@ var hitbox_height: float
 
 @export_group("Advanced Movement")
 @export var starting_gravity_normal := true
+@export var can_toggle_gravity := true
 @export var flip_camera_with_gravity := false
 @export var ice_physics := false
 @export var base_ice_acceleration := 800
 
 @export_group("Jump Settings")
 @export var base_jump_force := 800
+@export var can_jump := true
 @export var max_jumps := 2
 
 @export_group("Wall Settings")
@@ -210,6 +230,9 @@ func _physics_process(delta: float) -> void:
 		die()
 	push_stuff(delta)
 	resize_camera()
+	
+	update_animations()
+	
 	if Input.is_action_just_pressed("restart"):
 		die()
 
@@ -262,7 +285,7 @@ func handle_wall_logic(delta: float) -> void:
 		else:
 			apply_gravity(delta)
 			
-		if Input.is_action_pressed("jump") and not just_wall_jumped and max_jumps > 1:
+		if can_jump and Input.is_action_pressed("jump") and not just_wall_jumped and max_jumps > 1:
 			var jump_direction = get_wall_normal().x 
 			var is_zig_zag = jump_direction != last_wall_normal and last_wall_normal != 0 and allow_zig_zag
 			var is_free_wall_jump = free_first_wall_jump and not has_wall_jumped_since_ground
@@ -293,8 +316,8 @@ func handle_jump_input() -> void:
 		corner_jump = false
 	if not is_on_floor() and pushing_against_wall and (velocity.y * gravity_direction) > 0:
 		corner_jump = false
-		
-	if not just_respawned:
+
+	if not just_respawned and can_jump:
 		if coyote_timer > 0 and Input.is_action_pressed("jump"):
 			velocity.y = -jump_force * gravity_direction
 			coyote_timer = 0
@@ -330,7 +353,7 @@ func handle_rotation(delta: float) -> void:
 	if directionX != 0:
 		last_direction = sign(directionX)
 		
-	if Input.is_action_just_pressed("toggle gravity"):
+	if Input.is_action_just_pressed("toggle gravity") and can_toggle_gravity:
 		toggle_gravity()
 		
 	if toggling_gravity and not is_rotating:
@@ -417,7 +440,7 @@ func dash(delta: float) -> void:
 		else:
 			if velocity.y < 0: velocity.y = 0
 			
-	if Input.is_action_just_pressed("jump"):
+	if can_jump and Input.is_action_just_pressed("jump"):
 		if is_on_floor() or coyote_timer > 0 or jumps > 0:
 			velocity.y = -jump_force * gravity_direction
 			if not is_on_floor() and coyote_timer <= 0:

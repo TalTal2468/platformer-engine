@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/hologram.gd" id="1_l1et0"]
+[ext_resource type="Texture2D" path="res://Decor/textures/holo_projector.png" id="2_gay4i"]
+[ext_resource type="Texture2D" path="res://Decor/textures/holo_globe.png" id="3_io2ah"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/arro_pixel.fnt" id="4_4xle4"]
+
+[sub_resource type="Gradient" id="Gradient_o55by"]
+colors = PackedColorArray(1, 1, 1, 0.18, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2pkx3"]
+gradient = SubResource("Gradient_o55by")
+width = 72
+height = 72
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrfnu"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bci4v"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2avh"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(96, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlr2b"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(144, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5b0ou"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(192, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g7h2"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(240, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo2yh"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(288, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4e3i"]
+atlas = ExtResource("3_io2ah")
+region = Rect2(336, 0, 48, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bmaky"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrfnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bci4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2avh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlr2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5b0ou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3g7h2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo2yh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4e3i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_jdi3e"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h3hht"]
+gradient = SubResource("Gradient_jdi3e")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Hologram" type="Node2D" unique_id=1550680405]
+texture_filter = 1
+script = ExtResource("1_l1et0")
+
+[node name="Beam" type="Polygon2D" parent="." unique_id=1049700025]
+polygon = PackedVector2Array(-5, -12, 5, -12, 26, -52, -26, -52)
+vertex_colors = PackedColorArray(0.2, 0.75, 0.95, 0.3, 0.2, 0.75, 0.95, 0.3, 0.2, 0.75, 0.95, 0, 0.2, 0.75, 0.95, 0)
+
+[node name="Projector" type="Sprite2D" parent="." unique_id=1710419722]
+position = Vector2(-16, -12)
+texture = ExtResource("2_gay4i")
+centered = false
+
+[node name="Display" type="Node2D" parent="." unique_id=323802165]
+position = Vector2(0, -60)
+
+[node name="Glow" type="Sprite2D" parent="Display" unique_id=804251636]
+use_parent_material = true
+texture = SubResource("GradientTexture2D_2pkx3")
+
+[node name="Globe" type="AnimatedSprite2D" parent="Display" unique_id=1009668523]
+use_parent_material = true
+sprite_frames = SubResource("SpriteFrames_bmaky")
+
+[node name="Moon" type="ColorRect" parent="Display" unique_id=1357433526]
+use_parent_material = true
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Display" unique_id=622405914]
+use_parent_material = true
+offset_left = -40.0
+offset_top = -34.0
+offset_right = 40.0
+offset_bottom = -11.0
+theme_override_fonts/font = ExtResource("4_4xle4")
+theme_override_font_sizes/font_size = 10
+text = "ARRO"
+horizontal_alignment = 1
+
+[node name="Light" type="PointLight2D" parent="." unique_id=1726881251]
+position = Vector2(0, -50)
+color = Color(0.45, 0.92, 1, 1)
+energy = 0.2
+texture = SubResource("GradientTexture2D_h3hht")
+texture_scale = 1.6

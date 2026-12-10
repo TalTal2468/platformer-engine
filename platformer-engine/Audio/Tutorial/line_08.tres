@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_08.wav" id="1_cy7ro"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_3rerk"]
+
+[resource]
+script = ExtResource("2_3rerk")
+audio = ExtResource("1_cy7ro")
+speaker = "ARRO Mission Control"
+text = "Nice job. Your suit also has a propulsion system, designed to handle rough terrain and potential obstacles. To dash, press left or right twice in quick succession. Complete the parkour, then press the button to move on."
+speech_delay = 1.34
