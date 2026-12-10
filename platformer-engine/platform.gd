@@ -1,5 +1,4 @@
-class_name Platform
-extends Node2D
+class_name Platform extends Node2D
 
 @onready var pathFollow: PathFollow2D = $PlatformPath/PlatformPathFollow
 @onready var platform_visual := $"PlatformVisuals&Hitbox/PlatformVisual"
