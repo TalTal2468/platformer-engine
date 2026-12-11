@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/space/space_background.gd" id="1_td0yn"]
+[ext_resource type="Texture2D" path="res://Assets/SpaceTiles (1) (1).png" id="2_ianem"]
+[ext_resource type="Shader" path="res://Decor/space/space_sky.gdshader" id="3_tovx3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a5pa6"]
+shader = ExtResource("3_tovx3")
+shader_parameter/tile = null
+shader_parameter/space_color = null
+shader_parameter/star_color = null
+shader_parameter/scroll = null
+shader_parameter/drift = null
+shader_parameter/clock = null
+shader_parameter/half_size = null
+shader_parameter/twinkle = null
+shader_parameter/sparkle = null
+shader_parameter/comet_head = null
+shader_parameter/comet_dir = null
+shader_parameter/comet_tail = null
+shader_parameter/comet_light = null
+
+[node name="SpaceBackground" type="CanvasLayer" unique_id=1254307792]
+layer = -100
+script = ExtResource("1_td0yn")
+texture = ExtResource("2_ianem")
+
+[node name="View" type="Node2D" parent="." unique_id=1616760926]
+
+[node name="Sky" type="ColorRect" parent="View" unique_id=1243038839]
+material = SubResource("ShaderMaterial_a5pa6")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.14509805, 0.14509805, 0.13725491, 1)

@@ -109,7 +109,7 @@ func show_line(line: VoiceLine) -> void:
 	fade_tween.tween_property(panel, "modulate:a", 1.0, 0.2)
 	if type_tween: type_tween.kill()
 	type_tween = create_tween()
-	var length := line.audio.get_length() if line.audio else 3.0
+	var length := line.get_length()
 	var duration := minf(line.text.length() / chars_per_second, (length - delay) * max_typing_share)
 	if delay > 0.0: type_tween.tween_interval(delay)
 	type_tween.tween_property(text_label, "visible_ratio", 1.0, maxf(duration, 0.2))

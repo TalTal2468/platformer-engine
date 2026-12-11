@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Cutscenes/ending_cutscene.gd" id="1_7plny"]
+[ext_resource type="PackedScene" path="res://Decor/space/space_background.tscn" id="2_m87r6"]
+
+[node name="EndingCutscene" type="CanvasLayer" unique_id=1522153376]
+layer = 8
+script = ExtResource("1_7plny")
+
+[node name="Space" parent="." unique_id=1254307792 instance=ExtResource("2_m87r6")]
+layer = 7
+fixed_zoom = 2.2
+shooting_star_wait = Vector2(0, 0)
+
+[node name="Stage" type="Node2D" parent="." unique_id=1774537977]
+texture_filter = 1
