@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dh6adbn6if5qg" path="res://test_tree.tscn" id="14_vqk0m"]
 [ext_resource type="Script" uid="uid://cciqmvbini4v" path="res://bridge_builder.gd" id="15_8i6ae"]
 [ext_resource type="PackedScene" uid="uid://b5yi0xfggup3c" path="res://tree.tscn" id="16_v7yd6"]
+[ext_resource type="PackedScene" uid="uid://jltkngjllf8d" path="res://coin.tscn" id="18_fc1ei"]
 
 [sub_resource type="Curve2D" id="Curve2D_43o5b"]
 bake_interval = 1.0
@@ -251,7 +252,7 @@ new_scale = 2.0
 metadata/_custom_type_script = "uid://bgvmawiqu2kgl"
 
 [node name="TreeCollectable" parent="." unique_id=1081903387 instance=ExtResource("14_vqk0m")]
-position = Vector2(-685, 500)
+position = Vector2(-686, 491)
 
 [node name="TutorialUI" type="CanvasLayer" parent="." unique_id=1711508763]
 
@@ -267,6 +268,9 @@ text = "Press F to Fell the Tree"
 [node name="BridgeBuilder" type="Node2D" parent="." unique_id=1853093545]
 script = ExtResource("15_8i6ae")
 block_scene = ExtResource("16_v7yd6")
+
+[node name="Coin" parent="." unique_id=1380065685 instance=ExtResource("18_fc1ei")]
+position = Vector2(-411, 200)
 
 [editable path="Platforms/Platform11"]
 [editable path="Platforms/Platform12"]

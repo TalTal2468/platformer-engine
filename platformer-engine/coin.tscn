@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://jltkngjllf8d"]
+
+[ext_resource type="Script" uid="uid://d2n5k7acxh6mk" path="res://coin.gd" id="1_d5gmh"]
+
+[sub_resource type="Gradient" id="Gradient_0t63x"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1x2f7"]
+gradient = SubResource("Gradient_0t63x")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qykh5"]
+radius = 18.0
+
+[node name="Coin" type="Area2D" unique_id=1380065685]
+script = ExtResource("1_d5gmh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=505592023]
+texture = SubResource("GradientTexture2D_1x2f7")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=551867119]
+shape = SubResource("CircleShape2D_qykh5")

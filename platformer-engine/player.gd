@@ -6,6 +6,7 @@ class_name Player extends CharacterBody2D
 @onready var camera = $PlayerCamera
 @onready var player_visuals = $PlayerVisuals
 
+var coins: int = 0
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
 var default_child_y_positions := {}
@@ -677,3 +678,7 @@ func reset_player() -> void:
 	sync_gravity_state()
 	resize_camera()
 #endregion
+
+func collect_coin(amount):
+	coins+=amount
+	print("Coins ",coins)
