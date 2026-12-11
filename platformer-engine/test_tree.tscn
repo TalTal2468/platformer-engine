@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b5yi0xfggup3c" path="res://tree.tscn" id="1_kdiwv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1x2f7"]
-size = Vector2(62, 32)
+size = Vector2(72, 32)
 
 [node name="TreeCollectable" type="Node2D" unique_id=1081903387]
 script = ExtResource("1_1naqg")
@@ -26,4 +26,5 @@ position = Vector2(0, -172)
 [node name="Interaction_Area" type="Area2D" parent="." unique_id=659376055]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction_Area" unique_id=213177044]
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_1x2f7")

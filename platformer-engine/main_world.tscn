@@ -252,7 +252,7 @@ new_scale = 2.0
 metadata/_custom_type_script = "uid://bgvmawiqu2kgl"
 
 [node name="TreeCollectable" parent="." unique_id=1081903387 instance=ExtResource("14_vqk0m")]
-position = Vector2(-686, 491)
+position = Vector2(-687, 490)
 
 [node name="TutorialUI" type="CanvasLayer" parent="." unique_id=1711508763]
 
