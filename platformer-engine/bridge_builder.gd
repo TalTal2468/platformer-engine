@@ -3,7 +3,7 @@ extends Node2D
 
 @export var block_scene: PackedScene
 @export var player_path: NodePath = ^"../Player"
-@export var grid_size := 53
+@export var grid_size := 52
 @export var building_range := 160.0
 
 var player: CharacterBody2D
