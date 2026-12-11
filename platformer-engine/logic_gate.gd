@@ -4,8 +4,8 @@ enum Operation {AND, OR, XOR, NAND, NOR, XNOR}
 enum XOR_logic_type {one_active, some_but_not_all_active, odd_number_active}
 @export var target_buttons_and_gates: Array[NodePath] = []
 @export var external_events: Array[Event] = []
-@export var operation: Operation = Operation.AND
-@export var xor_logic: XOR_logic_type = XOR_logic_type.some_but_not_all_active
+@export var operation := Operation.AND
+@export var xor_logic := XOR_logic_type.some_but_not_all_active
 var active := false
 
 func _physics_process(_delta: float) -> void:
