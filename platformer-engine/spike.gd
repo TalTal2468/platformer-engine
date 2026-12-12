@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if loop and not one_shot:
 		time_passed += delta
-		pathFollow.progress_ratio = (sin(speed * time_passed) + 1) / 2
+		pathFollow.progress_ratio = (1 - cos(speed * time_passed)) / 2
 	else:
 		if not one_shot or pathFollow.progress_ratio < 1.0:
 			pathFollow.progress_ratio += speed * delta
