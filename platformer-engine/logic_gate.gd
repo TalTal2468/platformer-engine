@@ -1,11 +1,11 @@
 class_name LogicGate extends Node
 
 enum Operation {AND, OR, XOR, NAND, NOR, XNOR}
-enum XOR_logic_type {one_active, some_but_not_all_active, odd_number_active}
-@export var target_buttons_and_gates: Array[NodePath] = []
+enum XORLogicType {ONE_ACTIVE, SOME_BUT_NOT_ALL_ACTIVE, ODD_NUMBER_ACTIVE}
+@export var target_triggers_and_gates: Array[NodePath] = []
 @export var external_events: Array[Event] = []
 @export var operation := Operation.AND
-@export var xor_logic := XOR_logic_type.some_but_not_all_active
+@export var xor_logic := XORLogicType.SOME_BUT_NOT_ALL_ACTIVE
 var active := false
 
 func _physics_process(_delta: float) -> void:
@@ -25,11 +25,11 @@ func _physics_process(_delta: float) -> void:
 func evaluate() -> bool:
 	var total_count := 0
 	var true_count := 0
-	for path in target_buttons_and_gates:
+	for path in target_triggers_and_gates:
 		var node = get_node_or_null(path)
-		if node is EventButton or node is LogicGate:
+		if node is EventTouchTrigger or node is LogicGate:
 			total_count += 1
-			if (node is EventButton and node.active == true) or (node is LogicGate and node.active == true):
+			if (node is EventTouchTrigger and node.active == true) or (node is LogicGate and node.active == true):
 				true_count += 1
 	if total_count == 0: return false
 	match operation:
@@ -39,11 +39,11 @@ func evaluate() -> bool:
 			return true_count != 0
 		Operation.XOR:
 			match xor_logic:
-				XOR_logic_type.one_active:
+				XORLogicType.ONE_ACTIVE:
 					return true_count == 1
-				XOR_logic_type.some_but_not_all_active:
+				XORLogicType.SOME_BUT_NOT_ALL_ACTIVE:
 					return true_count != 0 and true_count != total_count
-				XOR_logic_type.odd_number_active:
+				XORLogicType.ODD_NUMBER_ACTIVE:
 					return true_count % 2 == 1
 		Operation.NAND:
 			return true_count != total_count
@@ -51,10 +51,10 @@ func evaluate() -> bool:
 			return true_count == 0
 		Operation.XNOR:
 			match xor_logic:
-				XOR_logic_type.one_active:
+				XORLogicType.ONE_ACTIVE:
 					return true_count != 1
-				XOR_logic_type.some_but_not_all_active:
+				XORLogicType.SOME_BUT_NOT_ALL_ACTIVE:
 					return true_count == 0 or true_count == total_count
-				XOR_logic_type.odd_number_active:
+				XORLogicType.ODD_NUMBER_ACTIVE:
 					return true_count % 2 == 0
 	return false
