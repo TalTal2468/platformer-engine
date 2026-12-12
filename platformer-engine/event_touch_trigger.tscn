@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dpednbknohfb3"]
+
+[ext_resource type="Script" uid="uid://dc76l0wh887cl" path="res://event_touch_trigger.gd" id="1_h1wef"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mkehw"]
+size = Vector2(50, 50)
+
+[node name="EventTouchTrigger" type="Area2D" unique_id=1420142807]
+script = ExtResource("1_h1wef")
+
+[node name="TouchAreaHitbox" type="CollisionShape2D" parent="." unique_id=906198213]
+shape = SubResource("RectangleShape2D_mkehw")

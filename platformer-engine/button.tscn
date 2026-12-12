@@ -5,8 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mkehw"]
 size = Vector2(50, 25)
 
-[node name="Button" type="Area2D" unique_id=2144425246]
+[node name="Button" type="Area2D" unique_id=2105472186]
 script = ExtResource("1_r04n3")
+metadata/_custom_type_script = "uid://dc76l0wh887cl"
 
 [node name="ButtonVisual" type="ColorRect" parent="." unique_id=1943645472]
 offset_left = -25.0

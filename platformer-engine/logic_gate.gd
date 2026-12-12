@@ -29,7 +29,7 @@ func evaluate() -> bool:
 		var node = get_node_or_null(path)
 		if node is EventButton or node is LogicGate:
 			total_count += 1
-			if (node is EventButton and node.pressed == true) or (node is LogicGate and node.active == true):
+			if (node is EventButton and node.active == true) or (node is LogicGate and node.active == true):
 				true_count += 1
 	if total_count == 0: return false
 	match operation:
