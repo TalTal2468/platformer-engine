@@ -13,9 +13,9 @@ var output_labels: Dictionary = {
 func _ready() -> void:
 	for event in external_events:
 		if event: unique_events[event] = true
-	for event_gate_child in get_children():
-		if event_gate_child is Event:
-			unique_events[event_gate_child] = true
+	for event_group_child in get_children():
+		if event_group_child is Event:
+			unique_events[event_group_child] = true
 
 func activate() -> void: for event in unique_events: event.activate()
 func deactivate() -> void: for event in unique_events: event.deactivate()
