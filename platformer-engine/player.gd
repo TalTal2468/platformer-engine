@@ -255,6 +255,7 @@ func handle_ground_air_state(delta: float) -> void:
 		just_wall_jumped = false
 		
 	if is_on_floor():
+		if just_respawned and not Input.is_action_pressed("jump"): just_respawned = false   # respawned standing on the ground: jumping works again
 		coyote_timer = max_coyote_time
 		jumps = max_jumps - 1
 		has_wall_jumped_since_ground = false
@@ -421,6 +422,8 @@ func set_children_y_offset(direction: int) -> void:
 	for child in get_children():
 		if child == $PlayerNodeCenter or child == active_flash_box:
 			continue
+		if child is CanvasItem and child.top_level:
+			continue   # placed in the world (the spawn point): don't drag it back to its first height
 		if default_child_y_positions.has(child):
 			var default_y: float = default_child_y_positions[child]
 			child.position.y = default_y if direction == 1 else default_y + original_hitbox_height
@@ -494,12 +497,10 @@ func handle_tap(key: String) -> void:
 #region Size Change
 func handle_size_change(delta):
 	if can_change_size and not changing_size:
-		if Input.is_action_just_pressed("big scale up"):
-			initiate_size_change(3.0)
-		elif Input.is_action_just_pressed("revert scale"):
+		if Input.is_action_just_pressed("revert scale"):
 			initiate_size_change(default_size)
-		elif Input.is_action_pressed("grow"):
-			initiate_size_change(clamp(scale.x+growth_rate*delta, min_size, max_size), 0)
+		elif Input.is_action_pressed("grow") and scale.x < default_size:
+			initiate_size_change(clamp(scale.x+growth_rate*delta, min_size, minf(max_size, default_size)), 0)   # grow back to normal size, never bigger
 		elif Input.is_action_pressed("shrink"):
 			initiate_size_change(clamp(scale.x-growth_rate*delta, min_size, max_size), 0)
 

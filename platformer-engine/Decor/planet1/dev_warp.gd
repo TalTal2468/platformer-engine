@@ -1,0 +1,83 @@
+class_name DevWarp extends Node
+## Playtesting shortcuts, only in debug runs (never in an exported game). Hold Ctrl and press a number:
+##   Ctrl+1..9  jump to a section (it also becomes your respawn point)
+##   Ctrl+0     god mode: no deaths, suit heat stays full
+## Jumping to the rig hands you the ore it needs and a pickaxe; jumping to the geyser sets it off.
+
+@export var points: Array[Vector2] = []
+@export var names: PackedStringArray = []
+@export var intro: NodePath
+@export var peaks: NodePath
+@export var geyser: NodePath
+@export var rig_index := 3          # which point gets the ore
+@export var geyser_index := 4       # which point sets the geyser off
+
+const FONT := preload("res://Assets/Fonts/arro_pixel.fnt")
+
+var god := false
+var hint: Label
+var flash := 0.0
+
+func _ready() -> void:
+	if not OS.is_debug_build():
+		queue_free()
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+	hint = Label.new()
+	hint.add_theme_font_override("font", FONT)
+	hint.add_theme_font_size_override("font_size", 11)
+	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.5))
+	hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	hint.position = Vector2(-330, -26)
+	layer.add_child(hint)
+	show_hint()
+
+func show_hint(extra := "") -> void:
+	hint.text = "DEV  CTRL+1-%d WARP  CTRL+0 GOD %s  %s" % [points.size(), "ON" if god else "OFF", extra]
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo or not event.ctrl_pressed: return
+	var k: int = event.keycode
+	if k == KEY_0:
+		god = not god
+		var player := get_tree().get_first_node_in_group("player") as Player
+		if player: player.can_die = not god
+		show_hint()
+	elif k >= KEY_1 and k <= KEY_9 and k - KEY_1 < points.size():
+		warp(k - KEY_1)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+func warp(i: int) -> void:
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player == null: return
+	var g0 := get_node_or_null(geyser) as GeyserEscape
+	if g0: g0.cancel()
+	var cut := get_node_or_null(intro)
+	if cut and cut.get("visible"): cut.call("finish", true)
+	player.visible = true
+	player.modulate.a = 1.0
+	player.can_move = true
+	player.velocity = Vector2.ZERO
+	player.global_position = points[i] + Vector2(0, -4)
+	player.get_node("PlayerSpawnPoint").global_position = points[i] + Vector2(0, -4)
+	if player.camera: player.camera.reset_smoothing()
+	var region := get_node_or_null(peaks) as PeakRegion
+	if region: region.heat = 100.0
+	if i == rig_index:
+		var st := get_tree().get_first_node_in_group("mining") as MiningState
+		if st:
+			st.carried = {"crystal": 3, "copper": 4, "iron": 2}
+			if st.swings <= 0: st.add_pickaxe()
+	if i == geyser_index:
+		var g := get_node_or_null(geyser) as GeyserEscape
+		if g: g.start.call_deferred()
+	show_hint("-> " + (names[i] if i < names.size() else str(i + 1)))
+
+func _process(_delta: float) -> void:
+	if not god: return
+	var region := get_node_or_null(peaks) as PeakRegion
+	if region: region.heat = 100.0

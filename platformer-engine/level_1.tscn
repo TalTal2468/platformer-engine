@@ -1180,7 +1180,7 @@ region = Rect2(64, 64, 64, 64)
 atlas = ExtResource("4_ubhxj")
 region = Rect2(64, 0, 64, 32)
 
-[node name="Level1" type="Node2D" unique_id=439130446]
+[node name="TutorialLevel" type="Node2D" unique_id=439130446]
 
 [node name="SpaceBackground" parent="." unique_id=1254307792 instance=ExtResource("1_0t3i3")]
 
@@ -3360,6 +3360,7 @@ respawn_point = NodePath("../RespawnPoint")
 
 [node name="EndingCutscene" parent="Tutorial" unique_id=1522153376 instance=ExtResource("49_3ii4y")]
 line = ExtResource("47_jsbb2")
+next_scene = "res://planet_1.tscn"
 
 [node name="ExitDoor" type="AnimatableBody2D" parent="Tutorial" unique_id=106845997]
 position = Vector2(14528, -192)
