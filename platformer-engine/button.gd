@@ -30,7 +30,7 @@ func latch_button() -> void:
 		else:
 			for event in unique_events:
 				if activate_next_toggle: event.activate()
-				else: event.deactivate()
+				else: event.deactivate_else_activate()
 			activate_next_toggle = not activate_next_toggle
 
 func unlatch_button() -> void:

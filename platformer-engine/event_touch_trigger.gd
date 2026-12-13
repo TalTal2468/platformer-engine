@@ -34,7 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 		else:
 			for event in unique_events:
 				if activate_next_toggle: event.activate()
-				else: event.deactivate()
+				else: event.deactivate_else_activate()
 			activate_next_toggle = not activate_next_toggle
 
 func _on_body_exited(_body: Node2D) -> void:

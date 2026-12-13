@@ -1,0 +1,17 @@
+class_name EventGate extends Event
+
+@export var external_events: Array[Event] = []
+var unique_events = {}
+
+func _ready() -> void:
+	for event in external_events:
+		if event: unique_events[event] = true
+	for event_gate_child in get_children():
+		if event_gate_child is Event:
+			unique_events[event_gate_child] = true
+
+func activate() -> void: for event in unique_events: event.activate()
+func deactivate() -> void: for event in unique_events: event.deactivate()
+func deactivate_else_activate() -> void: for event in unique_events: event.deactivate_else_activate()
+func activate_if_no_deactivate() -> void: for event in unique_events: event.activate_if_no_deactivate()
+func activate_only_with_deactivate() -> void: for event in unique_events: event.activate_only_with_deactivate()
