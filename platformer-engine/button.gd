@@ -3,9 +3,24 @@ class_name EventButton extends EventTouchTrigger
 @onready var button_visual = $ButtonVisual
 @export var latch := false
 var height_animation_tween: Tween
+var already_valid_presser := false
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	animate_height(15 if active else 25)
+	super._physics_process(delta)
+
+func _on_body_entered(body: Node2D) -> void:
+	super._on_body_entered(body)
+	if valid_presser() and active and latch and not already_valid_presser:
+		already_valid_presser = true
+		should_unlatch = false
+		for event in unique_events: event.relatch()
+
+func _on_body_exited(body: Node2D) -> void:
+	super._on_body_exited(body)
+	if not valid_presser():
+		already_valid_presser = false
+		if active: for event in unique_events: event.step_off_latch()
 
 func animate_height(target_height: float) -> void:
 	if target_height == button_visual.size.y: return
@@ -39,3 +54,4 @@ func unlatch_button() -> void:
 		if trigger_type == TriggerType.ACTIVATE_ON_ENTER_DEACTIVATE_ON_EXIT:
 			for event in unique_events:
 				event.deactivate()
+	elif active and valid_presser(): should_unlatch = true

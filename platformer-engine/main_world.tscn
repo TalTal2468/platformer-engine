@@ -16,7 +16,6 @@
 [ext_resource type="Script" uid="uid://bgvmawiqu2kgl" path="res://scale_player_event.gd" id="13_v7yd6"]
 [ext_resource type="PackedScene" uid="uid://dpednbknohfb3" path="res://event_touch_trigger.tscn" id="14_wly0c"]
 [ext_resource type="Script" uid="uid://kjthio8u3dh6" path="res://delay_event.gd" id="16_bqrff"]
-[ext_resource type="Script" uid="uid://q7ls7bamxogc" path="res://invert_event.gd" id="17_fc1ei"]
 [ext_resource type="Script" uid="uid://4qr5120hlhfk" path="res://set_latch_state_event.gd" id="18_vo8r4"]
 
 [sub_resource type="Curve2D" id="Curve2D_43o5b"]
@@ -275,17 +274,13 @@ latch = true
 [node name="DelayEvent" type="Node" parent="SelfResetButton" unique_id=1069498366]
 script = ExtResource("16_bqrff")
 delay = Dictionary[int, float]({
-0: 2.0
+5: 2.0
 })
 metadata/_custom_type_script = "uid://kjthio8u3dh6"
 
-[node name="InvertEvent" type="Node" parent="SelfResetButton/DelayEvent" unique_id=1704420210]
-script = ExtResource("17_fc1ei")
-metadata/_custom_type_script = "uid://q7ls7bamxogc"
-
-[node name="SetLatchStateEvent" type="Node" parent="SelfResetButton/DelayEvent/InvertEvent" unique_id=424458895 node_paths=PackedStringArray("connected_buttons")]
+[node name="SetLatchStateEvent" type="Node" parent="SelfResetButton/DelayEvent" unique_id=424458895 node_paths=PackedStringArray("connected_buttons")]
 script = ExtResource("18_vo8r4")
-connected_buttons = [NodePath("../../..")]
+connected_buttons = [NodePath("../..")]
 state = 1
 metadata/_custom_type_script = "uid://4qr5120hlhfk"
 

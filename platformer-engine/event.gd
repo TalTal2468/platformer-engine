@@ -13,5 +13,8 @@ func activate_if_no_deactivate() -> void:
 func activate_only_with_deactivate() -> void:
 	if overrides_deactivate(): activate()
 
+func relatch() -> void: pass
+func step_off_latch() -> void: pass
+
 func overrides_deactivate() -> bool:
 	return get_script().has_script_method("deactivate")

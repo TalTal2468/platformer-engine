@@ -7,6 +7,7 @@ enum TriggerType {ACTIVATE_ON_ENTER_DEACTIVATE_ON_EXIT, TOGGLE_ACTIVATE_OR_DEACT
 
 var active := false
 var activate_next_toggle := true
+var should_unlatch := false
 var unique_events = {}
 
 func _ready() -> void:
@@ -18,16 +19,10 @@ func _ready() -> void:
 		if ETTchild is Event:
 			unique_events[ETTchild] = true
 
-func _physics_process(_delta: float) -> void:
-	if not valid_presser() and not should_latch() and active:
-		active = false
-		if trigger_type == TriggerType.ACTIVATE_ON_ENTER_DEACTIVATE_ON_EXIT:
-			for event in unique_events:
-				event.deactivate()
+func _physics_process(_delta: float) -> void: run_deactivate()
 
-func _on_body_entered(body: Node2D) -> void:
-	var valid_pushable = not activate_only_for_player and body is Pushable
-	if (body is Player or valid_pushable) and not active:
+func _on_body_entered(_body: Node2D) -> void:
+	if valid_presser() and not active:
 		active = true
 		if trigger_type == TriggerType.ACTIVATE_ON_ENTER_DEACTIVATE_ON_EXIT:
 			for event in unique_events: event.activate()
@@ -37,12 +32,14 @@ func _on_body_entered(body: Node2D) -> void:
 				else: event.deactivate_else_activate()
 			activate_next_toggle = not activate_next_toggle
 
-func _on_body_exited(_body: Node2D) -> void:
-	if not valid_presser() and not should_latch() and active:
+func _on_body_exited(_body: Node2D) -> void: run_deactivate()
+
+func run_deactivate() -> void:
+	if not valid_presser() and active and (not should_latch() or should_unlatch):
+		should_unlatch = false
 		active = false
 		if trigger_type == TriggerType.ACTIVATE_ON_ENTER_DEACTIVATE_ON_EXIT:
-			for event in unique_events:
-				event.deactivate()
+			for event in unique_events: event.deactivate()
 
 func valid_presser() -> bool:
 	var valid = false
