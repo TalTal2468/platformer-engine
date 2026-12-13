@@ -1,5 +1,6 @@
 class_name EventGroup extends Event
 
+enum EventType {ACTIVATE, DEACTIVATE, DEACTIVATE_ELSE_ACTIVATE, ACTIVATE_IF_NO_DEACTIVATE, ACTIVATE_ONLY_WITH_DEACTIVATE}
 @export var external_events: Array[Event] = []
 var unique_events = {}
 
