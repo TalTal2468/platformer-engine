@@ -1,9 +1,8 @@
-class_name LogicGate extends Node
+class_name LogicGate extends EventGroup
 
 enum Operation {AND, OR, XOR, NAND, NOR, XNOR}
 enum XORLogicType {ONE_ACTIVE, SOME_BUT_NOT_ALL_ACTIVE, ODD_NUMBER_ACTIVE}
 @export var target_triggers_and_gates: Array[NodePath] = []
-@export var external_events: Array[Event] = []
 @export var operation := Operation.AND
 @export var xor_logic := XORLogicType.SOME_BUT_NOT_ALL_ACTIVE
 var active := false
@@ -12,12 +11,6 @@ func _physics_process(_delta: float) -> void:
 	var is_active := evaluate()
 	if active != is_active:
 		active = is_active
-		var unique_events = {}
-		for event in external_events:
-			if event: unique_events[event] = true
-		for gate_child in get_children():
-			if gate_child is Event:
-				unique_events[gate_child] = true
 		for event in unique_events:
 			if active: event.activate()
 			else: event.deactivate()
@@ -58,3 +51,9 @@ func evaluate() -> bool:
 				XORLogicType.ODD_NUMBER_ACTIVE:
 					return true_count % 2 == 0
 	return false
+
+func activate() -> void: pass
+func deactivate() -> void: pass
+func deactivate_else_activate() -> void: pass
+func activate_if_no_deactivate() -> void: pass
+func activate_only_with_deactivate() -> void: pass

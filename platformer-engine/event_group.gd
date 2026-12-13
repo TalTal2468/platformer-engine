@@ -1,4 +1,4 @@
-class_name EventGate extends Event
+class_name EventGroup extends Event
 
 @export var external_events: Array[Event] = []
 var unique_events = {}
