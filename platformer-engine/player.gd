@@ -396,7 +396,7 @@ func sync_gravity_state() -> void:
 
 func set_children_y_offset(direction: int) -> void:
 	for child in get_children():
-		if child == $PlayerNodeCenter or child == active_flash_box:
+		if child == $PlayerSpawnPoint or child == $PlayerNodeCenter or child == active_flash_box:
 			continue
 		if default_child_y_positions.has(child):
 			var default_y: float = default_child_y_positions[child]

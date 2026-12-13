@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bgvmawiqu2kgl" path="res://scale_player_event.gd" id="13_v7yd6"]
 [ext_resource type="PackedScene" uid="uid://dpednbknohfb3" path="res://event_touch_trigger.tscn" id="14_wly0c"]
 [ext_resource type="Script" uid="uid://kjthio8u3dh6" path="res://delay_event.gd" id="16_bqrff"]
+[ext_resource type="Script" uid="uid://b0mx4kwtfcktc" path="res://set_player_spawnpoint_event.gd" id="18_fc1ei"]
 [ext_resource type="Script" uid="uid://4qr5120hlhfk" path="res://set_latch_state_event.gd" id="18_vo8r4"]
 
 [sub_resource type="Curve2D" id="Curve2D_43o5b"]
@@ -283,6 +284,15 @@ script = ExtResource("18_vo8r4")
 connected_buttons = [NodePath("../..")]
 state = 1
 metadata/_custom_type_script = "uid://4qr5120hlhfk"
+
+[node name="EventTouchTrigger" parent="." unique_id=1535118652 instance=ExtResource("14_wly0c")]
+position = Vector2(500, -1500)
+scale = Vector2(10, 1)
+
+[node name="SetPlayerSpawnpointEvent" type="Node" parent="EventTouchTrigger" unique_id=168036495]
+script = ExtResource("18_fc1ei")
+new_position = Vector2(500, -1500)
+metadata/_custom_type_script = "uid://b0mx4kwtfcktc"
 
 [editable path="Platforms/Platform11"]
 [editable path="Platforms/Platform12"]
