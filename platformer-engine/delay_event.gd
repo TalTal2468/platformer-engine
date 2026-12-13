@@ -6,8 +6,7 @@ enum DelayEventType {ACTIVATE, DEACTIVATE, DEACTIVATE_ELSE_ACTIVATE, ACTIVATE_IF
 @export var retrigger_behavior := RetriggerBehaviorTypes.RESET
 @export var allow_relatch := true
 
-var awaiting_timer := false
-var current_timer: SceneTreeTimer = null
+var active_timers: Dictionary[String, SceneTreeTimer] = {}
 var delay_output_labels: Dictionary = {
 	DelayEventType.ACTIVATE: "activate",
 	DelayEventType.DEACTIVATE: "deactivate",
@@ -32,20 +31,20 @@ func find_delay(method_name: String) -> float:
 	return 0.0
 
 func call_after_delay(output_type: String) -> void:
+	var tree := get_tree()
+	if tree == null: return
 	var active_delay := find_delay(output_type)
 	if active_delay > 0.0 or (allow_relatch and output_type == "relatch"):
 		if retrigger_behavior == RetriggerBehaviorTypes.ALLOW_MULTIPLE:
-			await get_tree().create_timer(active_delay).timeout
+			await tree.create_timer(active_delay).timeout
 			if is_inside_tree(): call_method(output_type)
 			return
-		elif awaiting_timer and retrigger_behavior == RetriggerBehaviorTypes.IGNORE: return
-		awaiting_timer = true
-		current_timer = get_tree().create_timer(active_delay)
-		var original_timer = current_timer
-		await original_timer.timeout
-		if original_timer == current_timer and is_inside_tree():
-			awaiting_timer = false
-			current_timer = null
+		elif retrigger_behavior == RetriggerBehaviorTypes.IGNORE and active_timers.has(output_type): return
+		var timer = tree.create_timer(active_delay)
+		active_timers[output_type] = timer
+		await timer.timeout
+		if is_inside_tree() and active_timers.get(output_type) == timer:
+			active_timers.erase(output_type)
 			call_method(output_type)
 	else: for event in unique_events: event.call(output_type)
 
