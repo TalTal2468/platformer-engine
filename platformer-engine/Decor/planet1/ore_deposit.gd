@@ -16,12 +16,16 @@ var busy := false
 var grumbled := 0.0
 
 func _ready() -> void:
-	prompt = MiningState.prompt(self, "F - MINE " + MiningState.NAMES[kind], prompt_layer)
+	prompt = MiningState.prompt(self, "F - LOOK AT THE " + MiningState.NAMES[kind], prompt_layer)
 	player = get_tree().get_first_node_in_group("player") as Player
 
 func _process(delta: float) -> void:
 	grumbled -= delta
 	if mined or player == null: return
+	var st := MiningState.state(self)
+	if st and st.briefed and prompt.text.begins_with("F - LOOK"):
+		prompt.text = "F - MINE " + MiningState.NAMES[kind]
+
 	var near := player.can_move and player.global_position.distance_to(global_position) < reach
 	var down := Input.is_action_pressed("interact")
 	if near and down and not key_was_down and not busy: strike()
@@ -31,11 +35,23 @@ func _process(delta: float) -> void:
 
 func strike() -> void:
 	var s := MiningState.state(self)
-	if s == null or s.swings <= 0:
+	if s == null or not s.briefed:
+		if grumbled <= 0.0:
+			grumbled = 6.0
+			MiningState.say(self, {"crystal": "An energy crystal. Pretty... no idea what I'd need it for yet.",
+				"copper": "Copper ore. Might be useful. I'll leave it till I know what for.", "iron": "Iron ore. Heavy. Not until I know what it's for."}[kind])
+		return
+	if s.still_needed(kind) <= 0:
+		if grumbled <= 0.0:
+			grumbled = 6.0
+			MiningState.say(self, "M-7 has all the %s it needs. Save the swings." % MiningState.NAMES[kind].to_lower())
+		return
+	if s.swings <= 0:
 		if grumbled <= 0.0:
 			grumbled = 6.0
 			MiningState.say(self, "I can't dig this out with my hands. I need a pickaxe.")
 		return
+	Sfx.play_part(self, "pickaxe", -6.0, 0.0, 2.2)
 	busy = true
 	player.can_move = false
 	player.velocity = Vector2.ZERO

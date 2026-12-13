@@ -105,10 +105,10 @@ func solve() -> void:
 	if m:
 		t.tween_property(m, "position:y", m.position.y - rise_by, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		t.tween_callback(func() -> void: make_solid(m))
-	var tr := get_node_or_null(tree) as RisingTree
-	if tr:
-		t.tween_callback(tr.rise)
-		t.tween_interval(tr.rise_seconds)
+	var tree_node := get_node_or_null(tree) as RisingTree
+	if tree_node:
+		t.tween_callback(tree_node.rise)
+		t.tween_interval(tree_node.rise_seconds)
 	t.tween_callback(func() -> void: dust.emitting = false)
 
 ## The risen ground turns solid; if the player is standing inside it, they are lifted onto it first.

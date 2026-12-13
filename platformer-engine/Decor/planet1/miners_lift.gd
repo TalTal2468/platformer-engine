@@ -87,6 +87,7 @@ func _process(delta: float) -> void:
 
 func ride() -> void:
 	moving = true
+	Sfx.play_part(self, "wheel_gravel", -6.0, 0.0, 3.4, 0.8)
 	var riding := on_cage()
 	if riding:
 		player.can_move = false

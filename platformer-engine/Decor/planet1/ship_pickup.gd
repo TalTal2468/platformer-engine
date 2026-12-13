@@ -49,6 +49,7 @@ var blast: CPUParticles2D
 # the last shot, on its own layer over everything
 var film: CanvasLayer
 var film_time := -1.0
+var engine_snd: AudioStreamPlayer     # the ship's engines, from the moment it appears till the picture fades
 var sky_draw: Node2D
 var planet: ColorRect
 var planet_mat: ShaderMaterial
@@ -87,9 +88,12 @@ func beam_dir(i: int) -> Vector2:
 func start() -> void:
 	if active: return
 	active = true
+	engine_snd = Sfx.engine(self)
 	player.can_move = false
 	player.velocity = Vector2.ZERO
-	MiningState.say(self, "Calling the ship... come on, find me in this storm.")
+	MiningState.say(self, "Calling the ship... come on, find me.", true)
+	var peaks := get_node_or_null("../Peaks")
+	if peaks: peaks.set("calm", true)
 	ship_pos = pad + Vector2(1000, -900)
 	var t := create_tween()
 	create_tween().tween_property(player, "base_zoom", player.base_zoom * 0.62, 2.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
@@ -102,7 +106,8 @@ func start() -> void:
 		MiningState.say(self, "Over here! HERE!"))
 	t.tween_property(self, "lock", 1.0, 1.2)
 	t.tween_callback(func() -> void:
-		MiningState.say(self, "There - it's seen me!")
+		MiningState.say(self, "There - it's seen me!", true)
+		Letterbox.set_on(self, true)
 		player.can_move = false
 		player.velocity = Vector2.ZERO)
 	t.tween_property(self, "ship_pos", pad + Vector2(0, -520), 2.0).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
@@ -164,7 +169,9 @@ func _process(delta: float) -> void:
 	if film_time >= 0.0:
 		film_time += delta
 		run_film()
+		Sfx.engine_to(engine_snd, 1.0 - (cover.color.a if film_time > FADE_AT else 0.0), delta)
 		return
+	if active: Sfx.engine_to(engine_snd, maxf(0.4, maxf(down, back)), delta, -18.0)
 	if not active: return
 	if player.visible == false:
 		player.global_position = ship_pos + Vector2(0, 40)          # the camera rides with the ship
@@ -354,12 +361,12 @@ func draw_departure(size: Vector2, p: float) -> void:
 	var t := film_time - ABOVE_END
 	var u := clampf(t / AWAY, 0.0, 1.0)
 	var k := 0.97 * pow(1.0 - u, 1.5) + 0.03           # how near it still is (1 = right in front of us)
-	var start := Vector2(size.x * 0.42, size.y * 0.66)
+	var from_pt := Vector2(size.x * 0.42, size.y * 0.66)
 	var vanish := Vector2(size.x * 0.68, size.y * 0.3)
-	var at := (vanish + (start - vanish) * k).snapped(Vector2(p, p))
+	var at := (vanish + (from_pt - vanish) * k).snapped(Vector2(p, p))
 	var sc := p * 1.2 * k
 	var half := BIG_SHIP.get_size() / 2.0
-	var heading := (vanish - start).normalized()
+	var heading := (vanish - from_pt).normalized()
 	if t < AWAY and BIG_SHIP.get_height() * sc >= 28.0:
 		front_draw.draw_set_transform(at, 0.0, Vector2(sc, sc))
 		for i in BIG_NOZZLES.size():

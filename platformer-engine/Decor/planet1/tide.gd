@@ -59,10 +59,10 @@ func _draw() -> void:
 			var cx := shore + 300.0 * (1.0 - u / 0.35)
 			var tall := (4.0 + 10.0 * u / 0.35) * big
 			for i in 24:
-				var x := cx + i * 4.0
+				var wx := cx + i * 4.0
 				var bump := tall * (1.0 - pow(i / 24.0, 0.7))
-				draw_rect(Rect2(snappedf(x, 2.0), snappedf(level - bump, 2.0), 4.0, bump + 2.0), WATER)
-				if i < 5 or (i < 9 and (i + n) % 2 == 0): draw_rect(Rect2(snappedf(x, 2.0), snappedf(level - bump, 2.0), 4.0, 2.0 if i > 1 else 4.0), FOAM)
+				draw_rect(Rect2(snappedf(wx, 2.0), snappedf(level - bump, 2.0), 4.0, bump + 2.0), WATER)
+				if i < 5 or (i < 9 and (i + n) % 2 == 0): draw_rect(Rect2(snappedf(wx, 2.0), snappedf(level - bump, 2.0), 4.0, 2.0 if i > 1 else 4.0), FOAM)
 			continue
 		# the sheet of water running up the sand and back
 		var run := run_of(u, big)

@@ -12,6 +12,8 @@ enum When { ENTER, PUSH_LEFT, ON_WALL }
 @export var cooldown := 15.0
 ## How long the player has to keep trying (pushing, clinging) before the line comes.
 @export var hold := 0.35
+## Not said once the cadet has the aquatics upgrade (for lines about needing it).
+@export var not_if_aquatic := false
 
 var wait := 0.0
 var trying := 0.0
@@ -19,7 +21,7 @@ var trying := 0.0
 func _physics_process(delta: float) -> void:
 	wait -= delta
 	var p := get_tree().get_first_node_in_group("player") as Player
-	if p == null or not area.has_point(p.global_position):
+	if p == null or not area.has_point(p.global_position) or (not_if_aquatic and p.aquatic):
 		trying = 0.0
 		return
 	var hit := false

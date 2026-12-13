@@ -257,8 +257,8 @@ func draw_reeds() -> void:
 			var base := h(bx) + 2.0
 			var steps := int(tall / 2.0)
 			for s in steps:
-				var t := float(s) / steps
-				var p := Vector2(bx + roundf(lean * t * t / 2.0) * 2.0, base - s * 2.0)
+				var ts := float(s) / steps
+				var p := Vector2(bx + roundf(lean * ts * ts / 2.0) * 2.0, base - s * 2.0)
 				reeds.draw_rect(Rect2(p, Vector2(2, 2)), col)
 			if life > 0.6 and b % 3 == 0:                 # cattails
 				var top := Vector2(bx + roundf(lean / 2.0) * 2.0, base - tall)

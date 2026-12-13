@@ -1,3 +1,4 @@
+@warning_ignore("missing_tool")      # (SwayTree draws itself in the editor; this one must not run there: it hides and moves itself)
 class_name RisingTree extends SwayTree
 ## A massive tree asleep under the ground. rise() pushes it up out of the earth; once it is up it can be climbed:
 ## each layer of its branches is a ledge you can jump up through and stand on. Put the node where its roots
@@ -31,7 +32,8 @@ func build_ledges() -> void:
 		var hi := -1
 		for x in size.x:
 			if img.get_pixel(x, y).a > 0.5: lo = mini(lo, x); hi = maxi(hi, x)
-		spans.append([lo, hi] if hi >= lo else null)
+		if hi >= lo: spans.append([lo, hi])
+		else: spans.append(null)
 	var s := float(pixel_scale)
 	var last := 1 << 20
 	for y in range(size.y - 34, 6, -1):                     # from just above the roots, upwards

@@ -23,10 +23,11 @@ void fragment() {
 		float d = clamp(y / depth_fade, 0.0, 1.0);
 		d = floor(d * 5.0) / 5.0;                        // banded, like the sky
 		vec4 c = mix(shallow_color, deep_color, d);
+		if (y < pixel * 3.0) c.rgb = mix(c.rgb, surface_color.rgb, 0.3);      // a lit band just under the surface
 		// glints: short light dashes that drift sideways, only near the top
 		vec2 cell = vec2(floor((p.x + TIME * 10.0) / 14.0), floor(y / 6.0));
 		if (y < 70.0 && hash(cell) > 0.93 && fract((p.x + TIME * 10.0) / 14.0) < 0.45) {
-			c.rgb = mix(c.rgb, surface_color.rgb, 0.55);
+			c.rgb = mix(c.rgb, surface_color.rgb, 0.75);
 		}
 		COLOR = c;
 	}

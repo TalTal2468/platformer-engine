@@ -66,14 +66,18 @@ func burst(at: Vector2, amount: int, up: bool, colors: Array) -> CPUParticles2D:
 
 func run() -> void:
 	done = true
+	Letterbox.set_on(self, true)
 	player.can_move = false
 	player.velocity = Vector2.ZERO
 	player.anim.play("idle")
+	var n := get_tree().get_first_node_in_group("narrator") as Narrator
+	if n: n.clear()
 	say("What's that rumbling...?")
 	var t := create_tween()
 	# the cave shudders; grit trickles from the roof
 	t.tween_callback(func() -> void:
 		quake = 0.6
+		Sfx.play_part(self, "stones_falling", -4.0)
 		burst(global_position + Vector2(-40, -110), 30, false, [Color(0.55, 0.4, 0.4, 0.9), Color(0.5, 0.4, 0.4, 0.0)]))
 	t.tween_interval(1.3)
 	# rocks come down over the door and seal it
@@ -162,6 +166,7 @@ func slide(layer: CanvasLayer) -> void:
 	t.tween_interval(0.6)
 	t.tween_callback(func() -> void:
 		player.velocity = Vector2.ZERO
+		Letterbox.set_on(self, false)
 		player.can_move = true
 		say("Ow... No way back up. Only deeper."))
 

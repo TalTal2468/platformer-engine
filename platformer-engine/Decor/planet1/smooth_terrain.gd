@@ -99,8 +99,8 @@ static func monotone(xs: PackedFloat32Array, ys: PackedFloat32Array, x: float) -
 			var b := m[k + 1] / d[k]
 			var s := a * a + b * b
 			if s > 9.0:
-				var t := 3.0 / sqrt(s)
-				m[k] = t * a * d[k]; m[k + 1] = t * b * d[k]
+				var sc := 3.0 / sqrt(s)
+				m[k] = sc * a * d[k]; m[k + 1] = sc * b * d[k]
 	var k := 0
 	while x > xs[k + 1]: k += 1
 	var hseg := xs[k + 1] - xs[k]
@@ -117,10 +117,10 @@ func in_hole(x: float, y: float) -> bool:
 static func hash1(n: float) -> float: return fposmod(sin(n * 12.9898 + 4.1) * 43758.5453, 1.0)
 
 ## Wobbly value between 0 and 1 that changes smoothly along y, with a new bump every `step` pixels.
-static func smooth_noise(y: float, step: float, seed: float) -> float:
+static func smooth_noise(y: float, step: float, sd: float) -> float:
 	var k := floorf(y / step)
 	var f := y / step - k
-	return lerpf(hash1(k + seed), hash1(k + 1.0 + seed), f * f * (3.0 - 2.0 * f))
+	return lerpf(hash1(k + sd), hash1(k + 1.0 + sd), f * f * (3.0 - 2.0 * f))
 
 # ---------------------------------------------------------------- building the picture and the collision
 
@@ -179,12 +179,13 @@ func build_chunk(chunk_x: int, band: Image, deep: Image, cliff_img: Image, botto
 	if cliff_faces:
 		for s in _cache: faces(img, s, cx, top, cliff_img)
 	for r in holes:
-		var px := Rect2i(Rect2(r.position * T, r.size * T))
-		px.position -= Vector2i(cx, top)
-		img.fill_rect(px.intersection(Rect2i(Vector2i.ZERO, img.get_size())), Color(0, 0, 0, 0))
+		var hole_px := Rect2i(Rect2(r.position * T, r.size * T))
+		hole_px.position -= Vector2i(cx, top)
+		img.fill_rect(hole_px.intersection(Rect2i(Vector2i.ZERO, img.get_size())), Color(0, 0, 0, 0))
 	var sprite := Sprite2D.new()
 	sprite.texture = ImageTexture.create_from_image(img)
 	sprite.centered = false
+	sprite.use_parent_material = true      # (a material on the terrain, e.g. rock near the canyon, colours its strips)
 	sprite.position = Vector2(cx, top)
 	sprite.set_meta("terrain_part", true)
 	add_child(sprite, false, Node.INTERNAL_MODE_FRONT)
@@ -196,6 +197,7 @@ func build_chunk(chunk_x: int, band: Image, deep: Image, cliff_img: Image, botto
 func faces(img: Image, s: Dictionary, cx: int, top: int, cliff_img: Image) -> void:
 	if cliff_img == null: return
 	var cw := cliff_img.get_width()
+	@warning_ignore("integer_division")
 	var half := cliff_img.get_height() / 2                   # top half grass, bottom half dirt
 	var bottom := top + img.get_height()
 	for side: int in [-1, 1]:
@@ -205,7 +207,7 @@ func faces(img: Image, s: Dictionary, cx: int, top: int, cliff_img: Image) -> vo
 		var other := height_at(outside)
 		if other != INF and other - my_y < 20.0: continue          # level with the neighbour: no cliff
 		var face_end := int(other) if other != INF else bottom        # a drop into a gap goes all the way down
-		var seed := float(edge_x) * 0.37
+		var sd := float(edge_x) * 0.37
 		for y in range(int(my_y), mini(face_end + 4, bottom)):
 			var iy := y - top
 			if iy < 0 or iy >= img.get_height(): continue
@@ -223,37 +225,38 @@ func faces(img: Image, s: Dictionary, cx: int, top: int, cliff_img: Image) -> vo
 					if gc.a < 0.5 and not below_neighbour: img.set_pixel(ix, iy, Color(0, 0, 0, 0))
 					continue
 				# dirt: the tile's own pixels near the edge (grey stones and all), blending into the ground's dirt
-				var jag := int(smooth_noise(y, 14.0, seed) * 4.0)                # the edge wanders by up to 3 px
+				var jag := int(smooth_noise(y, 14.0, sd) * 4.0)                # the edge wanders by up to 3 px
 				var ee := e - jag
 				if ee < 0:
 					if not below_neighbour: img.set_pixel(ix, iy, Color(0, 0, 0, 0))
 					continue
 				var dd := d - GRASS_DEPTH
+				@warning_ignore("integer_division")
 				var block := dd / half
-				var tr := posmod(dd, half)
-				if hash1(seed + block * 7.1) < 0.5: tr = half - 1 - tr       # every other repeat or so, flipped
-				var c: Color = (_dirt[pick_dirt(hash1(seed + block * 3.7 + 0.5))] as Image).get_pixel(cw - 1 - ee, tr)
+				var row := posmod(dd, half)
+				if hash1(sd + block * 7.1) < 0.5: row = half - 1 - row       # every other repeat or so, flipped
+				var c: Color = (_dirt[pick_dirt(hash1(sd + block * 3.7 + 0.5))] as Image).get_pixel(cw - 1 - ee, row)
 				if c.a < 0.5:
 					if not below_neighbour: img.set_pixel(ix, iy, Color(0, 0, 0, 0))
 				elif ee < 20 or hash1(float(x * 31 + y)) < float(STRIP - ee) / float(STRIP - 20):
 					img.set_pixel(ix, iy, c)
-		overhang(img, edge_x, side, int(my_y), cx, top, seed)
+		overhang(img, edge_x, side, int(my_y), cx, top, sd)
 
 const STRIP := 28                  # how far in from a cliff edge the cliff tile's dirt shows
 
 ## Grass, fern and root strands hanging down the face from under the grass at the top of a cliff.
-func overhang(img: Image, edge_x: int, side: int, my_y: int, cx: int, top: int, seed: float) -> void:
+func overhang(img: Image, edge_x: int, side: int, my_y: int, cx: int, top: int, sd: float) -> void:
 	# hanging strands: grass and fern fronds, and a few roots, at different lengths
 	var greens := [Color8(25, 146, 122), Color8(20, 112, 92), Color8(14, 92, 74)]
 	var roots := [Color8(120, 70, 62), Color8(92, 54, 48)]
 	for i in 9:
-		var off := int(hash1(seed + i * 3.1) * 7.0) + 1                     # from just under the grass edge, 1-7 px in
-		var is_root := hash1(seed + i * 5.7) < 0.3
-		var length := (8 if is_root else 12) + int(hash1(seed + i * 1.9) * (16.0 if is_root else 30.0))
+		var off := int(hash1(sd + i * 3.1) * 7.0) + 1                     # from just under the grass edge, 1-7 px in
+		var is_root := hash1(sd + i * 5.7) < 0.3
+		var length := (8 if is_root else 12) + int(hash1(sd + i * 1.9) * (16.0 if is_root else 30.0))
 		var x := edge_x + side * off
-		var y0 := my_y + GRASS_DEPTH - 3 - int(hash1(seed + i * 4.3) * 6.0)
+		var y0 := my_y + GRASS_DEPTH - 3 - int(hash1(sd + i * 4.3) * 6.0)
 		for j in length:
-			if j > 0 and hash1(seed + i * 7.3 + j) < 0.18: x += side if hash1(seed + j) < 0.5 else -side   # wiggle
+			if j > 0 and hash1(sd + i * 7.3 + j) < 0.18: x += side if hash1(sd + j) < 0.5 else -side   # wiggle
 			var t := float(j) / length
 			var c: Color = roots[0 if t < 0.6 else 1] if is_root else greens[0 if t < 0.35 else (1 if t < 0.75 else 2)]
 			px(img, x, y0 + j, cx, top, c)
@@ -278,6 +281,7 @@ func pick_dirt(h: float) -> int:
 ## A stone taken out is filled with the dirt beside it in the same row, so the dirt's stripes carry on through.
 func dirt_variants(tile: Image) -> Array:
 	var w := tile.get_width()
+	@warning_ignore("integer_division")
 	var half := tile.get_height() / 2
 	var src := tile.get_region(Rect2i(0, half, w, half))
 	for y in 4:                                   # grass hanging into the dirt's top rows: dirt there instead, as
@@ -319,13 +323,13 @@ func dirt_variants(tile: Image) -> Array:
 	var r := RandomNumberGenerator.new()
 	r.seed = 4
 	for i in 3:                                                  # a few 2-3 px pebbles near the edge
-		var px := r.randi_range(w - 26, w - 10)
+		var bx := r.randi_range(w - 26, w - 10)
 		var py := r.randi_range(3, half - 4)
 		var pw := r.randi_range(2, 3)
 		for dx in pw:
-			if pebbles.get_pixel(px + dx, py).a < 0.5 or pebbles.get_pixel(px + dx, py + 1).a < 0.5: continue
-			pebbles.set_pixel(px + dx, py, Color8(149, 152, 151))
-			pebbles.set_pixel(px + dx, py + 1, Color8(117, 131, 128))
+			if pebbles.get_pixel(bx + dx, py).a < 0.5 or pebbles.get_pixel(bx + dx, py + 1).a < 0.5: continue
+			pebbles.set_pixel(bx + dx, py, Color8(149, 152, 151))
+			pebbles.set_pixel(bx + dx, py + 1, Color8(117, 131, 128))
 	var big := plain.duplicate() as Image
 	for y in half:
 		for x in w:

@@ -19,6 +19,8 @@ var lamp: PointLight2D
 var aura: PointLight2D
 var beam: Polygon2D
 var told := false
+var lamp_level := 0.0       # the headlamp fades on and off (never snaps: no flash on the floor)
+var switch_time := 0.0      # how long the player has been across the area's edge (brief crossings are ignored)
 
 func _ready() -> void:
 	process_priority = 100              # after the time of day has set the light, so the dark wins in here
@@ -26,8 +28,8 @@ func _ready() -> void:
 	if player == null: return
 	lamp = PointLight2D.new()
 	lamp.texture = lamp_texture
-	lamp.offset = Vector2(128, 0)
 	lamp.texture_scale = 1.9
+	lamp.offset = Vector2(128.0 * lamp.texture_scale, 0)     # the cone's tip (its left edge) at the visor: the offset isn't scaled with the texture
 	lamp.energy = 1.5
 	lamp.color = lamp_color
 	lamp.enabled = false
@@ -35,6 +37,8 @@ func _ready() -> void:
 	aura = TimeOfDay.glow_light(Color(1.0, 0.9, 0.78), 90.0)
 	aura.energy = 0.75
 	aura.enabled = false
+	aura.range_item_cull_mask = 2       # it lights the cadet only (their sprites carry light mask bit 2), never the floor
+	mark_player.call_deferred(player)
 	player.add_child.call_deferred(aura)
 	# the beam itself, faintly in the air (drawn on the caves' glow layer, so the dark doesn't swallow it)
 	beam = Polygon2D.new()
@@ -45,9 +49,15 @@ func _ready() -> void:
 	beam.material = add_mat
 	beam.visible = false
 	if not inside_only.is_empty():
-		var glow_layer := get_node_or_null(inside_only[inside_only.size() - 1])
+		var glow_layer := get_node_or_null("CaveGlow")      # (by name: the list can hold more than the layers)
+		if glow_layer == null: glow_layer = get_node_or_null(inside_only[inside_only.size() - 1])
 		if glow_layer: glow_layer.add_child.call_deferred(beam)
 	set_inside(false)
+
+## Light-mask bit 2 on everything the cadet draws, so the aura finds them.
+func mark_player(n: Node) -> void:
+	if n is CanvasItem: (n as CanvasItem).light_mask |= 2
+	for c in n.get_children(): mark_player(c)
 
 func set_inside(v: bool) -> void:
 	inside = v
@@ -57,10 +67,6 @@ func set_inside(v: bool) -> void:
 	for p in inside_only:
 		var n := get_node_or_null(p)
 		if n: n.set("visible", v)
-	if lamp:
-		lamp.enabled = v
-		aura.enabled = v
-		beam.visible = v
 	if v and not told:
 		told = true
 		var narrator := get_tree().get_first_node_in_group("narrator") as Narrator
@@ -73,7 +79,16 @@ func set_inside(v: bool) -> void:
 func _process(_delta: float) -> void:
 	if player == null: return
 	var now := area.has_point(player.global_position)
-	if now != inside: set_inside(now)
+	switch_time = switch_time + _delta if now != inside else 0.0
+	if switch_time > 0.25 or (now and not told): set_inside(now)
+	lamp_level = move_toward(lamp_level, 1.0 if inside else 0.0, _delta * 2.0)
+	if lamp:
+		lamp.enabled = lamp_level > 0.0
+		aura.enabled = lamp_level > 0.0
+		beam.visible = lamp_level > 0.0
+		lamp.energy = 1.5 * lamp_level
+		aura.energy = 0.4 * lamp_level
+		beam.modulate.a = lamp_level
 	if not inside: return
 	var cm := get_node_or_null(tint) as CanvasModulate
 	if cm: cm.color = darkness

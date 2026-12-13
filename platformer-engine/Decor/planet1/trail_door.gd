@@ -8,6 +8,8 @@ class_name TrailDoor extends Node2D
 ## Only usable once this node's gate_flag is true (e.g. the falls released); empty: always.
 @export var gate: NodePath
 @export var gate_flag := ""
+## Where to put the prompt (the caves' glow layer, so the dark doesn't swallow it); empty: over the door.
+@export var prompt_layer: NodePath
 
 var prompt: WallSign
 var player: Player
@@ -15,13 +17,16 @@ var key_was_down := true
 var busy := false
 
 func _ready() -> void:
-	prompt = WallSign.new()
-	prompt.text = prompt_text
-	prompt.modulate.a = 0.0
-	prompt.z_index = 7
-	prompt.z_as_relative = false
-	prompt.top_level = true
-	add_child(prompt, false, Node.INTERNAL_MODE_FRONT)
+	if not prompt_layer.is_empty():
+		prompt = MiningState.prompt(self, prompt_text, prompt_layer, Color(0.45, 0.95, 0.85))
+	else:
+		prompt = WallSign.new()
+		prompt.text = prompt_text
+		prompt.modulate.a = 0.0
+		prompt.z_index = 7
+		prompt.z_as_relative = false
+		prompt.top_level = true
+		add_child(prompt, false, Node.INTERNAL_MODE_FRONT)
 	player = get_tree().get_first_node_in_group("player") as Player
 
 func _process(delta: float) -> void:

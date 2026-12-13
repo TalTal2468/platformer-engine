@@ -114,7 +114,7 @@ func start() -> void:
 		if smooth_speed > 0.0: player.camera.position_smoothing_speed = smooth_speed
 		MiningState.say(self, "...I'm out! Blown clean out of the mountain."))
 	t.tween_interval(3.5)
-	t.tween_callback(func() -> void: MiningState.say(self, "It's freezing up here. The suit won't hold its heat for long in this - I need to keep to shelter."))
+	t.tween_callback(func() -> void: MiningState.say(self, "It's freezing. The suit won't hold heat long - I need to stay near shelter."))
 
 ## Stop it where it is (the dev warp uses this): the cadet is free again.
 func cancel() -> void:

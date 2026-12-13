@@ -80,6 +80,7 @@ var dust_timer := 0.0
 var done := false
 var landing_started := false
 var lift_started := false
+var engine_snd: AudioStreamPlayer     # the ship's engines, following their thrust
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -136,6 +137,8 @@ func start() -> void:
 	set_process(true)
 	player.can_move = false
 	player.player_visuals.visible = false
+	Letterbox.set_on(self, true)
+	engine_snd = Sfx.engine(self)
 	var rain := get_node_or_null("../../Decor/Rain")
 	if rain and rain.get("target") == 0.0: rain.set("timer", maxf(float(rain.get("timer")), 50.0))   # no shower during the intro
 	var terrain := get_tree().get_first_node_in_group("smooth_terrain") as SmoothTerrain
@@ -157,6 +160,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if done: return
 	time += delta
+	# the engines: burning in space, roaring down through the air, then as hard as the thrusters push
+	Sfx.engine_to(engine_snd, 0.7 if time < SPACE_END else (0.95 if time < DESCENT_END else maxf(thrust_down, thrust_back)), delta)
 	size = get_viewport().get_visible_rect().size
 	planet_mat.set_shader_parameter("spin", time * 0.03)
 	if time < SPACE_END:
@@ -374,10 +379,10 @@ func landing(delta: float) -> void:
 		world_ship.z_as_relative = false
 		world_ship.draw.connect(draw_world_ship)
 		player.get_parent().add_child(world_ship)
-		var cam := player.camera as Camera2D
-		if cam:
-			saved_smoothing = cam.position_smoothing_enabled
-			cam.position_smoothing_enabled = false
+		var ship_cam := player.camera as Camera2D
+		if ship_cam:
+			saved_smoothing = ship_cam.position_smoothing_enabled
+			ship_cam.position_smoothing_enabled = false
 		SwayTree.blast_reach = 1100.0
 		ship_scale = WORLD_SCALE
 		var hover := Vector2(drop_x - ship_point(L_HATCH).x * ship_scale, ground_y - HOVER)
@@ -502,14 +507,14 @@ func draw_world_ship() -> void:
 				world_ship.draw_circle(Vector2(n.x, reach - 2.0), 24.0 * thrust_down * clampf(1.0 - (reach - 100.0) / 200.0, 0.0, 1.0), Color(THRUST, 0.18))
 		var mains: Array = L_MAINS
 		if thrust_back > 0.0:                       # the main engine, pushing it off into the sky
-			var back := Vector2(-1, 0).rotated(angle)
+			var aft := Vector2(-1, 0).rotated(angle)
 			for i in mains.size():
 				var n: Vector2 = ship_point(mains[i])
 				var l := (20.0 + 8.0 * flick) * thrust_back * (1.4 if i == 0 else 1.0)
 				for k in int(l):
 					var f := k / l
 					var s := roundf((7.0 if i == 0 else 5.0) * (1.0 - f * 0.7))
-					var q := (n + back * k * 1.5).round()
+					var q := (n + aft * k * 1.5).round()
 					world_ship.draw_rect(Rect2(q - Vector2(s, s) / 2.0, Vector2(s, s)), Color(THRUST.lerp(Color(0.3, 0.5, 1.0), f), 0.85 * (1.0 - f)))
 					if f < 0.45: world_ship.draw_rect(Rect2(q - Vector2(1.5, 1.5), Vector2(3, 3)), Color(THRUST_CORE, 1.0 - f * 2.0))
 		world_ship.draw_texture(tex, -half)
@@ -530,6 +535,12 @@ func draw_world_ship() -> void:
 func finish(skipped: bool) -> void:
 	if done: return
 	done = true
+	if engine_snd:
+		var e := engine_snd
+		engine_snd = null
+		var ft := e.create_tween()
+		ft.tween_property(e, "volume_db", -60.0, 1.5 if not skipped else 0.3)
+		ft.tween_callback(e.queue_free)
 	SwayTree.blast_power = 0.0
 	if world_ship: world_ship.queue_free()
 	SwayTree.blast_reach = 520.0
@@ -551,6 +562,7 @@ func finish(skipped: bool) -> void:
 			if landing_started: cam.position_smoothing_enabled = saved_smoothing
 		player.velocity = Vector2.ZERO
 		player.can_move = true
+	Letterbox.set_on(self, false)
 	visible = false
 	set_process(false)
 
@@ -770,9 +782,9 @@ func draw_descent_front(canvas: CanvasItem) -> void:
 		var s: Vector3 = stars[i]
 		var r := fposmod(s.z * 3.0 - into * (1.6 + s.x * 1.2), 1.0)
 		var a := Vector2(s.x * size.x * 1.4, s.y * size.y * 1.4) + DIVE * (r - 0.5) * size.x * 1.6 - Vector2(size.x * 0.2, size.y * 0.2)
-		var len := (40.0 + 120.0 * s.y) * size.y / 1009.0
-		if heat > 0.0: canvas.draw_line(a, a - DIVE * len, Color(HEAT.lerp(Color.WHITE, s.y * 0.5), heat * 0.6), p)
-		elif into > BREAK and i % 2 == 0: canvas.draw_line(a, a - DIVE * len * 1.5, Color(1, 1, 1, 0.22), maxf(1.0, p * 0.5))
+		var streak := (40.0 + 120.0 * s.y) * size.y / 1009.0
+		if heat > 0.0: canvas.draw_line(a, a - DIVE * streak, Color(HEAT.lerp(Color.WHITE, s.y * 0.5), heat * 0.6), p)
+		elif into > BREAK and i % 2 == 0: canvas.draw_line(a, a - DIVE * streak * 1.5, Color(1, 1, 1, 0.22), maxf(1.0, p * 0.5))
 	if heat > 0.0: canvas.draw_rect(Rect2(-40, -40, size.x + 80, size.y + 80), Color(1.0, 0.45, 0.2, 0.1 * heat))
 	for c in clouds:
 		if c.depth >= 1.2: draw_puff(canvas, c)

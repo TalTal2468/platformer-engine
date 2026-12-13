@@ -4,7 +4,7 @@ class_name StormTotem extends Node2D
 ## pressing F at it shuts it down, and the storm with it (StormCanyon.calm).
 
 @export var canyon: NodePath
-@export_multiline var seen_line := "A company mark, stamped on the base? So this belongs to someone. Some company I've never heard of."
+@export_multiline var seen_line := "A company mark on the base? Some company I've never heard of."
 @export_multiline var off_line := "It went dead... and so did the storm."
 @export var speaker := "CADET"
 

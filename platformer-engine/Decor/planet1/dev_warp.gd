@@ -1,7 +1,8 @@
 class_name DevWarp extends Node
 ## Playtesting shortcuts, only in debug runs (never in an exported game). Hold Ctrl and press a number:
 ##   Ctrl+1..9  jump to a section (it also becomes your respawn point)
-##   Ctrl+0     god mode: no deaths, suit heat stays full
+##   Ctrl+G     god mode: no deaths, suit heat stays full
+##   Ctrl+Q     jump to the lake on the hidden trail (swimming)
 ## Jumping to the rig hands you the ore it needs and a pickaxe; jumping to the geyser sets it off.
 
 @export var points: Array[Vector2] = []
@@ -11,6 +12,7 @@ class_name DevWarp extends Node
 @export var geyser: NodePath
 @export var rig_index := 3          # which point gets the ore
 @export var geyser_index := 4       # which point sets the geyser off
+@export var lake := Vector2.ZERO     # the shore of the swimming lake
 
 const FONT := preload("res://Assets/Fonts/arro_pixel.fnt")
 
@@ -30,20 +32,29 @@ func _ready() -> void:
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.5))
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	hint.position = Vector2(-330, -26)
+	hint.position = Vector2(-560, -26)
 	layer.add_child(hint)
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player: player.aquatic = true      # dev: the better-aquatics upgrade, always equipped
 	show_hint()
 
 func show_hint(extra := "") -> void:
-	hint.text = "DEV  CTRL+1-%d WARP  CTRL+0 GOD %s  %s" % [points.size(), "ON" if god else "OFF", extra]
+	hint.text = "DEV  CTRL+1-%d WARP  CTRL+Q LAKE  CTRL+G GOD %s  CTRL+T TRIPLE DASH %s  AQUATICS ON  %s" % [points.size(), "ON" if god else "OFF", "ON" if triple() else "OFF", extra]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo or not event.ctrl_pressed: return
 	var k: int = event.keycode
-	if k == KEY_0:
+	if k == KEY_Q and lake != Vector2.ZERO:
+		go(lake)
+		show_hint("-> LAKE")
+	elif k == KEY_G:
 		god = not god
 		var player := get_tree().get_first_node_in_group("player") as Player
 		if player: player.can_die = not god
+		show_hint()
+	elif k == KEY_T:
+		var player := get_tree().get_first_node_in_group("player") as Player
+		if player: player.triple_dash = not player.triple_dash
 		show_hint()
 	elif k >= KEY_1 and k <= KEY_9 and k - KEY_1 < points.size():
 		warp(k - KEY_1)
@@ -51,7 +62,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 
+func triple() -> bool:
+	var player := get_tree().get_first_node_in_group("player") as Player if is_inside_tree() else null
+	return player != null and player.triple_dash
+
 func warp(i: int) -> void:
+	go(points[i])
+	special(i)
+	show_hint("-> " + (names[i] if i < names.size() else str(i + 1)))
+
+## Put the cadet at `at` (feet), free to move, and make it the respawn point.
+func go(at: Vector2) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Player
 	if player == null: return
 	var g0 := get_node_or_null(geyser) as GeyserEscape
@@ -62,11 +83,13 @@ func warp(i: int) -> void:
 	player.modulate.a = 1.0
 	player.can_move = true
 	player.velocity = Vector2.ZERO
-	player.global_position = points[i] + Vector2(0, -4)
-	player.get_node("PlayerSpawnPoint").global_position = points[i] + Vector2(0, -4)
+	player.global_position = at + Vector2(0, -4)
+	player.get_node("PlayerSpawnPoint").global_position = at + Vector2(0, -4)
 	if player.camera: player.camera.reset_smoothing()
 	var region := get_node_or_null(peaks) as PeakRegion
 	if region: region.heat = 100.0
+
+func special(i: int) -> void:
 	if i == rig_index:
 		var st := get_tree().get_first_node_in_group("mining") as MiningState
 		if st:
@@ -75,7 +98,6 @@ func warp(i: int) -> void:
 	if i == geyser_index:
 		var g := get_node_or_null(geyser) as GeyserEscape
 		if g: g.start.call_deferred()
-	show_hint("-> " + (names[i] if i < names.size() else str(i + 1)))
 
 func _process(_delta: float) -> void:
 	if not god: return

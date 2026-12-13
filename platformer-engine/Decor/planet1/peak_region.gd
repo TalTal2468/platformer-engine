@@ -18,6 +18,10 @@ class_name PeakRegion extends Node2D
 @export var lees: Array[Rect2] = []
 ## Deep, soft snow: wading through it is slow.
 @export var deep_snow: Array[Rect2] = []
+## Inside the mountain (its secret places): no storm, no wind, no edge to fall off, and warm.
+@export var indoors: Array[Rect2] = []
+## Set by the ship pickup: no more gusts, and the suit keeps warm (it's a cutscene now).
+var calm := false
 ## Open air: anyone in here has gone over the edge.
 @export var drops: Array[Rect2] = []
 ## Falling below this (world y) is death.
@@ -68,6 +72,7 @@ func _ready() -> void:
 	build_hud()
 	wind = AudioStreamPlayer.new()
 	wind.stream = Sfx.roar()
+	wind.bus = Sfx.nature_bus()
 	wind.pitch_scale = 0.5
 	wind.volume_db = -60.0
 	add_child(wind)
@@ -181,7 +186,7 @@ func in_any(rects: Array[Rect2], at: Vector2) -> bool:
 
 func sheltered() -> bool:
 	var at := player.global_position + Vector2(0, -20)
-	return in_any(shelters, at) or in_any(lees, at)
+	return in_any(shelters, at) or in_any(lees, at) or in_any(indoors, at)
 
 func say(text: String) -> void:
 	MiningState.say(self, text)
@@ -195,11 +200,24 @@ func _process(delta: float) -> void:
 	for p in outside:
 		var n := get_node_or_null(p)
 		if n: n.set("visible", false)
+	var home := in_any(indoors, player.global_position + Vector2(0, -20))
+	storm.visible = not home
+	if home:
+		heat = minf(heat + warm_rate * delta, 100.0)
+		gust = 0.0
+		gust_left = 0.0
+		wind.volume_db = move_toward(wind.volume_db, -40.0, delta * 30.0)
+		var cm := get_node_or_null(tint) as CanvasModulate
+		if cm: cm.color = light
+		if player.camera: player.camera.offset = Vector2.ZERO
+		frost.modulate.a = 0.0
+		meter.queue_redraw()
+		return
 	weather(delta)
 	var lee := sheltered()
 	if in_any(shelters, player.global_position + Vector2(0, -20)):
 		heat = minf(heat + warm_rate * delta, 100.0)
-	elif player.can_move and not player.is_dead:
+	elif player.can_move and not player.is_dead and not calm:
 		heat -= (gust_drain if gust > 0.3 and not lee else drain) * delta
 		if heat < 35.0 and not told_cold:
 			told_cold = true
@@ -212,6 +230,9 @@ func _process(delta: float) -> void:
 	meter.queue_redraw()
 
 func weather(delta: float) -> void:
+	if calm:
+		gust_left = 0.0
+		gust_timer = maxf(gust_timer, 5.0)
 	# gusts: a warning, then a few seconds of wind fit to knock you off a ledge
 	if gust_left > 0.0:
 		gust_left -= delta
@@ -221,6 +242,7 @@ func weather(delta: float) -> void:
 		gust_timer -= delta
 		if gust_timer <= 0.0:
 			gust_left = randf_range(gust_length.x, gust_length.y)
+			if inside and not calm: Sfx.play_part(self, "wind", -4.0, 0.0, 0.0, randf_range(0.55, 0.75), Sfx.nature_bus())
 			gust_timer = randf_range(gust_gap.x, gust_gap.y)
 			if not told_gust:
 				told_gust = true

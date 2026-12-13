@@ -14,6 +14,9 @@ var picks_found := 0
 var carried := {"crystal": 0, "copper": 0, "iron": 0}
 var hud: CanvasLayer
 var labels := {}
+var task: Label
+## Set once the cadet has checked Rig M-7 and knows what it needs: no digging before that.
+var briefed := false
 
 func _ready() -> void:
 	add_to_group("mining")
@@ -49,13 +52,40 @@ func _ready() -> void:
 		cell.add_child(label)
 		labels[key] = label
 		row.add_child(cell)
+	task = Label.new()
+	task.add_theme_font_override("font", FONT)
+	task.add_theme_font_size_override("font_size", 16)
+	task.add_theme_color_override("font_color", Color(0.95, 0.8, 0.5))
+	task.add_theme_color_override("font_outline_color", Color.BLACK)
+	task.add_theme_constant_override("outline_size", 4)
+	task.position = Vector2(18, 70)
+	task.visible = false
+	hud.add_child(task)
 
 func _process(_delta: float) -> void:
 	var inside: bool = get_parent().get("inside") == true
-	hud.visible = inside and (picks_found > 0 or total() > 0)
+	hud.visible = inside and (briefed or picks_found > 0) and not Letterbox.showing(self)
 	if not hud.visible: return
 	labels["pickaxe"].text = "%d SWINGS" % swings if swings > 0 else "NONE"
-	for k in KINDS: labels[k].text = "x%d" % carried[k]
+	var rig := get_tree().get_first_node_in_group("rig") as MiningRig
+	for k in KINDS:
+		if briefed and rig: labels[k].text = "%d/%d" % [mini(carried[k] + rig.stored[k], rig.needs[k]), rig.needs[k]]
+		else: labels[k].text = "x%d" % carried[k]
+	task.visible = briefed and rig != null and not rig.online
+	if task.visible:
+		task.text = "TASK: KEY IN M-7'S OVERRIDE CODE" if rig.ready_systems() else ("TASK: DIG ORE FOR RIG M-7" if total() == 0 or not enough() else "TASK: BRING THE ORE TO RIG M-7")
+
+## Carrying all the rig still needs?
+func enough() -> bool:
+	for k in KINDS:
+		if still_needed(k) > 0: return false
+	return true
+
+## How much more of `kind` the rig needs beyond what it has and what's carried.
+func still_needed(kind: String) -> int:
+	var rig := get_tree().get_first_node_in_group("rig") as MiningRig
+	if rig == null: return 1
+	return int(rig.needs[kind]) - int(rig.stored[kind]) - int(carried[kind])
 
 func total() -> int:
 	var n := 0
@@ -73,37 +103,38 @@ func swing() -> bool:
 	if swings == 0: MiningState.say(self, "...and the pick's snapped. I'll need another one.")
 	return true
 
-static func say(node: Node, text: String) -> void:
+static func say(node: Node, text: String, cut := false) -> void:
 	var narrator := node.get_tree().get_first_node_in_group("narrator") as Narrator
 	if narrator == null: return
+	if cut: narrator.clear()
 	var line := VoiceLine.new()
 	line.speaker = "CADET"
 	line.text = text
 	narrator.say(line)
 
 ## A prompt over a thing; put on `layer` (the caves' glow layer, so the dark doesn't swallow it) when there is one.
-static func prompt(owner: Node2D, text: String, layer: NodePath, accent := Color(0.95, 0.7, 0.35)) -> WallSign:
+static func prompt(host: Node2D, text: String, layer: NodePath, accent := Color(0.95, 0.7, 0.35)) -> WallSign:
 	var p := WallSign.new()
 	p.text = text
 	p.accent = accent
 	p.modulate.a = 0.0
 	p.z_index = 7
 	p.z_as_relative = false
-	var holder := owner.get_node_or_null(layer) if not layer.is_empty() else null
+	var holder := host.get_node_or_null(layer) if not layer.is_empty() else null
 	if holder:
 		holder.add_child.call_deferred(p)
 	else:
 		p.top_level = true
-		owner.add_child(p, false, Node.INTERNAL_MODE_FRONT)
+		host.add_child(p, false, Node.INTERNAL_MODE_FRONT)
 	return p
 
 static func state(node: Node) -> MiningState:
 	return node.get_tree().get_first_node_in_group("mining") as MiningState
 
 ## A word floating up from a spot and fading (e.g. "+1 COPPER ORE").
-static func pop(owner: Node2D, layer: NodePath, at: Vector2, text: String, color: Color) -> void:
-	var holder := owner.get_node_or_null(layer) if not layer.is_empty() else owner
-	if holder == null: holder = owner
+static func pop(host: Node2D, layer: NodePath, at: Vector2, text: String, color: Color) -> void:
+	var holder := host.get_node_or_null(layer) if not layer.is_empty() else host
+	if holder == null: holder = host
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", FONT)

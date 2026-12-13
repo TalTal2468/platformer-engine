@@ -12,6 +12,10 @@ class_name LoreTerminal extends Node2D
 ## The prompt's words, and where to put it (the caves' glow layer, so the dark doesn't swallow it).
 @export var prompt_text := "F - READ THE LOG"
 @export var prompt_layer: NodePath
+## A machine (a log, a recorder, a console), not a carving: it beeps when opened.
+@export var tech := false
+## A builder machine: it wakes with their own sound, not a human beep.
+@export var alien := false
 
 const FONT := preload("res://Assets/Fonts/arro_pixel.fnt")
 const GLOW := Color(0.45, 0.95, 0.85)
@@ -47,7 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if reading and (event.is_action_pressed("ui_cancel") or (event is InputEventMouseButton and event.pressed)):
 		get_viewport().set_input_as_handled()
 		close()
-	elif not reading and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	elif not reading and texture and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var size := texture.get_size() * pixel_scale
 		var box := Rect2(global_position - Vector2(size.x / 2.0, size.y), size).grow(10.0)
 		if box.has_point(get_global_mouse_position()) and near() and player.can_move:
@@ -56,6 +60,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open() -> void:
 	reading = true
+	if alien: Sfx.play(self, Sfx.alien(), -12.0)
+	elif tech: Sfx.play_part(self, "activate", -10.0)
 	player.can_move = false
 	player.velocity = Vector2.ZERO
 	layer = CanvasLayer.new()

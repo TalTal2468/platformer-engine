@@ -49,6 +49,18 @@ func turn() -> void:
 		target = pos
 		turned.emit(phase))
 
+## Spun round by something that isn't the dial (the orrery): the sky races through `loops` whole days (night, day,
+## night, day...) and lands right back where it was. Nothing changes; only the dial really moves the time.
+func whirl(loops := 2, seconds := 4.4) -> void:
+	if turning(): return
+	var from := pos
+	target = pos + 4.0 * loops
+	var t := create_tween()
+	t.tween_property(self, "pos", target, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_callback(func() -> void:
+		pos = from
+		target = from)
+
 ## How much it is this time of day now (0..1): 1 when it is, fading in and out over a turn.
 func amount(k: int) -> float:
 	var d := absf(fposmod(pos - k + 2.0, 4.0) - 2.0)

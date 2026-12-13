@@ -90,6 +90,8 @@ func strike() -> void:
 	if r: r.sky_flash = 1.0
 	shake()
 	if tree: light_up(tree, target)
+	if tree: Sfx.play_part(self, "thunder_loud", -4.0, 0.0, 0.0, 1.0, Sfx.nature_bus())
+	else: Sfx.play_part(self, "thunder", -10.0, rng.randf_range(0.0, 50.0), 6.0, 1.0, Sfx.nature_bus())
 	struck.emit(target, tree)
 
 ## Where a bolt meets a tree: a little under the top of its crown.

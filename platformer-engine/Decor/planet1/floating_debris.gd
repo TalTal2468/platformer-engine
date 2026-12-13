@@ -41,6 +41,7 @@ var shape: CollisionShape2D
 var splash: CPUParticles2D
 var trunk_x := 0.0
 var fall_v := 0.0                # how fast it is falling, while the canyon drains
+var resting := false             # lying still on the dry valley floor, after the drain
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -116,12 +117,26 @@ func _physics_process(delta: float) -> void:
 	clock += delta
 	var surface := canyon.surface_y if kind == "stone" else canyon.surface_at(global_position.x)
 	if not afloat:
-		if canyon.surface_y <= anchor.y + 6.0:             # the water has come up to it
+		if canyon.surface_y <= anchor.y + 6.0 and canyon.surface_y < canyon.low_surface - 24.0:   # the flood has come up to it (the stream alone leaves it lying)
 			afloat = true
 			visible = true
 			shape.disabled = false
 			global_position.y = surface + 30.0
 			pop()
+		return
+	# the flood has gone: it lies where it came down, dead still (no drifting, bobbing, sinking or crumbling)
+	if canyon.drained:
+		if not resting:
+			resting = true
+			under_for = 0.0
+			sink = 0.0
+			shake = 0.0
+			tilt = 0.0
+			shape.rotation = 0.0
+			shape.position = Vector2(0, -thick / 2.0 + 4.0)
+			shape.disabled = false
+			global_position = Vector2(roundf(global_position.x), roundf(anchor.y + 20.0 - thick * 0.5))
+			queue_redraw()
 		return
 	# is the player standing on it?
 	var player := canyon.player
@@ -180,6 +195,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			fall_v = 0.0
 			y = minf(global_position.y + 240.0 * delta, float_y + bob + sink)   # rides up a wave at once, settles smoothly
+	y = minf(y, anchor.y + 20.0 - thick * 0.5)   # never below the ground it lay on: drained, it comes to rest on the valley floor
 	if shake > 0.0: x += sin(clock * 60.0) * 1.5
 	global_position = Vector2(roundf(x), roundf(y))
 	queue_redraw()
@@ -190,6 +206,7 @@ func pop() -> void:
 
 ## Hit by lightning: it goes under for a while.
 func struck() -> void:
+	if resting: return
 	under_for = 3.0
 	pop()
 

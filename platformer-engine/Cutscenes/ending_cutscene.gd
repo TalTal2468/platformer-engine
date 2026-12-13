@@ -209,9 +209,9 @@ func draw_puffs(at: Vector2, direction: Vector2, age: float, count: int) -> void
 
 ## Side view at the game's own scale: the floor is y = 0 and the airlock door stands at x = 0.
 func draw_airlock(screen: Vector2, t: float) -> void:
-	var ease := smoothstep(0.0, 2.6, t)
-	var zoom := lerpf(2.7, 2.2, ease)
-	var origin := Vector2(screen.x * lerpf(0.46, 0.22, ease), screen.y * 0.74)
+	var eased := smoothstep(0.0, 2.6, t)
+	var zoom := lerpf(2.7, 2.2, eased)
+	var origin := Vector2(screen.x * lerpf(0.46, 0.22, eased), screen.y * 0.74)
 	stage.draw_set_transform(origin.round(), 0.0, Vector2(zoom, zoom))
 	var left := floorf(-origin.x / zoom / 64.0) * 64.0
 	var rise := 128.0 * smoothstep(0.15, 0.75, t)

@@ -50,6 +50,7 @@ var cam_home := Vector2.ZERO
 var gem_prompt: WallSign
 
 func _ready() -> void:
+	add_to_group("rig")
 	player = get_tree().get_first_node_in_group("player") as Player
 	body = Sprite2D.new()
 	body.texture = body_texture
@@ -143,6 +144,7 @@ func draw_lights() -> void:
 ## Up close: hand over what ore is carried, then show the bays (or, once they're full, the keypad).
 func open() -> void:
 	var s := MiningState.state(self)
+	Sfx.play_part(self, "activate", -8.0)
 	var given := []
 	if s:
 		for sys in SYSTEMS:
@@ -277,6 +279,11 @@ func close() -> void:
 	typed = ""
 	key_was_down = true
 	if not online and player: player.can_move = true
+	var s := MiningState.state(self)
+	if s and not s.briefed and not online:
+		s.briefed = true
+		MiningState.say(self, "M-7's bays are empty. It needs 3 energy crystals, 4 copper and 2 iron.")
+		MiningState.say(self, "There was ore in the tunnel back there. Time to dig.")
 
 ## The override takes: lights up, engine shudders, the rig rolls to the seam and drills it open.
 func reboot() -> void:
@@ -286,7 +293,8 @@ func reboot() -> void:
 	cam_home = player.camera.position if player.camera else Vector2.ZERO
 	filming = true
 	prompt.queue_free()
-	MiningState.say(self, "It's taking the code... the whole rig's waking up!")
+	Letterbox.set_on(self, true)
+	MiningState.say(self, "It's taking the code... M-7's waking up!", true)
 	var t := create_tween()
 	t.tween_callback(func() -> void: quake = 0.6)
 	t.tween_property(beam, "energy", 1.6, 1.2)
@@ -305,14 +313,16 @@ func drill_seam() -> void:
 	var t := create_tween()
 	for i in 6:
 		t.tween_callback(func() -> void:
-			quake = 1.4
+			quake = 1.0 + i * 0.18
 			spray()
-			sparks())
+			sparks()
+			if i % 2 == 1: rubble())
 		t.tween_interval(0.45)
 	if wall:
 		t.parallel().tween_property(wall, "modulate:a", 0.0, 2.4).set_delay(0.3)
 	t.tween_callback(func() -> void:
 		breakthrough()
+		white_flash()
 		if wall:
 			for c in wall.get_children():
 				if c is CollisionObject2D: c.queue_free()
@@ -325,10 +335,11 @@ func drill_seam() -> void:
 			glow.visible = true
 			glow.modulate.a = 0.0
 			create_tween().tween_property(glow, "modulate:a", 1.0, 1.5)
-		MiningState.say(self, "It's through! And behind the seam... rare earth. That's what we came for."))
+		MiningState.say(self, "It's through! Rare earth - that's what we came for.", true))
 	t.tween_property(self, "global_position:x", drive_to - 120.0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-	t.tween_interval(1.6)
+	t.tween_interval(2.2)
 	t.tween_callback(func() -> void:
+		Letterbox.set_on(self, false)
 		filming = false
 		cam_back = true
 		player.can_move = true)
@@ -362,7 +373,7 @@ func collect(gem: Node2D) -> void:
 	MiningState.pop(self, prompt_layer, gem.global_position + Vector2(0, -70), "RARE EARTH MATERIALS", Color(1.0, 0.6, 1.0))
 	var t := create_tween()
 	t.tween_property(gem, "modulate:a", 0.0, 0.8)
-	MiningState.say(self, "Rare earth materials secured. Mission Control will want to hear about this.")
+	MiningState.say(self, "Rare earth secured. Control will want to hear about this.", true)
 	mission_complete.emit()
 
 # ---------------------------------------------------------------- breakthrough effects
@@ -425,3 +436,26 @@ func breakthrough() -> void:
 	t.tween_property(flash, "energy", 0.0, 1.2).set_ease(Tween.EASE_OUT)
 	t.tween_callback(flash.queue_free)
 	quake = 2.6
+
+## Grit and stones shaken loose from the roof over the seam while the drill bites.
+func rubble() -> void:
+	Sfx.play_part(self, "stones_falling", -8.0, 0.0, 0.0, randf_range(0.85, 1.1))
+	var over := global_position + drill.position + Vector2(40, -260)
+	var r := fx(self, over, 14, 1.4, Vector2(0, 1), 20.0, Vector2(20, 90), Vector2(0, 900), Vector2(1.0, 2.5), [Color(0.9, 0.85, 0.85), Color(0.7, 0.6, 0.6, 0.9)], load("res://Assets/Planet1/cave_chunk.png"), false, 360.0, 0.5)
+	r.emission_rect_extents = Vector2(160, 10)
+	var d := fx(self, over, 30, 1.6, Vector2(0, 1), 30.0, Vector2(30, 120), Vector2(0, 300), Vector2(1.0, 2.0), [Color(0.6, 0.5, 0.5, 0.8), Color(0.5, 0.42, 0.42, 0.0)], null, false, 0.0, 0.3)
+	d.emission_rect_extents = Vector2(200, 10)
+
+## The moment it breaks through: the screen goes white and fades back.
+func white_flash() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 8
+	var w := ColorRect.new()
+	w.color = Color(1.0, 0.92, 1.0, 0.85)
+	w.set_anchors_preset(Control.PRESET_FULL_RECT)
+	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(w)
+	add_child(layer)
+	var t := create_tween()
+	t.tween_property(w, "color:a", 0.0, 0.7).set_ease(Tween.EASE_OUT)
+	t.tween_callback(layer.queue_free)

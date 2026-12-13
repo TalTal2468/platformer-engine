@@ -320,7 +320,8 @@ func impact() -> void:
 func start_roar(at_once: bool) -> void:
 	if roar_player: return
 	roar_player = AudioStreamPlayer2D.new()
-	roar_player.stream = Sfx.roar()
+	roar_player.stream = Sfx.looped("waterfall")
+	roar_player.bus = Sfx.nature_bus()
 	roar_player.max_distance = 1800.0
 	roar_player.attenuation = 1.6
 	roar_player.volume_db = -8.0 if at_once else -30.0

@@ -8,6 +8,9 @@ class_name WaterPool extends Node2D
 @export var depth := 512.0:
 	set(v): depth = v; build()
 
+## surface, shallow, deep colours for this pool (empty: the shader's own)
+@export var colors: PackedColorArray = PackedColorArray()
+
 const SHADER := preload("res://Decor/planet1/water.gdshader")
 var rect: ColorRect
 var splash: CPUParticles2D
@@ -27,6 +30,8 @@ func build() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
 	mat.set_shader_parameter("size", rect.size)
+	if colors.size() == 3:
+		for i in 3: mat.set_shader_parameter(["surface_color", "shallow_color", "deep_color"][i], colors[i])
 	rect.material = mat
 	add_child(rect, false, Node.INTERNAL_MODE_FRONT)
 	splash = CPUParticles2D.new()

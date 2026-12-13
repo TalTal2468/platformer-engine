@@ -89,11 +89,11 @@ func rebuild() -> void:
 	chips.z_index = 3
 	add_child(chips, false, Node.INTERNAL_MODE_FRONT)
 	# the prompt
-	var sign := WallSign.new()
-	sign.text = "F - CUT"
-	sign.accent = Color8(120, 220, 160)
-	sign.position = Vector2(-48, pivot.y - 92)
-	prompt = sign
+	var tag := WallSign.new()
+	tag.text = "F - CUT"
+	tag.accent = Color8(120, 220, 160)
+	tag.position = Vector2(-48, pivot.y - 92)
+	prompt = tag
 	prompt.modulate.a = 0.0
 	prompt.z_index = 5
 	add_child(prompt, false, Node.INTERNAL_MODE_FRONT)
@@ -103,7 +103,7 @@ func _draw() -> void:
 	draw_rows(self, cut_row, size.y, Vector2.ZERO, 0)      # the stump
 
 func draw_top() -> void:
-	draw_rows(top, 0, cut_row, -pivot, shift_top if state == "standing" else 0)
+	draw_rows(top, 0, cut_row, -pivot, shift_top if state == "standing" else 0.0)
 
 func redraw_lean() -> void:
 	if top: top.queue_redraw()
@@ -151,6 +151,7 @@ func chop() -> void:
 	if state != "standing": return
 	hits += 1
 	chips.restart()
+	Sfx.play_part(self, "leaves", -12.0, 0.0, 0.8, randf_range(0.9, 1.1))
 	var shake := create_tween()
 	for i in 4:
 		shake.tween_property(top, "position:x", pivot.x + (3.0 if i % 2 == 0 else -3.0), 0.03)
@@ -159,6 +160,7 @@ func chop() -> void:
 
 func fall() -> void:
 	state = "falling"
+	Sfx.play_part(self, "tree_fall", -4.0)
 	shift_top = 0
 	rustle = 0.0
 	top.queue_redraw()

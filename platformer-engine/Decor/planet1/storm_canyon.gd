@@ -1,5 +1,5 @@
 class_name StormCanyon extends Node2D
-## The canyon past the high cliff. Dry, it holds only a stream at the very bottom (falling in drowns you). When
+## The canyon past the high cliff. Before the storm a stream covers its wooded floor (falling in drowns you). When
 ## the alien token is thrown into it, the token sinks in a burst of light, lightning strikes, the rain turns into
 ## a storm that never ends, and the water rises up the canyon. What lay at the bottom comes up with it: logs, whole
 ## trees, broken pillar tops and old stone pillars with checkpoints on them. Then the canyon fights back:
@@ -108,6 +108,8 @@ func _ready() -> void:
 	add_child(splash, false, Node.INTERNAL_MODE_FRONT)
 	var bolt := get_node_or_null(lightning) as Lightning
 	if bolt: bolt.struck.connect(_on_struck)
+	# the builders' steps up the walls only come out of the rock once the flood has drained away
+	for s in get_tree().get_nodes_in_group("canyon_steps"): show_step(s as CollisionObject2D, false)
 	make_drips()
 	if flooded: start_storm(true)
 	place_water()
@@ -124,12 +126,16 @@ func surface_at(x: float) -> float:
 	return y
 
 func place_water() -> void:
+	# drained: nothing left at all
+	var dry := surface_y > area.end.y + 8.0
+	for n: CanvasItem in [water, back_water, back_layer, wave_layer]: n.visible = not dry
+	if dry: return
 	var top := surface_y + (DEEP_TOP if chop > 0.0 or not waves.is_empty() else -6.0)   # under the troughs: the chop is drawn over it
 	water.position = Vector2(area.position.x, top)
-	water.size = Vector2(area.size.x, area.end.y - top)
+	water.size = Vector2(area.size.x, maxf(0.0, area.end.y - top))
 	water_mat.set_shader_parameter("size", water.size)
 	back_water.position = Vector2(area.position.x - WALL_FILL, surface_y + 4.0)
-	back_water.size = Vector2(area.size.x + WALL_FILL * 2.0, area.end.y - surface_y - 4.0)
+	back_water.size = Vector2(area.size.x + WALL_FILL * 2.0, maxf(0.0, area.end.y - surface_y - 4.0))
 
 func _physics_process(delta: float) -> void:
 	clock += delta
@@ -151,6 +157,7 @@ func _physics_process(delta: float) -> void:
 		var travel: float = b.get_meta("travel")
 		var k := clampf((low_surface - surface_y) / (low_surface - high_surface), 0.0, 1.0)
 		b.global_position.y = roundf(rest + travel * (1.0 - k))
+		b.visible = k > 0.0          # all the way down, it is sunk in the valley floor
 	if raging: rage(delta)
 	wave_layer.queue_redraw()
 	back_layer.queue_redraw()
@@ -336,7 +343,7 @@ func drain() -> void:
 		Sfx.play(self, Sfx.rush(DRAIN_SECONDS + 0.2), -4.0)
 		for d in drips: d.emitting = true)
 	t.parallel().tween_property(self, "quake", 3.5, DRAIN_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.parallel().tween_property(self, "surface_y", low_surface, DRAIN_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(self, "surface_y", area.end.y + 96.0, DRAIN_SECONDS)   # all of it: right down past the valley floor.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	t.parallel().tween_property(self, "look", bottom - from, DRAIN_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	t.tween_callback(thud)
 	t.tween_interval(2.8)
@@ -346,15 +353,39 @@ func drain() -> void:
 		if cam: cam.offset = Vector2.ZERO
 		if player: player.can_move = true)
 
+## A step up the canyon wall: hidden in the rock (no collision) or out.
+func show_step(s: CollisionObject2D, on: bool) -> void:
+	s.visible = on
+	for c in s.get_children(true):
+		if c is CollisionShape2D: (c as CollisionShape2D).set_deferred("disabled", not on)
+
+## Once the water has gone: the steps slide out of the walls one after another, bottom first, in a puff of dust.
+func raise_steps() -> void:
+	var steps := get_tree().get_nodes_in_group("canyon_steps")
+	steps.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.global_position.y > b.global_position.y)
+	var t := create_tween()
+	t.tween_interval(1.6)
+	for s: Node2D in steps:
+		t.tween_callback(func() -> void:
+			show_step(s as CollisionObject2D, true)
+			var out := 1.0 if s.global_position.x < area.get_center().x else -1.0
+			var home := s.position
+			s.position.x -= out * 60.0
+			create_tween().tween_property(s, "position", home, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			burst(s.global_position + Vector2(-out * 50.0, 0), Vector2(8, 18), 14, Color8(150, 128, 106), 1.4, Vector2(30, 110), 50.0, 40.0, Vector2(6, 12), 0.7, Vector2(out, -0.4))
+			Sfx.play(self, Sfx.boom(), -26.0))
+		t.tween_interval(0.18)
+
 ## Everything hits the bottom.
 func thud() -> void:
 	draining = false
 	drained = true
+	raise_steps()
 	quake = 18.0
 	create_tween().tween_property(self, "quake", 0.0, 1.4).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	Sfx.play(self, Sfx.boom(), 2.0)
 	for d in drips: d.emitting = false
-	var bed := low_surface
+	var bed := area.end.y - 4.0
 	var left := area.position.x
 	var right := area.end.x
 	# a wall of spray thrown up all along the stream
@@ -489,7 +520,7 @@ func draw_waves() -> void:
 	var poly := pts.duplicate()
 	poly.append(Vector2(x1, surface_y + DEEP_TOP + 10.0))       # over the flat water's own top line
 	poly.append(Vector2(x0, surface_y + DEEP_TOP + 10.0))
-	l.draw_colored_polygon(poly, TOP)
+	safe_poly(l, poly, TOP)
 	for i in pts.size() - 1:
 		var p := pts[i]
 		var high := surface_y - p.y                       # how far above the calm level this bit is
@@ -518,7 +549,7 @@ func draw_waves() -> void:
 			outer.append(snap.call(Vector2(s.x + d * w * (0.84 + 0.36 * t * t), base - h * (1.0 - t))))
 		var body := outer.duplicate()
 		body.append(Vector2(s.x, base))
-		l.draw_colored_polygon(body, Color(FOAM, a))
+		safe_poly(l, body, Color(FOAM, a))
 		# a band of clear water down its middle, so it reads as a sheet with some depth
 		var core := PackedVector2Array()
 		for i in 9:
@@ -527,7 +558,7 @@ func draw_waves() -> void:
 		for i in range(8, -1, -1):
 			var t := i / 8.0
 			core.append(snap.call(Vector2(s.x + d * w * (0.52 + 0.3 * t * t), base - h * 0.82 * (1.0 - t) - 2.0)))
-		l.draw_colored_polygon(core, Color(0.5, 0.8, 0.84, a))
+		safe_poly(l, core, Color(0.5, 0.8, 0.84, a))
 		l.draw_polyline(outer, Color(1, 1, 1, a), 2.0)
 		# foam boiling at its foot
 		for i in 5:
@@ -561,4 +592,14 @@ func draw_back() -> void:
 		poly.append(Vector2(x1, roundf(surface_at(x1) / 2.0) * 2.0))
 		poly.append(Vector2(x1, surface_y + DEEP_TOP + 12.0))
 		poly.append(Vector2(x0, surface_y + DEEP_TOP + 12.0))
-		back_layer.draw_colored_polygon(poly, TOP)
+		safe_poly(back_layer, poly, TOP)
+
+## Fills a polygon, or quietly skips it when it has folded up (a tiny splash snapped to the pixel grid can collapse
+## to a line or cross itself, and then it can't be triangulated).
+func safe_poly(l: CanvasItem, pts: PackedVector2Array, col: Color) -> void:
+	var clean := PackedVector2Array()
+	for p in pts:
+		if clean.is_empty() or not p.is_equal_approx(clean[clean.size() - 1]): clean.append(p)
+	if clean.size() > 2 and clean[0].is_equal_approx(clean[clean.size() - 1]): clean.remove_at(clean.size() - 1)
+	if clean.size() < 3 or Geometry2D.triangulate_polygon(clean).is_empty(): return
+	l.draw_colored_polygon(clean, col)

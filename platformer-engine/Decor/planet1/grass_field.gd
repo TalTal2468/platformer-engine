@@ -27,6 +27,9 @@ class_name GrassField extends Node2D
 
 const CELL := Vector2i(16, 24)
 var tufts: Array[Dictionary] = []
+var step_time := 0.0
+## The stretch (node x) on screen at the last step: only those tufts move and get drawn.
+var view_x := Vector2(-INF, INF)
 var heights := {}
 var clock := 0.0
 var y_range := Vector2.ZERO    # highest and lowest tuft base, for the on-screen check
@@ -41,6 +44,7 @@ func build() -> void:
 	if heights.is_empty():
 		var img := texture.get_image()
 		if img.is_compressed(): img.decompress()
+		@warning_ignore("integer_division")
 		for kind in img.get_width() / CELL.x:
 			var h := 0
 			for y in CELL.y:
@@ -65,9 +69,16 @@ func build() -> void:
 	tufts.sort_custom(func(a, b): return a.x < b.x)
 	queue_redraw()
 
-func _process(delta: float) -> void:
+func _process(frame_delta: float) -> void:
 	if Engine.is_editor_hint() or not on_screen(): return
+	# sways 30 times a second (plenty for pixel grass; the game runs at 60+), and only the tufts in view
+	step_time += frame_delta
+	if step_time < 1.0 / 30.0: return
+	var delta := minf(step_time, 0.1)
+	step_time = 0.0
 	clock += delta
+	var view := get_canvas_transform().affine_inverse() * get_viewport_rect()
+	view_x = Vector2(view.position.x - global_position.x - 64.0, view.end.x - global_position.x + 64.0)
 	var player := get_tree().get_first_node_in_group("player") as CharacterBody2D
 	var feet := Vector2.INF
 	var walk := 0.0
@@ -76,6 +87,7 @@ func _process(delta: float) -> void:
 		walk = player.velocity.x
 	var size := player.scale.x if player else 1.0
 	for t in tufts:
+		if t.x < view_x.x or t.x > view_x.y: continue
 		var gx: float = global_position.x + t.x
 		var touching := absf(feet.y - global_position.y - t.y) < 40.0 * size
 		var target := wind * (0.8 * sin(clock * 1.7 + gx * 0.012) + 0.35 * sin(clock * 3.1 + gx * 0.05))
@@ -101,12 +113,17 @@ func on_screen() -> bool:
 
 func _draw() -> void:
 	for t in tufts:
+		if t.x < view_x.x or t.x > view_x.y: continue
 		var h: int = t.h
 		var left: float = t.x - CELL.x / 2.0
-		for row in h:
-			var k := float(row + 1) / h
-			var shift := roundf(t.bend * k * k)
-			var src := Rect2(t.kind * CELL.x, CELL.y - 1 - row, CELL.x, 1)
-			var dst := Rect2(left + shift, t.y - 1 - row, CELL.x, 1)
-			if t.flip: dst = Rect2(left + shift + CELL.x, t.y - 1 - row, -CELL.x, 1)
+		# rows that lean by the same whole pixel go down as one strip (a tuft at rest is a single draw)
+		var row := 0
+		while row < h:
+			var shift := roundf(t.bend * pow(float(row + 1) / h, 2.0))
+			var run := 1
+			while row + run < h and roundf(t.bend * pow(float(row + run + 1) / h, 2.0)) == shift: run += 1
+			var src := Rect2(t.kind * CELL.x, CELL.y - row - run, CELL.x, run)
+			var dst := Rect2(left + shift, t.y - row - run, CELL.x, run)
+			if t.flip: dst = Rect2(left + shift + CELL.x, t.y - row - run, -CELL.x, run)
 			draw_texture_rect_region(texture, dst, src)
+			row += run

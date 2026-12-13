@@ -3,7 +3,7 @@ class_name Player extends CharacterBody2D
 @onready var jump_particles = $"ParticleEffects/JumpParticles"
 @onready var wall_slide_particles = $"ParticleEffects/WallSlideParticles"
 @onready var dash_particles = $"ParticleEffects/DashParticles"
-@onready var camera = $PlayerCamera
+@onready var camera: Camera2D = get_node_or_null("PlayerCamera")
 @onready var player_visuals = $PlayerVisuals
 @onready var anim = $PlayerVisuals/AnimatedSprite2D
 
@@ -13,8 +13,27 @@ var default_child_y_positions := {}
 var flash_tween: Tween = null
 var death_tween: Tween = null
 var size_change_tween: Tween = null
+## Set by water (SwimWater): swimming instead of walking, and the swim animations.
+var in_water := false
+var water_top := 0.0                   # the water surface (world y), so a jump near it leaps out
+const SWIM_SPEED := 260.0
+const SWIM_ACCEL := 1400.0
+const SWIM_SINK := 12.0               # nearly weightless: drifting down very slowly when not swimming
+const SWIM_PITCH := 1.1               # how far face-down the cadet swims, going across (radians, about 63 degrees)
+var land_snap := -1.0                  # the floor snap on land (off while swimming, so the cadet lifts off the bed)
 
 func update_animations() -> void:
+	if in_water:
+		var moving := velocity.length() > 60.0
+		anim.play("swim" if moving else "swim_idle")
+		# a diver's pose: pitched face-down toward the floor, pack on top like a tank, legs kicking out behind. Going
+		# across the visor looks down and ahead; climbing it comes up to face forward, diving it looks straight down.
+		# (Mirrors with facing.) Treading water: nearly upright.
+		var tilt := 0.15
+		if moving: tilt = clampf(atan2(velocity.y, absf(velocity.x) + 1.0) + SWIM_PITCH, -0.5, 1.5)
+		anim.rotation = lerp_angle(anim.rotation, tilt, 0.1)
+		return
+	anim.rotation = lerp_angle(anim.rotation, 0.0, 0.35)
 	if pushing_against_wall_only and not is_on_floor() and (velocity.y * gravity_direction) > 0:
 		anim.play("wall_slide")
 	elif not is_on_floor():
@@ -124,6 +143,11 @@ var stats_multiplier: float = lerp(1.0, scale[0], stats_multiplier_weight)
 
 # Dash
 var is_dashing := false
+## DEV, temporary: one dash goes three bursts long, and smashes through brush (Thicket). Toggled by DevWarp (Ctrl+T).
+var triple_dash := false
+## DEV, temporary: the better-aquatics upgrade (no depth limit in water, faster swimming). On in dev builds (DevWarp).
+var aquatic := false
+var dash_bursts := 0
 var can_dash_internal := true
 
 # Wall Mechanics
@@ -199,7 +223,7 @@ func _ready() -> void:
 	if not starting_gravity_normal:
 		global_position.y -= hitbox_height
 	player_visuals.rotation = 0.0 if normal_gravity else PI
-	camera.zoom = Vector2(base_zoom, base_zoom)
+	if camera: camera.zoom = Vector2(base_zoom, base_zoom)
 	initiate_size_change(default_size, 0.1)
 
 func _physics_process(delta: float) -> void:
@@ -218,10 +242,16 @@ func _physics_process(delta: float) -> void:
 	var is_moving_into_wall: bool = sign(input_direction) == -sign(get_wall_normal().x) and input_direction != 0
 	pushing_against_wall = is_on_wall() and is_moving_into_wall
 	pushing_against_wall_only = is_on_wall_only() and is_moving_into_wall
-	handle_ground_air_state(delta)
-	handle_wall_logic(delta)
-	handle_jump_input()
-	handle_horizontal_movement(delta, input_direction)
+	if in_water:
+		swim(delta, input_direction)
+	else:
+		if land_snap >= 0.0:
+			floor_snap_length = land_snap
+			land_snap = -1.0
+		handle_ground_air_state(delta)
+		handle_wall_logic(delta)
+		handle_jump_input()
+		handle_horizontal_movement(delta, input_direction)
 	handle_size_change(delta)
 	var pre_move_vel_x = velocity.x
 	move_and_slide()
@@ -235,6 +265,23 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("restart"):
 		die()
+
+## In water: swim any way with the arrows / WASD (jump or up to rise, down or S to dive), drifting down slowly
+## otherwise. Jump close under the surface to leap out.
+func swim(delta: float, input_direction: float) -> void:
+	if land_snap < 0.0: land_snap = floor_snap_length
+	floor_snap_length = 0.0
+	var up := Input.is_action_pressed("jump") or Input.is_action_pressed("ui_up")
+	var down := Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S)
+	var target_y := SWIM_SINK
+	var fins := 1.3 if aquatic else 1.0
+	if up: target_y = -SWIM_SPEED * fins
+	elif down: target_y = SWIM_SPEED * fins
+	velocity.y = move_toward(velocity.y, target_y, SWIM_ACCEL * delta)
+	velocity.x = move_toward(velocity.x, input_direction * SWIM_SPEED * 1.15 * fins, SWIM_ACCEL * delta)
+	if Input.is_action_just_pressed("jump") and global_position.y - 25.0 < water_top + 30.0:
+		velocity.y = -base_jump_force * 0.85
+	jumps = max_jumps - 1
 
 func handle_timers(delta: float) -> void:
 	dash_cooldown_timer -= delta
@@ -450,6 +497,7 @@ func dash(delta: float) -> void:
 				jumps -= 1
 			coyote_timer = 0
 			just_wall_jumped = true
+			dash_bursts = 0
 			is_dashing = false
 			can_dash_internal = true
 			stop_dash_effect(0.2)
@@ -457,6 +505,10 @@ func dash(delta: float) -> void:
 				jump_particles.restart()
 				jump_particles.emitting = true
 				
+	if dash_timer <= 0 and dash_bursts > 0:
+		dash_bursts -= 1
+		dash_timer = dash_duration
+		if particles: dash_particles.restart()
 	if dash_timer <= 0:
 		is_dashing = false
 		velocity.x = clamp(velocity.x, -max_speedX, max_speedX)
@@ -472,6 +524,7 @@ func start_dash(direction: float) -> void:
 	dash_particles.direction.x = -direction
 	dash_timer = dash_duration
 	dash_cooldown_timer = dash_cooldown
+	dash_bursts = 2 if triple_dash else 0
 	dash_direction = Vector2(direction, 0)
 	tap_timer = 0
 	can_dash_internal = false
@@ -588,6 +641,7 @@ func push_stuff(delta) -> void:
 #endregion
 #region Camera
 func resize_camera() -> void:
+	if camera == null: return   # (a scene with the cadet but no PlayerCamera under it, e.g. player.tscn run on its own)
 	var delta = get_process_delta_time()
 	var target_zoom = base_zoom / stats_multiplier
 	var target_zoom_vector = Vector2(target_zoom, target_zoom)

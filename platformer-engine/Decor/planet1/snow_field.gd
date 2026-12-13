@@ -150,11 +150,13 @@ func target() -> Vector2i:
 
 func _process(delta: float) -> void:
 	clock += delta
-	glow.queue_redraw()
-	queue_redraw()
-	panels.queue_redraw()
-	rail.queue_redraw()
-	fx.queue_redraw()
+	# redraw only with the cadet anywhere near the summit (far off, the last frame stays: it costs nothing)
+	if player == null or Rect2(global_position, Vector2(cols, rows) * CELL).grow(1400.0).has_point(player.global_position):
+		glow.queue_redraw()
+		queue_redraw()
+		panels.queue_redraw()
+		rail.queue_redraw()
+		fx.queue_redraw()
 	fly(delta)
 	swing = maxf(swing - delta, 0.0)
 	for i in drop.size(): drop[i] = maxf(drop[i] - delta * 520.0, 0.0)
@@ -268,12 +270,14 @@ func drift() -> void:
 			return
 
 func pull_lever() -> void:
+	Sfx.play_part(self, "activate", -10.0, 0.0, 0.0, 0.7)
 	shields_up = true
 	MiningState.say(self, "Shields! Big stone panels, rising out of the rock... the wind's breaking on them.")
 	var r := get_node_or_null(region) as PeakRegion
 	if r: r.lees.append(Rect2(global_position + Vector2(-160, -260), Vector2(cols * CELL + 320, rows * CELL + 300)))
 
 func use_console() -> void:
+	Sfx.play_part(self, "activate", -8.0)
 	if not heaters:
 		heaters = true
 		MiningState.say(self, "It's waking up... heat coming up through the deck! The crust is softening.")

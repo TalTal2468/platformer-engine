@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dstnyl40m2ge5" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://vdaqp6jeojip" path="res://Assets/New Piskel (2).png" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://yl6qxwsqcfhd" path="res://Assets/New Piskel (3).png" id="3_i3pqv"]
+[ext_resource type="Texture2D" path="res://Assets/cadet_swim.png" id="9_swim"]
 
 [sub_resource type="Curve" id="Curve_onrkg"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -96,6 +97,38 @@ region = Rect2(0, 384, 48, 48)
 atlas = ExtResource("3_i3pqv")
 region = Rect2(0, 816, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim0"]
+atlas = ExtResource("9_swim")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim1"]
+atlas = ExtResource("9_swim")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim2"]
+atlas = ExtResource("9_swim")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim3"]
+atlas = ExtResource("9_swim")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim4"]
+atlas = ExtResource("9_swim")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim5"]
+atlas = ExtResource("9_swim")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim6"]
+atlas = ExtResource("9_swim")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim7"]
+atlas = ExtResource("9_swim")
+region = Rect2(336, 0, 48, 48)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_dtd1w"]
 animations = [{
 "frames": [{
@@ -182,6 +215,40 @@ animations = [{
 "loop": 1,
 "name": &"wall_slide",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim3")
+}],
+"loop": 1,
+"name": &"swim",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim7")
+}],
+"loop": 1,
+"name": &"swim_idle",
+"speed": 6.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
