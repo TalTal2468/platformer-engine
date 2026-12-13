@@ -21,9 +21,9 @@ rotates = false
 [node name="SpikeMover" type="RemoteTransform2D" parent="SpikePath/SpikePathFollow" unique_id=218384914]
 remote_path = NodePath("../../../SpikeVisuals&Hitbox")
 
-[node name="SpikeVisuals&Hitbox" type="AnimatableBody2D" parent="." unique_id=128460019]
+[node name="SpikeVisuals&Hitbox" type="AnimatableBody2D" parent="." unique_id=1602005429]
 
-[node name="SpikeArea" type="Area2D" parent="SpikeVisuals&Hitbox" unique_id=1016027790]
+[node name="SpikeArea" type="Area2D" parent="SpikeVisuals&Hitbox" unique_id=1906701751]
 script = ExtResource("2_7k7bx")
 
 [node name="SpikeVisual" type="Polygon2D" parent="SpikeVisuals&Hitbox/SpikeArea" unique_id=572706150]
