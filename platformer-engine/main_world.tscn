@@ -275,7 +275,7 @@ latch = true
 [node name="DelayEvent" type="Node" parent="SelfResetButton" unique_id=1069498366]
 script = ExtResource("16_bqrff")
 delay = Dictionary[int, float]({
-1: 5.0
+0: 2.0
 })
 metadata/_custom_type_script = "uid://kjthio8u3dh6"
 
