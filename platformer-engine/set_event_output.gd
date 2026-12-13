@@ -9,8 +9,11 @@ var output_labels: Dictionary = {
 	EventType.ACTIVATE_ONLY_WITH_DEACTIVATE: "activate_only_with_deactivate",
 }
 
-func activate() -> void: for event in unique_events: event.call(output_labels[output_type])
-func deactivate() -> void: for event in unique_events: event.call(output_labels[output_type])
-func deactivate_else_activate() -> void: for event in unique_events: event.call(output_labels[output_type])
-func activate_if_no_deactivate() -> void: for event in unique_events: event.call(output_labels[output_type])
-func activate_only_with_deactivate() -> void: for event in unique_events: event.call(output_labels[output_type])
+func activate() -> void: call_event_method()
+func deactivate() -> void: call_event_method()
+func deactivate_else_activate() -> void: call_event_method()
+func activate_if_no_deactivate() -> void: call_event_method()
+func activate_only_with_deactivate() -> void: call_event_method()
+
+func call_event_method() -> void:
+	for event in unique_events: event.call(output_labels[output_type])
