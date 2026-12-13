@@ -27,7 +27,7 @@ remote_path = NodePath("../../../SpikeVisuals&Hitbox")
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(0, -50, -25, 0, 25, 0)
 
-[node name="EmptySpikeCollider" type="CollisionShape2D" parent="SpikeVisuals&Hitbox" unique_id=31884467]
+[node name="EmptySpikeHitbox" type="CollisionShape2D" parent="SpikeVisuals&Hitbox" unique_id=31884467]
 shape = SubResource("RectangleShape2D_mkehw")
 
 [node name="SpikeArea" type="Area2D" parent="SpikeVisuals&Hitbox" unique_id=1906701751]
