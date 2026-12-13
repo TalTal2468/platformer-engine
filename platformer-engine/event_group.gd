@@ -16,6 +16,8 @@ func _ready() -> void:
 	for event_group_child in get_children():
 		if event_group_child is Event:
 			unique_events[event_group_child] = true
+	if unique_events.is_empty(): push_error("There are no events attached to the EventGroup: ", get_path())
+	for event in unique_events: if event == null: push_error("Unexpected null event in: ", get_path())
 
 func activate() -> void: for event in unique_events: event.activate()
 func deactivate() -> void: for event in unique_events: event.deactivate()
