@@ -23,15 +23,15 @@ remote_path = NodePath("../../../SpikeVisuals&Hitbox")
 
 [node name="SpikeVisuals&Hitbox" type="AnimatableBody2D" parent="." unique_id=1602005429]
 
-[node name="SpikeArea" type="Area2D" parent="SpikeVisuals&Hitbox" unique_id=1906701751]
-script = ExtResource("2_7k7bx")
-
-[node name="SpikeVisual" type="Polygon2D" parent="SpikeVisuals&Hitbox/SpikeArea" unique_id=572706150]
+[node name="SpikeVisual" type="Polygon2D" parent="SpikeVisuals&Hitbox" unique_id=572706150]
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(0, -50, -25, 0, 25, 0)
 
+[node name="EmptySpikeCollider" type="CollisionShape2D" parent="SpikeVisuals&Hitbox" unique_id=31884467]
+shape = SubResource("RectangleShape2D_mkehw")
+
+[node name="SpikeArea" type="Area2D" parent="SpikeVisuals&Hitbox" unique_id=1906701751]
+script = ExtResource("2_7k7bx")
+
 [node name="SpikeHitbox" type="CollisionPolygon2D" parent="SpikeVisuals&Hitbox/SpikeArea" unique_id=1881009794]
 polygon = PackedVector2Array(0, -50, -25, 0, 25, 0)
-
-[node name="EmptyCollisionShape" type="CollisionShape2D" parent="SpikeVisuals&Hitbox" unique_id=31884467]
-shape = SubResource("RectangleShape2D_mkehw")
