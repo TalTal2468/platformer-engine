@@ -4,6 +4,4 @@ class_name SetPlayerSpawnPointEvent extends Event
 @export var new_position := Vector2(0, 0)
 
 func activate() -> void:
-	if player:
-		var player_spawn_point = player.get_node("PlayerSpawnPoint") as Marker2D
-		player_spawn_point.global_position = new_position
+	if player: player.get_node("PlayerSpawnPoint").global_position = new_position
