@@ -34,4 +34,4 @@ shape = SubResource("RectangleShape2D_mkehw")
 script = ExtResource("2_7k7bx")
 
 [node name="SpikeHitbox" type="CollisionPolygon2D" parent="SpikeVisuals&Hitbox/SpikeArea" unique_id=1881009794]
-polygon = PackedVector2Array(0, -50, -25, 0, 25, 0)
+polygon = PackedVector2Array(0, -45, -20, -2.5, 20, -2.5)
