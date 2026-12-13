@@ -3,6 +3,13 @@ class_name EventGroup extends Event
 enum EventType {ACTIVATE, DEACTIVATE, DEACTIVATE_ELSE_ACTIVATE, ACTIVATE_IF_NO_DEACTIVATE, ACTIVATE_ONLY_WITH_DEACTIVATE}
 @export var external_events: Array[Event] = []
 var unique_events = {}
+var output_labels: Dictionary = {
+	EventType.ACTIVATE: "activate",
+	EventType.DEACTIVATE: "deactivate",
+	EventType.DEACTIVATE_ELSE_ACTIVATE: "deactivate_else_activate",
+	EventType.ACTIVATE_IF_NO_DEACTIVATE: "activate_if_no_deactivate",
+	EventType.ACTIVATE_ONLY_WITH_DEACTIVATE: "activate_only_with_deactivate",
+}
 
 func _ready() -> void:
 	for event in external_events:
