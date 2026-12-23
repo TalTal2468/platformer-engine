@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://b0mx4kwtfcktc" path="res://set_player_spawn_point_event.gd" id="18_fc1ei"]
 [ext_resource type="Script" uid="uid://4qr5120hlhfk" path="res://set_latch_state_event.gd" id="18_vo8r4"]
 [ext_resource type="Script" uid="uid://dpmqc5po5yd1x" path="res://set_box_spawn_point_event.gd" id="19_vo8r4"]
+[ext_resource type="PackedScene" uid="uid://c1jmnj4lr5tdo" path="res://portal.tscn" id="20_o7wth"]
 
 [sub_resource type="Curve2D" id="Curve2D_43o5b"]
 bake_interval = 1.0
@@ -139,6 +140,14 @@ scale = Vector2(2, 2)
 position = Vector2(500, -1450)
 scale = Vector2(10, 1)
 
+[node name="Platform19" parent="Platforms" unique_id=75923417 instance=ExtResource("2_uoqbt")]
+position = Vector2(-900, 400)
+scale = Vector2(1, 4)
+
+[node name="Platform20" parent="Platforms" unique_id=1356369876 instance=ExtResource("2_uoqbt")]
+position = Vector2(-650, 325)
+scale = Vector2(10, 1)
+
 [node name="Spikes" type="Node2D" parent="." unique_id=1339103732]
 
 [node name="Spike" parent="Spikes" unique_id=1080457633 instance=ExtResource("3_43o5b")]
@@ -167,6 +176,9 @@ scale = Vector2(5, 5)
 [node name="Box4" parent="Boxes" unique_id=1146582465 instance=ExtResource("4_3etub")]
 position = Vector2(950.00006, -1124.9999)
 scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Box5" parent="Boxes" unique_id=1171355398 instance=ExtResource("4_3etub")]
+position = Vector2(-650, 250)
 
 [node name="OpenDoorButton" parent="." unique_id=2144425246 instance=ExtResource("5_whfra")]
 position = Vector2(500, 500)
@@ -301,6 +313,16 @@ boxes_and_locations = {
 NodePath("../../Boxes/Box4"): Vector2(600, -1500)
 }
 metadata/_custom_type_script = "uid://dpmqc5po5yd1x"
+
+[node name="Portal" parent="." unique_id=377889784 node_paths=PackedStringArray("connected_portal") instance=ExtResource("20_o7wth")]
+z_index = -1
+position = Vector2(-775, 225)
+connected_portal = NodePath("../Portal2")
+
+[node name="Portal2" parent="." unique_id=1184146842 node_paths=PackedStringArray("connected_portal") instance=ExtResource("20_o7wth")]
+z_index = -1
+position = Vector2(-775, 425)
+connected_portal = NodePath("../Portal")
 
 [editable path="Platforms/Platform11"]
 [editable path="Platforms/Platform12"]

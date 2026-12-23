@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c1jmnj4lr5tdo"]
+
+[ext_resource type="Script" uid="uid://dkndkdfwe5uta" path="res://portal.gd" id="1_ef3v5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ef3v5"]
+radius = 50.0
+
+[node name="Portal" type="Area2D" unique_id=1184146842]
+script = ExtResource("1_ef3v5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382873499]
+shape = SubResource("CircleShape2D_ef3v5")
