@@ -6,7 +6,22 @@ class_name Player extends CharacterBody2D
 @onready var camera = $PlayerCamera
 @onready var player_visuals = $PlayerVisuals
 
-var coins: int = 0
+# Base values captured in _ready so upgrades can be re-applied on top of them.
+var base_max_jumps: int = 2
+var base_dash_duration: float = 0.1
+var base_dash_cooldown: float = 0.5
+var base_max_wall_slide_time: float = 1.0
+var base_max_coyote_time: float = 0.1
+var base_growth_rate: float = 1.5
+var base_max_size: float = 2.0
+var base_min_size: float = 0.5
+var base_inf_wall_jumps := false
+
+# RPG upgrade stats, filled in by apply_upgrades().
+var push_power := 1.0
+var gravity_multiplier := 1.0
+var coin_value_multiplier := 1.0
+var magnet_radius := 0.0
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
 var default_child_y_positions := {}
@@ -181,6 +196,9 @@ func _ready() -> void:
 		global_position.y -= hitbox_height
 	player_visuals.rotation = 0.0 if normal_gravity else PI
 	camera.zoom = Vector2(base_zoom, base_zoom)
+	capture_base_stats()
+	Upgrades.changed.connect(apply_upgrades)
+	apply_upgrades()
 	initiate_size_change(default_size, 0.1)
 
 func _physics_process(delta: float) -> void:
@@ -319,7 +337,7 @@ func handle_horizontal_movement(delta: float, input_direction: float) -> void:
 #endregion
 #region Gravity
 func apply_gravity(delta: float) -> void:
-	var gravity_step = gravity * delta * gravity_direction
+	var gravity_step = gravity * gravity_multiplier * delta * gravity_direction
 	var max_fall_speed = max_speedY * gravity_direction
 	if normal_gravity:
 		velocity.y = min(velocity.y + gravity_step, max_fall_speed)
@@ -536,15 +554,45 @@ func _apply_scale(new_scale_val: float) -> void:
 	update_movement_stats()
 
 func update_movement_stats() -> void:
-	speed = base_speed * stats_multiplier
-	acceleration = base_acceleration * stats_multiplier
+	var speed_multiplier: float = Upgrades.get_multiplier("move_speed")
+	speed = base_speed * stats_multiplier * speed_multiplier
+	acceleration = base_acceleration * stats_multiplier * speed_multiplier
 	max_speedX = base_max_speedX * stats_multiplier
 	max_speedY = base_max_speedY * stats_multiplier
-	jump_force = base_jump_force * stats_multiplier
+	jump_force = base_jump_force * stats_multiplier * Upgrades.get_multiplier("jump_height")
 	ice_acceleration = base_ice_acceleration * stats_multiplier
 	wall_slide_speed = base_wall_slide_speed * stats_multiplier
-	wall_pushback = base_wall_pushback * stats_multiplier
-	dash_speed = base_dash_speed * stats_multiplier
+	wall_pushback = base_wall_pushback * stats_multiplier * Upgrades.get_multiplier("wall_push")
+	dash_speed = base_dash_speed * stats_multiplier * Upgrades.get_multiplier("dash_speed")
+#endregion
+#region Upgrades
+func capture_base_stats() -> void:
+	base_max_jumps = max_jumps
+	base_dash_duration = dash_duration
+	base_dash_cooldown = dash_cooldown
+	base_max_wall_slide_time = max_wall_slide_time
+	base_max_coyote_time = max_coyote_time
+	base_growth_rate = growth_rate
+	base_max_size = max_size
+	base_min_size = min_size
+	base_inf_wall_jumps = inf_wall_jumps
+
+# Re-reads every purchased upgrade from Upgrades. Safe to call any time.
+func apply_upgrades() -> void:
+	max_jumps = base_max_jumps + Upgrades.get_level("air_jumps")
+	dash_duration = base_dash_duration + Upgrades.get_level("dash_reach") * 0.03
+	dash_cooldown = base_dash_cooldown * Upgrades.get_multiplier("dash_cooldown")
+	max_wall_slide_time = base_max_wall_slide_time + Upgrades.get_level("wall_cling") * 0.25
+	max_coyote_time = base_max_coyote_time + Upgrades.get_level("coyote_time") * 0.03
+	growth_rate = base_growth_rate * Upgrades.get_multiplier("elasticity")
+	max_size = base_max_size + Upgrades.get_level("elasticity") * 0.25
+	min_size = base_min_size
+	inf_wall_jumps = base_inf_wall_jumps or Upgrades.get_level("wall_master") > 0
+	gravity_multiplier = Upgrades.get_multiplier("gravity")
+	push_power = Upgrades.get_multiplier("push_power")
+	coin_value_multiplier = Upgrades.get_multiplier("greed")
+	magnet_radius = Upgrades.get_level("magnet") * 60.0
+	update_movement_stats()
 #endregion
 #region Pushables
 func reset_velocity_x(pre_move_vel_x: float) -> void:
@@ -558,9 +606,9 @@ func push_stuff(delta) -> void:
 		var collision = get_slide_collision(i)
 		var collider := collision.get_collider()
 		if collider is Pushable and abs(collision.get_normal().x) == 1.0 and collision.get_normal().y == 0.0:
-			var size_ratio = min(scale[0] / collider.get_effective_scale(), 1.0)
+			var size_ratio = min(scale[0] * push_power / collider.get_effective_scale(), 1.0)
 			var velocity_multiplier = lerp(1.0, size_ratio, collider.scale_weight)
-			var new_velocity = velocity.x * velocity_multiplier
+			var new_velocity = velocity.x * velocity_multiplier * push_power
 			global_position.x += collider.push(new_velocity, delta)
 #endregion
 #region Camera
@@ -679,6 +727,6 @@ func reset_player() -> void:
 	resize_camera()
 #endregion
 
-func collect_coin(amount):
-	coins+=amount
-	print("Coins ",coins)
+func collect_coin(amount: int) -> void:
+	var gained: int = maxi(1, roundi(amount * coin_value_multiplier))
+	GameState.add_coins(gained)

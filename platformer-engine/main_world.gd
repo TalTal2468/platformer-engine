@@ -1,4 +1,3 @@
-
 extends Node2D
 
 @onready var tree_collectable: Node2D = $TreeCollectable
@@ -8,8 +7,12 @@ extends Node2D
 
 var wood_panel: PanelContainer
 var wood_label: Label
+var coin_panel: PanelContainer
+var coin_label: Label
+var shop_hint: Label
 
 var current_wood_amount: int = 0
+var current_coin_amount: int = 0
 
 
 func _ready() -> void:
@@ -17,6 +20,8 @@ func _ready() -> void:
 
 	setup_tutorial_prompt()
 	setup_wood_hud()
+	setup_coin_hud()
+	setup_shop_hint()
 
 	tree_collectable.tutorial_prompt_changed.connect(
 		_on_tutorial_prompt_changed
@@ -27,8 +32,10 @@ func _ready() -> void:
 	)
 
 	GameState.wood_changed.connect(_on_wood_changed)
+	GameState.coins_changed.connect(_on_coins_changed)
 
 	_on_wood_changed(GameState.wood_count)
+	_on_coins_changed(GameState.coins)
 
 
 func setup_tutorial_prompt() -> void:
@@ -46,11 +53,17 @@ func setup_tutorial_prompt() -> void:
 	tree_prompt.hide()
 
 
-func setup_wood_hud() -> void:
-	wood_panel = PanelContainer.new()
-	wood_panel.name = "AlienWoodCounter"
-	wood_panel.position = Vector2(24, 24)
-	wood_panel.custom_minimum_size = Vector2(160, 46)
+func create_hud_panel(
+	panel_name: String,
+	title_text: String,
+	title_color: Color,
+	value_color: Color,
+	y_position: float
+) -> Dictionary:
+	var panel := PanelContainer.new()
+	panel.name = panel_name
+	panel.position = Vector2(24, y_position)
+	panel.custom_minimum_size = Vector2(160, 46)
 
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.055, 0.09, 0.075, 0.94)
@@ -64,34 +77,66 @@ func setup_wood_hud() -> void:
 	panel_style.content_margin_top = 6
 	panel_style.content_margin_bottom = 6
 
-	wood_panel.add_theme_stylebox_override("panel", panel_style)
+	panel.add_theme_stylebox_override("panel", panel_style)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 
 	var title := Label.new()
-	title.text = "ALIEN WOOD"
+	title.text = title_text
 	title.add_theme_font_size_override("font_size", 15)
-	title.add_theme_color_override(
-		"font_color",
-		Color(0.65, 0.82, 0.62)
-	)
+	title.add_theme_color_override("font_color", title_color)
 
-	wood_label = Label.new()
-	wood_label.add_theme_font_size_override("font_size", 22)
-	wood_label.add_theme_color_override(
-		"font_color",
-		Color(0.90, 0.94, 0.85)
-	)
+	var value := Label.new()
+	value.add_theme_font_size_override("font_size", 22)
+	value.add_theme_color_override("font_color", value_color)
 
 	row.add_child(title)
-	row.add_child(wood_label)
+	row.add_child(value)
 
-	wood_panel.add_child(row)
-	tutorial_ui.add_child(wood_panel)
+	panel.add_child(row)
+	tutorial_ui.add_child(panel)
 
-	wood_panel.pivot_offset = Vector2(80, 23)
+	panel.pivot_offset = Vector2(80, 23)
+
+	return {"panel": panel, "value": value}
+
+
+func setup_wood_hud() -> void:
+	var hud := create_hud_panel(
+		"AlienWoodCounter",
+		"ALIEN WOOD",
+		Color(0.65, 0.82, 0.62),
+		Color(0.90, 0.94, 0.85),
+		24
+	)
+	wood_panel = hud["panel"]
+	wood_label = hud["value"]
+
+
+func setup_coin_hud() -> void:
+	var hud := create_hud_panel(
+		"CoinCounter",
+		"COINS",
+		Color(0.85, 0.72, 0.42),
+		Color(1.0, 0.86, 0.45),
+		78
+	)
+	coin_panel = hud["panel"]
+	coin_label = hud["value"]
+
+
+func setup_shop_hint() -> void:
+	shop_hint = Label.new()
+	shop_hint.name = "ShopHint"
+	shop_hint.position = Vector2(24, 130)
+	shop_hint.text = "TAB  ·  UPGRADE FORGE"
+	shop_hint.add_theme_font_size_override("font_size", 13)
+	shop_hint.add_theme_color_override("font_color", Color(0.55, 0.68, 0.56))
+	shop_hint.add_theme_color_override("font_outline_color", Color.BLACK)
+	shop_hint.add_theme_constant_override("outline_size", 3)
+	tutorial_ui.add_child(shop_hint)
 
 
 func _on_tree_felled(amount: int) -> void:
@@ -111,18 +156,42 @@ func _on_wood_changed(new_amount: int) -> void:
 		animate_wood_counter()
 
 
+func _on_coins_changed(new_amount: int) -> void:
+	if not is_instance_valid(coin_label):
+		return
+
+	var increased := new_amount > current_coin_amount
+
+	current_coin_amount = new_amount
+	coin_label.text = str(new_amount)
+
+	if increased:
+		animate_coin_counter()
+
+
 func animate_wood_counter() -> void:
+	animate_panel(wood_panel)
+
+
+func animate_coin_counter() -> void:
+	animate_panel(coin_panel)
+
+
+func animate_panel(panel: Control) -> void:
+	if not is_instance_valid(panel):
+		return
+
 	var tween := create_tween()
 
 	tween.tween_property(
-		wood_panel,
+		panel,
 		"scale",
 		Vector2(1.12, 1.12),
 		0.10
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	tween.tween_property(
-		wood_panel,
+		panel,
 		"scale",
 		Vector2.ONE,
 		0.16

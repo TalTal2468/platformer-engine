@@ -1,0 +1,258 @@
+extends Node
+## Autoload: Upgrades
+## The RPG upgrade catalogue and the levels the player has bought.
+## Levels live here so they survive scene changes; the shop UI reads this
+## and Player re-reads it whenever "changed" fires.
+
+signal changed
+signal purchased(id: String, new_level: int)
+
+const CATEGORIES: Array[String] = ["Movement", "Jump", "Dash", "Wall", "Power", "Utility"]
+
+## Per-level meaning of "unit":
+##   "percent" -> get_multiplier(id) = 1 + per_level * level  (may be negative)
+##   "seconds" -> flat seconds added per level (read with get_level)
+##   "px"      -> flat pixels per level (read with get_level)
+##   "flat"    -> read the level directly
+const DEFS := {
+	"move_speed": {
+		"name": "Swift Boots",
+		"category": "Movement",
+		"description": "Run 8% faster and accelerate quicker.",
+		"max_level": 5,
+		"base_cost": 4,
+		"cost_step": 3,
+		"per_level": 0.08,
+		"unit": "percent",
+	},
+	"gravity": {
+		"name": "Feather Fall",
+		"category": "Movement",
+		"description": "Gravity pulls 6% weaker, so jumps hang longer.",
+		"max_level": 3,
+		"base_cost": 8,
+		"cost_step": 5,
+		"per_level": -0.06,
+		"unit": "percent",
+	},
+	"elasticity": {
+		"name": "Elastic Body",
+		"category": "Movement",
+		"description": "Change size 10% faster and grow 0.25 bigger.",
+		"max_level": 3,
+		"base_cost": 7,
+		"cost_step": 5,
+		"per_level": 0.10,
+		"unit": "percent",
+	},
+	"jump_height": {
+		"name": "Spring Legs",
+		"category": "Jump",
+		"description": "Jump 8% higher.",
+		"max_level": 5,
+		"base_cost": 5,
+		"cost_step": 4,
+		"per_level": 0.08,
+		"unit": "percent",
+	},
+	"air_jumps": {
+		"name": "Air Walker",
+		"category": "Jump",
+		"description": "One extra jump in mid-air.",
+		"max_level": 2,
+		"base_cost": 18,
+		"cost_step": 22,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"coyote_time": {
+		"name": "Coyote Grace",
+		"category": "Jump",
+		"description": "Jump 0.03 s later after walking off a ledge.",
+		"max_level": 3,
+		"base_cost": 6,
+		"cost_step": 4,
+		"per_level": 0.03,
+		"unit": "seconds",
+	},
+	"dash_speed": {
+		"name": "Dash Engine",
+		"category": "Dash",
+		"description": "Dash 12% faster.",
+		"max_level": 4,
+		"base_cost": 6,
+		"cost_step": 4,
+		"per_level": 0.12,
+		"unit": "percent",
+	},
+	"dash_reach": {
+		"name": "Dash Reach",
+		"category": "Dash",
+		"description": "Dash lasts 0.03 s longer.",
+		"max_level": 4,
+		"base_cost": 6,
+		"cost_step": 4,
+		"per_level": 0.03,
+		"unit": "seconds",
+	},
+	"dash_cooldown": {
+		"name": "Quick Recovery",
+		"category": "Dash",
+		"description": "Dash recharges 10% faster.",
+		"max_level": 4,
+		"base_cost": 5,
+		"cost_step": 4,
+		"per_level": -0.10,
+		"unit": "percent",
+	},
+	"wall_push": {
+		"name": "Wall Jumper",
+		"category": "Wall",
+		"description": "Wall jumps push 12% further from the wall.",
+		"max_level": 4,
+		"base_cost": 5,
+		"cost_step": 4,
+		"per_level": 0.12,
+		"unit": "percent",
+	},
+	"wall_cling": {
+		"name": "Wall Cling",
+		"category": "Wall",
+		"description": "Slide down walls 0.25 s longer before slipping.",
+		"max_level": 3,
+		"base_cost": 5,
+		"cost_step": 4,
+		"per_level": 0.25,
+		"unit": "seconds",
+	},
+	"wall_master": {
+		"name": "Wall Demon",
+		"category": "Wall",
+		"description": "Infinite wall jumps: chain walls forever.",
+		"max_level": 1,
+		"base_cost": 60,
+		"cost_step": 0,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"push_power": {
+		"name": "Strong Arms",
+		"category": "Power",
+		"description": "Push boxes 25% faster and push bigger boxes easily.",
+		"max_level": 4,
+		"base_cost": 5,
+		"cost_step": 4,
+		"per_level": 0.25,
+		"unit": "percent",
+	},
+	"greed": {
+		"name": "Greed",
+		"category": "Utility",
+		"description": "Every coin is worth 1 more.",
+		"max_level": 4,
+		"base_cost": 10,
+		"cost_step": 8,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"magnet": {
+		"name": "Coin Magnet",
+		"category": "Utility",
+		"description": "Coins within 60 px fly to you.",
+		"max_level": 3,
+		"base_cost": 8,
+		"cost_step": 6,
+		"per_level": 60.0,
+		"unit": "px",
+	},
+}
+
+var levels := {}
+
+
+func get_ids() -> Array:
+	return DEFS.keys()
+
+
+func get_def(id: String) -> Dictionary:
+	return DEFS.get(id, {})
+
+
+func get_level(id: String) -> int:
+	return int(levels.get(id, 0))
+
+
+func get_max_level(id: String) -> int:
+	var def := get_def(id)
+	return int(def.get("max_level", 0))
+
+
+func is_maxed(id: String) -> bool:
+	return get_level(id) >= get_max_level(id)
+
+
+## Cost of the next level, or -1 when the upgrade is maxed or unknown.
+func get_cost(id: String) -> int:
+	if not DEFS.has(id) or is_maxed(id):
+		return -1
+	var def: Dictionary = DEFS[id]
+	return int(def["base_cost"]) + int(def["cost_step"]) * get_level(id)
+
+
+func can_buy(id: String) -> bool:
+	var cost := get_cost(id)
+	return cost >= 0 and GameState.coins >= cost
+
+
+func buy(id: String) -> bool:
+	if not can_buy(id):
+		return false
+
+	var cost := get_cost(id)
+	if not GameState.spend_coins(cost):
+		return false
+
+	levels[id] = get_level(id) + 1
+	purchased.emit(id, levels[id])
+	changed.emit()
+	return true
+
+
+## Multiplier-style upgrades (unit "percent"): stat * get_multiplier(id).
+func get_multiplier(id: String) -> float:
+	if not DEFS.has(id):
+		return 1.0
+	return 1.0 + float(DEFS[id]["per_level"]) * get_level(id)
+
+
+## Short text describing the bonus the player has right now.
+func get_effect_text(id: String) -> String:
+	var def := get_def(id)
+	if def.is_empty():
+		return ""
+
+	var level := get_level(id)
+	var per_level := float(def["per_level"])
+	var unit: String = def.get("unit", "flat")
+
+	match unit:
+		"percent":
+			var total := per_level * level * 100.0
+			if is_zero_approx(total):
+				return "No bonus yet"
+			return "%s%d%% now" % ["+" if total >= 0.0 else "", roundi(total)]
+		"seconds":
+			var total_seconds := per_level * level
+			if is_zero_approx(total_seconds):
+				return "No bonus yet"
+			return "%s%.2f s now" % ["+" if total_seconds >= 0.0 else "", total_seconds]
+		"px":
+			return "%d px now" % roundi(per_level * level)
+		_:
+			return "Lv %d / %d" % [level, int(def["max_level"])]
+
+
+## Wipes every purchase (used by tests / a new game).
+func reset() -> void:
+	levels.clear()
+	changed.emit()

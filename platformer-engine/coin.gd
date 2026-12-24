@@ -1,21 +1,40 @@
 extends Area2D
-@export var value: int = 1
-@export var is_collected = false
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-	body_entered.connect(on_body_entered);
+## Coin collectible: adds coins to GameState when the player touches it.
+## With the Coin Magnet upgrade, nearby coins fly towards the player.
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-func on_body_entered(body: Node2D):
+@export var value: int = 1
+@export var is_collected := false
+
+const MAGNET_PULL_SPEED := 900.0
+
+var player: Player = null
+
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	player = get_tree().get_first_node_in_group("player") as Player
+
+
+func _physics_process(delta: float) -> void:
+	if is_collected or not is_instance_valid(player):
+		return
+	if player.magnet_radius <= 0.0:
+		return
+	if global_position.distance_to(player.global_position) <= player.magnet_radius:
+		global_position = global_position.move_toward(
+			player.global_position,
+			MAGNET_PULL_SPEED * delta
+		)
+
+
+func _on_body_entered(body: Node2D) -> void:
 	if is_collected:
 		return
-	
-	if body is Player:
-		is_collected=true
-		body.collect_coin(value)
-		queue_free()
-		
-		
+
+	var collector := body as Player
+	if collector == null:
+		return
+
+	is_collected = true
+	collector.collect_coin(value)
+	queue_free()
