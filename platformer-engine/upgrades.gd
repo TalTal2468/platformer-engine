@@ -48,7 +48,7 @@ const DEFS := {
 	"jump_height": {
 		"name": "Spring Legs",
 		"category": "Jump",
-		"description": "Jump 8% higher.",
+		"description": "Jump with 8% more power.",
 		"max_level": 5,
 		"base_cost": 5,
 		"cost_step": 4,

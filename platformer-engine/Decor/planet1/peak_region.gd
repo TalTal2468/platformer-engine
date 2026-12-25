@@ -48,7 +48,6 @@ var shake := 0.0
 var told_cold := false
 var told_gust := false
 var wading := false
-var normal_speed := 0.0
 var storm: CanvasLayer
 var snow: CPUParticles2D
 var streaks: CPUParticles2D
@@ -150,6 +149,7 @@ func build_hud() -> void:
 
 ## The suit's heat: a bar going from warm orange to icy blue, shaking when it's low; "GUST" flashing when one's coming.
 func draw_meter() -> void:
+	if Letterbox.cutscene(self): return
 	var k := heat / 100.0
 	var jitter := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * (2.0 if k < 0.3 else 0.0)
 	meter.draw_string(FONT, Vector2(0, 12) + jitter, "SUIT HEAT", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.9, 0.95, 1.0))
@@ -283,8 +283,5 @@ func _physics_process(delta: float) -> void:
 func set_wading(v: bool) -> void:
 	if v == wading or player == null: return
 	wading = v
-	if v:
-		normal_speed = player.speed
-		player.speed = normal_speed * 0.5
-	else:
-		player.speed = normal_speed
+	player.terrain_slow = 0.5 if v else 1.0
+	player.update_movement_stats()

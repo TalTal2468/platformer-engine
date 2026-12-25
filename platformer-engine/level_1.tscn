@@ -3363,7 +3363,7 @@ respawn_point = NodePath("../RespawnPoint")
 
 [node name="EndingCutscene" parent="Tutorial" unique_id=1522153376 instance=ExtResource("49_3ii4y")]
 line = ExtResource("47_jsbb2")
-next_scene = "res://planet_1.tscn"
+next_scene = "res://Ship/ship.tscn"
 
 [node name="ExitDoor" type="AnimatableBody2D" parent="Tutorial" unique_id=106845997]
 position = Vector2(14528, -192)

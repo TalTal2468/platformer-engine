@@ -10,15 +10,18 @@ uniform vec2 flow = vec2(1.0, 0.0);  // the way the surface slides across the sc
 uniform vec3 sun = vec3(-0.5, -0.6, 0.62);
 uniform vec4 atmosphere : source_color = vec4(0.55, 0.92, 0.95, 1.0);
 uniform vec4 night : source_color = vec4(0.03, 0.05, 0.1, 1.0);
+uniform float locked = 0.0;           // 1 = a dim blue ghost of itself (a planet not open yet, on the star map)
+uniform float air = 3.0;              // how thick the glow past the edge is (art pixels)
+uniform float room = 1.0;             // over 1 leaves room for that glow inside the square
 
 void fragment() {
 	vec2 uv = (floor(UV * pixels) + 0.5) / pixels;
-	vec2 p = uv * 2.0 - 1.0;
+	vec2 p = (uv * 2.0 - 1.0) * room;
 	float r2 = dot(p, p);
-	float rim = 1.0 + 6.0 / pixels;
+	float rim = 1.0 + 2.0 * air / pixels;
 	if (r2 > rim * rim) discard;
 	if (r2 > 1.0) {
-		COLOR = vec4(atmosphere.rgb, 0.55);         // the atmosphere showing past the edge
+		COLOR = vec4(mix(atmosphere.rgb, vec3(0.2, 0.35, 0.5), locked), 0.55);         // the atmosphere showing past the edge
 	} else {
 		vec3 n = vec3(p.x, p.y, sqrt(1.0 - r2));
 		vec3 axis = normalize(vec3(flow.y, -flow.x, 0.0));     // turning about this slides the surface along flow
@@ -33,6 +36,8 @@ void fragment() {
 		col = mix(night.rgb, col, band);
 		float edge = 1.0 - n.z;
 		col = mix(col, atmosphere.rgb, smoothstep(0.55, 1.0, edge) * 0.6);
+		float grey = dot(col, vec3(0.3, 0.55, 0.15));
+		col = mix(col, vec3(0.05, 0.09, 0.17) + grey * vec3(0.16, 0.26, 0.36), locked);
 		COLOR = vec4(col, 1.0);
 	}
 }

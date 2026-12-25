@@ -65,7 +65,7 @@ func strike() -> void:
 	t.tween_callback(func() -> void:
 		s.swing()
 		s.carried[kind] += 1
-		GameState.add_coins(1)   # every lump dug out is also worth a coin for the upgrade shop
+		if GameState.take(self): player.collect_coin(1)   # every lump dug out is also worth a coin for the upgrade shop
 		mined = true
 		busy = false
 		player.can_move = true

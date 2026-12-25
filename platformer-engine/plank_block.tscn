@@ -1,15 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://Assets/ui/plank.png" id="1_plank"]
+[ext_resource type="Script" path="res://Decor/planet1/plank_look.gd" id="1_look"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plank"]
 size = Vector2(32, 32)
 
 [node name="Plank" type="StaticBody2D"]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture_filter = 1
-texture = ExtResource("1_plank")
+[node name="Look" type="Node2D" parent="."]
+script = ExtResource("1_look")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_plank")

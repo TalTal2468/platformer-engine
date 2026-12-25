@@ -2,7 +2,8 @@ class_name IntroCutscene extends CanvasLayer
 ## The planet's opening, about 31 seconds, over the three mission briefing lines:
 ##   space   - the cadet's little ship high above Arcadia, the planet turning below; it noses down and dives in,
 ##             glowing hot;
-##   descent - down through the sky, clouds rushing up past, the cadet in the cockpit;
+##   descent - burning in through the top of the sky, down through the clouds and out over the mountains, the forest
+##             rising to meet it as it levels off;
 ##   landing - in the level: the ship comes down over the forest on its thrusters, the trees and grass thrashing in
 ##             the blast; the hatch opens and the cadet (the player) drops out and lands; the ship lifts off and
 ##             flies away into the sky, smaller and smaller, until it is just a star.
@@ -50,16 +51,15 @@ var cover: ColorRect                  # black or white over everything, for fade
 var skip_hint: Label
 var stars: Array[Vector3] = []
 var clouds: Array[Dictionary] = []    # descent: {tex, x, y, z, w}, in the world ahead of the camera
-var peaks: Array[Dictionary] = []     # descent: {tex, x, z, h}
-var dots: Array[Vector3] = []         # descent: clumps of forest on the ground (x, z, shade)
-var peak_tex: Array[Texture2D] = []
-## The high peaks of the descent: the same mountains the cadet climbs at the end.
-const ALPS := [preload("res://Assets/Planet1/intro_peak_0.png"), preload("res://Assets/Planet1/intro_peak_1.png"), preload("res://Assets/Planet1/intro_peak_2.png")]
+## The land under the clouds, far to near: the level's own backdrops. [picture, size, where its top ends up (share of the
+## screen), how fast it slides by, haze, the colour it carries on down in]
 const GIANTS := preload("res://Assets/Planet1/peak_giant.png")
-const FOOT := Color8(92, 100, 126)
-var spans := {}                       # each peak picture: where its mountain meets the bottom edge (0..1 across)
-var cam_z := 0.0
-var altitude := 1400.0
+const LAND := [[GIANTS, 1.0, 0.13, 0.03, 0.5], [preload("res://Assets/Planet1/mountains_far.png"), 1.3, 0.33, 0.06, 0.25],
+	[preload("res://Assets/Planet1/mountains_mid.png"), 1.4, 0.41, 0.12, 0.1], [preload("res://Assets/Planet1/forest_near.png"), 1.5, 0.5, 0.3, 0.0]]
+const CLOUD_TOPS := preload("res://Assets/Planet1/cloud_sea_front.png")
+const CLOUD_BACK := preload("res://Assets/Planet1/cloud_sea_back.png")
+const NEBULA := preload("res://Ship/nebula.png")
+var feet: Array[Color] = []            # each of those pictures' bottom colour
 var shake := Vector2.ZERO
 var cloud_tex: Array[ImageTexture] = []
 var player: Player
@@ -116,15 +116,7 @@ func _ready() -> void:
 	add_child(skip_hint)
 	for i in 220: stars.append(Vector3(rng.randf(), rng.randf(), rng.randf_range(0.3, 1.0)))
 	for i in 5: cloud_tex.append(make_cloud(i))
-	for t in ALPS:
-		peak_tex.append(t)
-		var img: Image = t.get_image()
-		var y := img.get_height() - 1
-		var l := 0
-		while l < img.get_width() - 1 and img.get_pixel(l, y).a < 0.5: l += 1
-		var r := img.get_width() - 1
-		while r > l and img.get_pixel(r, y).a < 0.5: r -= 1
-		spans[t] = Vector2(float(l) / img.get_width(), float(r + 1) / img.get_width())
+	for l in LAND: feet.append(foot(l[0]))
 	visible = false
 	set_process(false)
 	if play_on_start: start.call_deferred()
@@ -193,6 +185,7 @@ func place_planet() -> void:
 	planet.size = Vector2(d, d)
 	planet.position = Vector2(size.x * 0.62 - d / 2.0, size.y * 0.3).round()
 	planet_mat.set_shader_parameter("pixels", roundf(d / px()))
+	planet_mat.set_shader_parameter("room", 1.0 + 6.0 / roundf(d / px()))
 	planet_mat.set_shader_parameter("flow", -SHIP_HEADING)
 	planet_mat.set_shader_parameter("sun", Vector3(0.35, -0.75, 0.55))
 
@@ -205,6 +198,11 @@ func space_ship() -> Dictionary:
 	var sc := p
 	var flare := 0.0
 	var heat := 0.0
+	# it comes in over our shoulder, huge, and settles ahead of us
+	var come := pow(1.0 - clampf((time - 0.4) / 3.0, 0.0, 1.0), 3.0)
+	pos -= (SHIP_HEADING * size.x * 0.75 + Vector2(0, -size.y * 0.25)) * come
+	sc *= 1.0 + 1.6 * come
+	flare = come
 	if time > DIVE_AT:
 		var k := clampf((time - DIVE_AT) / (SPACE_END - DIVE_AT), 0.0, 1.0)
 		flare = clampf(k * 3.0, 0.0, 1.0)
@@ -280,19 +278,22 @@ func draw_front() -> void:
 		draw_motes(front)
 		var sh := space_ship()
 		draw_big_ship(front, sh.pos, sh.scale, sh.flare, sh.heat)
-		# the planet's name
-		var a := clampf((time - 2.0) / 1.0, 0.0, 1.0) * clampf((7.5 - time) / 1.0, 0.0, 1.0)
-		if a > 0.0:
-			var fs := int(size.y / 12.0)
-			var text := "ARCADIA"
-			var w := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			front.draw_string(FONT, Vector2(size.x / 2.0 - w / 2.0, size.y * 0.16), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.85, 1.0, 0.95, a))
-			var sub := "THE FOREST PLANET"
-			var fs2 := int(fs * 0.35)
-			var w2 := FONT.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x
-			front.draw_string(FONT, Vector2(size.x / 2.0 - w2 / 2.0, size.y * 0.16 + fs * 0.6), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, Color(0.6, 0.9, 0.8, a * 0.8))
+		draw_title()
 		return
 	draw_descent_front(front)
+
+## The planet's name, ruled above and below, the lines opening out from the middle.
+func draw_title() -> void:
+	var a := clampf((time - 3.0) / 0.7, 0.0, 1.0) * clampf((8.4 - time) / 0.7, 0.0, 1.0)
+	if a <= 0.0: return
+	var fs := 60
+	var mid := Vector2(size.x / 2.0, size.y * 0.235)
+	var w := FONT.get_string_size("ARCADIA", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var half := roundf((w * 0.5 + 40.0) * (1.0 - pow(1.0 - clampf((time - 3.0) / 0.9, 0.0, 1.0), 3.0)))
+	for line in [["ARCADIA", fs, 0.0, Color(0.9, 1.0, 0.96)], ["THE FOREST PLANET", 20, 36.0, Color(0.55, 0.95, 0.75)]]:
+		var x: float = mid.x - FONT.get_string_size(line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, line[1]).x / 2.0
+		for shade in 2: front.draw_string(FONT, (Vector2(x, mid.y + line[2]) + Vector2(2, 2) * (1 - shade)).round(), line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, line[1], Color(line[3], a) if shade == 1 else Color(0, 0, 0.05, 0.6 * a))
+	for y in [-56.0, 12.0]: front.draw_rect(Rect2(mid.x - half, roundf(mid.y + y), half * 2.0, 2), Color(0.55, 0.95, 0.75, 0.8 * a))
 
 ## The ship, with the cadet in its cockpit, its thrusters (down: the pods under it; back: the main engine) and the
 ## glow of re-entry over its nose. Used in all three shots.
@@ -392,8 +393,10 @@ func landing(delta: float) -> void:
 		t.tween_property(self, "ship_pos", hover, 3.6).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 		t.parallel().tween_property(self, "cam_zoom", 0.62, 3.6).set_trans(Tween.TRANS_SINE)
 		t.parallel().tween_property(self, "look", Vector2.ZERO, 3.6).set_trans(Tween.TRANS_SINE)
-		t.tween_interval(0.7)
-		t.tween_property(self, "hatch_open", 1.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_interval(0.25)
+		# in close for the jump
+		t.tween_property(self, "cam_zoom", 1.2, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		t.parallel().tween_property(self, "hatch_open", 1.0, 0.45).set_delay(0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.tween_interval(0.25)
 		t.tween_callback(drop_cadet)
 	# the blast: strongest when the ship is low, hitting the ground under it
@@ -427,7 +430,7 @@ func blow_dirt(near: float) -> void:
 		var gx := ship_pos.x + ship_point(port).x * ship_scale
 		var at := Vector2(gx, ground_y - 6.0)
 		for side: float in [-1.0, 1.0]:
-			Puff.burst(parent, at, Vector2(16, 3), maxi(int(12 * near), 1), DUST, 1.8, Vector2(300, 760) * near, 14.0, -30.0, Vector2(22, 46), 0.65 * near, Vector2(side, -0.18), 5)
+			Puff.burst(parent, at, Vector2(16, 3), maxi(int(12 * near), 1), DUST, 1.8, Vector2(300, 760) * near, 14.0, -30.0, Vector2(12, 30), 0.26 * near, Vector2(side, -0.18), 5)
 			Puff.burst(parent, at, Vector2(12, 3), maxi(int(8 * near), 1), DIRT, 1.1, Vector2(360, 900) * near, 30.0, 1100.0, Vector2(5, 11), 1.0, Vector2(side, -0.75), 5)
 			Puff.burst(parent, at, Vector2(20, 4), maxi(int(5 * near), 1), LEAF, 1.4, Vector2(300, 760) * near, 35.0, 260.0, Vector2(4, 7), 1.0, Vector2(side, -0.5), 5)
 	if rng.randf() < near:
@@ -456,6 +459,7 @@ func lift_off() -> void:
 	if done: return
 	lift_started = true
 	var t := create_tween()
+	create_tween().tween_property(self, "cam_zoom", 0.62, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)      # and out again, to watch it go
 	t.tween_property(self, "hatch_open", 0.0, 0.35)
 	# up off the ground on the belly thrusters, easing forward a touch
 	t.tween_property(self, "ship_pos", ship_pos + Vector2(50, -190), 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -570,14 +574,27 @@ func finish(skipped: bool) -> void:
 func draw_space(canvas: CanvasItem) -> void:
 	canvas.draw_rect(Rect2(Vector2.ZERO, size), SPACE)
 	var p := px()
+	var k0 := size.x / NEBULA.get_width() * 1.3
+	canvas.draw_texture_rect(NEBULA, Rect2(Vector2(-size.x * 0.1 - time * 3.0, -size.y * 0.35), NEBULA.get_size() * k0), false, Color(1.1, 1.1, 1.2))
 	for s in stars:
 		var at := Vector2(fposmod(s.x - time * 0.003 * s.z, 1.0) * size.x, s.y * size.y * 0.55)
 		var tw := 0.65 + 0.35 * sin(time * (1.0 + s.z * 3.0) + s.x * 50.0)
 		var k := p * (1.0 if s.z > 0.92 else 0.5)
 		canvas.draw_rect(Rect2((at / p).floor() * p, Vector2(k, k)), Color(0.9, 0.95, 1.0, s.z * tw))
+	draw_sunrise(canvas)
 	# two far moons, like the rest of this system's planets
 	canvas.draw_texture_rect(MOONS[0], Rect2((Vector2(size.x * 0.12, size.y * 0.1) / p).floor() * p, MOONS[0].get_size() * p), false)
 	canvas.draw_texture_rect(MOONS[1], Rect2((Vector2(size.x * 0.86, size.y * 0.05) / p).floor() * p, MOONS[1].get_size() * p * 0.5), false, Color(1, 1, 1, 0.8))
+
+## The star of this system, just clear of the horizon behind the title.
+func draw_sunrise(canvas: CanvasItem) -> void:
+	var p := px()
+	var c := Vector2(size.x * 0.84, size.y * (0.33 - 0.004 * time))
+	for i in 6: Pix.disc(canvas, c, (15.0 - i * 2.2) * p * 1.6 + sin(time * 1.3 + i) * p, Color(1.0, 0.75, 0.45, 0.05), p)
+	for i in 40:                                          # a streak of flare across the lens
+		for side: float in [-1.0, 1.0]: canvas.draw_rect(Rect2(((c + Vector2(side * i * p * 2.0, 0)) / p).floor() * p, Vector2(p * 2.0, p)), Color(1.0, 0.86, 0.66, 0.5 * pow(1.0 - i / 40.0, 2.0)))
+	Pix.disc(canvas, c, 5.0 * p, Color(1.0, 0.86, 0.55), p)
+	Pix.disc(canvas, c, 3.5 * p, Color(1.0, 0.97, 0.86), p)
 
 ## Specks of dust and ice streaming past between the ship and the planet, so it feels like it is really moving.
 func draw_motes(canvas: CanvasItem) -> void:
@@ -619,98 +636,65 @@ func lane(at: float, off: float, depth: float) -> Vector2:
 
 func descend(_delta: float) -> void:
 	var into := time - SPACE_END
-	if peaks.is_empty():
-		for i in 8: peaks.append({"tex": peak_tex[i % 3], "at": 2.5 + i * 0.62 + rng.randf_range(-0.1, 0.1), "off": (1.0 if i % 2 == 0 else -1.0) * rng.randf_range(330.0, 620.0), "depth": 1.0, "k": 1.0, "haze": 0.0})
-		for i in 9: peaks.append({"tex": peak_tex[i % 3], "at": 2.6 + i * 1.1 + rng.randf_range(-0.2, 0.2), "off": rng.randf_range(-750.0, 750.0), "depth": 0.33, "k": 0.55, "haze": 0.4})
-		peaks.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.depth < b.depth)
-		for i in 26: clouds.append({"tex": cloud_tex[i % cloud_tex.size()], "at": rng.randf_range(CLOUD_AT - 0.5, BREAK + 0.6), "off": rng.randf_range(-900.0, 900.0),
+	if clouds.is_empty():
+		for i in 30: clouds.append({"tex": cloud_tex[i % cloud_tex.size()], "at": rng.randf_range(CLOUD_AT - 0.5, BREAK + 0.9), "off": rng.randf_range(-900.0, 900.0),
 			"depth": rng.randf_range(0.5, 2.2), "k": rng.randf_range(1.0, 2.6)})
 	var q := 0.0
 	if into < CLOUD_AT: q = 1.0 - into / CLOUD_AT * 0.5
 	elif into < BREAK: q = 0.7
-	else: q = 0.2
+	else: q = 0.25 * clampf(1.0 - (into - BREAK) / 2.0, 0.0, 1.0)
 	var p := px()
 	shake = (Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * q * 2.5).round() * p
 	back.position = shake
 	front.position = shake
 
-## One snowy peak: grey-teal rock, lit on the left and in shadow on the right, snow on top, forest at the foot.
-func make_peak(i: int) -> ImageTexture:
-	var r := RandomNumberGenerator.new()
-	r.seed = 70 + i
-	var w := 150
-	var h := 110
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	var cx := w * r.randf_range(0.45, 0.55)
-	var ridge := PackedFloat32Array()
-	ridge.resize(w)
-	var jag := 0.0
-	for x in w:
-		jag = clampf(jag + r.randf_range(-1.6, 1.6), -6.0, 6.0)
-		var t := absf(x - cx) / (w * 0.5)
-		ridge[x] = 3.0 + (h - 3.0) * pow(t, 1.0) + jag * t * (1.0 - t)
-	var split := cx
-	for y in h:
-		split = lerpf(cx, w * 0.5, float(y) / h) + r.randf_range(-1.5, 1.5)
-		var snow := h * 0.42 + r.randf_range(-3, 3)
-		for x in w:
-			if y < ridge[x]: continue
-			var lit := x < split
-			var c := Color8(128, 158, 168) if lit else Color8(72, 94, 112)
-			if y < snow - (8.0 if lit else 0.0) + sin(x * 0.4) * 3.0: c = Color8(244, 250, 252) if lit else Color8(178, 202, 222)
-			img.set_pixel(x, y, c)
-	for x in w:
-		var y := int(ceil(ridge[x]))
-		if y < h: img.set_pixel(x, y, img.get_pixel(x, y).lightened(0.25))
-	return ImageTexture.create_from_image(img)
+## A picture's colour at the bottom, for carrying it on down past its edge.
+func foot(tex: Texture2D) -> Color:
+	var img := tex.get_image()
+	if img.is_compressed(): img.decompress()
+	@warning_ignore("integer_division")
+	return img.get_pixel(img.get_width() / 2, img.get_height() - 1)
 
 func sky_colors() -> Array:
 	var into := time - SPACE_END
 	var k := clampf(into / CLOUD_AT, 0.0, 1.0)
 	var top := SPACE.lerp(SKY_HIGH, k)
-	var low := Color(0.55, 0.32, 0.3).lerp(Color(0.5, 0.62, 0.78), k)     # the burn lighting the air orange, then blue
+	var low := Color(0.86, 0.36, 0.22).lerp(Color(0.6, 0.62, 0.8), smoothstep(0.2, 1.0, k))     # the burn lighting the air orange, then blue
 	if into > BREAK:
 		var k2 := clampf((into - BREAK) / 1.5, 0.0, 1.0)
 		top = SKY_HIGH.lerp(SKY_TOP, k2)
-		low = Color(0.62, 0.78, 0.86).lerp(HAZE, k2)
+		low = Color(0.62, 0.78, 0.86).lerp(SKY_LOW, k2)
 	return [top, low]
 
-## A peak with its summit at `at`, the mountain carrying on down past the bottom of the screen.
-func draw_peak(canvas: CanvasItem, at: Vector2, tex: Texture2D, k: float, tint: Color) -> void:
+## A picture repeated across the screen with its top at y, sliding by `slide` pixels.
+func band(canvas: CanvasItem, tex: Texture2D, y: float, k: float, slide: float, tint := Color.WHITE) -> void:
 	var p := px()
 	var w := tex.get_width() * k
-	var h := tex.get_height() * k
-	var top := (Vector2(at.x - w / 2.0, at.y) / p).floor() * p
-	if top.y > size.y + 40.0 or top.x > size.x + 40.0 or top.x + w < -40.0: return
-	canvas.draw_texture_rect(tex, Rect2(top, Vector2(w, h)), false, tint)
-	var foot := top.y + h - p
-	if foot < size.y + 40.0:            # the slopes going on down, spreading out as they go: lit side and shaded side
-		var down := size.y + 40.0 - foot
-		var sp: Vector2 = spans.get(tex, Vector2(0, 1))
-		var l := top.x + w * sp.x
-		var r := top.x + w * sp.y
-		var spread := down * (r - l) / (2.0 * h) * 0.9
-		canvas.draw_colored_polygon(PackedVector2Array([Vector2(l, foot), Vector2(r, foot), Vector2(r + spread, foot + down), Vector2(l - spread, foot + down)]), FOOT * tint)
+	var x := -fposmod(slide, w) - 40.0
+	y = floorf(y / p) * p
+	while x < size.x + 40.0:
+		canvas.draw_texture_rect(tex, Rect2(floorf(x / p) * p, y, w, tex.get_height() * k), false, tint)
+		x += w
 
-## The cloud deck: a flat layer the ship dives into, its top lumpy with cloud.
+## The cloud deck: a sea of cloud coming up at the ship, its far banks behind the near ones, and out through the bottom.
 func draw_deck(canvas: CanvasItem) -> void:
 	var into := time - SPACE_END
 	var p := px()
 	var top := ship_spot().y + (CLOUD_AT - into) * scroll() * DIVE.y
 	var bottom := ship_spot().y + (BREAK - into) * scroll() * DIVE.y + size.y * 0.2
-	if top > size.y + 60.0 or bottom < -200.0: return
-	var drift := -into * scroll() * DIVE.x
-	canvas.draw_rect(Rect2(-40, top, size.x + 80, bottom - top), Color(0.93, 0.95, 0.98))
-	var tex := cloud_tex[0]
-	var k := p * 2.5
-	var w := tex.get_width() * k
-	var x := fposmod(drift, w) - w
+	if top > size.y + 700.0 or bottom < -500.0: return
+	var white := Color(1.25, 1.22, 1.16)
+	var k := p * 1.5
+	band(canvas, CLOUD_BACK, top - 150.0 * p * 0.6, k, into * scroll() * 0.25, white)
+	band(canvas, CLOUD_TOPS, top - 60.0 * p * 0.6, k, into * scroll() * 0.6, white)
+	var body := top - 60.0 * p * 0.6 + CLOUD_TOPS.get_height() * k - p
+	if bottom > body: canvas.draw_rect(Rect2(-40, body, size.x + 80, bottom - body), foot(CLOUD_TOPS) * white)
 	var i := 0
-	while x < size.x + 40.0:
-		var t := cloud_tex[i % cloud_tex.size()]
-		canvas.draw_texture_rect(t, Rect2((Vector2(x, top - t.get_height() * k * 0.8) / p).floor() * p, t.get_size() * k), false)
-		canvas.draw_texture_rect(t, Rect2((Vector2(x + w * 0.4, bottom - t.get_height() * k * 0.3) / p).floor() * p, t.get_size() * k), false, Color(0.86, 0.9, 0.95))
-		x += w * 0.8
+	var x := -fposmod(into * scroll() * 0.6, 300.0) - 300.0
+	while x < size.x + 40.0:                                # ragged underneath
+		var tex := cloud_tex[i % cloud_tex.size()]
+		canvas.draw_texture_rect(tex, Rect2((Vector2(x, bottom - tex.get_height() * p * 1.4) / p).floor() * p, tex.get_size() * p * 2.4), false, foot(CLOUD_TOPS) * white)
+		x += 150.0
 		i += 1
 
 func draw_descent_back(canvas: CanvasItem) -> void:
@@ -718,29 +702,31 @@ func draw_descent_back(canvas: CanvasItem) -> void:
 	var p := px()
 	var g := Rect2(-40, -40, size.x + 80, size.y + 80)
 	var sc := sky_colors()
-	var bands := 14
+	var bands := 26
 	for i in bands:
 		var k := float(i) / bands
-		canvas.draw_rect(Rect2(g.position.x, g.position.y + k * g.size.y, g.size.x, g.size.y / bands + 1.0), (sc[0] as Color).lerp(sc[1], k))
+		canvas.draw_rect(Rect2(g.position.x, g.position.y + k * g.size.y, g.size.x, g.size.y / bands + 1.0), (sc[0] as Color).lerp(sc[1], pow(k, 1.4)))
 	if into < BREAK:
 		for s in stars:
-			canvas.draw_rect(Rect2((Vector2(s.x * size.x, s.y * size.y) / p).floor() * p, Vector2(p, p) * 0.5), Color(1, 1, 1, s.z * clampf(1.0 - into / CLOUD_AT, 0.0, 1.0)))
-	if into > BREAK - 0.3:
-		# the far range rising slowly out of the haze, then the nearer peaks
-		var rise := (into - BREAK) * scroll() * 0.08
-		var gk := p * 1.3
-		var gt := Vector2(size.x * 0.5 - GIANTS.get_width() * gk * 0.5, size.y * 0.72 - rise * 0.6)
-		canvas.draw_texture_rect(GIANTS, Rect2((gt / p).floor() * p, GIANTS.get_size() * gk), false, Color.WHITE.lerp(HAZE, 0.7))
-		canvas.draw_rect(Rect2(-40, floorf(gt.y / p) * p + GIANTS.get_height() * gk - p, size.x + 80, size.y), FOOT * Color.WHITE.lerp(HAZE, 0.7))
-		for i in 7:
-			var at := Vector2(size.x * (i / 6.0) - fposmod(into * 6.0, 40.0), size.y * 0.98 - rise + (i % 2) * size.y * 0.06)
-			draw_peak(canvas, at, peak_tex[i % 3], p * 1.1, Color.WHITE.lerp(HAZE, 0.62))
-		for pk in peaks:
-			draw_peak(canvas, lane(pk.at, pk.off, pk.depth), pk.tex, p * pk.k, Color.WHITE.lerp(HAZE, pk.haze))
-		draw_canopy(canvas)
+			canvas.draw_rect(Rect2((Vector2(s.x * size.x, s.y * size.y) / p).floor() * p, Vector2(p, p)), Color(1, 1, 1, s.z * clampf(1.0 - into / CLOUD_AT - s.y * 0.5, 0.0, 1.0)))
+	if into > BREAK - 0.4: draw_land(canvas, into - BREAK)
 	for c in clouds:
 		if c.depth < 1.2: draw_puff(canvas, c)
 	draw_deck(canvas)
+
+## Out under the clouds: the giants, the mountains and the forest rising into view one behind the other as the ship
+## comes down and levels off.
+func draw_land(canvas: CanvasItem, t: float) -> void:
+	var u := 1.0 - pow(1.0 - clampf(t / (DESCENT_END - SPACE_END - BREAK - 0.7), 0.0, 1.0), 2.4)
+	for i in LAND.size():
+		var l: Array = LAND[i]
+		var k: float = px() * l[1]
+		var y: float = size.y * lerpf(l[2] + 0.36 + i * 0.1, l[2], u)
+		var tint := Color.WHITE.lerp(HAZE, l[4])
+		band(canvas, l[0], y, k, 200.0 * i + t * scroll() * l[3], tint)
+		var under: float = floorf(y / px()) * px() + (l[0] as Texture2D).get_height() * k - px()
+		if under < size.y + 40.0: canvas.draw_rect(Rect2(-40, under, size.x + 80, size.y + 80 - under), feet[i] * tint)
+		if i < LAND.size() - 1: canvas.draw_rect(Rect2(-40, y, size.x + 80, size.y), Color(HAZE, 0.1))      # mist between them
 
 func draw_puff(canvas: CanvasItem, c: Dictionary) -> void:
 	var p := px()
@@ -750,33 +736,14 @@ func draw_puff(canvas: CanvasItem, c: Dictionary) -> void:
 	var h: float = tex.get_height() * p * c.k
 	canvas.draw_texture_rect(tex, Rect2((Vector2(at.x - w / 2.0, at.y - h / 2.0) / p).floor() * p, Vector2(w, h)), false, Color(1, 1, 1, 0.95))
 
-## The forest roof coming up fast at the end of the dive.
-func draw_canopy(canvas: CanvasItem) -> void:
-	var into := time - SPACE_END
-	var top := size.y + 80.0 - (into - 5.8) * scroll() * 0.45
-	if top > size.y + 80.0: return
-	var p := px()
-	canvas.draw_rect(Rect2(-40, top, size.x + 80, size.y + 80 - top), Color(0.12, 0.36, 0.28))
-	for row in 3:
-		var x := -fposmod(into * scroll() * 0.3 + row * 70.0, 120.0) - 60.0
-		var i := row * 5
-		var y0 := top + row * 14.0 * p
-		while x < size.x + 60.0:
-			var r := (7.0 + (i * 37 % 6)) * p
-			var c: Color = [Color(0.1, 0.3, 0.24), Color(0.14, 0.4, 0.3), Color(0.2, 0.5, 0.36)][(i + row) % 3]
-			var at := (Vector2(x, y0 + (i * 53 % 5) * p) / p).floor() * p
-			canvas.draw_circle(at, r, c)
-			canvas.draw_circle(at - Vector2(r * 0.3, r * 0.35), r * 0.45, c.lightened(0.15))
-			x += r * 1.25
-			i += 1
-
 func draw_descent_front(canvas: CanvasItem) -> void:
 	var into := time - SPACE_END
 	var p := px()
 	var heat := clampf(1.0 - (into - 0.6) / (CLOUD_AT), 0.0, 1.0)
 	var sc := p
 	var pos := ship_spot() + (Vector2(sin(into * 2.3), sin(into * 3.1)) * 2.0).round() * p
-	draw_side_ship(canvas, pos, sc, 0.7, heat)
+	if into < BREAK: draw_side_ship(canvas, pos, sc, 0.7, heat)
+	else: draw_level_ship(canvas, into - BREAK)
 	# streaks rushing past: fire up high, wind lower down
 	for i in 50:
 		var s: Vector3 = stars[i]
@@ -784,10 +751,41 @@ func draw_descent_front(canvas: CanvasItem) -> void:
 		var a := Vector2(s.x * size.x * 1.4, s.y * size.y * 1.4) + DIVE * (r - 0.5) * size.x * 1.6 - Vector2(size.x * 0.2, size.y * 0.2)
 		var streak := (40.0 + 120.0 * s.y) * size.y / 1009.0
 		if heat > 0.0: canvas.draw_line(a, a - DIVE * streak, Color(HEAT.lerp(Color.WHITE, s.y * 0.5), heat * 0.6), p)
-		elif into > BREAK and i % 2 == 0: canvas.draw_line(a, a - DIVE * streak * 1.5, Color(1, 1, 1, 0.22), maxf(1.0, p * 0.5))
+		elif into > BREAK and i % 3 == 0:                   # wind, flattening out with the ship
+			var way := Vector2.from_angle(dive_angle(into - BREAK))
+			var at := Vector2(s.x * size.x + size.x * (r - 0.5), s.y * size.y)
+			for j in 14: canvas.draw_rect(Rect2(((at - way * j * p * 2.0) / p).floor() * p, Vector2(p * 2.0, p)), Color(1, 1, 1, 0.3 * (1.0 - j / 14.0)))
 	if heat > 0.0: canvas.draw_rect(Rect2(-40, -40, size.x + 80, size.y + 80), Color(1.0, 0.45, 0.2, 0.1 * heat))
 	for c in clouds:
 		if c.depth >= 1.2: draw_puff(canvas, c)
+
+## How steeply the ship is diving, under the clouds: it pulls up out of the dive.
+func dive_angle(t: float) -> float:
+	return lerpf(0.82, 0.04, smoothstep(0.0, 3.4, t))
+
+## The ship pulling out of its dive over the mountains, wisps of cloud trailing off its tail, getting smaller as it
+## runs on ahead towards the forest.
+func draw_level_ship(canvas: CanvasItem, t: float) -> void:
+	var p := px()
+	var angle := dive_angle(t)
+	var u := smoothstep(0.6, 4.7, t)
+	var pos := ship_spot().lerp(size * Vector2(0.62, 0.4), u) + Vector2(0, sin(t * 2.2) * p)
+	var way := Vector2.from_angle(angle)
+	for i in 46:                                          # vapour
+		var from := pos - way * (60.0 + i * 11.0) * p * 0.5 + Vector2(0, sin(i * 0.5 - t * 9.0) * i * 0.12)
+		for side: float in [-1.0, 1.0]:
+			canvas.draw_rect(Rect2(((from + way.orthogonal() * side * 15.0 * p * 0.5) / p).floor() * p, Vector2(p, p)), Color(1, 1, 1, 0.5 * (1.0 - i / 46.0) * clampf(1.4 - t * 0.3, 0.0, 1.0)))
+	var sc := p * lerpf(1.0, 0.55, u)
+	canvas.draw_set_transform(pos, angle, Vector2(sc, sc))
+	for i in L_MAINS.size():
+		var from: Vector2 = L_MAINS[i] + TILT_C - TILT[0].get_size() / 2.0
+		var l := 24.0 + 5.0 * sin(time * 41.0 + i * 2.0)
+		for k in int(l):
+			var f := k / l
+			var s := roundf((7.0 if i == 0 else 5.0) * (1.0 - f * 0.75))
+			canvas.draw_rect(Rect2(from.x - k, from.y - s / 2.0, 1, s), Color(THRUST_CORE.lerp(THRUST, minf(f * 4.0, 1.0)), 0.85 * (1.0 - f)))
+	canvas.draw_texture(TILT[0], -TILT[0].get_size() / 2.0)
+	canvas.draw_set_transform(Vector2.ZERO)
 
 ## The ship side on, diving: engines burning back up the way it came, and in the thin air up high, fire peeling
 ## off its nose and belly.

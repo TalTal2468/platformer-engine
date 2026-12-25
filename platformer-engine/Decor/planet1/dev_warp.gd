@@ -100,6 +100,7 @@ func special(i: int) -> void:
 		if g: g.start.call_deferred()
 
 func _process(_delta: float) -> void:
+	hint.visible = not Letterbox.cutscene(self)
 	if not god: return
 	var region := get_node_or_null(peaks) as PeakRegion
 	if region: region.heat = 100.0

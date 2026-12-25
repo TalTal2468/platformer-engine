@@ -23,6 +23,9 @@ var push_power := 1.0
 var gravity_multiplier := 1.0
 var coin_value_multiplier := 1.0
 var magnet_radius := 0.0
+
+# Slowed by the ground underfoot (deep snow); 1 = not at all.
+var terrain_slow := 1.0
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
 var default_child_y_positions := {}
@@ -636,7 +639,7 @@ func _apply_scale(new_scale_val: float) -> void:
 
 func update_movement_stats() -> void:
 	var speed_multiplier: float = Upgrades.get_multiplier("move_speed")
-	speed = base_speed * stats_multiplier * speed_multiplier
+	speed = base_speed * stats_multiplier * speed_multiplier * terrain_slow
 	acceleration = base_acceleration * stats_multiplier * speed_multiplier
 	max_speedX = base_max_speedX * stats_multiplier
 	max_speedY = base_max_speedY * stats_multiplier

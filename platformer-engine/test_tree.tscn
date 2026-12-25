@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://doqriu1rgtk63" path="res://tree_collectable.gd" id="1_1naqg"]
 [ext_resource type="PackedScene" uid="uid://b5yi0xfggup3c" path="res://tree.tscn" id="1_kdiwv"]
+[ext_resource type="Script" path="res://Decor/planet1/cut_tree.gd" id="3_look"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/tree_tall.png" id="4_tall"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/tree_big.png" id="5_big"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/tree_huge.png" id="6_huge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1x2f7"]
 size = Vector2(96, 40)
@@ -26,6 +30,11 @@ slice = 2
 [node name="Tree4" parent="FallPivot" instance=ExtResource("1_kdiwv")]
 position = Vector2(0, -16)
 slice = 3
+
+[node name="Look" type="Node2D" parent="."]
+script = ExtResource("3_look")
+looks = Array[Texture2D]([ExtResource("5_big"), ExtResource("4_tall"), ExtResource("6_huge")])
+texture = ExtResource("5_big")
 
 [node name="Interaction_Area" type="Area2D" parent="."]
 

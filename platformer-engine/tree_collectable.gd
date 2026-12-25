@@ -54,7 +54,8 @@ func _process(delta: float) -> void:
 	if is_falling or is_felled:
 		return
 
-	if Input.is_action_just_pressed("interact"):
+	# one press fells one tree: the one showing the prompt
+	if Input.is_action_just_pressed("interact") and _is_nearest_tree(player_in_range):
 		fell_tree()
 
 

@@ -13,6 +13,7 @@ var player: Player = null
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	player = get_tree().get_first_node_in_group("player") as Player
+	if GameState.was_taken(self): queue_free()   # picked up on an earlier visit
 
 
 func _physics_process(delta: float) -> void:
@@ -36,5 +37,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	is_collected = true
+	GameState.take(self)
 	collector.collect_coin(value)
 	queue_free()

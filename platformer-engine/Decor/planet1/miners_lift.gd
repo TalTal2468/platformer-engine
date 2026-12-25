@@ -58,7 +58,7 @@ func can_call() -> bool:
 
 func _process(delta: float) -> void:
 	grumbled -= delta
-	queue_redraw()
+	if moving or player == null or player.global_position.distance_to(global_position) < rise + 1600.0: queue_redraw()    # (far off: nothing to see)
 	if player == null: return
 	var down := Input.is_action_pressed("interact")
 	var pressed := down and not key_was_down

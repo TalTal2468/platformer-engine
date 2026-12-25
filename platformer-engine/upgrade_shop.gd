@@ -37,6 +37,9 @@ func _exit_tree() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(SHOP_ACTION):
+		# never opens over a cutscene or another screen (closing always works)
+		if not is_open and Letterbox.busy(self):
+			return
 		_toggle()
 		get_viewport().set_input_as_handled()
 		return

@@ -70,6 +70,11 @@ func _build() -> void:
 		add_child(hint)
 
 
+## Out of the way during cutscenes.
+func _process(_delta: float) -> void:
+	visible = not Letterbox.cutscene(self)
+
+
 func _place_right() -> void:
 	if not is_instance_valid(panel):
 		return

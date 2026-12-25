@@ -23,6 +23,18 @@ static func showing(node: Node) -> bool:
 	var lb := node.get_tree().get_first_node_in_group("letterbox") as Letterbox
 	return lb != null and lb.target > 0.0
 
+## A cutscene is on screen: these bars are up, or the tutorial's ending is playing.
+static func cutscene(node: Node) -> bool:
+	if showing(node): return true
+	for c in node.get_tree().get_nodes_in_group("cutscene"):
+		if c.get("visible"): return true
+	return false
+
+## The player isn't in control: a cutscene, or a screen like the M-7 rig's is open.
+static func busy(node: Node) -> bool:
+	var player := node.get_tree().get_first_node_in_group("player") as Player
+	return cutscene(node) or (player != null and not player.can_move)
+
 func _ready() -> void:
 	add_to_group("letterbox")
 	layer = 9                # under the subtitles (10), over the world and its HUDs' glows

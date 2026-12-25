@@ -1,8 +1,9 @@
 class_name ShipPickup extends Node2D
 ## The way home. Called from the pad, the ship comes in high through the storm, its two spotlights sweeping the
 ## mountain; they find the cadet and hold, it comes down over the pad on its belly thrusters, blasting the snow away,
-## the hatch opens, the cadet goes up inside, and it climbs, noses up and lights its main engines. Through the cloud
-## and above the storm into the dark; then from space, Arcadia falling away below. Mission complete.
+## the hatch opens, the cadet goes up inside, and it climbs, noses up and lights its main engines. It bursts up out of
+## the storm into a sunrise above the clouds; then from space, Arcadia falling away below. Mission complete. Escape
+## skips the last part.
 
 signal departed
 
@@ -22,6 +23,9 @@ const SPHERE := preload("res://Decor/planet1/planet_sphere.gdshader")
 const MAP := preload("res://Assets/Planet1/arcadia_map.png")
 const CLOUD_MAP := preload("res://Assets/Planet1/arcadia_clouds.png")
 const FONT := preload("res://Assets/Fonts/arro_pixel.fnt")
+const NEBULA := preload("res://Ship/nebula.png")
+const CLOUD_TOPS := preload("res://Assets/Planet1/cloud_sea_front.png")
+const CLOUD_BACK := preload("res://Assets/Planet1/cloud_sea_back.png")
 const TILT_C := Vector2(110, 46)
 const TILT_STEP := -0.04
 const L_PORTS := [Vector2(-57, 25), Vector2(41, 16)]
@@ -47,6 +51,7 @@ var walk_to := Vector2.ZERO
 var climb_from := Vector2.ZERO
 var blast: CPUParticles2D
 # the last shot, on its own layer over everything
+var home_zoom := 1.0
 var film: CanvasLayer
 var film_time := -1.0
 var engine_snd: AudioStreamPlayer     # the ship's engines, from the moment it appears till the picture fades
@@ -82,7 +87,8 @@ func point(local: Vector2) -> Vector2:
 
 func beam_dir(i: int) -> Vector2:
 	var sweep := Vector2(sin(clock * (0.9 + i * 0.35) + i * 2.0) * 0.55, 1.0).normalized()
-	var to := (player.global_position + Vector2(0, -24) - (ship_pos + point(L_LAMPS[i]))).normalized()
+	var cadet := Vector2(player.global_position.x, pad.y - 24.0) if hatch <= 0.0 and player.visible else Vector2(pad.x, pad.y)    # (once it's going aboard: the deck)
+	var to := (cadet - (ship_pos + point(L_LAMPS[i]))).normalized()
 	return sweep.slerp(to, lock)
 
 func start() -> void:
@@ -96,7 +102,8 @@ func start() -> void:
 	if peaks: peaks.set("calm", true)
 	ship_pos = pad + Vector2(1000, -900)
 	var t := create_tween()
-	create_tween().tween_property(player, "base_zoom", player.base_zoom * 0.62, 2.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	home_zoom = player.base_zoom
+	zoom_to(0.62, 2.5)
 	t.tween_interval(1.5)
 	t.tween_callback(func() -> void: player.can_move = true)
 	t.tween_property(self, "beams", 1.0, 1.0)
@@ -114,6 +121,7 @@ func start() -> void:
 	t.tween_callback(func() -> void: blow(true))
 	t.tween_property(self, "down", 1.0, 0.5)
 	t.tween_property(self, "ship_pos", pad + Vector2(0, -172), 3.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	t.tween_callback(func() -> void: zoom_to(1.05, 2.0))                 # in close, going aboard
 	t.tween_property(self, "hatch", 1.0, 0.8)
 	t.tween_callback(func() -> void:
 		walk_to = Vector2(ship_pos.x + point(L_HATCH).x, player.global_position.y)
@@ -129,6 +137,7 @@ func start() -> void:
 	t.tween_callback(func() -> void:
 		player.visible = false
 		MiningState.say(self, "Rare earth's aboard. Let's go home."))
+	t.tween_callback(func() -> void: zoom_to(0.6, 2.6))
 	t.tween_property(self, "hatch", 0.0, 0.6)
 	t.tween_interval(0.6)
 	t.tween_property(self, "ship_pos", pad + Vector2(0, -520), 2.2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
@@ -142,6 +151,14 @@ func start() -> void:
 		down = 1.0 - u, 0.0, 1.0, 3.6)
 	t.parallel().tween_property(player.camera, "zoom", player.camera.zoom * 0.55, 3.6)
 	t.parallel().tween_callback(white_out).set_delay(2.8)
+
+func zoom_to(share: float, seconds: float) -> void:
+	create_tween().tween_property(player, "base_zoom", home_zoom * share, seconds).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if film_time >= 0.0 and film_time < FADE_AT and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		film_time = FADE_AT
 
 func blow(on: bool) -> void:
 	if on:
@@ -180,8 +197,9 @@ func _process(delta: float) -> void:
 		var at := ship_pos + point(L_LAMPS[i])
 		lamps[i].global_position = at
 		lamps[i].rotation = beam_dir(i).angle()
-		lamps[i].energy = 1.6 * beams
+		lamps[i].energy = lerpf(1.6, 0.55, down) * beams         # (close over the pad it would bleach it white)
 	if player.camera:
+		if not player.can_move and climb_from == Vector2.ZERO: player.resize_camera()    # (the player only does this itself while it can move)
 		var hover := down > 0.5 and ship_pos.y > pad.y - 700.0
 		player.camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * (4.0 if hover else 0.0)
 	queue_redraw()
@@ -278,8 +296,9 @@ func run_film() -> void:
 		var d := size.x * lerpf(2.4, 0.9, 1.0 - pow(1.0 - u, 2.0))
 		var p := maxf(2.0, roundf(size.y / 250.0))
 		planet.size = Vector2(d, d)
-		planet.position = Vector2(size.x * 0.5 - d / 2.0, lerpf(size.y * 0.45, size.y * 0.62, u)).round()
+		planet.position = Vector2(size.x * 0.5 - d / 2.0, lerpf(size.y * 0.47, size.y * 0.64, u)).round()
 		planet_mat.set_shader_parameter("pixels", roundf(d / p))
+		planet_mat.set_shader_parameter("room", 1.0 + 6.0 / roundf(d / p))
 		planet_mat.set_shader_parameter("flow", Vector2(-0.9, 0.4))
 		planet_mat.set_shader_parameter("spin", film_time * 0.02)
 	if film_time > FADE_AT and cover.color.a < 1.0 and cover.color != Color(0, 0, 0, 1):
@@ -292,43 +311,71 @@ func draw_sky() -> void:
 	var size := get_viewport().get_visible_rect().size
 	var p := maxf(2.0, roundf(size.y / 250.0))
 	if film_time < ABOVE_END:
-		# above the storm: the sky darkening overhead, stars coming out, the cloud sea dropping away below, the
-		# summits poking through it
+		# above the storm: a sunrise along the cloud tops, the sky darkening overhead, stars coming out, the summits
+		# poking through and dropping away
 		var u := film_time / ABOVE_END
-		var top := Color(0.2, 0.26, 0.42).lerp(Color(0.02, 0.03, 0.08), u)
-		var low := Color(0.55, 0.62, 0.78).lerp(Color(0.12, 0.16, 0.3), u)
-		for i in 24:
-			var y := size.y * i / 24.0
-			sky_draw.draw_rect(Rect2(0, y, size.x, size.y / 24.0 + 1.0), top.lerp(low, float(i) / 23.0))
+		var top := Color(0.1, 0.13, 0.34).lerp(Color(0.02, 0.03, 0.08), u)
+		var low := Color(1.0, 0.6, 0.42).lerp(Color(0.34, 0.24, 0.42), u)
+		var sink := size.y * (0.5 + 0.75 * u * u)
+		for i in 32:
+			var f := float(i) / 31.0
+			var c := top.lerp(Color(0.45, 0.35, 0.62).lerp(Color(0.12, 0.13, 0.3), u), clampf(f * 1.7, 0.0, 1.0)).lerp(low, clampf((f - 0.42) * 2.0, 0.0, 1.0))
+			sky_draw.draw_rect(Rect2(0, sink * 1.05 * f - size.y * 0.05, size.x, sink / 30.0 + size.y / 24.0), c)
 		for s in stars:
-			var a := clampf(u * 1.6 - 0.3, 0.0, 1.0) * s.z
+			var a := clampf(u * 1.8 - 0.2 - s.y * 0.5, 0.0, 1.0) * s.z
 			sky_draw.draw_rect(Rect2(Vector2(s.x * size.x, s.y * size.y * 0.8).snapped(Vector2(p, p)), Vector2(p, p) * (1.0 if s.z > 0.9 else 0.5)), Color(0.9, 0.95, 1.0, a))
-		var sink := size.y * (0.55 + 0.6 * u * u)
-		if peaks_texture:
-			var pk := p * 0.6
-			var pw := peaks_texture.get_width() * pk
-			for k in 3: sky_draw.draw_texture_rect(peaks_texture, Rect2(Vector2(k * pw - fposmod(film_time * 20.0, pw), sink - peaks_texture.get_height() * pk * 0.7), Vector2(pw, peaks_texture.get_height() * pk)), false, Color(0.7, 0.76, 0.9))
-		if cloud_texture:
-			var cw := cloud_texture.get_width() * p * 0.8
-			for row in 3:
-				var y := sink + row * 22.0 * p * 0.5
-				for k in 4: sky_draw.draw_texture_rect(cloud_texture, Rect2(Vector2(k * cw - fposmod(film_time * (30.0 + row * 25.0) + row * 300.0, cw), y), Vector2(cw, cloud_texture.get_height() * p * 0.8)), false, Color(0.82, 0.86, 0.95) * (1.0 - row * 0.08))
-			sky_draw.draw_rect(Rect2(0, sink + 90.0 * p * 0.5, size.x, size.y), Color(0.72, 0.76, 0.88))
-			# lightning flickering in the storm below
-			if fmod(film_time, 2.3) < 0.08: Pix.disc(sky_draw, Vector2(size.x * fposmod(film_time * 0.37, 1.0), sink + 60.0), 90.0, Color(0.9, 0.95, 1.0, 0.35))
+		var sun := Vector2(size.x * 0.76, sink - size.y * 0.03)
+		for i in 6: Pix.disc(sky_draw, sun, (46.0 - i * 6.0) * p, Color(1.0, 0.72, 0.4, 0.07), p)
+		Pix.disc(sky_draw, sun, 11.0 * p, Color(1.0, 0.86, 0.58), p)
+		Pix.disc(sky_draw, sun, 8.5 * p, Color(1.0, 0.97, 0.84), p)
+		if peaks_texture: tile(peaks_texture, sink - peaks_texture.get_height() * p * 0.42, p * 0.6, film_time * 20.0, Color(0.74, 0.62, 0.78))
+		sky_draw.draw_rect(Rect2(0, sink + 10.0 * p, size.x, size.y), Color8(124, 134, 164) * Color(1.25, 0.98, 1.0))      # cloud all the way down, in the gaps
+		tile(CLOUD_BACK, sink - 20.0 * p, p, film_time * 34.0, Color(1.25, 0.98, 1.0))
+		# lightning flickering down inside the storm
+		if fmod(film_time, 2.3) < 0.09: Pix.disc(sky_draw, Vector2(size.x * fposmod(film_time * 0.37, 1.0), sink + 40.0 * p), 34.0 * p, Color(1.0, 0.95, 1.0, 0.4), p)
+		tile(CLOUD_TOPS, sink + 14.0 * p, p * 1.2, film_time * 70.0 + 200.0, Color(1.35, 1.1, 1.1))
+		var under := sink + (14.0 + CLOUD_TOPS.get_height() * 1.2 - 1.0) * p
+		if under < size.y: sky_draw.draw_rect(Rect2(0, under, size.x, size.y - under), Color8(147, 157, 185) * Color(1.35, 1.1, 1.1))
 		return
 	sky_draw.draw_rect(Rect2(Vector2.ZERO, size), Color8(8, 10, 22))
+	var nk := size.x / NEBULA.get_width() * 1.3
+	sky_draw.draw_texture_rect(NEBULA, Rect2(Vector2(-size.x * 0.1 - film_time * 3.0, -size.y * 0.25), NEBULA.get_size() * nk), false, Color(1.1, 1.1, 1.2))
 	for s in stars:
 		var tw := 0.65 + 0.35 * sin(film_time * (1.0 + s.z * 3.0) + s.x * 50.0)
 		sky_draw.draw_rect(Rect2(Vector2(s.x * size.x, s.y * size.y).snapped(Vector2(p, p)), Vector2(p, p) * (1.0 if s.z > 0.92 else 0.5)), Color(0.9, 0.95, 1.0, s.z * tw))
 
+## A picture repeated across the screen, its top at y, sliding by `slide` pixels.
+func tile(tex: Texture2D, y: float, k: float, slide: float, tint: Color) -> void:
+	var size := get_viewport().get_visible_rect().size
+	var p := maxf(2.0, roundf(size.y / 250.0))
+	var w := tex.get_width() * k
+	var x := -fposmod(slide, w)
+	while x < size.x:
+		sky_draw.draw_texture_rect(tex, Rect2(floorf(x / p) * p, floorf(y / p) * p, w, tex.get_height() * k), false, tint)
+		x += w
+
 func draw_film() -> void:
+	draw_shot()
+	# the same black bars as every other cutscene
+	var size := get_viewport().get_visible_rect().size
+	var bar := roundf(size.y * Letterbox.SHARE)
+	for y: float in [0.0, size.y - bar]: front_draw.draw_rect(Rect2(0, y, size.x, bar), Color.BLACK)
+	if film_time < FADE_AT: front_draw.draw_string(FONT, Vector2(size.x - 88.0, 24.0), "ESC - SKIP", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1, 1, 1, 0.45))
+
+func draw_shot() -> void:
 	var size := get_viewport().get_visible_rect().size
 	var p := maxf(2.0, roundf(size.y / 250.0))
 	if film_time < ABOVE_END:
 		# the ship climbing out of the storm, nose up, engines blazing
 		var tex: Texture2D = TILT[8]
-		var at := Vector2(size.x * 0.5, size.y * 0.42 + sin(film_time * 2.0) * 4.0)
+		# up out of the clouds in a burst, then climbing away ahead of us
+		var up := 1.0 - pow(1.0 - clampf(film_time / 2.2, 0.0, 1.0), 3.0)
+		var on := smoothstep(4.6, ABOVE_END, film_time)
+		var at := size * Vector2(lerpf(0.2, 0.46, up) + 0.5 * on * on, lerpf(1.25, 0.44, up) - 0.62 * on * on) + Vector2(0, roundf(sin(film_time * 2.0) * 1.4) * p)
+		for i in 40:                                     # torn cloud streaming off it
+			var age := fposmod(i * 0.618 + film_time * 0.9, 1.0)
+			var wisp := clampf(1.0 - (film_time - 1.0) / 2.4, 0.0, 1.0) * (1.0 - age)
+			if wisp > 0.02: Pix.disc(front_draw, at + Vector2(-0.8, 0.62) * (age * 420.0 + 30.0) + Vector2(0.62, 0.8) * sin(i * 7.0) * (30.0 + 70.0 * age), (4.0 + 9.0 * age) * p, Color(1.0, 0.9, 0.92, 0.32 * wisp), p)
 		var rot := -0.5
 		front_draw.draw_set_transform(at, rot, Vector2(p, p) * 0.8)
 		var flick := 0.8 + 0.2 * sin(film_time * 47.0)
@@ -344,15 +391,17 @@ func draw_film() -> void:
 		front_draw.draw_set_transform(Vector2.ZERO)
 		return
 	draw_departure(size, p)
-	# the words
-	var a := clampf((film_time - ABOVE_END - 3.0) / 1.5, 0.0, 1.0)
-	if a > 0.0:
-		var fs := int(size.y / 13.0)
-		for line in [["MISSION COMPLETE", fs, 0.16, Color(0.85, 1.0, 0.95)], ["RARE EARTH SECURED  -  ARCADIA", int(fs * 0.36), 0.16 + 0.075, Color(0.6, 0.9, 0.8)]]:
-			var text: String = line[0]
-			var w := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, line[1]).x
-			var col: Color = line[3]
-			front_draw.draw_string(FONT, Vector2(size.x / 2.0 - w / 2.0, size.y * line[2]), text, HORIZONTAL_ALIGNMENT_LEFT, -1, line[1], Color(col, a))
+	# the words, between two lines that open out from the middle
+	var t := film_time - ABOVE_END - 3.0
+	var a := clampf(t / 0.8, 0.0, 1.0)
+	if a <= 0.0: return
+	var mid := Vector2(size.x / 2.0, size.y * 0.25)
+	var half := roundf((FONT.get_string_size("MISSION COMPLETE", HORIZONTAL_ALIGNMENT_LEFT, -1, 50).x * 0.5 + 40.0) * (1.0 - pow(1.0 - clampf(t / 1.0, 0.0, 1.0), 3.0)))
+	for y: float in [-48.0, 12.0]: front_draw.draw_rect(Rect2(mid.x - half, roundf(mid.y + y), half * 2.0, 2), Color(0.55, 0.95, 0.75, 0.8 * a))
+	for line in [["MISSION COMPLETE", 50, 0.0, Color(0.9, 1.0, 0.96), a], ["RARE EARTH SECURED  -  ARCADIA", 20, 38.0, Color(0.55, 0.95, 0.75), clampf((t - 0.7) / 0.6, 0.0, 1.0)]]:
+		var x: float = mid.x - FONT.get_string_size(line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, line[1]).x / 2.0
+		front_draw.draw_string(FONT, Vector2(x + 2.0, mid.y + line[2] + 2.0).round(), line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, line[1], Color(0, 0, 0.05, 0.6 * line[4]))
+		front_draw.draw_string(FONT, Vector2(x, mid.y + line[2]).round(), line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, line[1], Color(line[3], line[4]))
 
 ## From space: the ship from behind, flying off into the distance. It shrinks toward one point in the dark (where it
 ## is heading), down to the glow of its engines, which twinkles once like a star and is gone.
@@ -362,7 +411,7 @@ func draw_departure(size: Vector2, p: float) -> void:
 	var u := clampf(t / AWAY, 0.0, 1.0)
 	var k := 0.97 * pow(1.0 - u, 1.5) + 0.03           # how near it still is (1 = right in front of us)
 	var from_pt := Vector2(size.x * 0.42, size.y * 0.66)
-	var vanish := Vector2(size.x * 0.68, size.y * 0.3)
+	var vanish := Vector2(size.x * 0.7, size.y * 0.42)          # clear of the words
 	var at := (vanish + (from_pt - vanish) * k).snapped(Vector2(p, p))
 	var sc := p * 1.2 * k
 	var half := BIG_SHIP.get_size() / 2.0
@@ -387,6 +436,8 @@ func draw_departure(size: Vector2, p: float) -> void:
 		# one last twinkle where it went, then nothing but stars
 		var g := clampf((t - AWAY) / 0.7, 0.0, 1.0)
 		if g < 1.0:
+			for i in 60:                                     # gone to warp: a line of light along its course
+				front_draw.draw_rect(Rect2((at + heading * i * p * 5.0 * g).snapped(Vector2(p, p)), Vector2(p, p)), Color(THRUST_CORE, (1.0 - g) * (1.0 - i / 60.0)))
 			var arm := roundf((2.0 + 6.0 * sin(g * PI)) ) * p
 			var col := Color(1, 1, 1, 1.0 - g * g)
 			front_draw.draw_rect(Rect2(at - Vector2(arm, p / 2.0), Vector2(arm * 2.0, p)), col)

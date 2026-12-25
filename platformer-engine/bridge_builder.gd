@@ -5,6 +5,9 @@ extends Node2D
 @export var player_path: NodePath = ^"../Player"
 @export var grid_size := 32
 @export var building_range := 160.0
+## Where the "how to build" sign stands (its top-left corner). Leave at 0, 0 for no sign.
+@export var hint_position := Vector2.ZERO
+@export var hint_range := 420.0
 
 var player: CharacterBody2D
 var preview: Node2D
@@ -12,6 +15,8 @@ var preview: Node2D
 var build_mode := false
 var placement_position := Vector2.ZERO
 var can_place := false
+var hint: WallSign
+var blocks_placed := 0
 
 var warning_layer: CanvasLayer
 var warning_label: Label
@@ -30,6 +35,7 @@ func _ready() -> void:
 		return
 
 	setup_warning()
+	setup_hint()
 
 	preview = block_scene.instantiate() as Node2D
 
@@ -82,6 +88,33 @@ func setup_warning() -> void:
 	warning_timer.timeout.connect(_on_warning_timeout)
 
 
+## Tells the player how to build, once they have wood, until the first block is down.
+func setup_hint() -> void:
+	if hint_position == Vector2.ZERO:
+		return
+
+	hint = WallSign.new()
+	hint.text = "B - BUILD MODE\nCLICK - PLACE A PLANK"
+	hint.accent = PixelUI.GOOD
+	hint.modulate.a = 0.0
+	hint.z_index = 20
+	add_child(hint)
+	hint.global_position = hint_position
+
+
+func update_hint(delta: float) -> void:
+	if hint == null or not is_instance_valid(player):
+		return
+
+	var show_it := (
+		blocks_placed == 0
+		and GameState.wood_count > 0
+		and player.global_position.distance_to(hint_position) < hint_range
+		and not Letterbox.cutscene(self)
+	)
+	hint.modulate.a = move_toward(hint.modulate.a, 1.0 if show_it else 0.0, delta * 5.0)
+
+
 func _on_warning_timeout() -> void:
 	if is_instance_valid(warning_label):
 		warning_label.hide()
@@ -93,6 +126,10 @@ func show_no_wood_warning() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# hands off during cutscenes and while another screen (like the M-7 rig) is open
+	if Letterbox.busy(self):
+		return
+
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_B:
 			set_build_mode(not build_mode)
@@ -109,12 +146,16 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	update_hint(delta)
+
 	if not build_mode:
 		return
 
 	if not is_instance_valid(player) or not is_instance_valid(preview):
 		return
+
+	preview.visible = not Letterbox.busy(self)
 
 	update_preview()
 
@@ -200,6 +241,7 @@ func place_block() -> void:
 
 	get_tree().current_scene.add_child(new_block)
 	new_block.global_position = placement_position
+	blocks_placed += 1
 
 	print("Bridge block placed. Wood remaining: ", GameState.wood_count)
 

@@ -32,6 +32,7 @@ var size := Vector2i.ZERO
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tick = randf() * STEP      # so the forest doesn't all redraw on the same frame
 	measure()
 
 ## Finds the trunk: the middle of the bottom few rows of the picture.
@@ -50,11 +51,13 @@ func measure() -> void:
 	trunk_x = (lo + hi + 1) / 2.0 if hi >= lo else size.x / 2.0
 
 func _process(delta: float) -> void:
-	if Engine.is_editor_hint() or not on_screen(): return
-	clock += delta
+	if Engine.is_editor_hint(): return
 	tick += delta
-	if tick < STEP: return
+	if tick < STEP: return      # (checked first: hundreds of trees, most of them far away)
+	var passed := tick
 	tick = 0.0
+	if not on_screen(): return
+	clock += passed
 	shift_top = wind() * sway
 	redraw_lean()
 
@@ -82,19 +85,33 @@ func draw_rows(canvas: CanvasItem, from: int, to: int, origin: Vector2, lean: fl
 	if texture == null: return
 	var s := float(pixel_scale)
 	var u := clock - global_position.x / GUST_SPEED
-	for row in range(from, to):
-		var k := float(size.y - row) / size.y      # 1 at the top, 0 at the ground
-		var bend := lean * pow(k, 1.7)              # the trunk stays put, the top bends most
-		if k > 0.25:                                 # branches rustle: a ripple running down the crown
-			bend += rustle * k * sin(u * 4.3 - row * 0.16)
-		var shift := roundf(bend) * s
-		var src := Rect2(0, row, size.x, 1)
+	# rows shifted by the same whole pixel go down together as one strip
+	var row := from
+	var shift := row_shift(row, lean, u)
+	while row < to:
+		var run := 1
+		var next := 0.0
+		while row + run < to:
+			next = row_shift(row + run, lean, u)
+			if next != shift: break
+			run += 1
+		var src := Rect2(0, row, size.x, run)
 		var y := origin.y - (size.y - row) * s
-		var dst := Rect2(origin.x - trunk_x * s + shift, y, size.x * s, s)
+		var dst := Rect2(origin.x - trunk_x * s + shift * s, y, size.x * s, s * run)
 		# mirrored: Godot draws a negative-width rect flipped but still from its left edge, where the
 		# mirrored trunk is (size.x - trunk_x) in
-		if flip: dst = Rect2(origin.x - (size.x - trunk_x) * s + shift, y, -size.x * s, s)
+		if flip: dst = Rect2(origin.x - (size.x - trunk_x) * s + shift * s, y, -size.x * s, s * run)
 		canvas.draw_texture_rect_region(texture, dst, src)
+		row += run
+		shift = next
+
+## How far picture row `row` is shifted sideways, in whole art pixels.
+func row_shift(row: int, lean: float, u: float) -> float:
+	var k := float(size.y - row) / size.y      # 1 at the top, 0 at the ground
+	var bend := lean * pow(k, 1.7)              # the trunk stays put, the top bends most
+	if k > 0.25:                                 # branches rustle: a ripple running down the crown
+		bend += rustle * k * sin(u * 4.3 - row * 0.16)
+	return roundf(bend)
 
 ## A blast of air from something (the ship's thrusters coming down): where it is (world), how hard (0..1), how far
 ## it reaches (px). Trees near it are bent hard away from it, shaking.

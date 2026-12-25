@@ -16,7 +16,10 @@ func apply(on: bool) -> void:
 	if not player: return
 	if features & 1: player.can_move = on
 	if features & 2: player.can_jump = on
-	if features & 4: player.max_jumps = 2 if on else 1
+	if features & 4:
+		# the base count, so bought upgrades stay on top of it (and buying one later doesn't undo the lesson)
+		player.base_max_jumps = 2 if on else 1
+		player.apply_upgrades()
 	if features & 8: player.can_toggle_gravity = on
 	if features & 16: player.can_dash = on
 	if features & 32: player.can_change_size = on

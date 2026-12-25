@@ -1,19 +1,12 @@
 [gd_scene format=3 uid="uid://b5yi0xfggup3c"]
 
 [ext_resource type="Script" path="res://tree_block.gd" id="1_tb"]
-[ext_resource type="Texture2D" path="res://Assets/ui/tree_pine.png" id="2_pine"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pine"]
-size = Vector2(64, 32)
+size = Vector2(28, 32)
 
 [node name="Tree" type="StaticBody2D"]
 script = ExtResource("1_tb")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture_filter = 1
-texture = ExtResource("2_pine")
-hframes = 1
-vframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_pine")

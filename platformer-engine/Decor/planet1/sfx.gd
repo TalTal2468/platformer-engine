@@ -111,6 +111,29 @@ static func roar() -> AudioStreamWAV:
 	_roar.loop_end = n
 	return _roar
 
+static var _knock: AudioStreamWAV
+
+## A board knocked into place: two quick dull taps of wood on wood.
+static func knock() -> AudioStreamWAV:
+	if _knock: return _knock
+	var out := PackedFloat32Array()
+	out.resize(int(RATE * 0.26))
+	var r := RandomNumberGenerator.new()
+	r.seed = 9
+	var soft := 0.0
+	for i in out.size():
+		var t := float(i) / RATE
+		var v := 0.0
+		for tap: Vector2 in [Vector2(0.0, 0.7), Vector2(0.1, 1.0)]:      # when, how hard
+			var u := t - tap.x
+			if u < 0.0: continue
+			v += tap.y * (sin(u * TAU * 210.0) * exp(-u * 38.0) + 0.5 * sin(u * TAU * 540.0) * exp(-u * 70.0))
+			soft += (r.randf_range(-1.0, 1.0) - soft) * 0.35
+			v += tap.y * soft * 0.7 * exp(-u * 120.0)
+		out[i] = v
+	_knock = to_wav(out)
+	return _knock
+
 # ---------------------------------------------------------------- recorded sounds (Assets/Sounds)
 const SOUNDS := "res://Assets/Sounds/%s.mp3"
 

@@ -208,6 +208,8 @@ func faces(img: Image, s: Dictionary, cx: int, top: int, cliff_img: Image) -> vo
 		if other != INF and other - my_y < 20.0: continue          # level with the neighbour: no cliff
 		var face_end := int(other) if other != INF else bottom        # a drop into a gap goes all the way down
 		var sd := float(edge_x) * 0.37
+		# a cliff outside this strip: nothing to paint, so don't walk down its whole height
+		if maxi(edge_x, edge_x - side * STRIP) < cx or mini(edge_x, edge_x - side * STRIP) >= cx + img.get_width(): continue
 		for y in range(int(my_y), mini(face_end + 4, bottom)):
 			var iy := y - top
 			if iy < 0 or iy >= img.get_height(): continue
