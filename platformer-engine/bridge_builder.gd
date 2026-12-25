@@ -3,7 +3,7 @@ extends Node2D
 
 @export var block_scene: PackedScene
 @export var player_path: NodePath = ^"../Player"
-@export var grid_size := 52
+@export var grid_size := 32
 @export var building_range := 160.0
 
 var player: CharacterBody2D
@@ -135,9 +135,11 @@ func set_build_mode(enabled: bool) -> void:
 func update_preview() -> void:
 	var mouse_position := get_global_mouse_position()
 
+	# snap to the centre of the grid cell under the cursor, so blocks line up with the
+	# 32 px world tiles instead of straddling them
 	placement_position = Vector2(
-		round(mouse_position.x / grid_size) * grid_size,
-		round(mouse_position.y / grid_size) * grid_size
+		floor(mouse_position.x / grid_size) * grid_size + grid_size * 0.5,
+		floor(mouse_position.y / grid_size) * grid_size + grid_size * 0.5
 	)
 
 	preview.global_position = placement_position

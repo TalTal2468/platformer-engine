@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://b5yi0xfggup3c"]
 
-[ext_resource type="Texture2D" uid="uid://dj6tqtr4wewqd" path="res://Assets/[FREE] Mine Tileset/FREE/5. Mine Tileset - Starter Pack 32p/Mine_Tileset_1B.png" id="1_brfkd"]
+[ext_resource type="Script" path="res://tree_block.gd" id="1_tb"]
+[ext_resource type="Texture2D" path="res://Assets/ui/tree_pine.png" id="2_pine"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qykh5"]
-size = Vector2(52, 52)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pine"]
+size = Vector2(64, 32)
 
-[node name="Tree" type="StaticBody2D" unique_id=301611361]
+[node name="Tree" type="StaticBody2D"]
+script = ExtResource("1_tb")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1709695254]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("1_brfkd")
-region_enabled = true
-region_rect = Rect2(0, 0, 52, 52)
+texture = ExtResource("2_pine")
+hframes = 1
+vframes = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=951336885]
-shape = SubResource("RectangleShape2D_qykh5")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pine")

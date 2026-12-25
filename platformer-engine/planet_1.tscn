@@ -213,7 +213,8 @@
 [ext_resource type="Script" path="res://rpg_hud.gd" id="901_hud"]
 [ext_resource type="PackedScene" uid="uid://dh6adbn6if5qg" path="res://test_tree.tscn" id="910_tree"]
 [ext_resource type="Script" path="res://bridge_builder.gd" id="911_bridge"]
-[ext_resource type="PackedScene" uid="uid://b5yi0xfggup3c" path="res://tree.tscn" id="912_block"]
+[ext_resource type="PackedScene" path="res://plank_block.tscn" id="912_block"]
+[ext_resource type="PackedScene" path="res://coin.tscn" id="913_coin"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyaim"]
 shader = ExtResource("1_dq8ai")
@@ -22744,6 +22745,24 @@ position = Vector2(5020, -384)
 [node name="BridgeBuilder" type="Node2D" parent="." unique_id=2146000023]
 script = ExtResource("911_bridge")
 block_scene = ExtResource("912_block")
+
+[node name="TestCoin1" parent="." unique_id=2146000030 instance=ExtResource("913_coin")]
+position = Vector2(4760, -430)
+
+[node name="TestCoin2" parent="." unique_id=2146000031 instance=ExtResource("913_coin")]
+position = Vector2(4780, -430)
+
+[node name="TestCoin3" parent="." unique_id=2146000032 instance=ExtResource("913_coin")]
+position = Vector2(4800, -430)
+
+[node name="TestCoin4" parent="." unique_id=2146000033 instance=ExtResource("913_coin")]
+position = Vector2(4820, -430)
+
+[node name="TestCoin5" parent="." unique_id=2146000034 instance=ExtResource("913_coin")]
+position = Vector2(4840, -430)
+
+[node name="TestCoin6" parent="." unique_id=2146000035 instance=ExtResource("913_coin")]
+position = Vector2(4860, -430)
 
 [node name="UpgradeShop" type="CanvasLayer" parent="." unique_id=2146000001]
 script = ExtResource("900_shop")

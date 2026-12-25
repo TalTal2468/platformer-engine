@@ -4,27 +4,31 @@
 [ext_resource type="PackedScene" uid="uid://b5yi0xfggup3c" path="res://tree.tscn" id="1_kdiwv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1x2f7"]
-size = Vector2(72, 32)
+size = Vector2(96, 40)
 
-[node name="TreeCollectable" type="Node2D" unique_id=1081903387]
+[node name="TreeCollectable" type="Node2D"]
 script = ExtResource("1_1naqg")
 
-[node name="FallPivot" type="Node2D" parent="." unique_id=1623712032]
+[node name="FallPivot" type="Node2D" parent="."]
 
-[node name="Tree" parent="FallPivot" unique_id=1759190094 instance=ExtResource("1_kdiwv")]
+[node name="Tree" parent="FallPivot" instance=ExtResource("1_kdiwv")]
+position = Vector2(0, -112)
+slice = 0
+
+[node name="Tree2" parent="FallPivot" instance=ExtResource("1_kdiwv")]
+position = Vector2(0, -80)
+slice = 1
+
+[node name="Tree3" parent="FallPivot" instance=ExtResource("1_kdiwv")]
+position = Vector2(0, -48)
+slice = 2
+
+[node name="Tree4" parent="FallPivot" instance=ExtResource("1_kdiwv")]
 position = Vector2(0, -16)
+slice = 3
 
-[node name="Tree2" parent="FallPivot" unique_id=1989453848 instance=ExtResource("1_kdiwv")]
-position = Vector2(0, -68)
+[node name="Interaction_Area" type="Area2D" parent="."]
 
-[node name="Tree3" parent="FallPivot" unique_id=1989449531 instance=ExtResource("1_kdiwv")]
-position = Vector2(0, -120)
-
-[node name="Tree4" parent="FallPivot" unique_id=1332328622 instance=ExtResource("1_kdiwv")]
-position = Vector2(0, -172)
-
-[node name="Interaction_Area" type="Area2D" parent="." unique_id=659376055]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction_Area" unique_id=213177044]
-position = Vector2(0, -6)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction_Area"]
+position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_1x2f7")

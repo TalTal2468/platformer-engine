@@ -23,6 +23,7 @@ var prompt: WallSign = null
 
 
 func _ready() -> void:
+	add_to_group("tree_collectable")
 	wood_count = fall_pivot.get_child_count()
 
 	interaction_area.body_entered.connect(_on_body_entered)
@@ -34,7 +35,7 @@ func _ready() -> void:
 		prompt = WallSign.new()
 		prompt.text = "F - FELL THE TREE"
 		prompt.accent = Color8(120, 220, 160)
-		prompt.position = Vector2(-96, -250)
+		prompt.position = Vector2(-100, -168)
 		prompt.modulate.a = 0.0
 		prompt.z_index = 20
 		add_child(prompt)
@@ -42,7 +43,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if prompt:
-		prompt.modulate.a = move_toward(prompt.modulate.a, 1.0 if player_in_range and not is_felled else 0.0, delta * 5.0)
+		# only the tree closest to the player shows its prompt, so a row of trees does not
+		# stack four signs on top of each other
+		var show := player_in_range != null and not is_felled and _is_nearest_tree(player_in_range)
+		prompt.modulate.a = move_toward(prompt.modulate.a, 1.0 if show else 0.0, delta * 5.0)
 
 	if player_in_range == null:
 		return
@@ -52,6 +56,19 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("interact"):
 		fell_tree()
+
+
+func _is_nearest_tree(player: Node2D) -> bool:
+	var best: Node2D = self
+	var best_d: float = global_position.distance_to(player.global_position)
+	for other in get_tree().get_nodes_in_group("tree_collectable"):
+		if other == self or other.get("is_felled"):
+			continue
+		var d: float = other.global_position.distance_to(player.global_position)
+		if d < best_d - 0.01:
+			best = other
+			best_d = d
+	return best == self
 
 
 func _on_body_entered(body: Node2D) -> void:
