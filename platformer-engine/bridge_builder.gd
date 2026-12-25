@@ -63,14 +63,10 @@ func setup_warning() -> void:
 	warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	warning_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
-	warning_label.add_theme_font_size_override("font_size", 20)
-	warning_label.add_theme_color_override(
-		"font_color",
-		Color(1.0, 0.35, 0.28)
-	)
+	PixelUI.apply_label(warning_label, 20, PixelUI.BAD)
 	warning_label.add_theme_color_override(
 		"font_outline_color",
-		Color(0.08, 0.04, 0.04)
+		Color(0.02, 0.03, 0.06)
 	)
 	warning_label.add_theme_constant_override("outline_size", 5)
 
@@ -149,9 +145,9 @@ func update_preview() -> void:
 	can_place = is_valid_position(placement_position)
 
 	if can_place:
-		preview.modulate = Color(0.5, 1.0, 0.5, 0.45)
+		preview.modulate = Color(PixelUI.GOOD, 0.45)
 	else:
-		preview.modulate = Color(1.0, 0.4, 0.4, 0.45)
+		preview.modulate = Color(PixelUI.BAD, 0.45)
 
 
 func is_valid_position(target: Vector2) -> bool:
