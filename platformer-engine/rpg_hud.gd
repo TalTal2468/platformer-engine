@@ -63,10 +63,10 @@ func _build() -> void:
 		hint = Label.new()
 		hint.name = "ShopHint"
 		hint.position = Vector2(18, 62)
-		hint.text = "TAB: UPGRADES"
-		PixelUI.apply_label(hint, 20, PixelUI.TEXT_DIM)
+		hint.text = "TAB - UPGRADES"
+		PixelUI.apply_label(hint, 14, Color(PixelUI.TEXT_DIM, 0.85))
 		hint.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.06))
-		hint.add_theme_constant_override("outline_size", 5)
+		hint.add_theme_constant_override("outline_size", 4)
 		add_child(hint)
 
 

@@ -9,7 +9,9 @@ var paused_by_shop := false
 
 var root: Control
 var coin_label: Label
+var detail_label: Label
 var rows := {}
+var detail_id := ""
 
 
 func _ready() -> void:
@@ -83,19 +85,19 @@ func _close() -> void:
 
 #region Style helpers
 func _style_button(button: Button) -> void:
-	button.add_theme_stylebox_override("normal", PixelUI.box(PixelUI.BG_BTN, PixelUI.BORDER, 2, 2))
+	button.add_theme_stylebox_override("normal", PixelUI.box(PixelUI.BG_BTN, PixelUI.BORDER_DIM, 2, 2))
 	button.add_theme_stylebox_override("hover", PixelUI.box(PixelUI.BG_BTN_HOVER, PixelUI.BORDER, 2, 2))
 	button.add_theme_stylebox_override("pressed", PixelUI.box(PixelUI.BG_BTN_DOWN, PixelUI.BORDER, 2, 2))
-	button.add_theme_stylebox_override("disabled", PixelUI.box(PixelUI.BG, PixelUI.BORDER_DIM, 2, 2))
-	button.add_theme_stylebox_override("focus", PixelUI.box(PixelUI.BG_BTN, PixelUI.GOLD, 2, 2))
+	button.add_theme_stylebox_override("disabled", PixelUI.box(PixelUI.BG, PixelUI.BG, 2, 2))
+	button.add_theme_stylebox_override("focus", PixelUI.box(PixelUI.BG_BTN_HOVER, PixelUI.BORDER, 2, 2))
 	var pixel_font := PixelUI.font()
 	if pixel_font:
 		button.add_theme_font_override("font", pixel_font)
 	button.add_theme_font_size_override("font_size", 20)
 	button.add_theme_color_override("font_color", PixelUI.TEXT)
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	button.add_theme_color_override("font_focus_color", PixelUI.TEXT)
-	button.add_theme_color_override("font_disabled_color", PixelUI.TEXT_DIM)
+	button.add_theme_color_override("font_focus_color", Color.WHITE)
+	button.add_theme_color_override("font_disabled_color", PixelUI.BORDER_DIM)
 
 
 func _divider() -> ColorRect:
@@ -126,27 +128,18 @@ func _build_ui() -> void:
 	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(centre)
 
+	# Same window as the wall signs: flat, square corners, a thick accent on the left.
 	var frame := PanelContainer.new()
 	frame.name = "ShopFrame"
-	frame.custom_minimum_size = Vector2(760, 0)
-	frame.add_theme_stylebox_override("panel", PixelUI.box(PixelUI.BG, PixelUI.BORDER, 2, 3))
+	frame.custom_minimum_size = Vector2(700, 0)
+	var frame_style := PixelUI.box(PixelUI.BG, PixelUI.BORDER, 2, 14)
+	frame_style.border_width_left = 4
+	frame.add_theme_stylebox_override("panel", frame_style)
 	centre.add_child(frame)
-
-	var body := PanelContainer.new()
-	body.name = "ShopBody"
-	body.add_theme_stylebox_override("panel", PixelUI.box(PixelUI.BG, PixelUI.BORDER_DIM, 1, 0))
-	frame.add_child(body)
-
-	var pad := MarginContainer.new()
-	pad.add_theme_constant_override("margin_left", 16)
-	pad.add_theme_constant_override("margin_right", 16)
-	pad.add_theme_constant_override("margin_top", 10)
-	pad.add_theme_constant_override("margin_bottom", 10)
-	body.add_child(pad)
 
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 6)
-	pad.add_child(layout)
+	frame.add_child(layout)
 
 	# Header: title on the left, coin balance on the right.
 	var header := HBoxContainer.new()
@@ -168,7 +161,7 @@ func _build_ui() -> void:
 	# Scrollable upgrade list.
 	var scroll := ScrollContainer.new()
 	scroll.name = "UpgradeScroll"
-	scroll.custom_minimum_size = Vector2(0, 430)
+	scroll.custom_minimum_size = Vector2(0, 400)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -199,28 +192,31 @@ func _build_ui() -> void:
 
 	layout.add_child(_divider())
 
-	var footer := PixelUI.label("TAB TO CLOSE", 10, PixelUI.TEXT_DIM)
-	layout.add_child(footer)
+	# One line for the upgrade under the cursor / keyboard focus.
+	detail_label = PixelUI.label("", 20, PixelUI.TEXT_DIM)
+	detail_label.name = "DetailLine"
+	detail_label.custom_minimum_size = Vector2(0, 22)
+	layout.add_child(detail_label)
 
 	# Flat scrollbar so it matches the window.
 	var vbar := scroll.get_v_scroll_bar()
 	vbar.custom_minimum_size = Vector2(8, 0)
 	vbar.add_theme_stylebox_override("scroll", PixelUI.box(PixelUI.BG, PixelUI.BG, 0, 0))
 	vbar.add_theme_stylebox_override("grabber", PixelUI.box(PixelUI.BORDER_DIM, PixelUI.BORDER_DIM, 0, 0))
-	vbar.add_theme_stylebox_override("grabber_highlight", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
+	vbar.add_theme_stylebox_override("grabber_hover", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
 	vbar.add_theme_stylebox_override("grabber_pressed", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
 
 
 func _add_category(list: VBoxContainer, text: String) -> void:
 	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 12)
+	spacer.custom_minimum_size = Vector2(0, 10)
 	list.add_child(spacer)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	list.add_child(row)
 
-	var label := PixelUI.label(text.to_upper(), 10, PixelUI.TEXT_DIM)
+	var label := PixelUI.label(text.to_upper(), 10, PixelUI.BORDER)
 	row.add_child(label)
 
 	var line := _divider()
@@ -231,8 +227,8 @@ func _add_category(list: VBoxContainer, text: String) -> void:
 func _add_row(list: VBoxContainer, id: String) -> void:
 	var def: Dictionary = Upgrades.get_def(id)
 
-	var rest_box := PixelUI.box(PixelUI.BG_ROW, PixelUI.BG_ROW, 0, 6)
-	var hover_box := PixelUI.box(PixelUI.BG_ROW_HOVER, PixelUI.BG_ROW_HOVER, 0, 6)
+	var rest_box := PixelUI.box(PixelUI.BG_ROW, PixelUI.BG_ROW, 0, 5)
+	var hover_box := PixelUI.box(PixelUI.BG_ROW_HOVER, PixelUI.BG_ROW_HOVER, 0, 5)
 
 	var row_panel := PanelContainer.new()
 	row_panel.name = "Row_" + id
@@ -246,17 +242,9 @@ func _add_row(list: VBoxContainer, id: String) -> void:
 	row.add_theme_constant_override("separation", 10)
 	row_panel.add_child(row)
 
-	var info := VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_constant_override("separation", 0)
-	row.add_child(info)
-
 	var name_label := PixelUI.label(def.get("name", id), 20, PixelUI.TEXT)
-	info.add_child(name_label)
-
-	var description := PixelUI.label(def.get("description", ""), 10, PixelUI.TEXT_DIM)
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.add_child(description)
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(name_label)
 
 	# One square per level: filled when bought.
 	var pips := HBoxContainer.new()
@@ -290,10 +278,12 @@ func _add_row(list: VBoxContainer, id: String) -> void:
 
 	var button := Button.new()
 	button.text = "BUY"
-	button.custom_minimum_size = Vector2(62, 30)
+	button.custom_minimum_size = Vector2(62, 28)
 	button.focus_mode = Control.FOCUS_ALL
 	_style_button(button)
 	button.pressed.connect(_on_buy_pressed.bind(id))
+	button.focus_entered.connect(_set_detail.bind(id))
+	button.mouse_entered.connect(_set_detail.bind(id))
 	row.add_child(button)
 
 	rows[id] = {
@@ -314,6 +304,17 @@ func _on_row_hover(id: String, hovered: bool) -> void:
 	var row: Dictionary = rows[id]
 	var panel: PanelContainer = row["panel"]
 	panel.add_theme_stylebox_override("panel", row["hover_box"] if hovered else row["rest_box"])
+	if hovered:
+		_set_detail(id)
+
+
+func _set_detail(id: String) -> void:
+	if not rows.has(id) or detail_id == id:
+		return
+	detail_id = id
+	var def: Dictionary = Upgrades.get_def(id)
+	if detail_label:
+		detail_label.text = def.get("description", "")
 
 
 func _refresh() -> void:
