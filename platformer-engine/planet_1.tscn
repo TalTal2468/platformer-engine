@@ -209,6 +209,8 @@
 [ext_resource type="Texture2D" path="res://Assets/Planet1/tree.png" id="180_5yia4"]
 [ext_resource type="Script" path="res://Decor/planet1/dirt_fill.gd" id="180_swu8b"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/waves_ambience.mp3" id="186_70pqu"]
+[ext_resource type="Script" path="res://upgrade_shop.gd" id="900_shop"]
+[ext_resource type="Script" path="res://rpg_hud.gd" id="901_hud"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyaim"]
 shader = ExtResource("1_dq8ai")
@@ -22733,5 +22735,13 @@ density = 3.0
 kinds = PackedInt32Array(0, 1, 1, 2, 3, 4, 4, 5, 6, 7, 7, 8, 8)
 scatter_seed = 77
 terrain = NodePath("..")
+
+[node name="UpgradeShop" type="CanvasLayer" parent="." unique_id=2146000001]
+script = ExtResource("900_shop")
+
+[node name="RpgHud" type="CanvasLayer" parent="." unique_id=2146000002]
+script = ExtResource("901_hud")
+show_wood = false
+align_right = true
 
 [editable path="Gameplay/MovingPlatform"]

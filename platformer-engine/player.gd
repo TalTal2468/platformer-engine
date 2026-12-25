@@ -292,14 +292,18 @@ func swim(delta: float, input_direction: float) -> void:
 	floor_snap_length = 0.0
 	var up := Input.is_action_pressed("jump") or Input.is_action_pressed("ui_up")
 	var down := Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S)
+	# swim with the same stats the upgrades change: Swift Boots speeds swimming up,
+	# Spring Legs lifts the leap out of the water
+	var swim_speed: float = SWIM_SPEED * speed / base_speed
+	var swim_accel: float = SWIM_ACCEL * acceleration / base_acceleration
 	var target_y := SWIM_SINK
 	var fins := 1.3 if aquatic else 1.0
-	if up: target_y = -SWIM_SPEED * fins
-	elif down: target_y = SWIM_SPEED * fins
-	velocity.y = move_toward(velocity.y, target_y, SWIM_ACCEL * delta)
-	velocity.x = move_toward(velocity.x, input_direction * SWIM_SPEED * 1.15 * fins, SWIM_ACCEL * delta)
+	if up: target_y = -swim_speed * fins
+	elif down: target_y = swim_speed * fins
+	velocity.y = move_toward(velocity.y, target_y, swim_accel * delta)
+	velocity.x = move_toward(velocity.x, input_direction * swim_speed * 1.15 * fins, swim_accel * delta)
 	if Input.is_action_just_pressed("jump") and global_position.y - 25.0 < water_top + 30.0:
-		velocity.y = -base_jump_force * 0.85
+		velocity.y = -jump_force * 0.85
 	jumps = max_jumps - 1
 
 func handle_timers(delta: float) -> void:

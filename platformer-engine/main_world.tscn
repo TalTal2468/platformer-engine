@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://b5yi0xfggup3c" path="res://tree.tscn" id="16_v7yd6"]
 [ext_resource type="PackedScene" uid="uid://jltkngjllf8d" path="res://coin.tscn" id="18_fc1ei"]
 [ext_resource type="Script" uid="uid://8jrp38qgukgoo" path="res://upgrade_shop.gd" id="19_shop"]
+[ext_resource type="Script" uid="uid://85jluof0h5wc1" path="res://rpg_hud.gd" id="20_hud"]
 
 [sub_resource type="Curve2D" id="Curve2D_43o5b"]
 bake_interval = 1.0
@@ -296,6 +297,9 @@ position = Vector2(1050, 450)
 
 [node name="UpgradeShop" type="CanvasLayer" parent="." unique_id=2146000001]
 script = ExtResource("19_shop")
+
+[node name="RpgHud" type="CanvasLayer" parent="." unique_id=2146000002]
+script = ExtResource("20_hud")
 
 [editable path="Platforms/Platform11"]
 [editable path="Platforms/Platform12"]

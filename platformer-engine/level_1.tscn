@@ -51,6 +51,9 @@
 [ext_resource type="PackedScene" path="res://Cutscenes/ending_cutscene.tscn" id="49_3ii4y"]
 [ext_resource type="Script" path="res://count_event.gd" id="50_5m8r1"]
 [ext_resource type="Script" path="res://Decor/wall_sign.gd" id="51_6d2v8"]
+[ext_resource type="Script" path="res://upgrade_shop.gd" id="900_shop"]
+[ext_resource type="Script" path="res://rpg_hud.gd" id="901_hud"]
+[ext_resource type="PackedScene" path="res://coin.tscn" id="902_coin"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ihfcg"]
 texture = ExtResource("2_hn12h")
@@ -3493,6 +3496,28 @@ button = NodePath("../../CeilingButton")
 position = Vector2(14432, -572)
 scale = Vector2(2, 2)
 button = NodePath("../../TowerButton")
+
+[node name="Coin1" parent="." unique_id=2146000010 instance=ExtResource("902_coin")]
+position = Vector2(208, -40)
+
+[node name="Coin2" parent="." unique_id=2146000011 instance=ExtResource("902_coin")]
+position = Vector2(240, -40)
+
+[node name="Coin3" parent="." unique_id=2146000012 instance=ExtResource("902_coin")]
+position = Vector2(272, -40)
+
+[node name="Coin4" parent="." unique_id=2146000013 instance=ExtResource("902_coin")]
+position = Vector2(336, -40)
+
+[node name="Coin5" parent="." unique_id=2146000014 instance=ExtResource("902_coin")]
+position = Vector2(368, -40)
+
+[node name="UpgradeShop" type="CanvasLayer" parent="." unique_id=2146000001]
+script = ExtResource("900_shop")
+
+[node name="RpgHud" type="CanvasLayer" parent="." unique_id=2146000002]
+script = ExtResource("901_hud")
+show_wood = false
 
 [editable path="Tutorial/HallDoorButton"]
 [editable path="Tutorial/JumpRoomDoorButton"]
