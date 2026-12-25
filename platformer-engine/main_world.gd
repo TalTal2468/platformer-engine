@@ -66,11 +66,11 @@ func create_hud_panel(
 	panel.custom_minimum_size = Vector2(160, 46)
 
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.055, 0.09, 0.075, 0.94)
-	panel_style.border_color = Color(0.35, 0.55, 0.40, 0.9)
+	panel_style.bg_color = Color("17141d")
+	panel_style.border_color = Color("4b485b")
 
 	panel_style.set_border_width_all(2)
-	panel_style.set_corner_radius_all(9)
+	panel_style.set_corner_radius_all(0)
 
 	panel_style.content_margin_left = 12
 	panel_style.content_margin_right = 12
@@ -107,8 +107,8 @@ func setup_wood_hud() -> void:
 	var hud := create_hud_panel(
 		"AlienWoodCounter",
 		"ALIEN WOOD",
-		Color(0.65, 0.82, 0.62),
-		Color(0.90, 0.94, 0.85),
+		Color("7fbf6a"),
+		Color("d7e2e6"),
 		24
 	)
 	wood_panel = hud["panel"]
@@ -119,8 +119,8 @@ func setup_coin_hud() -> void:
 	var hud := create_hud_panel(
 		"CoinCounter",
 		"COINS",
-		Color(0.85, 0.72, 0.42),
-		Color(1.0, 0.86, 0.45),
+		Color("8d94a5"),
+		Color("e0b84a"),
 		78
 	)
 	coin_panel = hud["panel"]
@@ -131,9 +131,9 @@ func setup_shop_hint() -> void:
 	shop_hint = Label.new()
 	shop_hint.name = "ShopHint"
 	shop_hint.position = Vector2(24, 130)
-	shop_hint.text = "TAB  ·  UPGRADE FORGE"
+	shop_hint.text = "Tab: upgrades"
 	shop_hint.add_theme_font_size_override("font_size", 13)
-	shop_hint.add_theme_color_override("font_color", Color(0.55, 0.68, 0.56))
+	shop_hint.add_theme_color_override("font_color", Color("9aa3b5"))
 	shop_hint.add_theme_color_override("font_outline_color", Color.BLACK)
 	shop_hint.add_theme_constant_override("outline_size", 3)
 	tutorial_ui.add_child(shop_hint)
