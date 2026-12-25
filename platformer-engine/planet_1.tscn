@@ -22746,23 +22746,161 @@ position = Vector2(5020, -384)
 script = ExtResource("911_bridge")
 block_scene = ExtResource("912_block")
 
-[node name="TestCoin1" parent="." unique_id=2146000030 instance=ExtResource("913_coin")]
-position = Vector2(4760, -430)
+[node name="Coin1" parent="." unique_id=2146001000 instance=ExtResource("913_coin")]
+position = Vector2(1908, -110)
 
-[node name="TestCoin2" parent="." unique_id=2146000031 instance=ExtResource("913_coin")]
-position = Vector2(4780, -430)
+[node name="Coin2" parent="." unique_id=2146001001 instance=ExtResource("913_coin")]
+position = Vector2(1938, -110)
 
-[node name="TestCoin3" parent="." unique_id=2146000032 instance=ExtResource("913_coin")]
-position = Vector2(4800, -430)
+[node name="Coin3" parent="." unique_id=2146001002 instance=ExtResource("913_coin")]
+position = Vector2(1998, -110)
 
-[node name="TestCoin4" parent="." unique_id=2146000033 instance=ExtResource("913_coin")]
+[node name="Coin4" parent="." unique_id=2146001003 instance=ExtResource("913_coin")]
+position = Vector2(3378, -174)
+
+[node name="Coin5" parent="." unique_id=2146001004 instance=ExtResource("913_coin")]
+position = Vector2(3438, -174)
+
+[node name="Coin6" parent="." unique_id=2146001005 instance=ExtResource("913_coin")]
+position = Vector2(3468, -174)
+
+[node name="Coin7" parent="." unique_id=2146001006 instance=ExtResource("913_coin")]
+position = Vector2(4310, -430)
+
+[node name="Coin8" parent="." unique_id=2146001007 instance=ExtResource("913_coin")]
+position = Vector2(4340, -430)
+
+[node name="Coin9" parent="." unique_id=2146001008 instance=ExtResource("913_coin")]
+position = Vector2(4370, -430)
+
+[node name="Coin10" parent="." unique_id=2146001009 instance=ExtResource("913_coin")]
+position = Vector2(4790, -430)
+
+[node name="Coin11" parent="." unique_id=2146001010 instance=ExtResource("913_coin")]
 position = Vector2(4820, -430)
 
-[node name="TestCoin5" parent="." unique_id=2146000034 instance=ExtResource("913_coin")]
-position = Vector2(4840, -430)
+[node name="Coin12" parent="." unique_id=2146001011 instance=ExtResource("913_coin")]
+position = Vector2(4850, -430)
 
-[node name="TestCoin6" parent="." unique_id=2146000035 instance=ExtResource("913_coin")]
-position = Vector2(4860, -430)
+[node name="Coin13" parent="." unique_id=2146001012 instance=ExtResource("913_coin")]
+position = Vector2(5876, -430)
+
+[node name="Coin14" parent="." unique_id=2146001013 instance=ExtResource("913_coin")]
+position = Vector2(5906, -430)
+
+[node name="Coin15" parent="." unique_id=2146001014 instance=ExtResource("913_coin")]
+position = Vector2(5966, -430)
+
+[node name="Coin16" parent="." unique_id=2146001015 instance=ExtResource("913_coin")]
+position = Vector2(6772, -430)
+
+[node name="Coin17" parent="." unique_id=2146001016 instance=ExtResource("913_coin")]
+position = Vector2(6802, -430)
+
+[node name="Coin18" parent="." unique_id=2146001017 instance=ExtResource("913_coin")]
+position = Vector2(6862, -430)
+
+[node name="Coin19" parent="." unique_id=2146001018 instance=ExtResource("913_coin")]
+position = Vector2(7800, -238)
+
+[node name="Coin20" parent="." unique_id=2146001019 instance=ExtResource("913_coin")]
+position = Vector2(7830, -238)
+
+[node name="Coin21" parent="." unique_id=2146001020 instance=ExtResource("913_coin")]
+position = Vector2(7860, -238)
+
+[node name="Coin22" parent="." unique_id=2146001021 instance=ExtResource("913_coin")]
+position = Vector2(8792, -174)
+
+[node name="Coin23" parent="." unique_id=2146001022 instance=ExtResource("913_coin")]
+position = Vector2(8822, -174)
+
+[node name="Coin24" parent="." unique_id=2146001023 instance=ExtResource("913_coin")]
+position = Vector2(8852, -174)
+
+[node name="Coin25" parent="." unique_id=2146001024 instance=ExtResource("913_coin")]
+position = Vector2(9974, -942)
+
+[node name="Coin26" parent="." unique_id=2146001025 instance=ExtResource("913_coin")]
+position = Vector2(10004, -942)
+
+[node name="Coin27" parent="." unique_id=2146001026 instance=ExtResource("913_coin")]
+position = Vector2(10034, -942)
+
+[node name="Coin28" parent="." unique_id=2146001027 instance=ExtResource("913_coin")]
+position = Vector2(15064, -942)
+
+[node name="Coin29" parent="." unique_id=2146001028 instance=ExtResource("913_coin")]
+position = Vector2(15094, -942)
+
+[node name="Coin30" parent="." unique_id=2146001029 instance=ExtResource("913_coin")]
+position = Vector2(15124, -942)
+
+[node name="Coin31" parent="." unique_id=2146001030 instance=ExtResource("913_coin")]
+position = Vector2(16088, -952)
+
+[node name="Coin32" parent="." unique_id=2146001031 instance=ExtResource("913_coin")]
+position = Vector2(16118, -952)
+
+[node name="Coin33" parent="." unique_id=2146001032 instance=ExtResource("913_coin")]
+position = Vector2(16148, -952)
+
+[node name="Coin34" parent="." unique_id=2146001033 instance=ExtResource("913_coin")]
+position = Vector2(17300, -1038)
+
+[node name="Coin35" parent="." unique_id=2146001034 instance=ExtResource("913_coin")]
+position = Vector2(17330, -1038)
+
+[node name="Coin36" parent="." unique_id=2146001035 instance=ExtResource("913_coin")]
+position = Vector2(17390, -1038)
+
+[node name="Coin37" parent="." unique_id=2146001036 instance=ExtResource("913_coin")]
+position = Vector2(18708, -1038)
+
+[node name="Coin38" parent="." unique_id=2146001037 instance=ExtResource("913_coin")]
+position = Vector2(18738, -1038)
+
+[node name="Coin39" parent="." unique_id=2146001038 instance=ExtResource("913_coin")]
+position = Vector2(18798, -1038)
+
+[node name="Pine1" parent="." unique_id=2146001039 instance=ExtResource("910_tree")]
+position = Vector2(1050, -64)
+
+[node name="Pine2" parent="." unique_id=2146001040 instance=ExtResource("910_tree")]
+position = Vector2(1100, -64)
+
+[node name="Pine3" parent="." unique_id=2146001041 instance=ExtResource("910_tree")]
+position = Vector2(2000, -64)
+
+[node name="Pine4" parent="." unique_id=2146001042 instance=ExtResource("910_tree")]
+position = Vector2(3450, -128)
+
+[node name="Pine5" parent="." unique_id=2146001043 instance=ExtResource("910_tree")]
+position = Vector2(3500, -128)
+
+[node name="Pine6" parent="." unique_id=2146001044 instance=ExtResource("910_tree")]
+position = Vector2(4300, -384)
+
+[node name="Pine7" parent="." unique_id=2146001045 instance=ExtResource("910_tree")]
+position = Vector2(4350, -384)
+
+[node name="Pine8" parent="." unique_id=2146001046 instance=ExtResource("910_tree")]
+position = Vector2(6000, -384)
+
+[node name="Pine9" parent="." unique_id=2146001047 instance=ExtResource("910_tree")]
+position = Vector2(6050, -384)
+
+[node name="Pine10" parent="." unique_id=2146001048 instance=ExtResource("910_tree")]
+position = Vector2(6900, -384)
+
+[node name="Pine11" parent="." unique_id=2146001049 instance=ExtResource("910_tree")]
+position = Vector2(6950, -384)
+
+[node name="Pine12" parent="." unique_id=2146001050 instance=ExtResource("910_tree")]
+position = Vector2(7960, -192)
+
+[node name="Pine13" parent="." unique_id=2146001051 instance=ExtResource("910_tree")]
+position = Vector2(8960, -178)
 
 [node name="UpgradeShop" type="CanvasLayer" parent="." unique_id=2146000001]
 script = ExtResource("900_shop")

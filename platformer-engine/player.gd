@@ -23,6 +23,7 @@ var push_power := 1.0
 var gravity_multiplier := 1.0
 var coin_value_multiplier := 1.0
 var magnet_radius := 0.0
+var magnet_gloves: Array[Sprite2D] = []
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
 var default_child_y_positions := {}
@@ -240,12 +241,14 @@ func _ready() -> void:
 		global_position.y -= hitbox_height
 	player_visuals.rotation = 0.0 if normal_gravity else PI
 	if camera: camera.zoom = Vector2(base_zoom, base_zoom)
+	setup_magnet_gloves()
 	capture_base_stats()
 	Upgrades.changed.connect(apply_upgrades)
 	apply_upgrades()
 	initiate_size_change(default_size, 0.1)
 
 func _physics_process(delta: float) -> void:
+	_update_magnet_gloves(delta)
 	if is_dead or not can_move: return
 	input_disabled_this_frame = false
 	handle_rotation(delta)
@@ -681,6 +684,46 @@ func reset_velocity_x(pre_move_vel_x: float) -> void:
 		if get_slide_collision(i).get_collider() is Pushable:
 			if is_on_floor(): velocity.x = pre_move_vel_x
 			else: velocity.x = pre_move_vel_x * 0.8
+
+func setup_magnet_gloves() -> void:
+	if magnet_gloves.size() > 0:
+		return
+	var path := "res://Assets/ui/glove.png"
+	if not ResourceLoader.exists(path):
+		return
+	var texture: Texture2D = load(path)
+	for i in 2:
+		var glove := Sprite2D.new()
+		glove.name = "MagnetGlove%d" % (i + 1)
+		glove.texture = texture
+		glove.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		glove.z_index = 2
+		glove.visible = false
+		add_child(glove)
+		magnet_gloves.append(glove)
+
+
+## The Coin Magnet upgrade's gloves hover in front of the cadet.
+func _update_magnet_gloves(_delta: float) -> void:
+	if magnet_gloves.is_empty():
+		return
+	var show: bool = magnet_radius > 0.0 and not is_dead and can_move
+	var direction := 1.0
+	if is_instance_valid(player_visuals) and player_visuals.scale.x != 0.0:
+		direction = signf(player_visuals.scale.x)
+	var t := Time.get_ticks_msec() * 0.001
+	for i in magnet_gloves.size():
+		var glove: Sprite2D = magnet_gloves[i]
+		glove.visible = show
+		if not show:
+			continue
+		var bob: float = sin(t * 2.6 + float(i) * 2.1) * 3.0
+		glove.position = Vector2(
+			direction * (30.0 + float(i) * 12.0),
+			-40.0 + float(i) * 14.0 + bob
+		)
+		glove.scale = Vector2(direction, 1.0)
+
 
 func push_stuff(delta) -> void:
 	for i in get_slide_collision_count():

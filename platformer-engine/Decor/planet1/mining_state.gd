@@ -24,12 +24,11 @@ func _ready() -> void:
 	hud.layer = 12
 	hud.visible = false
 	add_child(hud)
+	# Same window as the RPG HUD and the shop (PixelUI): flat, square corners, a thick
+	# accent on the left, ARRO pixel font.
 	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.04, 0.03, 0.06, 0.72)
-	style.border_color = Color(0.55, 0.42, 0.42)
-	style.set_border_width_all(2)
-	style.set_content_margin_all(10)
+	var style := PixelUI.box(PixelUI.BG, PixelUI.BORDER, 2, 8)
+	style.border_width_left = 4
 	panel.add_theme_stylebox_override("panel", style)
 	panel.position = Vector2(16, 16)
 	hud.add_child(panel)
@@ -42,23 +41,18 @@ func _ready() -> void:
 		var icon := TextureRect.new()
 		icon.texture = load(ART + ("pickaxe.png" if key == "pickaxe" else "icon_%s.png" % key))
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon.custom_minimum_size = Vector2(24, 24)
+		icon.custom_minimum_size = Vector2(28, 28)
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		cell.add_child(icon)
-		var label := Label.new()
-		label.add_theme_font_override("font", FONT)
-		label.add_theme_font_size_override("font_size", 16)
+		var label := PixelUI.label("", 20, PixelUI.TEXT)
 		cell.add_child(label)
 		labels[key] = label
 		row.add_child(cell)
-	task = Label.new()
-	task.add_theme_font_override("font", FONT)
-	task.add_theme_font_size_override("font_size", 16)
-	task.add_theme_color_override("font_color", Color(0.95, 0.8, 0.5))
-	task.add_theme_color_override("font_outline_color", Color.BLACK)
+	task = PixelUI.label("", 20, PixelUI.GOLD)
+	task.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.06))
 	task.add_theme_constant_override("outline_size", 4)
-	task.position = Vector2(18, 70)
+	task.position = Vector2(18, 62)
 	task.visible = false
 	hud.add_child(task)
 
