@@ -119,8 +119,8 @@ func setup_coin_hud() -> void:
 	var hud := create_hud_panel(
 		"CoinCounter",
 		"COINS",
-		Color("8d94a5"),
-		Color("e0b84a"),
+		Color("7fbf6a"),
+		Color("d7e2e6"),
 		78
 	)
 	coin_panel = hud["panel"]
