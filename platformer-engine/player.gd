@@ -245,6 +245,7 @@ func _ready() -> void:
 	player_visuals.rotation = 0.0 if normal_gravity else PI
 	if camera: camera.zoom = Vector2(base_zoom, base_zoom)
 	setup_magnet_gloves()
+	setup_pet_drone()
 	capture_base_stats()
 	Upgrades.changed.connect(apply_upgrades)
 	apply_upgrades()
@@ -694,6 +695,21 @@ func reset_velocity_x(pre_move_vel_x: float) -> void:
 		if get_slide_collision(i).get_collider() is Pushable:
 			if is_on_floor(): velocity.x = pre_move_vel_x
 			else: velocity.x = pre_move_vel_x * 0.8
+
+func setup_pet_drone() -> void:
+	if get_node_or_null("PetDrone") != null:
+		return
+	var path := "res://Assets/ui/drone.png"
+	if not ResourceLoader.exists(path):
+		return
+	var drone := PetDrone.new()
+	drone.name = "PetDrone"
+	drone.texture = load(path)
+	drone.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	drone.top_level = true
+	drone.z_index = 3
+	add_child(drone)
+
 
 func setup_magnet_gloves() -> void:
 	if magnet_gloves.size() > 0:
