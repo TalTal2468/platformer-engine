@@ -218,7 +218,7 @@ func _process(delta: float) -> void:
 	if in_any(shelters, player.global_position + Vector2(0, -20)):
 		heat = minf(heat + warm_rate * delta, 100.0)
 	elif player.can_move and not player.is_dead and not calm:
-		heat -= (gust_drain if gust > 0.3 and not lee else drain) * delta
+		heat -= (gust_drain if gust > 0.3 and not lee else drain) * delta * Upgrades.get_multiplier("thermal_lining")
 		if heat < 35.0 and not told_cold:
 			told_cold = true
 			say("Can't feel my fingers... I need to find shelter, fast.")

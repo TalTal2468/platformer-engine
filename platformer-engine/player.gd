@@ -17,6 +17,8 @@ var base_growth_rate: float = 1.5
 var base_max_size: float = 2.0
 var base_min_size: float = 0.5
 var base_inf_wall_jumps := false
+var base_aquatic := false
+var base_triple_dash := false
 
 # RPG upgrade stats, filled in by apply_upgrades().
 var push_power := 1.0
@@ -24,6 +26,7 @@ var gravity_multiplier := 1.0
 var coin_value_multiplier := 1.0
 var magnet_radius := 0.0
 var magnet_gloves: Array[Sprite2D] = []
+var last_safe_position := Vector2.ZERO
 var phase_copy: Node2D = null
 var original_default_child_y_positions := {}
 var default_child_y_positions := {}
@@ -284,7 +287,10 @@ func _physics_process(delta: float) -> void:
 	resize_camera()
 	
 	update_animations()
-	
+
+	if is_on_floor() and not in_water and can_move:
+		last_safe_position = global_position
+
 	if Input.is_action_just_pressed("restart"):
 		die()
 
@@ -660,6 +666,8 @@ func capture_base_stats() -> void:
 	base_max_size = max_size
 	base_min_size = min_size
 	base_inf_wall_jumps = inf_wall_jumps
+	base_aquatic = aquatic
+	base_triple_dash = triple_dash
 
 # Re-reads every purchased upgrade from Upgrades. Safe to call any time.
 func apply_upgrades() -> void:
@@ -676,6 +684,8 @@ func apply_upgrades() -> void:
 	push_power = Upgrades.get_multiplier("push_power")
 	coin_value_multiplier = Upgrades.get_multiplier("greed")
 	magnet_radius = Upgrades.get_level("magnet") * 60.0
+	aquatic = base_aquatic or Upgrades.get_level("fins") > 0
+	triple_dash = base_triple_dash or Upgrades.get_level("phantom_dash") > 0
 	update_movement_stats()
 #endregion
 #region Pushables
@@ -762,7 +772,10 @@ func die() -> void:
 		just_respawned = true
 		player_death.emit()
 		reset_player()
-		global_position = $PlayerSpawnPoint.global_position
+		if Upgrades.get_level("second_wind") > 0 and last_safe_position != Vector2.ZERO:
+			global_position = last_safe_position
+		else:
+			global_position = $PlayerSpawnPoint.global_position
 		if not starting_gravity_normal:
 			global_position.y -= hitbox_height
 	)
@@ -854,4 +867,8 @@ func reset_player() -> void:
 
 func collect_coin(amount: int) -> void:
 	var gained: int = maxi(1, roundi(amount * coin_value_multiplier))
+	# Lucky Coin: a chance for the pickup to pay double
+	var luck: float = Upgrades.get_multiplier("crit_coins") - 1.0
+	if luck > 0.0 and randf() < luck:
+		gained *= 2
 	GameState.add_coins(gained)

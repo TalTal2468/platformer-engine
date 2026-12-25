@@ -34,12 +34,10 @@ func _ready() -> void:
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	hint.position = Vector2(-560, -26)
 	layer.add_child(hint)
-	var player := get_tree().get_first_node_in_group("player") as Player
-	if player: player.aquatic = true      # dev: the better-aquatics upgrade, always equipped
 	show_hint()
 
 func show_hint(extra := "") -> void:
-	hint.text = "DEV  CTRL+1-%d WARP  CTRL+Q LAKE  CTRL+G GOD %s  CTRL+T TRIPLE DASH %s  AQUATICS ON  %s" % [points.size(), "ON" if god else "OFF", "ON" if triple() else "OFF", extra]
+	hint.text = "DEV  CTRL+1-%d WARP  CTRL+Q LAKE  CTRL+G GOD %s  CTRL+T TRIPLE DASH %s  %s" % [points.size(), "ON" if god else "OFF", "ON" if triple() else "OFF", extra]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo or not event.ctrl_pressed: return

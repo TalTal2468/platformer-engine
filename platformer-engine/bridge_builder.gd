@@ -156,7 +156,7 @@ func is_valid_position(target: Vector2) -> bool:
 	if not is_instance_valid(player):
 		return false
 
-	if player.global_position.distance_to(target) > building_range:
+	if player.global_position.distance_to(target) > building_range + Upgrades.get_level("builders_range") * 40.0:
 		return false
 
 	var query := PhysicsPointQueryParameters2D.new()

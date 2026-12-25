@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 	if global_position.distance_to(player.global_position) <= player.magnet_radius:
 		global_position = global_position.move_toward(
 			player.global_position,
-			MAGNET_PULL_SPEED * delta
+			MAGNET_PULL_SPEED * Upgrades.get_multiplier("magnet_speed") * delta
 		)
 
 

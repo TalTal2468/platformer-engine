@@ -22,6 +22,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	grumbled -= delta
 	if mined or player == null: return
+	if Upgrades.get_level("ore_sense") > 0:
+		queue_redraw()
 	var st := MiningState.state(self)
 	if st and st.briefed and prompt.text.begins_with("F - LOOK"):
 		prompt.text = "F - MINE " + MiningState.NAMES[kind]
@@ -65,7 +67,7 @@ func strike() -> void:
 	t.tween_callback(func() -> void:
 		s.swing()
 		s.carried[kind] += 1
-		GameState.add_coins(1)   # every lump dug out is also worth a coin for the upgrade shop
+		GameState.add_coins(1 + Upgrades.get_level("deep_pockets"))   # ore is also worth coins for the upgrade shop
 		mined = true
 		busy = false
 		player.can_move = true
@@ -97,3 +99,12 @@ func chips(color: Color) -> void:
 func _draw() -> void:
 	var tex := spent_texture if mined else texture
 	if tex: draw_texture_rect(tex, Rect2(Vector2(-tex.get_width(), -tex.get_height() * 2 + 4), tex.get_size() * 2), false)
+	# Ore Sense: a glint over the lump when the player is near
+	if not mined and tex and player != null and Upgrades.get_level("ore_sense") > 0:
+		var dist := player.global_position.distance_to(global_position)
+		if dist < 260.0:
+			var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.005)
+			var c := Color(1.0, 0.95, 0.6, 0.25 + 0.55 * pulse)
+			var top := Vector2(-tex.get_width() * 0.5, -tex.get_height() * 2.0 - 6.0)
+			draw_line(top, top + Vector2(0, -10), c, 2.0)
+			draw_line(top + Vector2(-6, 4), top + Vector2(6, 4), c, 2.0)
