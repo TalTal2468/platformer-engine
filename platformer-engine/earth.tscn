@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://event_trigger.gd" id="2_trigger"]
+[ext_resource type="Script" path="res://checkpoint_event.gd" id="3_checkpoint"]
+[ext_resource type="Script" path="res://upgrade_shop.gd" id="4_shop"]
+[ext_resource type="Script" path="res://rpg_hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://vendor_station.gd" id="6_vendor"]
+[ext_resource type="Script" path="res://Decor/wall_sign.gd" id="7_sign"]
+[ext_resource type="Texture2D" path="res://Assets/earth/sky.png" id="8_sky"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city.png" id="9_city"]
+[ext_resource type="Texture2D" path="res://Assets/earth/floor.png" id="10_floor"]
+[ext_resource type="Texture2D" path="res://Assets/earth/booth.png" id="11_booth"]
+
+[sub_resource type="RectangleShape2D" id="shape_ground"]
+size = Vector2(3600, 200)
+
+[sub_resource type="RectangleShape2D" id="shape_checkpoint"]
+size = Vector2(140, 320)
+
+[node name="Earth" type="Node2D"]
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="SkyGradient" type="TextureRect" parent="Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("8_sky")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="City" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(-100, -360)
+texture = ExtResource("9_city")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="Deck" type="TextureRect" parent="Ground"]
+offset_left = -200.0
+offset_top = 0.0
+offset_right = 3400.0
+offset_bottom = 64.0
+texture = ExtResource("10_floor")
+texture_filter = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Under" type="ColorRect" parent="Ground"]
+offset_left = -200.0
+offset_top = 64.0
+offset_right = 3400.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.06, 0.08, 0.15, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="Ground"]
+position = Vector2(1600, 100)
+shape = SubResource("shape_ground")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+z_index = 3
+position = Vector2(160, -2)
+floor_constant_speed = true
+floor_snap_length = 12.0
+base_zoom = 1.1
+can_toggle_gravity = false
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+ignore_rotation = false
+zoom = Vector2(0.25, 0.25)
+position_smoothing_enabled = true
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(160, 0)
+script = ExtResource("2_trigger")
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoint"]
+position = Vector2(0, -160)
+shape = SubResource("shape_checkpoint")
+
+[node name="RespawnPoint" type="Marker2D" parent="Checkpoint"]
+position = Vector2(0, -2)
+
+[node name="CheckpointEvent" type="Node" parent="Checkpoint"]
+script = ExtResource("3_checkpoint")
+respawn_point = NodePath("../RespawnPoint")
+
+[node name="WelcomeSign" type="Node2D" parent="."]
+position = Vector2(40, -250)
+script = ExtResource("7_sign")
+text = "TERRA - UPGRADE DISTRICT"
+accent = Color(0.55, 0.85, 0.95, 1)
+
+[node name="Vendors" type="Node2D" parent="."]
+
+[node name="MoveLab" type="Node2D" parent="Vendors"]
+position = Vector2(480, 0)
+script = ExtResource("6_vendor")
+category = "Movement"
+title = "MOVE LAB"
+accent = Color(0.16, 0.78, 0.92, 1)
+
+[node name="Booth" type="Sprite2D" parent="Vendors/MoveLab"]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("11_booth")
+
+[node name="JumpPad" type="Node2D" parent="Vendors"]
+position = Vector2(820, 0)
+script = ExtResource("6_vendor")
+category = "Jump"
+title = "JUMP PAD"
+accent = Color(0.45, 0.85, 0.60, 1)
+
+[node name="Booth" type="Sprite2D" parent="Vendors/JumpPad"]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("11_booth")
+
+[node name="DashRing" type="Node2D" parent="Vendors"]
+position = Vector2(1160, 0)
+script = ExtResource("6_vendor")
+category = "Dash"
+title = "DASH RING"
+accent = Color(0.95, 0.45, 0.70, 1)
+
+[node name="Booth" type="Sprite2D" parent="Vendors/DashRing"]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("11_booth")
+
+[node name="WallGym" type="Node2D" parent="Vendors"]
+position = Vector2(1500, 0)
+script = ExtResource("6_vendor")
+category = "Wall"
+title = "WALL GYM"
+accent = Color(0.95, 0.75, 0.35, 1)
+
+[node name="Booth" type="Sprite2D" parent="Vendors/WallGym"]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("11_booth")
+
+[node name="MiningBay" type="Node2D" parent="Vendors"]
+position = Vector2(1840, 0)
+script = ExtResource("6_vendor")
+category = "Mining"
+title = "MINING BAY"
+accent = Color(0.70, 0.55, 0.95, 1)
+
+[node name="Booth" type="Sprite2D" parent="Vendors/MiningBay"]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("11_booth")
+
+[node name="UtilityKiosk" type="Node2D" parent="Vendors"]
+position = Vector2(2180, 0)
+script = ExtResource("6_vendor")
+category = "Utility"
+title = "UTILITY KIOSK"
+accent = Color(0.35, 0.85, 0.75, 1)
+
+[node name="Booth" type="Sprite2D" parent="Vendors/UtilityKiosk"]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("11_booth")
+
+[node name="RpgHud" type="CanvasLayer" parent="."]
+script = ExtResource("5_hud")
+show_wood = false
+show_hint = false
+
+[node name="UpgradeShop" type="CanvasLayer" parent="."]
+script = ExtResource("4_shop")
