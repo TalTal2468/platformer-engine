@@ -11,12 +11,16 @@ var root: Control
 var coin_label: Label
 var detail_label: Label
 var rows := {}
+var category_headers := {}
+var filter_category := ""
+var title_label: Label
 var detail_id := ""
 
 
 func _ready() -> void:
 	layer = 40
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("upgrade_shop")
 
 	_build_ui()
 	root.visible = false
@@ -53,7 +57,29 @@ func _toggle() -> void:
 	if is_open:
 		_close()
 	else:
+		_set_filter("")
 		_open()
+
+
+## Open the shop showing only one category (used by the vendor booths on Terra).
+func open_category(category: String) -> void:
+	_set_filter(category)
+	if not is_open:
+		_open()
+	else:
+		_refresh()
+
+
+func _set_filter(category: String) -> void:
+	filter_category = category
+	if title_label:
+		title_label.text = category.to_upper() if category != "" else "UPGRADES"
+	for cat in category_headers:
+		(category_headers[cat] as Control).visible = category == "" or cat == category
+	for id in rows:
+		var def: Dictionary = Upgrades.get_def(id)
+		var panel: Control = rows[id]["panel"]
+		panel.visible = category == "" or def.get("category", "") == category
 
 
 func _open() -> void:
@@ -68,7 +94,7 @@ func _open() -> void:
 	# Put keyboard focus on the first affordable upgrade so arrows + Enter work.
 	for id in rows:
 		var button: Button = rows[id]["button"]
-		if not button.disabled:
+		if not button.disabled and (rows[id]["panel"] as Control).visible:
 			button.grab_focus()
 			break
 
@@ -149,9 +175,9 @@ func _build_ui() -> void:
 	header.add_theme_constant_override("separation", 8)
 	layout.add_child(header)
 
-	var title := PixelUI.label("UPGRADES", 30, PixelUI.TEXT)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(title)
+	title_label = PixelUI.label("UPGRADES", 30, PixelUI.TEXT)
+	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title_label)
 
 	header.add_child(PixelUI.icon(PixelUI.COIN_ICON, Vector2(28, 28)))
 
@@ -185,7 +211,7 @@ func _build_ui() -> void:
 		if ids.is_empty():
 			continue
 
-		_add_category(list, category)
+		category_headers[category] = _add_category(list, category)
 		for id in ids:
 			_add_row(list, id)
 
@@ -210,7 +236,7 @@ func _build_ui() -> void:
 	vbar.add_theme_stylebox_override("grabber_pressed", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
 
 
-func _add_category(list: VBoxContainer, text: String) -> void:
+func _add_category(list: VBoxContainer, text: String) -> HBoxContainer:
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(0, 10)
 	list.add_child(spacer)
@@ -225,6 +251,7 @@ func _add_category(list: VBoxContainer, text: String) -> void:
 	var line := _divider()
 	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(line)
+	return row
 
 
 func _add_row(list: VBoxContainer, id: String) -> void:

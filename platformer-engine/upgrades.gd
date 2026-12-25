@@ -7,7 +7,7 @@ extends Node
 signal changed
 signal purchased(id: String, new_level: int)
 
-const CATEGORIES: Array[String] = ["Movement", "Jump", "Dash", "Wall", "Power", "Utility"]
+const CATEGORIES: Array[String] = ["Movement", "Jump", "Dash", "Wall", "Power", "Mining", "Utility"]
 
 ## Per-level meaning of "unit":
 ##   "percent" -> get_multiplier(id) = 1 + per_level * level  (may be negative)
@@ -165,6 +165,136 @@ const DEFS := {
 		"per_level": 60.0,
 		"unit": "px",
 	},
+	"fins": {
+		"name": "Fins",
+		"category": "Movement",
+		"description": "Swim 30% faster and dive with no depth limit.",
+		"max_level": 1,
+		"base_cost": 14,
+		"cost_step": 0,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"phantom_dash": {
+		"name": "Phantom Dash",
+		"category": "Dash",
+		"description": "One extra dash in mid-air before you land.",
+		"max_level": 1,
+		"base_cost": 26,
+		"cost_step": 0,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"sharp_pickaxe": {
+		"name": "Tempered Pick",
+		"category": "Mining",
+		"description": "Every pickaxe you find is good for one more swing.",
+		"max_level": 3,
+		"base_cost": 8,
+		"cost_step": 5,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"deep_pockets": {
+		"name": "Deep Pockets",
+		"category": "Mining",
+		"description": "Every lump of ore is worth one more coin.",
+		"max_level": 3,
+		"base_cost": 8,
+		"cost_step": 6,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"thermal_lining": {
+		"name": "Thermal Lining",
+		"category": "Mining",
+		"description": "The cold drains your suit 15% slower in the peaks.",
+		"max_level": 3,
+		"base_cost": 9,
+		"cost_step": 6,
+		"per_level": -0.15,
+		"unit": "percent",
+	},
+	"ore_sense": {
+		"name": "Ore Sense",
+		"category": "Mining",
+		"description": "Lumps of ore glint when you are close to them.",
+		"max_level": 1,
+		"base_cost": 12,
+		"cost_step": 0,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"lumberjack": {
+		"name": "Lumberjack",
+		"category": "Utility",
+		"description": "Every tree you fell gives one more wood.",
+		"max_level": 3,
+		"base_cost": 6,
+		"cost_step": 4,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"builders_range": {
+		"name": "Long Reach",
+		"category": "Utility",
+		"description": "Place bridge blocks 40 px further away.",
+		"max_level": 3,
+		"base_cost": 6,
+		"cost_step": 4,
+		"per_level": 40.0,
+		"unit": "px",
+	},
+	"haggler": {
+		"name": "Haggler",
+		"category": "Utility",
+		"description": "Shop prices drop 10%.",
+		"max_level": 3,
+		"base_cost": 10,
+		"cost_step": 8,
+		"per_level": -0.10,
+		"unit": "percent",
+	},
+	"insight": {
+		"name": "Insight",
+		"category": "Utility",
+		"description": "One more hint per duel.",
+		"max_level": 3,
+		"base_cost": 8,
+		"cost_step": 6,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"second_wind": {
+		"name": "Second Wind",
+		"category": "Utility",
+		"description": "Respawn on the last safe ground you stood on, not the checkpoint.",
+		"max_level": 1,
+		"base_cost": 30,
+		"cost_step": 0,
+		"per_level": 1.0,
+		"unit": "flat",
+	},
+	"crit_coins": {
+		"name": "Lucky Coin",
+		"category": "Utility",
+		"description": "15% chance a coin pays double.",
+		"max_level": 3,
+		"base_cost": 8,
+		"cost_step": 6,
+		"per_level": 0.15,
+		"unit": "percent",
+	},
+	"magnet_speed": {
+		"name": "Magnet Pull",
+		"category": "Utility",
+		"description": "Coins fly to you 35% faster.",
+		"max_level": 3,
+		"base_cost": 6,
+		"cost_step": 4,
+		"per_level": 0.35,
+		"unit": "percent",
+	},
 }
 
 var levels := {}
@@ -196,7 +326,10 @@ func get_cost(id: String) -> int:
 	if not DEFS.has(id) or is_maxed(id):
 		return -1
 	var def: Dictionary = DEFS[id]
-	return int(def["base_cost"]) + int(def["cost_step"]) * get_level(id)
+	var cost: int = int(def["base_cost"]) + int(def["cost_step"]) * get_level(id)
+	# Haggler knocks a slice off every price
+	var haggle: float = 1.0 + float(DEFS["haggler"]["per_level"]) * get_level("haggler")
+	return maxi(1, roundi(cost * haggle))
 
 
 func can_buy(id: String) -> bool:
@@ -213,6 +346,7 @@ func buy(id: String) -> bool:
 		return false
 
 	levels[id] = get_level(id) + 1
+	GameState.insight = 1 + get_level("insight")
 	purchased.emit(id, levels[id])
 	changed.emit()
 	return true

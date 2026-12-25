@@ -17,12 +17,16 @@ var base_growth_rate: float = 1.5
 var base_max_size: float = 2.0
 var base_min_size: float = 0.5
 var base_inf_wall_jumps := false
+var base_aquatic := false
+var base_triple_dash := false
 
 # RPG upgrade stats, filled in by apply_upgrades().
 var push_power := 1.0
 var gravity_multiplier := 1.0
 var coin_value_multiplier := 1.0
 var magnet_radius := 0.0
+var magnet_gloves: Array[Sprite2D] = []
+var last_safe_position := Vector2.ZERO
 
 # Slowed by the ground underfoot (deep snow); 1 = not at all.
 var terrain_slow := 1.0
@@ -243,12 +247,15 @@ func _ready() -> void:
 		global_position.y -= hitbox_height
 	player_visuals.rotation = 0.0 if normal_gravity else PI
 	if camera: camera.zoom = Vector2(base_zoom, base_zoom)
+	setup_magnet_gloves()
+	setup_pet_drone()
 	capture_base_stats()
 	Upgrades.changed.connect(apply_upgrades)
 	apply_upgrades()
 	initiate_size_change(default_size, 0.1)
 
 func _physics_process(delta: float) -> void:
+	_update_magnet_gloves(delta)
 	if is_dead or not can_move: return
 	input_disabled_this_frame = false
 	handle_rotation(delta)
@@ -284,7 +291,10 @@ func _physics_process(delta: float) -> void:
 	resize_camera()
 	
 	update_animations()
-	
+
+	if is_on_floor() and not in_water and can_move:
+		last_safe_position = global_position
+
 	if Input.is_action_just_pressed("restart"):
 		die()
 
@@ -660,6 +670,8 @@ func capture_base_stats() -> void:
 	base_max_size = max_size
 	base_min_size = min_size
 	base_inf_wall_jumps = inf_wall_jumps
+	base_aquatic = aquatic
+	base_triple_dash = triple_dash
 
 # Re-reads every purchased upgrade from Upgrades. Safe to call any time.
 func apply_upgrades() -> void:
@@ -676,6 +688,8 @@ func apply_upgrades() -> void:
 	push_power = Upgrades.get_multiplier("push_power")
 	coin_value_multiplier = Upgrades.get_multiplier("greed")
 	magnet_radius = Upgrades.get_level("magnet") * 60.0
+	aquatic = base_aquatic or Upgrades.get_level("fins") > 0
+	triple_dash = base_triple_dash or Upgrades.get_level("phantom_dash") > 0
 	update_movement_stats()
 #endregion
 #region Pushables
@@ -684,6 +698,61 @@ func reset_velocity_x(pre_move_vel_x: float) -> void:
 		if get_slide_collision(i).get_collider() is Pushable:
 			if is_on_floor(): velocity.x = pre_move_vel_x
 			else: velocity.x = pre_move_vel_x * 0.8
+
+func setup_pet_drone() -> void:
+	if get_node_or_null("PetDrone") != null:
+		return
+	var path := "res://Assets/ui/drone.png"
+	if not ResourceLoader.exists(path):
+		return
+	var drone := PetDrone.new()
+	drone.name = "PetDrone"
+	drone.texture = load(path)
+	drone.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	drone.top_level = true
+	drone.z_index = 3
+	add_child(drone)
+
+
+func setup_magnet_gloves() -> void:
+	if magnet_gloves.size() > 0:
+		return
+	var path := "res://Assets/ui/glove.png"
+	if not ResourceLoader.exists(path):
+		return
+	var texture: Texture2D = load(path)
+	for i in 2:
+		var glove := Sprite2D.new()
+		glove.name = "MagnetGlove%d" % (i + 1)
+		glove.texture = texture
+		glove.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		glove.z_index = 2
+		glove.visible = false
+		add_child(glove)
+		magnet_gloves.append(glove)
+
+
+## The Coin Magnet upgrade's gloves hover in front of the cadet.
+func _update_magnet_gloves(_delta: float) -> void:
+	if magnet_gloves.is_empty():
+		return
+	var show: bool = magnet_radius > 0.0 and not is_dead and can_move
+	var direction := 1.0
+	if is_instance_valid(player_visuals) and player_visuals.scale.x != 0.0:
+		direction = signf(player_visuals.scale.x)
+	var t := Time.get_ticks_msec() * 0.001
+	for i in magnet_gloves.size():
+		var glove: Sprite2D = magnet_gloves[i]
+		glove.visible = show
+		if not show:
+			continue
+		var bob: float = sin(t * 2.6 + float(i) * 2.1) * 3.0
+		glove.position = Vector2(
+			direction * (30.0 + float(i) * 12.0),
+			-40.0 + float(i) * 14.0 + bob
+		)
+		glove.scale = Vector2(direction, 1.0)
+
 
 func push_stuff(delta) -> void:
 	for i in get_slide_collision_count():
@@ -722,7 +791,10 @@ func die() -> void:
 		just_respawned = true
 		player_death.emit()
 		reset_player()
-		global_position = $PlayerSpawnPoint.global_position
+		if Upgrades.get_level("second_wind") > 0 and last_safe_position != Vector2.ZERO:
+			global_position = last_safe_position
+		else:
+			global_position = $PlayerSpawnPoint.global_position
 		if not starting_gravity_normal:
 			global_position.y -= hitbox_height
 	)
@@ -814,4 +886,8 @@ func reset_player() -> void:
 
 func collect_coin(amount: int) -> void:
 	var gained: int = maxi(1, roundi(amount * coin_value_multiplier))
+	# Lucky Coin: a chance for the pickup to pay double
+	var luck: float = Upgrades.get_multiplier("crit_coins") - 1.0
+	if luck > 0.0 and randf() < luck:
+		gained *= 2
 	GameState.add_coins(gained)
