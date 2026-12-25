@@ -256,17 +256,6 @@ metadata/_custom_type_script = "uid://bgvmawiqu2kgl"
 [node name="TreeCollectable" parent="." unique_id=1081903387 instance=ExtResource("14_vqk0m")]
 position = Vector2(-687, 490)
 
-[node name="TutorialUI" type="CanvasLayer" parent="." unique_id=1711508763]
-
-[node name="TreePrompt" type="Label" parent="TutorialUI" unique_id=1908670759]
-visibility_layer = 7
-z_index = 2
-offset_left = -638.0
-offset_top = 442.0
-offset_right = -464.0
-offset_bottom = 465.0
-text = "Press F to Fell the Tree"
-
 [node name="BridgeBuilder" type="Node2D" parent="." unique_id=1853093545]
 script = ExtResource("15_8i6ae")
 block_scene = ExtResource("16_v7yd6")

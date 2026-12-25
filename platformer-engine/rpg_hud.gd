@@ -32,6 +32,9 @@ func _ready() -> void:
 	if align_right:
 		call_deferred("_place_right")
 		get_viewport().size_changed.connect(_place_right)
+		panel.resized.connect(_place_right)
+		if hint:
+			hint.resized.connect(_place_right)
 
 
 func _build() -> void:

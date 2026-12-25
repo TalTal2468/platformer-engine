@@ -211,6 +211,9 @@
 [ext_resource type="AudioStream" path="res://Assets/Sounds/waves_ambience.mp3" id="186_70pqu"]
 [ext_resource type="Script" path="res://upgrade_shop.gd" id="900_shop"]
 [ext_resource type="Script" path="res://rpg_hud.gd" id="901_hud"]
+[ext_resource type="PackedScene" uid="uid://dh6adbn6if5qg" path="res://test_tree.tscn" id="910_tree"]
+[ext_resource type="Script" path="res://bridge_builder.gd" id="911_bridge"]
+[ext_resource type="PackedScene" uid="uid://b5yi0xfggup3c" path="res://tree.tscn" id="912_block"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyaim"]
 shader = ExtResource("1_dq8ai")
@@ -2313,15 +2316,8 @@ shape = SubResource("RectangleShape2D_kqkde")
 [node name="KillPlayerEvent" type="Node" parent="Gameplay/Drown197" unique_id=857767392]
 script = ExtResource("17_nyj55")
 
-[node name="GiantTree" type="Node2D" parent="Gameplay" unique_id=961775911]
-z_as_relative = false
-position = Vector2(5080, -380)
-script = ExtResource("13_sv4hu")
-cut_row = 456
-fall_degrees = 91.19039034460855
-texture = ExtResource("14_lln6a")
-sway = 3.0
-period = 5.0
+[node name="GiantTree" parent="Gameplay" unique_id=961775911 instance=ExtResource("910_tree")]
+position = Vector2(5080, -384)
 
 [node name="ForestEdge" type="Node2D" parent="Gameplay" unique_id=359605203]
 z_index = 4
@@ -22736,12 +22732,24 @@ kinds = PackedInt32Array(0, 1, 1, 2, 3, 4, 4, 5, 6, 7, 7, 8, 8)
 scatter_seed = 77
 terrain = NodePath("..")
 
+[node name="Tree1" parent="." unique_id=2146000020 instance=ExtResource("910_tree")]
+position = Vector2(4900, -384)
+
+[node name="Tree2" parent="." unique_id=2146000021 instance=ExtResource("910_tree")]
+position = Vector2(4960, -384)
+
+[node name="Tree3" parent="." unique_id=2146000022 instance=ExtResource("910_tree")]
+position = Vector2(5020, -384)
+
+[node name="BridgeBuilder" type="Node2D" parent="." unique_id=2146000023]
+script = ExtResource("911_bridge")
+block_scene = ExtResource("912_block")
+
 [node name="UpgradeShop" type="CanvasLayer" parent="." unique_id=2146000001]
 script = ExtResource("900_shop")
 
 [node name="RpgHud" type="CanvasLayer" parent="." unique_id=2146000002]
 script = ExtResource("901_hud")
-show_wood = false
 align_right = true
 
 [editable path="Gameplay/MovingPlatform"]

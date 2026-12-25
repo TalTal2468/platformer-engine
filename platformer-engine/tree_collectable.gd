@@ -19,6 +19,7 @@ var player_in_range: CharacterBody2D = null
 var is_falling := false
 var is_felled := false
 var wood_count := 0
+var prompt: WallSign = null
 
 
 func _ready() -> void:
@@ -27,8 +28,22 @@ func _ready() -> void:
 	interaction_area.body_entered.connect(_on_body_entered)
 	interaction_area.body_exited.connect(_on_body_exited)
 
+	# Own prompt, in the same ARRO pixel style as the rest of the game, so the tree
+	# works in any level without a scene having to listen for tutorial_prompt_changed.
+	if show_tutorial_prompt:
+		prompt = WallSign.new()
+		prompt.text = "F - FELL THE TREE"
+		prompt.accent = Color8(120, 220, 160)
+		prompt.position = Vector2(-96, -250)
+		prompt.modulate.a = 0.0
+		prompt.z_index = 20
+		add_child(prompt)
 
-func _process(_delta: float) -> void:
+
+func _process(delta: float) -> void:
+	if prompt:
+		prompt.modulate.a = move_toward(prompt.modulate.a, 1.0 if player_in_range and not is_felled else 0.0, delta * 5.0)
+
 	if player_in_range == null:
 		return
 
@@ -156,6 +171,7 @@ func fell_tree() -> void:
 
 	await fade_tween.finished
 
+	GameState.add_wood(wood_count)
 	tree_felled.emit(wood_count)
 
 
