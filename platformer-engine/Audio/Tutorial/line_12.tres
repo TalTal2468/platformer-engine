@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="Script" path="res://voice_line.gd" id="1_q2tao"]
+
+[resource]
+script = ExtResource("1_q2tao")
+speaker = "ARRO Mission Control"
+text = "Final test: press all three buttons to unlock the exit. You will need every ability your suit has."

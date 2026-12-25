@@ -4,8 +4,8 @@ extends Node
 signal wood_changed(new_amount: int)
 signal coins_changed(new_amount: int)
 
-var solved := {}
-var insight := 1
+var solved := {}   # e.g. {"guardian_1": true}
+var insight := 1   # RPG stat: number of hints per duel
 
 var wood_count: int = 0
 var coins: int = 0

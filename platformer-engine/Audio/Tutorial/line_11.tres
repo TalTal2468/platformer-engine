@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_11.wav" id="1_5fxdb"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_jsq0i"]
+
+[resource]
+script = ExtResource("2_jsq0i")
+audio = ExtResource("1_5fxdb")
+speaker = "ARRO Mission Control"
+text = "Remember: not every planet you visit will allow the use of your abilities, due to the unique conditions on each one. These suits are very expensive, so do not play around with this technology."
+speech_delay = 0.81

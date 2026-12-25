@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/electrical_box.gd" id="1_v77f2"]
+[ext_resource type="Texture2D" path="res://Decor/textures/electrical_box.png" id="2_pd5iq"]
+[ext_resource type="Texture2D" path="res://Decor/textures/led.png" id="3_4uxpf"]
+
+[node name="ElectricalBox" type="Node2D" unique_id=1473013920]
+texture_filter = 1
+script = ExtResource("1_v77f2")
+
+[node name="Box" type="Sprite2D" parent="." unique_id=93142555]
+texture = ExtResource("2_pd5iq")
+centered = false
+
+[node name="PowerLED" type="Sprite2D" parent="." unique_id=1980984576]
+self_modulate = Color(0.23921569, 1, 0.47843137, 1)
+position = Vector2(19, 6)
+texture = ExtResource("3_4uxpf")
+centered = false
+
+[node name="ActivityLED" type="Sprite2D" parent="." unique_id=205686043]
+self_modulate = Color(1, 0.5882353, 0.11764706, 1)
+position = Vector2(22, 6)
+texture = ExtResource("3_4uxpf")
+centered = false

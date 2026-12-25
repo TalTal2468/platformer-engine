@@ -15,7 +15,7 @@ var moving: bool
 
 func _ready():
 	moving = start_moving
-	platform_visual.color = color
+	if "color" in platform_visual: platform_visual.color = color  # tiled platforms have no color
 	$PlatformPath.loop = loop
 	$PlatformPath.one_shot = one_shot
 	$PlatformPath.scaleX = scale.x

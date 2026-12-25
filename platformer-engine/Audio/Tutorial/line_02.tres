@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_02.wav" id="1_kcncs"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_pi5ti"]
+
+[resource]
+script = ExtResource("2_pi5ti")
+audio = ExtResource("1_kcncs")
+speaker = "ARRO Mission Control"
+text = "Before you begin your journey as an ARRO explorer, you will undergo a series of tests before your first space expedition. All of the tests are hyper-realistic simulations of what you will face in space."
+speech_delay = 1.12

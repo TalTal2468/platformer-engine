@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_03.wav" id="1_0i7r4"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_nssv7"]
+
+[resource]
+script = ExtResource("2_nssv7")
+audio = ExtResource("1_0i7r4")
+speaker = "ARRO Mission Control"
+text = "Use the left and right arrow keys, or A and D, to move left and right. Now, move right to your next test."
+speech_delay = 1.86

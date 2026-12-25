@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_09.wav" id="1_2ek8a"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_df0bb"]
+
+[resource]
+script = ExtResource("2_df0bb")
+audio = ExtResource("1_2ek8a")
+speaker = "ARRO Mission Control"
+text = "Great job. You're on the final mechanic: the size-changing technology. Press the plus or minus key to resize. Throughout this level, spikes will kill you. Good luck."
+speech_delay = 1.29

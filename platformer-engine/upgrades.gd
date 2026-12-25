@@ -38,7 +38,7 @@ const DEFS := {
 	"elasticity": {
 		"name": "Elastic Body",
 		"category": "Movement",
-		"description": "Change size 10% faster and grow 0.25 bigger.",
+		"description": "Change size 10% faster and shrink 0.08 smaller.",
 		"max_level": 3,
 		"base_cost": 7,
 		"cost_step": 5,

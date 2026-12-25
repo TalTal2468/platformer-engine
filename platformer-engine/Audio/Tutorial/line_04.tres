@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceLine" format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Tutorial/line_04.wav" id="1_3e8ov"]
+[ext_resource type="Script" path="res://voice_line.gd" id="2_i31pj"]
+
+[resource]
+script = ExtResource("2_i31pj")
+audio = ExtResource("1_3e8ov")
+speaker = "ARRO Mission Control"
+text = "Now, use W, the up arrow, or the space bar to jump over the obstacle."
+speech_delay = 1.51
