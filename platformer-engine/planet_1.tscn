@@ -2063,7 +2063,7 @@ position = Vector2(0, -160)
 shape = SubResource("RectangleShape2D_yrdcx")
 
 [node name="RespawnPoint" type="Marker2D" parent="Gameplay/Checkpoint30" unique_id=1527720874]
-position = Vector2(0, -25)
+position = Vector2(0, -2)
 
 [node name="CheckpointEvent" type="Node" parent="Gameplay/Checkpoint30" unique_id=2039689661 node_paths=PackedStringArray("respawn_point")]
 script = ExtResource("16_tffq1")
@@ -23354,16 +23354,6 @@ script = ExtResource("field_kit")
 [node name="Expedition" type="Node2D" parent="."]
 script = ExtResource("trail")
 
-[node name="Board746" type="Node2D" parent="Expedition"]
-position = Vector2(746, 0)
-script = ExtResource("trail_prop")
-kind = "board"
-
-[node name="Cache1660" type="Node2D" parent="Expedition"]
-position = Vector2(1660, 0)
-script = ExtResource("trail_prop")
-kind = "cache"
-
 [node name="Winch1780" type="Node2D" parent="Expedition"]
 position = Vector2(1780, 0)
 script = ExtResource("trail_prop")
@@ -23389,84 +23379,5 @@ kind = "anchor"
 position = Vector2(3300, -366)
 script = ExtResource("trail_prop")
 kind = "anchor"
-
-[node name="Chest3710" type="Node2D" parent="Expedition"]
-position = Vector2(3710, -128)
-script = ExtResource("trail_prop")
-kind = "chest"
-caption = "OPEN RELIC CHEST"
-
-[node name="Gate7010" type="Node2D" parent="Expedition"]
-position = Vector2(7010, -384)
-script = ExtResource("trail_prop")
-kind = "gate"
-caption = "GO"
-
-[node name="Gate7280" type="Node2D" parent="Expedition"]
-position = Vector2(7280, -320)
-script = ExtResource("trail_prop")
-kind = "gate"
-caption = "1"
-
-[node name="Gate7616" type="Node2D" parent="Expedition"]
-position = Vector2(7616, -256)
-script = ExtResource("trail_prop")
-kind = "gate"
-caption = "2"
-
-[node name="Gate8180" type="Node2D" parent="Expedition"]
-position = Vector2(8180, -128)
-script = ExtResource("trail_prop")
-kind = "gate"
-caption = "END"
-
-[node name="Cache15550" type="Node2D" parent="Expedition"]
-position = Vector2(15550, -896)
-script = ExtResource("trail_prop")
-kind = "cache"
-
-[node name="Cache17600" type="Node2D" parent="Expedition"]
-position = Vector2(17600, -992)
-script = ExtResource("trail_prop")
-kind = "cache"
-
-[node name="Coil25520" type="Node2D" parent="Expedition"]
-position = Vector2(25520, 100)
-script = ExtResource("trail_prop")
-kind = "coil"
-caption = "SALVAGE COIL"
-
-[node name="Heal11664" type="Node2D" parent="Expedition"]
-position = Vector2(11664, -896)
-script = ExtResource("trail_prop")
-pillar = NodePath("../../Gameplay/StormCanyon/StormPillar1")
-kind = "heal"
-
-[node name="Heal13104" type="Node2D" parent="Expedition"]
-position = Vector2(13104, -896)
-script = ExtResource("trail_prop")
-pillar = NodePath("../../Gameplay/StormCanyon/StormPillar2")
-kind = "heal"
-
-[node name="Heal14576" type="Node2D" parent="Expedition"]
-position = Vector2(14576, -896)
-script = ExtResource("trail_prop")
-pillar = NodePath("../../Gameplay/StormCanyon/StormPillar3")
-kind = "heal"
-
-[node name="Heal15240" type="Node2D" parent="Expedition"]
-position = Vector2(15240, -896)
-script = ExtResource("trail_prop")
-kind = "heal"
-
-[node name="Heal50816" type="Node2D" parent="Expedition"]
-position = Vector2(50816, -704)
-script = ExtResource("trail_prop")
-kind = "heal"
-
-[node name="Heal53184" type="Node2D" parent="Expedition"]
-position = Vector2(53184, -1440)
-script = ExtResource("trail_prop")
-kind = "heal"
 
 [editable path="Gameplay/MovingPlatform"]

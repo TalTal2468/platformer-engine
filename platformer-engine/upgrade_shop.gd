@@ -416,7 +416,7 @@ func _refresh() -> void:
 	if not is_instance_valid(coin_label):
 		return
 
-	coin_label.text = str(GameState.coins) + "   LV " + str(Field.level)
+	coin_label.text = str(GameState.coins)
 
 	for id in rows:
 		var row: Dictionary = rows[id]
@@ -432,14 +432,7 @@ func _refresh() -> void:
 		var cost_icon: TextureRect = row["cost_icon"]
 		var button: Button = row["button"]
 
-		var lock := Upgrades.requirement(id)
-		if cost >= 0 and lock != "":
-			cost_label.text = lock.to_upper()
-			cost_label.add_theme_color_override("font_color", PixelUI.TEAL)
-			cost_icon.visible = false
-			button.text = "LOCK"
-			button.disabled = true
-		elif cost < 0:
+		if cost < 0:
 			cost_label.text = "MAX"
 			cost_label.add_theme_color_override("font_color", PixelUI.TEXT_DIM)
 			cost_icon.visible = false

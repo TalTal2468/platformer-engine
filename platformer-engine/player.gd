@@ -25,7 +25,7 @@ var push_power := 1.0
 var gravity_multiplier := 1.0
 var coin_value_multiplier := 1.0
 var magnet_radius := 0.0
-var expedition: Node = null  # Only Arcadia attaches field movement and damage.
+var expedition: Node = null  # Arcadia attaches the tether controller.
 var last_safe_position := Vector2.ZERO
 
 # Slowed by the ground underfoot (deep snow); 1 = not at all.
@@ -726,7 +726,7 @@ func resize_camera() -> void:
 func die() -> void:
 	if is_dead or not can_die: return
 	if not has_flashed_red:
-		if expedition: expedition.on_death()
+		if expedition: expedition.release_rope()
 		flash_red()
 		return
 	is_dead = true

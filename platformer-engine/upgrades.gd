@@ -22,25 +22,13 @@ const DEFS := {
 	},
 	"mole": {
 		"name": "Mole   /   Ore radar", "category": "Drones",
-		"description": "Tracks ore and seams within 440 / 680 / 960 px.",
+		"description": "Tracks ore within 440 / 680 / 960 px.",
 		"max_level": 3, "base_cost": 5, "cost_step": 4,
 	},
 	"patch": {
-		"name": "Patch   /   Medic", "category": "Drones",
-		"description": "On Arcadia, heal one heart every 45 / 30 / 18 s.",
+		"name": "Patch   /   Tether assist", "category": "Drones",
+		"description": "Reel in 15 / 30 / 45% faster with the tether.",
 		"max_level": 3, "base_cost": 8, "cost_step": 5,
-	},
-	"reserve_cell": {
-		"name": "Reserve cell", "category": "Utility",
-		"description": "Add one permanent heart on Arcadia.",
-		"max_level": 1, "base_cost": 6, "cost_step": 0,
-		"job": "Ridge crew",
-	},
-	"power_reel": {
-		"name": "Power reel", "category": "Movement",
-		"description": "Reel in the tether 35% faster.",
-		"max_level": 1, "base_cost": 6, "cost_step": 0,
-		"job": "Iron run",
 	},
 	"move_speed": {
 		"name": "Swift Boots",
@@ -359,21 +347,9 @@ func get_cost(id: String) -> int:
 	return maxi(1, roundi(cost * haggle))
 
 
-## Keep the full pip count visible. Show the next requirement beside the price.
-func requirement(id: String) -> String:
-	if id in Field.DRONES: return ""
-	var job: String = get_def(id).get("job", "")
-	if job != "" and not Field.completed.has(job): return job
-	var tier := maxi(1, get_level(id))
-	if id in ["crit_coins", "magnet_speed", "dash_reach"]: tier = maxi(tier, 2)
-	if id in ["wall_master", "second_wind"]: tier = maxi(tier, 3)
-	if id == "phantom_dash": tier = 4
-	return "LV %d" % tier if tier > Field.level else ""
-
-
 func can_buy(id: String) -> bool:
 	var cost := get_cost(id)
-	return cost >= 0 and requirement(id).is_empty() and GameState.coins >= cost
+	return cost >= 0 and GameState.coins >= cost
 
 
 func buy(id: String) -> bool:
@@ -386,7 +362,6 @@ func buy(id: String) -> bool:
 
 	levels[id] = get_level(id) + 1
 	GameState.insight = 1 + get_level("insight")
-	if id == "reserve_cell": Field.heal()
 	if id in Field.DRONES: Field.deploy(id)
 	purchased.emit(id, levels[id])
 	changed.emit()

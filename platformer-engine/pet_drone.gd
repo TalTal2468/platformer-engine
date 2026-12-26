@@ -14,7 +14,6 @@ var anchor := Vector2.ZERO
 var clock := 0.0
 var scan_wait := 0.0
 var target_item: Node2D
-var charge := 0.0
 var model := ""
 const STARTER := preload("res://Assets/ui/drone.png")
 
@@ -48,7 +47,6 @@ func _process(delta: float) -> void:
 	scale.x = side
 
 	visible = not player.is_dead and not player.has_flashed_red and player.can_move and player.player_visuals.visible
-	if player.is_dead: charge = 0
 	if visible: update_drone(delta)
 
 
@@ -70,15 +68,7 @@ func update_drone(delta: float) -> void:
 	if model.is_empty(): return
 	queue_redraw()
 	var stat := Field.drone_stat(model, Upgrades.get_level(model))
-	if model == "patch":
-		if not player.expedition or Field.hearts >= Field.max_hearts():
-			charge = 0
-			return
-		charge += delta / stat
-		if charge >= 1 and Field.heal():
-			charge = 0
-			Field.notice.emit("PATCH   /   +1 HEART")
-		return
+	if model == "patch": return
 	scan_wait -= delta
 	if scan_wait <= 0:
 		scan_wait = 0.22
@@ -100,9 +90,6 @@ func scan(radius: int) -> Node2D:
 func _draw() -> void:
 	if model.is_empty(): return
 	DroneArt.paint(self, Vector2.ZERO, model, Upgrades.get_level(model), clock)
-	if model == "patch" and charge > 0:
-		draw_rect(Rect2(-12,14,24,4),Color("132335"))
-		draw_rect(Rect2(-11,15,roundi(charge*22),2),Color("95efd5"))
 	if not is_instance_valid(target_item) or not target_item.is_visible_in_tree(): return
 	if target_item.get("mined") == true: return
 	var dir := to_local(target_item.global_position).normalized()

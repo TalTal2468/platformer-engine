@@ -159,7 +159,7 @@ func draw_meter() -> void:
 	if k < 0.3 and fmod(clock, 0.5) < 0.25: c = Color(1.0, 0.25, 0.2)
 	meter.draw_rect(Rect2(bar.position, Vector2(bar.size.x * k, bar.size.y)), c)
 	for i in range(1, 10): meter.draw_rect(Rect2(bar.position + Vector2(bar.size.x * i / 10.0, 0), Vector2(2, bar.size.y)), Color(0.05, 0.06, 0.1, 0.6))
-	var warm := in_any(shelters, player.global_position) or (2 in Field.found and sheltered())
+	var warm := in_any(shelters, player.global_position)
 	if warm: meter.draw_string(FONT, Vector2(252, 36), "WARMING", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.7, 0.35))
 	if gust_left <= 0.0 and gust_timer < WARN and fmod(clock, 0.3) < 0.18:
 		meter.draw_string(FONT, Vector2(0, 66), "!! GUST INCOMING", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1.0, 0.85, 0.4))
@@ -217,20 +217,14 @@ func _process(delta: float) -> void:
 	var lee := sheltered()
 	if in_any(shelters, player.global_position + Vector2(0, -20)):
 		heat = minf(heat + warm_rate * delta, 100.0)
-	elif lee and 2 in Field.found and player.can_move and not player.is_dead:
-		heat = minf(100.0, heat + warm_rate * 0.4 * delta)
 	elif player.can_move and not player.is_dead and not calm:
 		heat -= (gust_drain if gust > 0.3 and not lee else drain) * delta * Upgrades.get_multiplier("thermal_lining")
 		if heat < 35.0 and not told_cold:
 			told_cold = true
 			say("Can't feel my fingers... I need to find shelter, fast.")
 		if heat <= 0.0:
-			if player.expedition:
-				player.expedition.hurt()
-				heat = 20.0
-			else:
-				heat = 0.0
-				player.die()
+			heat = 0.0
+			player.die()
 	if (player.global_position.y > kill_y or in_any(drops, player.global_position)) and not player.is_dead and player.can_move: player.die()
 	frost.modulate.a = pow(clampf(1.0 - heat / 100.0, 0.0, 1.0), 1.4) * 0.95
 	meter.queue_redraw()

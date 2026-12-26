@@ -472,7 +472,6 @@ func _on_struck(at: Vector2, _tree: Node2D) -> void:
 	else: splash_at(at)
 	pending = null
 	if player.global_position.distance_to(at) < 70.0:          # caught in it: thrown up and away
-		if player.expedition: player.expedition.hurt()
 		player.velocity = Vector2(signf(player.global_position.x - at.x + 0.1) * 420.0, -520.0)
 
 ## A breaker's curl knocks the player back if it reaches their feet.
@@ -485,7 +484,6 @@ func knock_by_breakers() -> void:
 		if d > -w.w * 0.9 and d < w.w * 0.3 and p.y > surface_at(p.x) - 30.0 and p.y < surface_at(p.x) + 30.0:
 			knocked_for = 0.7
 			player.velocity = Vector2(-480.0, -300.0)
-			if player.expedition: player.expedition.hurt()
 			splash_at(Vector2(p.x, surface_at(p.x)))
 			return
 

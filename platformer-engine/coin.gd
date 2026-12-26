@@ -38,6 +38,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	is_collected = true
-	if GameState.take(self): Field.earn(2)
+	GameState.take(self)
 	collector.collect_coin(value)
 	queue_free()
