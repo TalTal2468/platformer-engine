@@ -5102,6 +5102,7 @@ intro = NodePath("../IntroCutscene")
 peaks = NodePath("../Peaks")
 geyser = NodePath("../GeyserEscape")
 lake = Vector2(25810, 124)
+pad = NodePath("../BuriedPad")
 
 [node name="Thought0" type="Node2D" parent="Gameplay" unique_id=747111263]
 script = ExtResource("30_aj0kj")

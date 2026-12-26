@@ -269,6 +269,19 @@ func drift() -> void:
 			once("drift", "The wind's filling it back in as fast as I dig! There has to be a way to block it...")
 			return
 
+## Dev only (DevWarp Ctrl+P): wipe every block off the pad, melt the crust and call the ship in one go.
+func clear_for_dev() -> void:
+	if called: return
+	heaters = true
+	shields_up = true
+	for r in rows:
+		for c in cols:
+			if grid[idx(c, r)] != 0:
+				set_cell(c, r, 0)
+	queue_redraw()
+	use_console()
+
+
 func pull_lever() -> void:
 	Sfx.play_part(self, "activate", -10.0, 0.0, 0.0, 0.7)
 	shields_up = true

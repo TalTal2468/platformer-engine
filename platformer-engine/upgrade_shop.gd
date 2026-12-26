@@ -185,6 +185,17 @@ func _build_ui() -> void:
 	coin_label.name = "CoinBalance"
 	header.add_child(coin_label)
 
+	# Click-to-close X so the window does not depend on knowing the Esc key.
+	var close_button := Button.new()
+	close_button.name = "CloseButton"
+	close_button.text = "X"
+	close_button.focus_mode = Control.FOCUS_NONE
+	close_button.custom_minimum_size = Vector2(28, 28)
+	close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_style_button(close_button)
+	close_button.pressed.connect(_close)
+	header.add_child(close_button)
+
 	layout.add_child(_divider())
 
 	# Scrollable upgrade list.
@@ -221,11 +232,21 @@ func _build_ui() -> void:
 
 	layout.add_child(_divider())
 
-	# One line for the upgrade under the cursor / keyboard focus.
+	# One line for the upgrade under the cursor / keyboard focus, plus the close key.
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 12)
+	layout.add_child(footer)
+
 	detail_label = PixelUI.label("", 20, PixelUI.TEXT_DIM)
 	detail_label.name = "DetailLine"
+	detail_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	detail_label.custom_minimum_size = Vector2(0, 22)
-	layout.add_child(detail_label)
+	footer.add_child(detail_label)
+
+	var close_hint := PixelUI.label("ESC - CLOSE", 14, PixelUI.TEXT_DIM)
+	close_hint.name = "CloseHint"
+	close_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	footer.add_child(close_hint)
 
 	# Flat scrollbar so it matches the window.
 	var vbar := scroll.get_v_scroll_bar()
