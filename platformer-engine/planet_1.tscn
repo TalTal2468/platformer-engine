@@ -23339,9 +23339,6 @@ position = Vector2(6950, -384)
 [node name="Pine12" parent="." unique_id=2146001050 instance=ExtResource("910_tree")]
 position = Vector2(7925, -192)
 
-[node name="Pine13" parent="." unique_id=2146001051 instance=ExtResource("910_tree")]
-position = Vector2(8960, -128)
-
 [node name="UpgradeShop" parent="." unique_id=2146000001 instance=ExtResource("900_shop")]
 
 [node name="RpgHud" parent="." unique_id=2146000002 instance=ExtResource("901_hud")]
