@@ -1,0 +1,58 @@
+diff --git a/platformer-engine/Ship/planet_link.gd b/platformer-engine/Ship/planet_link.gd
+index b7f57e6..fce5884 100644
+--- a/platformer-engine/Ship/planet_link.gd
++++ b/platformer-engine/Ship/planet_link.gd
+@@ -8,6 +8,7 @@ const HOLD := 1.0
+ 
+ @export var planet := "arcadia"
+ @export var pickup: NodePath
++@export var always_open := false   # no story to finish first (Earth): the ship can be called on any visit
+ 
+ var held := 0.0
+ var leaving := false
+@@ -20,7 +21,7 @@ func _ready() -> void:
+ 	if ship: ship.connect("departed", func() -> void:
+ 		GameState.finish_planet(planet)
+ 		leave())
+-	revisit = GameState.planets_done.has(planet)
++	revisit = always_open or GameState.planets_done.has(planet)
+ 	set_process(revisit)
+ 	if not revisit: return
+ 	hint = Node2D.new()
+diff --git a/platformer-engine/Ship/star_system.gd b/platformer-engine/Ship/star_system.gd
+index 5eb5e60..be54440 100644
+--- a/platformer-engine/Ship/star_system.gd
++++ b/platformer-engine/Ship/star_system.gd
+@@ -5,8 +5,8 @@ class_name StarSystem
+ ## gets under the pointer (both a share of the screen's height), orbit: its orbit's half width (same, 0 = none).
+ 
+ const PLANETS := [
+-	{"id": "earth", "name": "EARTH", "kind": "HOME", "about": "Upgrades and supplies. The shop isn't open yet.",
+-		"scene": "", "needs": "", "soon": "THE SHOP ISN'T OPEN YET", "map": "res://Ship/earth_map.png", "clouds": true,
++	{"id": "earth", "name": "EARTH", "kind": "HOME", "about": "Upgrades and supplies. Visit Terra's shops to upgrade your gear.",
++		"scene": "res://earth.tscn", "needs": "", "soon": "", "map": "res://Ship/earth_map.png", "clouds": true,
+ 		"air": Color(0.5, 0.78, 1.0), "size": 0.075, "big": 0.15, "orbit": 0.0, "at": Vector2(0.1, 0.8)},
+ 	{"id": "arcadia", "name": "ARCADIA", "kind": "THE FOREST PLANET", "about": "Forests, deep caves and storm peaks. There is rare earth in its mountains.",
+ 		"scene": "res://planet_1.tscn", "needs": "", "soon": "", "map": "res://Assets/Planet1/arcadia_map.png", "clouds": true,
+diff --git a/platformer-engine/earth.tscn b/platformer-engine/earth.tscn
+index 6d18018..045b067 100644
+--- a/platformer-engine/earth.tscn
++++ b/platformer-engine/earth.tscn
+@@ -27,6 +27,8 @@
+ [ext_resource type="Texture2D" path="res://Assets/earth/ocean.png" id="z_ocean"]
+ [ext_resource type="Texture2D" path="res://Assets/earth/walkway.png" id="z_walkway"]
+ 
++[ext_resource type="Script" path="res://Ship/planet_link.gd" id="w_link"]
++
+ [sub_resource type="ShaderMaterial" id="sky_mat"]
+ shader = ExtResource("y_sky")
+ shader_parameter/top_color = Color(0.03, 0.05, 0.15, 1)
+@@ -332,3 +334,8 @@ show_hint = false
+ 
+ [node name="UpgradeShop" type="CanvasLayer" parent="."]
+ script = ExtResource("4_shop")
++
++[node name="PlanetLink" type="CanvasLayer" parent="."]
++script = ExtResource("w_link")
++planet = "earth"
++always_open = true

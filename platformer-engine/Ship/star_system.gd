@@ -5,8 +5,8 @@ class_name StarSystem
 ## gets under the pointer (both a share of the screen's height), orbit: its orbit's half width (same, 0 = none).
 
 const PLANETS := [
-	{"id": "earth", "name": "EARTH", "kind": "HOME", "about": "Upgrades and supplies. The shop isn't open yet.",
-		"scene": "", "needs": "", "soon": "THE SHOP ISN'T OPEN YET", "map": "res://Ship/earth_map.png", "clouds": true,
+	{"id": "earth", "name": "EARTH", "kind": "HOME", "about": "Upgrades and supplies. Visit Terra's shops to upgrade your gear.",
+		"scene": "res://earth.tscn", "needs": "", "soon": "", "map": "res://Ship/earth_map.png", "clouds": true,
 		"air": Color(0.5, 0.78, 1.0), "size": 0.075, "big": 0.15, "orbit": 0.0, "at": Vector2(0.1, 0.8)},
 	{"id": "arcadia", "name": "ARCADIA", "kind": "THE FOREST PLANET", "about": "Forests, deep caves and storm peaks. There is rare earth in its mountains.",
 		"scene": "res://planet_1.tscn", "needs": "", "soon": "", "map": "res://Assets/Planet1/arcadia_map.png", "clouds": true,

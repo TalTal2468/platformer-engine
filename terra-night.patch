@@ -1,0 +1,2202 @@
+diff --git a/platformer-engine/Assets/earth/booth.png b/platformer-engine/Assets/earth/booth.png
+deleted file mode 100644
+index b8d6d144a60170e0619706109763d3da9a2c99bc..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 692
+zcmeAS@N?(olHy`uVBq!ia0vp^89-dX!3HEh%`^>XU|_2Dba4!+nDh3IV$hucnTC%C
+zLXr(QzVP))8$5WyXiyru_0EFJ(pSPB8ptrn`1oJgb#7Hxm#Jw?LZIO6yAE-m{^`q~
+z{9bIpd~;9!eebf(vsX=0@x1hVb9k0BdwX~3%G{|R{?tdNy!qyxlaf`qYSkS(QO+g*
+z4lU38JhQB_RCe#l0RHm(=5>8>ubk2^TzM37^_!iGeraOkvWh#I!aLU=?Q;yCVY_wG
+zZy}+KF7N2zl}q)i7g!!yIkjVo>4iCc*11LfjxP)|PHkQ;wzvN#)7i|-?5>zsn^<NQ
+z&xs0Ia<I|n-ImjaW;gpCi|5#G?WmO(Ik7Z1`rXoXpQUT#!?UMv>e(mzwp6NG-~50i
+z$2o@rPx09{nlI8%xZ0%)#5{L6H}7BDoT_rJlsON7xm6iYDE#zN_++xcoz;zVY=162
+zx9FO~vChdtna_Xjm@aT^<Lj>zk1On03)J<|;@hOOWuJGi%3s^RbYJ1OxF=HU`8B0&
+zEp6}r{B6H~e$c<OIZq_?{Wm}4VM$l8U_J=8oUO@NU{2!$N`-Q3FW=Z5+q3%T+kBuW
+zUSI#P_isexS!?F&QOtj1|8Z4mcs&$ihuXUC^VunO_x^R%$Q->pCsyS4wdeEurS0$6
+z|GM-uf39PJ=XT}UtDYI#w8t24DPAxobEU8Iv2&_?=Tz5eRUewbC7<y%-}0NY#8ht?
+z40j*iAJAJ?vPa^#;vO#f4!eenF^^zA`}wd^!rn&Tb5RAOR#eaDJVzNmU}|LWboFyt
+I=akR{0K2F;<p2Nx
+
+diff --git a/platformer-engine/Assets/earth/booth_dash.png b/platformer-engine/Assets/earth/booth_dash.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..d921058ddd3d9adf7cbb779c6cf44d66e46f2e2d
+GIT binary patch
+literal 1676
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/booth_dash.png.import b/platformer-engine/Assets/earth/booth_dash.png.import
+new file mode 100644
+index 0000000..092b6b4
+--- /dev/null
++++ b/platformer-engine/Assets/earth/booth_dash.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://isvcirdp7ejn"
++path="res://.godot/imported/booth_dash.png-3870e0a894075a405be23823dfea622d.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/booth_dash.png"
++dest_files=["res://.godot/imported/booth_dash.png-3870e0a894075a405be23823dfea622d.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/Assets/earth/booth_jump.png b/platformer-engine/Assets/earth/booth_jump.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..7e5fd65fdb870a1f4c5bb0501f90f4562b7751a3
+GIT binary patch
+literal 1763
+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
+ba6p}Cb!XDXH~HZR=vU&p$8$Fi7n1lN8M+wZ
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/booth_jump.png.import b/platformer-engine/Assets/earth/booth_jump.png.import
+new file mode 100644
+index 0000000..28faf43
+--- /dev/null
++++ b/platformer-engine/Assets/earth/booth_jump.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://bgrvya1dxevi3"
++path="res://.godot/imported/booth_jump.png-26ef4895d36d871c5b68a10c4cf6a2b3.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/booth_jump.png"
++dest_files=["res://.godot/imported/booth_jump.png-26ef4895d36d871c5b68a10c4cf6a2b3.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/Assets/earth/booth_mining.png b/platformer-engine/Assets/earth/booth_mining.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..348206560392331757d0865c5d571058c090ac88
+GIT binary patch
+literal 1622
+zcmY*Z2~bm46#Y=d6bVT;WDiIySRJt%HdzV@LcxGkWs@~90to`Ohyfx7S%ONHu_6c<
+z2ptk+3vmGiL=*(3XdrBfEP`NV4Fn}&3n6_$YxU3kKkvVH-o59Zd)~X`?&btn(NcjR
+z2=4rg!%+xQPy%BvOc{K~xTtgpQr2~Lus<GmYwqQd43CqL@<NDlpCb~J3fr%e+)VfX
+z-d+SRc11mQMfMINxCaTE_rrS~*OhmqMy3?&yB~$wV_+w?>^&8W3X3|xp^-angoTTe
+zImfn`QO&BZ_<70X2p*)`d~UXt_Iwefx81})-mEoNZ@6*VviHt*7X);>eHttT42_JH
+z5H<Q-v5@!Wj2xDA{=0cwvG{fd6-u>(F#3=IG6@NT8i&Nhq<*R`0cHnN(pOSMDk{J(
+zK-}`WFj=LU=n(cJ5-cZ;WEISrNLO&!&!+?W%o+lR;w&`b^1UE>bIH%7=Gn7Mx&d^$
+zOa#5?Ec?p(0eP`+qsq&ZV#~MSp-746?%QLbW*v+XPx!QfsLIHLEpm}bT;xGhj}R^_
+zTb_B)JhW^;^4fDNPj*i5I$S*x0QRM`-Dj^n_ETs9!6o6aZLz}<<SJ>7Gr+HzhYneh
+zrW0XWPTFWC{pSYg@nX`8(s@A)?HXN8OA)DsF`B54iBL`Km1olOct-OHnUV`4Vh#T)
+zWDa-GYQ=9&u7C;4RL4~v<+Fey1{>~RQdMV~Ur&HR)eUje9rp@^%tqO{${x9ZA627!
+z9?nk;9PIM7`cH*TjUnPa(ZCWzwq6a$e+pL*<s;rnj1PY%rGEVin!YP{EPxqcs~NEe
+zu5hunWIVwzZuN$_3p_2kz`CCDYL;Q9EMH*I9Ut$^9@GGps$WZJS$L=!u5>D-Un3z}
+z1(f=dNvl&lTeMua1z@9kTn*`|BU&j`$U#h4TInQjonMcptc^QTgnXfFU`pcGC3f)>
+zHoqw>TW=}>U8@&C%o;*ZL&0qIZ;f@p9A|ow#3Kp(m`3$*nBDOqWPxyZ+)C4^7g>(c
+z4Hd7mB1e-!cvJY;6pe~NNH<RWIU@Fp*6u1C-CDTJ(3a=EgZ_O9+9($dzyPTM?PSv4
+zWDZB_<_h?3+U^r$+C8s9JlRNzU*C8}+mR_*v&zY^o<I7$8U<SNS6=T`Tm*}>Fd*{3
+zNC1ITsqBf&%%Atzq@Gsc7~J0=lf^s)Bi$X;{=tws&3QSGBsC(WWBiG!)4sAs_)@#-
+z2Mal^NUGWy>D(+&N?=%*zp+hf8K_b4(7>VvdR<Am+QRBYgNaX$$9tamlHigNnV>pX
+zuau*ES;tN8m8oH0;d%D;*^Q;eOsl%RCxLQ;3J}PhHzOLGakKR}=IvkA-+QHUNSq70
+z_?{g`pUWt(jaK!F9yPZ4V*(@+V1o=jw`XtKZ)%veWXLu8AB=liZ*BvugnQKSDl3Fm
+z;~&YE(cKyjif<c0c$A{QPhq=HqLkxQn5E$s1Kgpc=+RJ1I{%=S^hmT%9jg!F)$ql<
+zfO}E(gF&(Q+)c!${_d9!koi>bx*$^0z5xkpI$o(_QA8hq?@=;)ZH+Ta(OZ+Y)6kWP
+z;xON1g#=(}HUeMtkiR3nTYjQy(ESlS@r|^8{*fw*W$+ocE?^D6P^Lq=`}RS<a@!_I
+z#WKok+%M+K*>X5z8Rec0+P8Th{gj}FCxmIZtxe-91x3-Z^K?EX^LpM4PTpV-YA#J=
+zgUG%c(`~hz4|E9@O+FEur7!%`EyZgLCc1L|zGXwgYfv`|nkJA*-8=KK-ai~O@g%8b
+z7u8M*Ye11ZS8=OS&lr{V={Kg@f*vO4q=3AO1sV&=WRG_u7JZ|?_S8)3E*mXfdCL#X
+z(o@9E^Ckmt=rtFC-4*-oS}XQLt+)}SSvBFh#bv7fwzm1CTQi+ayMUR4;rNO>@Q@$#
+zTxdkg{C&&1=jDf&*;DRVjs8xJIM?a74g6CS(BED#x|vq|M1F%iA98bGVS<wX1*#*@
+AM*si-
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/booth_mining.png.import b/platformer-engine/Assets/earth/booth_mining.png.import
+new file mode 100644
+index 0000000..e0464f2
+--- /dev/null
++++ b/platformer-engine/Assets/earth/booth_mining.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://c06k8dis15jkd"
++path="res://.godot/imported/booth_mining.png-75631b5f8e89af8ade61923372958a82.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/booth_mining.png"
++dest_files=["res://.godot/imported/booth_mining.png-75631b5f8e89af8ade61923372958a82.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/Assets/earth/booth_movement.png b/platformer-engine/Assets/earth/booth_movement.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..46306e785a0c6e8f80f1b31d775c967adf7f5c2a
+GIT binary patch
+literal 1739
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/booth_movement.png.import b/platformer-engine/Assets/earth/booth_movement.png.import
+new file mode 100644
+index 0000000..394e9ed
+--- /dev/null
++++ b/platformer-engine/Assets/earth/booth_movement.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://dflyjaercojmm"
++path="res://.godot/imported/booth_movement.png-21c6223f2ed45946fe3090c057320edb.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/booth_movement.png"
++dest_files=["res://.godot/imported/booth_movement.png-21c6223f2ed45946fe3090c057320edb.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/Assets/earth/booth_utility.png b/platformer-engine/Assets/earth/booth_utility.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..09746c0e395517f96ac6c3f2d8d7874df3465bc3
+GIT binary patch
+literal 1461
+zcmeAS@N?(olHy`uVBq!ia0y~yU}OQZFL1B{$%hx@+Zh;GYdl>XLn`LHy=&VeQp#}b
+z;X#?!)~O;YCX-^AOy&e6EL2n5Ch}|zM`xh4_R*%UV>coKe+1stFjNeQ)5-AlxpGLm
+zVX@#O?+uCz51cx5=uyrM@x0B)&%SwkratXkrB}qWWjpr#PA)6owhCw?3i$Oj;HB__
+zX!rH^?#z6C-*#8cz4xbtDi(g>Wca%==od@I^%B87|Igjr*;l;wR;|oY13xZC4sH9O
+z$wo7_b9^g)yF5BHRI_zsAcsT5_lcRid6sFm7J@imC%)JP<^%vapBuGf*)C5xv_X?a
+zfrm+ejgh07p~aEmkOD)ZK!X8?g9MAhp4mAI`sT;oFJ)g`fB*M}RjWSDPp$aa{=V$*
+z&*t6Ib;sFU6d4lta?h??w*K{#Td$4(|M_;SbJeO{`{fVKT>IPj|G#_J-WSV;M^0HN
+z(6Hf<?#kb1_Fp&t>$o+R>-W@yj#qWLRX0WeUH;l?`CqODYt#QNQ(J0a`2D+)jb>Bl
+zwo?mM{`GQlG+7MPJMZ_6)hxe)7<_%jonvb?o0fgk;&^H>+lk?jm!07@p$9*w9M0il
+z>{uG@ta{+HPPL^5i-Oz!s>`kmSY{kAvFzC@A;KiEINH+HLHt-04^Uy?ny64)U1nDY
+z&dEs<RhmHMY`fFeiC%Db-oI^uK!e1Us?e#~tURYLtkVU`Rqc;jCu+dvyb~n%;;9!%
+zt|vNvJy>q5U+7Yv2)$Zu)>Z}={jim*rZApftG^VeQX`Jz6vI5NST3N2Nv#Wb67rXN
+zIRXO=9J(cSya%^3uUP*&n-eH~j>}Q<z@J@OKr@h|V9P(P=5X<Z!drD)ff_en`pUm&
+zZ`q>P@|?}(X|L<l?cL#~mGLUx&wVb%WMcOB?u1-mT$j|@w=53NfA{9U#)HUyz4_(#
+zEDNHM;yCcnZrPXDo?Kq;-naHz)t|@hw?jjx{trvq1&k_4<l{&agoTs7e7`lnhM!UA
+zQpEn{PC$19Q|zu!r%rBO>fb2%<Mq9@mzH19LiMQ5+0{Iye=FZzy|mncak<(1DR!-K
+zz%;7SV*BU&RdJv`KAC+bOTTD-=>kSMQUZlI=Dl;qi#yTp<zC#+|MzL}V=)W8ufSLn
+zIW%Y8`oFhcd=%e)Z_U>o@9lTpd$B{lrh4PG$J_q@TYRxFJic!2wa3@&c3*h0BYOV*
+z6<>GM*RB4(qjUPbj54`1%Sa7}g5ygpukK|I3NC%$a3$ofwSsBrcRml_oy<X!z%<@^
+zAt1W^Yw4Y`es5bK7n0RXTWlfza(E6*pj?TkR-Uz9>d)8(j6Y!R!xqvycdbS9Yc>V`
+z5|LQI9lw6MU8^6^t6-HKOLw<z(D^UkQVA2m%+PGV{f<6fe!bjlKJ)3-@7~`B=Hm8S
+zcGF#hI2=Tx*Eic8mbcs%^}4WMK2QG1@dG}wfB%)nN&wSm>w5pY>Hl_dbDv(5m#DK!
+z1?XD#xT!CdKAhpdJ6o@_vKyE@FaG|nxaaTL<v<UJy?frjU#FJK7+AFIImKZ6ER=1*
+zjEnn&1-(A`xh8C2`|7zS{p-`qeO^oF|N0~;HouI8Ej!@#Rrgv=(K6{<#>MeKAN*tA
+X#F!j?uiNw-sATkX^>bP0l+XkK1@Tx{
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/booth_utility.png.import b/platformer-engine/Assets/earth/booth_utility.png.import
+new file mode 100644
+index 0000000..cdd5e37
+--- /dev/null
++++ b/platformer-engine/Assets/earth/booth_utility.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://blji834810r7v"
++path="res://.godot/imported/booth_utility.png-7358d6e5f34e40525f39534c2efebfcf.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/booth_utility.png"
++dest_files=["res://.godot/imported/booth_utility.png-7358d6e5f34e40525f39534c2efebfcf.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/Assets/earth/booth_wall.png b/platformer-engine/Assets/earth/booth_wall.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..f038ec5ad65a27faf38d354adeec560c1dfb3cdd
+GIT binary patch
+literal 1676
+zcmZ`(3pA8z7@pjkGto{ln^00oO~N4?#{E)F>wX(8Mk=`vRwXg+(_}W4CYKS*h*--Y
+zF&GR}#;z^V#Y7EJ3|VHakQp<x|39`<+wPw8p6`6;`~L5FpZ9s*_s?{7KB5FugFzq=
+zCG=5ycL-#i9I)?)Dgf(Pza|j^QSd<9+jw3moaNU4puyYLGghCS#f8eTp=nwQnZIa!
+zxZD-`O4Yp#QzhKBxn)W7wOQVKy(g6<flBH@Ttr>=SltyFXJsf0epEXmojWBusf404
+z=nV@UMhoT>@0^WPXATwPgO|88Ss>$!Il{0`r&-&|5?6D1WhJU3@wMa;3|oztu|_$L
+zS<EJszcEpH5VKcq2kp6KYD;UZ06Xj9bI(PxLZ{8N&K=@Q#4Q|6i`6prboC`$2+R6^
+zf=t4^&1?z%z&AfYfMmE_*;bh-n9uU9XmknMq-QBi;GFZ16R{uBW)iDn!eHy5vi}Mf
+zBsQD(mCsJ#d8#ywGuS!7LSkW?kdfJ!VeAUE-kU*bZkC*VGournx5YjQcSd`@fpN&{
+ze36TVvx63d3O|FZ)F6=?Fni3DbFIMxHOz=GuQ4ss;reKTw?eEhszmQIe9H8w@l@@;
+zhv#NX%(G4D3s^Pa(l$Snx}QgLL9+BzWZ<yC$u`~@$1fPiZ4D_XBHt;8r?^6MhP)`b
+zfPN~ryRfaxV{DFopVjd6a*o_7DPs#KQO#q!3D-pCDVt6yBK7W{Bg|?<#QwC>o2iYm
+z>@pC=Gf2O?Ns4kx5T_&vhYfBt*#oi(dC-qY=I9^-6#))}ev@!{M>JSjzC23D$xaIr
+zxZ_id>D^}yJ*VJ79M&=Oj%5Lx6IC35g%fW0tOvn-TBzUe#T8porW`|3Z6UT=x_<He
+zfI(Oj!p5z)bGWM&d@1AgBC^E^%vNV8Vkn4=<-^y{+yP0V3Ix8zJ>Q(|9$iE`4BCJ+
+zym7d2`6X}jPqMC=x3==&$a;0d1MZ-8y(6tlTsDV}u&3@;C4<Qih5>HXCS8axH41bB
+zwWi+qhcZ{C8S-y(b6-l+XH7}%@<Cnrv50&XsGSN&s<)2w1!X(0NHtLls!34;fE1)L
+z2sf#sGPLb#eNjJs3x3>`FQi-2$LHHQ`l5xGJQtu#^lpQ7DcApI7+WIUB}|VH)dQF&
+zl8}l~%w~->o+kmG{5V~xNd`#UaW_NPit!}sZ~yK{A3iK-NA#@q!+XBkdyYzO)A`p8
+zum#{!wH@ADAv+Wioi{<S46eJ$I=+Dbc`z^tpDXN$t7cwwzqUQe@YfhWbSPlSe+*dg
+zR&Vy)W52^vx!;Y8pJvq-7y4u2E2i4@M?sr9V=whmO-vJlN{xoD6_MFgcuFM}8c-;%
+z>WxVj{V{{=si|pO)(@9|N!r0&u2!txrhDsSrc!|#>*r)qb6@I~ySJZGKla`rFivjm
+zaFRsAXOcB|f~;F)jf!)2m{tE`&(jn@;zuenkv_xUb-8!woUYQ*M*!}ndVQEEiVG`d
+z<*W(^c;xLaUpA*~LMWayDego6egv$g`39Yar_V1&%DX*7W(t!NT_>7_X2Jz7vd0T(
+z7`em7o*TO{R&C}3lxT#sPHb<2<gRyJ4V2`r(8#xqHU)e7gjZP2$YTQNO!RfJf4aCJ
+ztuZ~`4Md=wo+2@4$fSGH?oiEXOpEt`TC4sebf2ixos&D5J5h%46obzqWU@h#6ZNVZ
+z539QfTX%U2TfAX3QAp!IOV7qHOr#G;YH+21(B9Bm(fHsC;-&7DB`eABG>?sh0`_)!
+zln2PsRt?&d(0+}opkU@igSYhLm6D}>om1j@qSbRtLKbj7XJ~!@RS=|#@^-qyX(PVW
+zEzn>+13N}^T+BEL8tDxshD{hLA1ikvVktd_iwLnRz~;D9?bnU&Nb@KhX3`rN+9Vl&
+X#UnnUo1!&=e?A25;A~H`J(2boSqs_D
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/booth_wall.png.import b/platformer-engine/Assets/earth/booth_wall.png.import
+new file mode 100644
+index 0000000..6a64c33
+--- /dev/null
++++ b/platformer-engine/Assets/earth/booth_wall.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://dm8l0n85vdypp"
++path="res://.godot/imported/booth_wall.png-d0a6d28ead74f2935a24e9735933ce00.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/booth_wall.png"
++dest_files=["res://.godot/imported/booth_wall.png-d0a6d28ead74f2935a24e9735933ce00.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/Assets/earth/car.png b/platformer-engine/Assets/earth/car.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..2ce1085b90276eea5510efba31c3748aa507548d
+GIT binary patch
+literal 306
+zcmV-20nPr2P)<h;3K|Lk000e1NJLTq002Ay000;W1^@s6roo<40002_Nkl<Zc${No
+zpc9bj+47$h^)E_%7-``SCR!Lem;p^f5gEW@R^r%slJvc>GKA1nj_J`DrWPPKX3+t)
+zV|p}($pwmfLH`*T7#P0CB{48CP#&}BfLbv<8pF5%ECz7_TE#3nfW<WDqIp>5?_XMn
+z*H0rZhFNe)pvS0&zBOKhXdADX0FQf6+>IXNqcIGNSwb<23&8T&Kmjc7{?EXGi0RQ7
+z#s$vntJBgQBm-RTF}!#aufEY3Mk>`%O1pv0nZ$z|7muRwM|>$wwU!pSr8=nqJqFRi
+zXiEzXP`$TAYd|Ol34zfVCKpuPc}ABQ?og2$jbTy%0F;ML99lK)4*&oF07*qoM6N<$
+Ef)4?D1poj5
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/sky.png.import b/platformer-engine/Assets/earth/car.png.import
+similarity index 75%
+rename from platformer-engine/Assets/earth/sky.png.import
+rename to platformer-engine/Assets/earth/car.png.import
+index 8ac80e6..eaf4027 100644
+--- a/platformer-engine/Assets/earth/sky.png.import
++++ b/platformer-engine/Assets/earth/car.png.import
+@@ -2,16 +2,16 @@
+ 
+ importer="texture"
+ type="CompressedTexture2D"
+-uid="uid://cj0gixf1hl86g"
+-path="res://.godot/imported/sky.png-9cbbe31492843eca93a51fc17030d116.ctex"
++uid="uid://b4ps0dqqt5ekg"
++path="res://.godot/imported/car.png-c96b5ff3f83c6a1825fd67e9ef2c0269.ctex"
+ metadata={
+ "vram_texture": false
+ }
+ 
+ [deps]
+ 
+-source_file="res://Assets/earth/sky.png"
+-dest_files=["res://.godot/imported/sky.png-9cbbe31492843eca93a51fc17030d116.ctex"]
++source_file="res://Assets/earth/car.png"
++dest_files=["res://.godot/imported/car.png-c96b5ff3f83c6a1825fd67e9ef2c0269.ctex"]
+ 
+ [params]
+ 
+diff --git a/platformer-engine/Assets/earth/city.png b/platformer-engine/Assets/earth/city.png
+deleted file mode 100644
+index 7b34c68bcb7fbd3d67b0536734969bbba01e3fe3..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 28658
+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
+
+diff --git a/platformer-engine/Assets/earth/far.png b/platformer-engine/Assets/earth/far.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f58178d28004c817bb10db55c8ea0355a655b05
+GIT binary patch
+literal 13001
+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
+P-MVb?@-NRV6z%vwAxKDg
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/city.png.import b/platformer-engine/Assets/earth/far.png.import
+similarity index 75%
+rename from platformer-engine/Assets/earth/city.png.import
+rename to platformer-engine/Assets/earth/far.png.import
+index ea3fce0..96ed2d8 100644
+--- a/platformer-engine/Assets/earth/city.png.import
++++ b/platformer-engine/Assets/earth/far.png.import
+@@ -2,16 +2,16 @@
+ 
+ importer="texture"
+ type="CompressedTexture2D"
+-uid="uid://qn8ihxa2ague"
+-path="res://.godot/imported/city.png-ae5d8a5373259145d2a8779feb8b2515.ctex"
++uid="uid://ulvmtfnqv1hl"
++path="res://.godot/imported/far.png-591331f53735c67052fc11fed1bfd7e0.ctex"
+ metadata={
+ "vram_texture": false
+ }
+ 
+ [deps]
+ 
+-source_file="res://Assets/earth/city.png"
+-dest_files=["res://.godot/imported/city.png-ae5d8a5373259145d2a8779feb8b2515.ctex"]
++source_file="res://Assets/earth/far.png"
++dest_files=["res://.godot/imported/far.png-591331f53735c67052fc11fed1bfd7e0.ctex"]
+ 
+ [params]
+ 
+diff --git a/platformer-engine/Assets/earth/floor.png b/platformer-engine/Assets/earth/floor.png
+deleted file mode 100644
+index 100cfa2b049f2fb15492a0590a6b0afe12ad20cf..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 185
+zcmeAS@N?(olHy`uVBq!ia0vp^3LwnE1|*BCs=ffJ22U5qkcv6UCfj;{>+5J8HV}Al
+zYNsua4i6Cc%g0Fzup58??~Jp}*BCE-iZa>EGyA3l--6Vt18LtLbT<XE_gE!dVf@0T
+z^CYY0|2Ijl_<)Emonkf{7B^XkGARY~a~BUbv>#Z(>?UjQs^Q@ChKp&Idk;2PH$46M
+eSep4214DeQq;ZbY&l5nmFnGH9xvX<aXaWGhFF_mt
+
+diff --git a/platformer-engine/Assets/earth/ocean.png b/platformer-engine/Assets/earth/ocean.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..53e920c259f352d41beec93268f32f571d324460
+GIT binary patch
+literal 6330
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/booth.png.import b/platformer-engine/Assets/earth/ocean.png.import
+similarity index 75%
+rename from platformer-engine/Assets/earth/booth.png.import
+rename to platformer-engine/Assets/earth/ocean.png.import
+index 53790ff..45bc971 100644
+--- a/platformer-engine/Assets/earth/booth.png.import
++++ b/platformer-engine/Assets/earth/ocean.png.import
+@@ -2,16 +2,16 @@
+ 
+ importer="texture"
+ type="CompressedTexture2D"
+-uid="uid://cspol0khjjsq1"
+-path="res://.godot/imported/booth.png-6ca5657ca6554e2e0d339f952a75408c.ctex"
++uid="uid://ckq7ey0u2x5qh"
++path="res://.godot/imported/ocean.png-2ddec1b15e8cdbd2ad00df5a26ed1c38.ctex"
+ metadata={
+ "vram_texture": false
+ }
+ 
+ [deps]
+ 
+-source_file="res://Assets/earth/booth.png"
+-dest_files=["res://.godot/imported/booth.png-6ca5657ca6554e2e0d339f952a75408c.ctex"]
++source_file="res://Assets/earth/ocean.png"
++dest_files=["res://.godot/imported/ocean.png-2ddec1b15e8cdbd2ad00df5a26ed1c38.ctex"]
+ 
+ [params]
+ 
+diff --git a/platformer-engine/Assets/earth/sky.png b/platformer-engine/Assets/earth/sky.png
+deleted file mode 100644
+index d940e17cab37235b694e429636f46a98d5fb432c..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 398
+zcmV;90df9`P)<h;3K|Lk000e1NJLTq000O800EE)0ssI2951#;00041Nkl<Zc%1E5
+zQ5M252&1*1et8b>f48~mJb+E#OP4{_`Z)v=5+<hW?QXSCu0HJw6ti@8sZxJzRzN~5
+zT%6J1p+e;Ymo9~b66(?7q0?L@lu(b3jdEBVp?zY7QrbthIAg*U3MF)Vs8Akjpe&U}
+z{3-Id8GPJ6;>{qn58GqR8;*bbgx(BNxbtQ>UTWS9ic+i|-*z(qeuMrL@izlr=SBdP
+zLbF1!8l`wt__$+xV7QS(<V!Vp(5P^8IzSJx!#=tp3Jurb0ed*;5xUMEPDDfO&_iiB
+zwnykXXJ`h8z$LPIPCJ>QgbPG>8Y0X5=QR&T#Rhn|DI?916Y<*zdKZ?$fr;uwR5V<^
+z)cSnY1Iq>ij}7pE8OzG{SVDVrlnU&D^@!y0+UptkpK$&AX2lFN#~C0}b`arFH8Lji
+s!#yT*CSx-H%$UrNqMFPr8UM=s4Oi==pjLtT=Kufz07*qoM6N<$g6oj5HUIzs
+
+diff --git a/platformer-engine/Assets/earth/towers.png b/platformer-engine/Assets/earth/towers.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..10ef2b49308f8642740fbaa44ec1337eb6a10656
+GIT binary patch
+literal 9740
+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
+T@0wO#+|kv(d@fznF5rIwoch;h
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/towers.png.import b/platformer-engine/Assets/earth/towers.png.import
+new file mode 100644
+index 0000000..a27b3f8
+--- /dev/null
++++ b/platformer-engine/Assets/earth/towers.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://q4u4vaonklg0"
++path="res://.godot/imported/towers.png-ff3cad50bd259947d25c3b7bd1eac991.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/towers.png"
++dest_files=["res://.godot/imported/towers.png-ff3cad50bd259947d25c3b7bd1eac991.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/Assets/earth/tree.png b/platformer-engine/Assets/earth/tree.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..88dbc248aac8d950e24fcf0140bf3925b857bb6d
+GIT binary patch
+literal 805
+zcmV+=1KRwFP)<h;3K|Lk000e1NJLTq002k;003|Z1^@s6y~H+$0008)Nkl<Zc%1E=
+zy>1mT5Jn9`ic*l!(9j`)f+!ME1059-4F%7_Bk(kN0!pZ(q(DSMqNC=gh^Rs}2w9kK
+zY>&O0<(xJ*yT0F?J8OIQ-jo0U0090^t}S)q+fQFy*1Z1bw~LfgO5e}kP95|0nJ2r7
+zgjeJK^H(l2zW%rfIp1irFh~%Vy4ReXwVQ-Ng6_0i&B=)}$%rxvg9Od#MwyedHj^+&
+zP@U>1b8@1uZbq$17$n$yKs)=pX=i`8`TsW`P%k%@9>6TjqP@dsmnr#s5e5m|23hi3
+z!D|u*2?$6)KmvCUva5j2aBtmgpIiKk=(Sjmy^nl`T>^syaxP%qzBC(+GHJ9qIo>rI
+z1_`=n(!D)twmG$6kRWU=R%_ByJ*ReMk3oX))%+|oN~V_1-?}G+L4x7?L9L(t5~|19
+z-<8SU88rq8+%svzlFuvY?LDnVjh<(f?w?_hpn5f5s$}bDUzzl~M-19M$jNsaF-YJx
+z$lC+FCK<}4sH>l%bXCJ3fi!4T1=TzxH*5A<&w3FC35o{g^B->oTPx?is;O~AuLUtk
+zP`wr_RdDwH&aCrckf3=rKdXY#y8-GvIT$36292tq_s-_hV31(7PnhL1?b#-?ns?H?
+zqu5HRVx{BOzP@)H1_n8)?m>C-?j6C(<1RH0_M|Iue{W%HPr2ssd{86R-}YJBB&&4P
+zICxIFlkV@VdMl|a_3+@yUyt+Q{GDrzQRB$LAVK$9Z1!(yl;D>a7J`5T1SB9J0RagJ
+zNI*aW0um6AfPe%9Bp@IG0SO35KtO`(J(RnLFE?>_<MY`uzy1<I^Ddm3^x)`m+-L^!
+z@$`L4$#0H<K>`925RjnzPC(v^PL2+G4;jLv)AN*4d+#wYND%&vqE&8bdd)E~NYHK2
+z9~HV%^CB-8BnZEsz4Qz_s`nTeBp@IG0SSgZ+q2ZZQB?0SFbDu(#Y}rb_4TJOL#}FX
+j?%f&s9=M7D0IZl_rzAy5LTkgh00000NkvXXu0mjf2jX)n
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/floor.png.import b/platformer-engine/Assets/earth/tree.png.import
+similarity index 75%
+rename from platformer-engine/Assets/earth/floor.png.import
+rename to platformer-engine/Assets/earth/tree.png.import
+index 7791516..4516c58 100644
+--- a/platformer-engine/Assets/earth/floor.png.import
++++ b/platformer-engine/Assets/earth/tree.png.import
+@@ -2,16 +2,16 @@
+ 
+ importer="texture"
+ type="CompressedTexture2D"
+-uid="uid://bo43ek8mfko2"
+-path="res://.godot/imported/floor.png-2541ac6a344cbb9870e7eeb58e86cd12.ctex"
++uid="uid://rqssfmclhp0p"
++path="res://.godot/imported/tree.png-f4922f3eb790ca86800694d4517e38a7.ctex"
+ metadata={
+ "vram_texture": false
+ }
+ 
+ [deps]
+ 
+-source_file="res://Assets/earth/floor.png"
+-dest_files=["res://.godot/imported/floor.png-2541ac6a344cbb9870e7eeb58e86cd12.ctex"]
++source_file="res://Assets/earth/tree.png"
++dest_files=["res://.godot/imported/tree.png-f4922f3eb790ca86800694d4517e38a7.ctex"]
+ 
+ [params]
+ 
+diff --git a/platformer-engine/Assets/earth/walkway.png b/platformer-engine/Assets/earth/walkway.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..8ec77ee2ff67507b6d368dc39e2efc2cea520fe7
+GIT binary patch
+literal 1205
+zcmeAS@N?(olHy`uVBq!ia0vp^4Gav73><7gR`t)i<qQlgHJ&bxAr*7p-r1ie5-8*T
+zardqa7U8K4QC&*{c+9qmahdIFNO)NNgJIe)nSBlX35kmpBGx1b>WC^Hv=>}-HR^;*
+z(c=kk-krJg`*yKiZ^t>S6EpMErhB@5m$#j*mN-|VmPzY0!vh|Mb8sT>OU3KS^O+lV
+zG8C{eq(h0tr~Tu9=rNpOZ7^oAU~Z6(um8O6i{%OhafrseJKxwRpI^`a=im45d#40>
+zZC`iS@)~z_P0!<4h8-90vimR7T>9nP;nP5=<>%*mYA!9Q`}%(U{j%?TG8d*?$>{p@
+zW5)5_3<bZxGgMmk?pgBe{ZrM-nloU{x6W2yp7L+%#f;xlmol_3JWiH<&vf9ezJs#9
+z=Je^)KmUjTX>1o;FmZZGNTr<o=L&I#cNf$fH=nZa`~;B%`$D<iOJX)R#6RZu?)?k;
+zB@;3M%7=N9jp6#Qy^XncesNz5<>v0*Rk{0%X3GPn184Uz?EHSd{%q-;-gfQof0ti1
+zKs9dvVA~LXI=PtfL0TNc{dj$GXmB6`6T!->DJxz3#WI7<zP!HVSCt;a9L58ZxQRQ5
+z?n_7PK6&k$)A9VgoRSi?(jvwO)6y8l_FhV_y_*`zCeEODhv`e{((_r7(+;vWaBpVV
+z8uQaV^PKT1p&bkbSM?mGXz%l_`?poEiJKw(E|bgtPq(jB<pX^ax|!j0)zjx$(M;kD
+z>wYi=toswA>kSkajb?Z?b-wmq7O2ziJowH~_xAt(pzln240jT^A55*can^5ydj0xu
+zpx1vtH@>nL78u}AyncH(!~1``FMi+6h#VH{K9@7z`}=+I&-%SZFO!z9f6au|@1_4d
+zADj%<j@`ec>Irrg;1Co2pZRbn_v_b7{S)=#%gemxABu@#*zrnC;nh@;sTgsJh+PCL
+z{O)H4J3$j2U<mAD?Wj_9eTv6AL@b4Vw`uTa;XTdTusV-%QJiNWN*+Pv7BtpXTmA>a
+zj)#E}xGK6~MR-sMp~wd(jhNE&%s*T%Y#2DN)iYf9w}bQA>9Z-o;)uc1)z4*}Q$iB}
+D*7e+n
+
+literal 0
+HcmV?d00001
+
+diff --git a/platformer-engine/Assets/earth/walkway.png.import b/platformer-engine/Assets/earth/walkway.png.import
+new file mode 100644
+index 0000000..a0f06da
+--- /dev/null
++++ b/platformer-engine/Assets/earth/walkway.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://g337dwv1u5c4"
++path="res://.godot/imported/walkway.png-365e79b7d5da1cd722920347e07d35b7.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://Assets/earth/walkway.png"
++dest_files=["res://.godot/imported/walkway.png-365e79b7d5da1cd722920347e07d35b7.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/platformer-engine/bridge_builder.gd b/platformer-engine/bridge_builder.gd
+index dc32f20..4f0a9df 100644
+--- a/platformer-engine/bridge_builder.gd
++++ b/platformer-engine/bridge_builder.gd
+@@ -106,7 +106,7 @@ func update_hint(delta: float) -> void:
+ 	if hint == null or not is_instance_valid(player):
+ 		return
+ 
+-	var show_it := (
++	var show_it: bool = (
+ 		blocks_placed == 0
+ 		and GameState.wood_count > 0
+ 		and player.global_position.distance_to(hint_position) < hint_range
+diff --git a/platformer-engine/earth.tscn b/platformer-engine/earth.tscn
+index 40f218c..6d18018 100644
+--- a/platformer-engine/earth.tscn
++++ b/platformer-engine/earth.tscn
+@@ -7,17 +7,37 @@
+ [ext_resource type="Script" path="res://rpg_hud.gd" id="5_hud"]
+ [ext_resource type="Script" path="res://vendor_station.gd" id="6_vendor"]
+ [ext_resource type="Script" path="res://Decor/wall_sign.gd" id="7_sign"]
+-[ext_resource type="Texture2D" path="res://Assets/earth/sky.png" id="8_sky"]
+-[ext_resource type="Texture2D" path="res://Assets/earth/city.png" id="9_city"]
+-[ext_resource type="Texture2D" path="res://Assets/earth/floor.png" id="10_floor"]
+-[ext_resource type="Texture2D" path="res://Assets/earth/booth.png" id="11_booth"]
+ [ext_resource type="Script" path="res://sky_drone.gd" id="12_drone"]
+ [ext_resource type="Script" path="res://sky_traffic.gd" id="13_traffic"]
+ [ext_resource type="Texture2D" path="res://Assets/ui/drone.png" id="14_drone_tex"]
+ 
++[ext_resource type="Texture2D" path="res://Assets/earth/booth_movement.png" id="b_movement"]
++[ext_resource type="Texture2D" path="res://Assets/earth/booth_jump.png" id="b_jump"]
++[ext_resource type="Texture2D" path="res://Assets/earth/booth_dash.png" id="b_dash"]
++[ext_resource type="Texture2D" path="res://Assets/earth/booth_wall.png" id="b_wall"]
++[ext_resource type="Texture2D" path="res://Assets/earth/booth_mining.png" id="b_mining"]
++[ext_resource type="Texture2D" path="res://Assets/earth/booth_utility.png" id="b_utility"]
++[ext_resource type="Texture2D" path="res://Assets/earth/car.png" id="x_car"]
++[ext_resource type="Script" path="res://earth_decor.gd" id="x_decor"]
++
++[ext_resource type="Shader" path="res://Decor/planet1/sky_gradient.gdshader" id="y_sky"]
++[ext_resource type="Texture2D" path="res://Assets/earth/towers.png" id="y_towers"]
++
++[ext_resource type="Texture2D" path="res://Assets/earth/far.png" id="z_far"]
++[ext_resource type="Texture2D" path="res://Assets/earth/ocean.png" id="z_ocean"]
++[ext_resource type="Texture2D" path="res://Assets/earth/walkway.png" id="z_walkway"]
++
++[sub_resource type="ShaderMaterial" id="sky_mat"]
++shader = ExtResource("y_sky")
++shader_parameter/top_color = Color(0.03, 0.05, 0.15, 1)
++shader_parameter/horizon_color = Color(0.13, 0.25, 0.45, 1)
++
+ [sub_resource type="RectangleShape2D" id="shape_ground"]
+ size = Vector2(3600, 200)
+ 
++[sub_resource type="RectangleShape2D" id="shape_wall"]
++size = Vector2(40, 900)
++
+ [sub_resource type="RectangleShape2D" id="shape_checkpoint"]
+ size = Vector2(140, 320)
+ 
+@@ -26,54 +46,77 @@ size = Vector2(140, 320)
+ [node name="Sky" type="CanvasLayer" parent="."]
+ layer = -100
+ 
+-[node name="SkyGradient" type="TextureRect" parent="Sky"]
++[node name="SkyGradient" type="ColorRect" parent="Sky"]
++material = SubResource("sky_mat")
+ anchors_preset = 15
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+-texture = ExtResource("8_sky")
+-expand_mode = 1
+-stretch_mode = 0
+ mouse_filter = 2
+ 
+-[node name="City" type="Sprite2D" parent="."]
+-z_index = -10
++[node name="SkyLine" type="Parallax2D" parent="."]
++z_index = -40
++scroll_scale = Vector2(0.08, 1)
++repeat_size = Vector2(1620, 0)
++repeat_times = 5
++
++[node name="Art" type="Sprite2D" parent="SkyLine"]
+ texture_filter = 1
+-position = Vector2(-100, -360)
+-texture = ExtResource("9_city")
++position = Vector2(-900, -540)
++texture = ExtResource("z_far")
+ centered = false
+ 
+-[node name="Ground" type="StaticBody2D" parent="."]
++[node name="Ocean" type="Parallax2D" parent="."]
++z_index = -30
++scroll_scale = Vector2(0.2, 1)
++repeat_size = Vector2(1620, 0)
++repeat_times = 5
+ 
+-[node name="Deck" type="TextureRect" parent="Ground"]
+-offset_left = -200.0
+-offset_top = 0.0
+-offset_right = 3400.0
+-offset_bottom = 64.0
+-texture = ExtResource("10_floor")
++[node name="Art" type="Sprite2D" parent="Ocean"]
+ texture_filter = 1
+-stretch_mode = 1
+-mouse_filter = 2
++position = Vector2(-900, -300)
++texture = ExtResource("z_ocean")
++centered = false
+ 
+-[node name="EdgeGlow" type="ColorRect" parent="Ground"]
+-offset_left = -200.0
+-offset_top = 0.0
+-offset_right = 3400.0
+-offset_bottom = 3.0
+-mouse_filter = 2
+-color = Color(0.35, 0.85, 1, 0.55)
++[node name="Towers" type="Parallax2D" parent="."]
++z_index = -20
++scroll_scale = Vector2(0.45, 1)
++repeat_size = Vector2(1400, 0)
++repeat_times = 5
++
++[node name="Art" type="Sprite2D" parent="Towers"]
++texture_filter = 1
++position = Vector2(-900, -390)
++texture = ExtResource("y_towers")
++centered = false
++
++[node name="Decor" type="Node2D" parent="."]
++modulate = Color(0.55, 0.65, 0.9, 1)
++script = ExtResource("x_decor")
++
++[node name="Ground" type="StaticBody2D" parent="."]
+ 
+-[node name="Under" type="ColorRect" parent="Ground"]
+-offset_left = -200.0
+-offset_top = 64.0
+-offset_right = 3400.0
+-offset_bottom = 600.0
++[node name="Walkway" type="TextureRect" parent="Ground"]
++texture_filter = 1
++offset_left = -896.0
++offset_top = 0.0
++offset_right = 4096.0
++offset_bottom = 256.0
++texture = ExtResource("z_walkway")
++stretch_mode = 1
+ mouse_filter = 2
+-color = Color(0.06, 0.08, 0.15, 1)
+ 
+ [node name="Shape" type="CollisionShape2D" parent="Ground"]
+ position = Vector2(1600, 100)
+ shape = SubResource("shape_ground")
+ 
++[node name="LeftWall" type="CollisionShape2D" parent="Ground"]
++position = Vector2(-220, -450)
++shape = SubResource("shape_wall")
++
++[node name="RightWall" type="CollisionShape2D" parent="Ground"]
++position = Vector2(3420, -450)
++shape = SubResource("shape_wall")
++
+ [node name="Player" parent="." instance=ExtResource("1_player")]
+ z_index = 3
+ position = Vector2(160, -2)
+@@ -85,6 +128,7 @@ can_toggle_gravity = false
+ [node name="PlayerCamera" type="Camera2D" parent="Player"]
+ ignore_rotation = false
+ zoom = Vector2(0.25, 0.25)
++offset = Vector2(0, -150)
+ position_smoothing_enabled = true
+ 
+ [node name="Checkpoint" type="Area2D" parent="."]
+@@ -103,15 +147,15 @@ script = ExtResource("3_checkpoint")
+ respawn_point = NodePath("../RespawnPoint")
+ 
+ [node name="WelcomeSign" type="Node2D" parent="."]
+-position = Vector2(40, -250)
++position = Vector2(-20, -340)
+ script = ExtResource("7_sign")
+ text = "TERRA - UPGRADE DISTRICT"
+ accent = Color(0.55, 0.85, 0.95, 1)
+ 
+ [node name="SkyTraffic" type="Node2D" parent="."]
+ script = ExtResource("13_traffic")
+-area = Rect2(-300, -330, 3800, 290)
+-count = 22
++area = Rect2(-600, -430, 4400, 130)
++count = 14
+ 
+ [node name="SkyDrones" type="Node2D" parent="."]
+ 
+@@ -171,27 +215,6 @@ lane_y = -180.0
+ direction = -1.0
+ bob = 6.0
+ 
+-[node name="NeonSign1" type="Node2D" parent="."]
+-position = Vector2(240, -250)
+-script = ExtResource("7_sign")
+-text = "NEO TERRA"
+-font_size = 30
+-accent = Color(1, 0.45, 0.75, 1)
+-
+-[node name="NeonSign2" type="Node2D" parent="."]
+-position = Vector2(1330, -262)
+-script = ExtResource("7_sign")
+-text = "ARCOLOGY 7"
+-font_size = 30
+-accent = Color(0.55, 0.85, 1, 1)
+-
+-[node name="NeonSign3" type="Node2D" parent="."]
+-position = Vector2(2380, -250)
+-script = ExtResource("7_sign")
+-text = "UPGRADES 24/7"
+-font_size = 30
+-accent = Color(1, 0.85, 0.4, 1)
+-
+ [node name="Vendors" type="Node2D" parent="."]
+ 
+ [node name="MoveLab" type="Node2D" parent="Vendors"]
+@@ -203,8 +226,8 @@ accent = Color(0.16, 0.78, 0.92, 1)
+ 
+ [node name="Booth" type="Sprite2D" parent="Vendors/MoveLab"]
+ texture_filter = 1
+-position = Vector2(0, -56)
+-texture = ExtResource("11_booth")
++position = Vector2(0, -100)
++texture = ExtResource("b_movement")
+ 
+ [node name="JumpPad" type="Node2D" parent="Vendors"]
+ position = Vector2(820, 0)
+@@ -215,20 +238,20 @@ accent = Color(0.45, 0.85, 0.60, 1)
+ 
+ [node name="Booth" type="Sprite2D" parent="Vendors/JumpPad"]
+ texture_filter = 1
+-position = Vector2(0, -56)
+-texture = ExtResource("11_booth")
++position = Vector2(0, -100)
++texture = ExtResource("b_jump")
+ 
+-[node name="DashRing" type="Node2D" parent="Vendors"]
++[node name="DashTrack" type="Node2D" parent="Vendors"]
+ position = Vector2(1160, 0)
+ script = ExtResource("6_vendor")
+ category = "Dash"
+ title = "DASH TRACK"
+ accent = Color(0.95, 0.45, 0.70, 1)
+ 
+-[node name="Booth" type="Sprite2D" parent="Vendors/DashRing"]
++[node name="Booth" type="Sprite2D" parent="Vendors/DashTrack"]
+ texture_filter = 1
+-position = Vector2(0, -56)
+-texture = ExtResource("11_booth")
++position = Vector2(0, -100)
++texture = ExtResource("b_dash")
+ 
+ [node name="WallGym" type="Node2D" parent="Vendors"]
+ position = Vector2(1500, 0)
+@@ -239,8 +262,8 @@ accent = Color(0.95, 0.75, 0.35, 1)
+ 
+ [node name="Booth" type="Sprite2D" parent="Vendors/WallGym"]
+ texture_filter = 1
+-position = Vector2(0, -56)
+-texture = ExtResource("11_booth")
++position = Vector2(0, -100)
++texture = ExtResource("b_wall")
+ 
+ [node name="MiningBay" type="Node2D" parent="Vendors"]
+ position = Vector2(1840, 0)
+@@ -251,8 +274,8 @@ accent = Color(0.70, 0.55, 0.95, 1)
+ 
+ [node name="Booth" type="Sprite2D" parent="Vendors/MiningBay"]
+ texture_filter = 1
+-position = Vector2(0, -56)
+-texture = ExtResource("11_booth")
++position = Vector2(0, -100)
++texture = ExtResource("b_mining")
+ 
+ [node name="UtilityKiosk" type="Node2D" parent="Vendors"]
+ position = Vector2(2180, 0)
+@@ -263,8 +286,44 @@ accent = Color(0.35, 0.85, 0.75, 1)
+ 
+ [node name="Booth" type="Sprite2D" parent="Vendors/UtilityKiosk"]
+ texture_filter = 1
+-position = Vector2(0, -56)
+-texture = ExtResource("11_booth")
++position = Vector2(0, -100)
++texture = ExtResource("b_utility")
++
++[node name="Sign0" type="Node2D" parent="."]
++position = Vector2(417, -224)
++script = ExtResource("7_sign")
++text = "MOVE LAB"
++accent = Color(0.16, 0.78, 0.92, 1)
++
++[node name="Sign1" type="Node2D" parent="."]
++position = Vector2(757, -224)
++script = ExtResource("7_sign")
++text = "JUMP PAD"
++accent = Color(0.16, 0.78, 0.92, 1)
++
++[node name="Sign2" type="Node2D" parent="."]
++position = Vector2(1083, -224)
++script = ExtResource("7_sign")
++text = "DASH TRACK"
++accent = Color(0.16, 0.78, 0.92, 1)
++
++[node name="Sign3" type="Node2D" parent="."]
++position = Vector2(1437, -224)
++script = ExtResource("7_sign")
++text = "WALL GYM"
++accent = Color(0.16, 0.78, 0.92, 1)
++
++[node name="Sign4" type="Node2D" parent="."]
++position = Vector2(1763, -224)
++script = ExtResource("7_sign")
++text = "MINING BAY"
++accent = Color(0.16, 0.78, 0.92, 1)
++
++[node name="Sign5" type="Node2D" parent="."]
++position = Vector2(2082, -224)
++script = ExtResource("7_sign")
++text = "UTILITY KIOSK"
++accent = Color(0.16, 0.78, 0.92, 1)
+ 
+ [node name="RpgHud" type="CanvasLayer" parent="."]
+ script = ExtResource("5_hud")
+diff --git a/platformer-engine/earth_decor.gd b/platformer-engine/earth_decor.gd
+new file mode 100644
+index 0000000..141e2fb
+--- /dev/null
++++ b/platformer-engine/earth_decor.gd
+@@ -0,0 +1,40 @@
++extends Node2D
++## Terra scenery behind the stations: hover planters, holograms and a maglev.
++
++const TREE := preload("res://Assets/earth/tree.png")
++var clock := 0.0
++
++func _ready() -> void:
++	z_index = -3
++	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++
++func _process(delta: float) -> void:
++	clock += delta
++	queue_redraw()
++
++func _draw() -> void:
++	# maglev rail on pylons
++	for i in range(-3, 14):
++		draw_rect(Rect2(i * 340.0 - 30.0, -236, 12, 240), Color8(170, 170, 170))
++		draw_rect(Rect2(i * 340.0 - 30.0, -236, 4, 240), Color8(112, 106, 106))
++	draw_rect(Rect2(-900, -240, 5000, 10), Color8(192, 192, 192))
++	draw_rect(Rect2(-900, -234, 5000, 4), Color8(24, 140, 180))
++	var head := fposmod(clock * 220.0, 5200.0) - 1000.0
++	for i in 4:
++		var x := head - i * 92.0
++		draw_rect(Rect2(x, -268, 88, 28), Color8(214, 214, 214))
++		draw_rect(Rect2(x + 8, -262, 72, 10), Color8(52, 50, 50))
++		draw_rect(Rect2(x, -248, 88, 4), Color8(220, 190, 30))
++	# hover planters between the stations, and a slowly turning holographic globe
++	for i in range(-2, 12):
++		var x := 310.0 + i * 340.0
++		draw_texture(TREE, Vector2(x - 36, -112 + sin(clock * 1.6 + i) * 3.0))
++	var c := Vector2(130, -150)
++	var holo := Color(0.1, 0.55, 0.75, 0.85)
++	draw_circle(c, 34.0, Color(0.5, 0.9, 1.0, 0.35))
++	draw_arc(c, 34.0, 0.0, TAU, 24, holo, 2.0)
++	for k in 3:
++		var half := absf(sin(clock * 0.6 + k * PI / 3.0)) * 34.0
++		draw_arc(c, maxf(half, 1.0), -PI / 2, PI / 2, 12, holo, 2.0)
++	draw_line(c - Vector2(34, 0), c + Vector2(34, 0), holo, 2.0)
++	draw_rect(Rect2(c.x - 3, -112, 6, 112), Color8(170, 188, 196))
+diff --git a/platformer-engine/earth_decor.gd.uid b/platformer-engine/earth_decor.gd.uid
+new file mode 100644
+index 0000000..0d1a6ae
+--- /dev/null
++++ b/platformer-engine/earth_decor.gd.uid
+@@ -0,0 +1 @@
++uid://bgijkajjxyomh
+diff --git a/platformer-engine/sky_traffic.gd b/platformer-engine/sky_traffic.gd
+index d91ae35..ba9adbe 100644
+--- a/platformer-engine/sky_traffic.gd
++++ b/platformer-engine/sky_traffic.gd
+@@ -6,11 +6,14 @@ extends Node2D
+ @export var speed_min := 70.0
+ @export var speed_max := 190.0
+ 
++const CAR := preload("res://Assets/earth/car.png")
++
+ var cars: Array = []
+ 
+ 
+ func _ready() -> void:
+ 	z_index = -6
++	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+ 	var rng := RandomNumberGenerator.new()
+ 	rng.seed = 7
+ 	var colors := [Color(0.6, 0.95, 1.0), Color(1.0, 0.78, 0.5), Color(1.0, 0.58, 0.78)]
+@@ -37,9 +40,10 @@ func _process(delta: float) -> void:
+ func _draw() -> void:
+ 	for car in cars:
+ 		var c: Color = car["c"]
++		var dir := signf(car["v"])
+ 		var x: float = car["x"]
+ 		var y: float = car["y"]
+-		var l: float = car["len"]
+-		draw_rect(Rect2(x, y, l, 2.0), Color(c.r, c.g, c.b, 0.95))
+-		# tail
+-		draw_rect(Rect2(x - signf(car["v"]) * 14.0, y + 0.5, 14.0, 1.0), Color(c.r, c.g, c.b, 0.28))
++		draw_set_transform(Vector2(x, y), 0.0, Vector2(dir, 1.0))
++		draw_rect(Rect2(-56, 2, 28, 2), Color(c.r, c.g, c.b, 0.35))
++		draw_texture(CAR, Vector2(-30, -12))
++	draw_set_transform(Vector2.ZERO)
+diff --git a/platformer-engine/vendor_station.gd b/platformer-engine/vendor_station.gd
+index 414bd10..6560509 100644
+--- a/platformer-engine/vendor_station.gd
++++ b/platformer-engine/vendor_station.gd
+@@ -17,9 +17,9 @@ func _ready() -> void:
+ 	player = get_tree().get_first_node_in_group("player") as Player
+ 
+ 	prompt = WallSign.new()
+-	prompt.text = "F - " + title
++	prompt.text = "PRESS F"
+ 	prompt.accent = accent
+-	prompt.position = Vector2(-100, -160)
++	prompt.position = Vector2(-52, -66)
+ 	prompt.modulate.a = 0.0
+ 	prompt.z_index = 5
+ 	add_child(prompt)

@@ -6,11 +6,14 @@ extends Node2D
 @export var speed_min := 70.0
 @export var speed_max := 190.0
 
+const CAR := preload("res://Assets/earth/car.png")
+
 var cars: Array = []
 
 
 func _ready() -> void:
 	z_index = -6
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var colors := [Color(0.6, 0.95, 1.0), Color(1.0, 0.78, 0.5), Color(1.0, 0.58, 0.78)]
@@ -37,9 +40,10 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	for car in cars:
 		var c: Color = car["c"]
+		var dir := signf(car["v"])
 		var x: float = car["x"]
 		var y: float = car["y"]
-		var l: float = car["len"]
-		draw_rect(Rect2(x, y, l, 2.0), Color(c.r, c.g, c.b, 0.95))
-		# tail
-		draw_rect(Rect2(x - signf(car["v"]) * 14.0, y + 0.5, 14.0, 1.0), Color(c.r, c.g, c.b, 0.28))
+		draw_set_transform(Vector2(x, y), 0.0, Vector2(dir, 1.0))
+		draw_rect(Rect2(-56, 2, 28, 2), Color(c.r, c.g, c.b, 0.35))
+		draw_texture(CAR, Vector2(-30, -12))
+	draw_set_transform(Vector2.ZERO)

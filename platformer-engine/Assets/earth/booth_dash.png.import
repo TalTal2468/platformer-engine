@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cspol0khjjsq1"
-path="res://.godot/imported/booth.png-6ca5657ca6554e2e0d339f952a75408c.ctex"
+uid="uid://isvcirdp7ejn"
+path="res://.godot/imported/booth_dash.png-3870e0a894075a405be23823dfea622d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/earth/booth.png"
-dest_files=["res://.godot/imported/booth.png-6ca5657ca6554e2e0d339f952a75408c.ctex"]
+source_file="res://Assets/earth/booth_dash.png"
+dest_files=["res://.godot/imported/booth_dash.png-3870e0a894075a405be23823dfea622d.ctex"]
 
 [params]
 

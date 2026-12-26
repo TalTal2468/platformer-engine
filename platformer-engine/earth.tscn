@@ -7,16 +7,38 @@
 [ext_resource type="Script" path="res://rpg_hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://vendor_station.gd" id="6_vendor"]
 [ext_resource type="Script" path="res://Decor/wall_sign.gd" id="7_sign"]
-[ext_resource type="Texture2D" path="res://Assets/earth/sky.png" id="8_sky"]
-[ext_resource type="Texture2D" path="res://Assets/earth/city.png" id="9_city"]
-[ext_resource type="Texture2D" path="res://Assets/earth/floor.png" id="10_floor"]
-[ext_resource type="Texture2D" path="res://Assets/earth/booth.png" id="11_booth"]
 [ext_resource type="Script" path="res://sky_drone.gd" id="12_drone"]
 [ext_resource type="Script" path="res://sky_traffic.gd" id="13_traffic"]
 [ext_resource type="Texture2D" path="res://Assets/ui/drone.png" id="14_drone_tex"]
 
+[ext_resource type="Texture2D" path="res://Assets/earth/booth_movement.png" id="b_movement"]
+[ext_resource type="Texture2D" path="res://Assets/earth/booth_jump.png" id="b_jump"]
+[ext_resource type="Texture2D" path="res://Assets/earth/booth_dash.png" id="b_dash"]
+[ext_resource type="Texture2D" path="res://Assets/earth/booth_wall.png" id="b_wall"]
+[ext_resource type="Texture2D" path="res://Assets/earth/booth_mining.png" id="b_mining"]
+[ext_resource type="Texture2D" path="res://Assets/earth/booth_utility.png" id="b_utility"]
+[ext_resource type="Texture2D" path="res://Assets/earth/car.png" id="x_car"]
+[ext_resource type="Script" path="res://earth_decor.gd" id="x_decor"]
+
+[ext_resource type="Shader" path="res://Decor/planet1/sky_gradient.gdshader" id="y_sky"]
+[ext_resource type="Texture2D" path="res://Assets/earth/towers.png" id="y_towers"]
+
+[ext_resource type="Texture2D" path="res://Assets/earth/far.png" id="z_far"]
+[ext_resource type="Texture2D" path="res://Assets/earth/ocean.png" id="z_ocean"]
+[ext_resource type="Texture2D" path="res://Assets/earth/walkway.png" id="z_walkway"]
+
+[ext_resource type="Script" path="res://Ship/planet_link.gd" id="w_link"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("y_sky")
+shader_parameter/top_color = Color(0.03, 0.05, 0.15, 1)
+shader_parameter/horizon_color = Color(0.13, 0.25, 0.45, 1)
+
 [sub_resource type="RectangleShape2D" id="shape_ground"]
 size = Vector2(3600, 200)
+
+[sub_resource type="RectangleShape2D" id="shape_wall"]
+size = Vector2(40, 900)
 
 [sub_resource type="RectangleShape2D" id="shape_checkpoint"]
 size = Vector2(140, 320)
@@ -26,53 +48,76 @@ size = Vector2(140, 320)
 [node name="Sky" type="CanvasLayer" parent="."]
 layer = -100
 
-[node name="SkyGradient" type="TextureRect" parent="Sky"]
+[node name="SkyGradient" type="ColorRect" parent="Sky"]
+material = SubResource("sky_mat")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = ExtResource("8_sky")
-expand_mode = 1
-stretch_mode = 0
 mouse_filter = 2
 
-[node name="City" type="Sprite2D" parent="."]
-z_index = -10
+[node name="SkyLine" type="Parallax2D" parent="."]
+z_index = -40
+scroll_scale = Vector2(0.08, 1)
+repeat_size = Vector2(1620, 0)
+repeat_times = 5
+
+[node name="Art" type="Sprite2D" parent="SkyLine"]
 texture_filter = 1
-position = Vector2(-100, -360)
-texture = ExtResource("9_city")
+position = Vector2(-900, -540)
+texture = ExtResource("z_far")
 centered = false
+
+[node name="Ocean" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(1620, 0)
+repeat_times = 5
+
+[node name="Art" type="Sprite2D" parent="Ocean"]
+texture_filter = 1
+position = Vector2(-900, -300)
+texture = ExtResource("z_ocean")
+centered = false
+
+[node name="Towers" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.45, 1)
+repeat_size = Vector2(1400, 0)
+repeat_times = 5
+
+[node name="Art" type="Sprite2D" parent="Towers"]
+texture_filter = 1
+position = Vector2(-900, -390)
+texture = ExtResource("y_towers")
+centered = false
+
+[node name="Decor" type="Node2D" parent="."]
+modulate = Color(0.55, 0.65, 0.9, 1)
+script = ExtResource("x_decor")
 
 [node name="Ground" type="StaticBody2D" parent="."]
 
-[node name="Deck" type="TextureRect" parent="Ground"]
-offset_left = -200.0
-offset_top = 0.0
-offset_right = 3400.0
-offset_bottom = 64.0
-texture = ExtResource("10_floor")
+[node name="Walkway" type="TextureRect" parent="Ground"]
 texture_filter = 1
+offset_left = -896.0
+offset_top = 0.0
+offset_right = 4096.0
+offset_bottom = 256.0
+texture = ExtResource("z_walkway")
 stretch_mode = 1
 mouse_filter = 2
-
-[node name="EdgeGlow" type="ColorRect" parent="Ground"]
-offset_left = -200.0
-offset_top = 0.0
-offset_right = 3400.0
-offset_bottom = 3.0
-mouse_filter = 2
-color = Color(0.35, 0.85, 1, 0.55)
-
-[node name="Under" type="ColorRect" parent="Ground"]
-offset_left = -200.0
-offset_top = 64.0
-offset_right = 3400.0
-offset_bottom = 600.0
-mouse_filter = 2
-color = Color(0.06, 0.08, 0.15, 1)
 
 [node name="Shape" type="CollisionShape2D" parent="Ground"]
 position = Vector2(1600, 100)
 shape = SubResource("shape_ground")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-220, -450)
+shape = SubResource("shape_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(3420, -450)
+shape = SubResource("shape_wall")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 z_index = 3
@@ -85,6 +130,7 @@ can_toggle_gravity = false
 [node name="PlayerCamera" type="Camera2D" parent="Player"]
 ignore_rotation = false
 zoom = Vector2(0.25, 0.25)
+offset = Vector2(0, -150)
 position_smoothing_enabled = true
 
 [node name="Checkpoint" type="Area2D" parent="."]
@@ -103,15 +149,15 @@ script = ExtResource("3_checkpoint")
 respawn_point = NodePath("../RespawnPoint")
 
 [node name="WelcomeSign" type="Node2D" parent="."]
-position = Vector2(40, -250)
+position = Vector2(-20, -340)
 script = ExtResource("7_sign")
 text = "TERRA - UPGRADE DISTRICT"
 accent = Color(0.55, 0.85, 0.95, 1)
 
 [node name="SkyTraffic" type="Node2D" parent="."]
 script = ExtResource("13_traffic")
-area = Rect2(-300, -330, 3800, 290)
-count = 22
+area = Rect2(-600, -430, 4400, 130)
+count = 14
 
 [node name="SkyDrones" type="Node2D" parent="."]
 
@@ -171,27 +217,6 @@ lane_y = -180.0
 direction = -1.0
 bob = 6.0
 
-[node name="NeonSign1" type="Node2D" parent="."]
-position = Vector2(240, -250)
-script = ExtResource("7_sign")
-text = "NEO TERRA"
-font_size = 30
-accent = Color(1, 0.45, 0.75, 1)
-
-[node name="NeonSign2" type="Node2D" parent="."]
-position = Vector2(1330, -262)
-script = ExtResource("7_sign")
-text = "ARCOLOGY 7"
-font_size = 30
-accent = Color(0.55, 0.85, 1, 1)
-
-[node name="NeonSign3" type="Node2D" parent="."]
-position = Vector2(2380, -250)
-script = ExtResource("7_sign")
-text = "UPGRADES 24/7"
-font_size = 30
-accent = Color(1, 0.85, 0.4, 1)
-
 [node name="Vendors" type="Node2D" parent="."]
 
 [node name="MoveLab" type="Node2D" parent="Vendors"]
@@ -203,8 +228,8 @@ accent = Color(0.16, 0.78, 0.92, 1)
 
 [node name="Booth" type="Sprite2D" parent="Vendors/MoveLab"]
 texture_filter = 1
-position = Vector2(0, -56)
-texture = ExtResource("11_booth")
+position = Vector2(0, -100)
+texture = ExtResource("b_movement")
 
 [node name="JumpPad" type="Node2D" parent="Vendors"]
 position = Vector2(820, 0)
@@ -215,20 +240,20 @@ accent = Color(0.45, 0.85, 0.60, 1)
 
 [node name="Booth" type="Sprite2D" parent="Vendors/JumpPad"]
 texture_filter = 1
-position = Vector2(0, -56)
-texture = ExtResource("11_booth")
+position = Vector2(0, -100)
+texture = ExtResource("b_jump")
 
-[node name="DashRing" type="Node2D" parent="Vendors"]
+[node name="DashTrack" type="Node2D" parent="Vendors"]
 position = Vector2(1160, 0)
 script = ExtResource("6_vendor")
 category = "Dash"
 title = "DASH TRACK"
 accent = Color(0.95, 0.45, 0.70, 1)
 
-[node name="Booth" type="Sprite2D" parent="Vendors/DashRing"]
+[node name="Booth" type="Sprite2D" parent="Vendors/DashTrack"]
 texture_filter = 1
-position = Vector2(0, -56)
-texture = ExtResource("11_booth")
+position = Vector2(0, -100)
+texture = ExtResource("b_dash")
 
 [node name="WallGym" type="Node2D" parent="Vendors"]
 position = Vector2(1500, 0)
@@ -239,8 +264,8 @@ accent = Color(0.95, 0.75, 0.35, 1)
 
 [node name="Booth" type="Sprite2D" parent="Vendors/WallGym"]
 texture_filter = 1
-position = Vector2(0, -56)
-texture = ExtResource("11_booth")
+position = Vector2(0, -100)
+texture = ExtResource("b_wall")
 
 [node name="MiningBay" type="Node2D" parent="Vendors"]
 position = Vector2(1840, 0)
@@ -251,8 +276,8 @@ accent = Color(0.70, 0.55, 0.95, 1)
 
 [node name="Booth" type="Sprite2D" parent="Vendors/MiningBay"]
 texture_filter = 1
-position = Vector2(0, -56)
-texture = ExtResource("11_booth")
+position = Vector2(0, -100)
+texture = ExtResource("b_mining")
 
 [node name="UtilityKiosk" type="Node2D" parent="Vendors"]
 position = Vector2(2180, 0)
@@ -263,8 +288,44 @@ accent = Color(0.35, 0.85, 0.75, 1)
 
 [node name="Booth" type="Sprite2D" parent="Vendors/UtilityKiosk"]
 texture_filter = 1
-position = Vector2(0, -56)
-texture = ExtResource("11_booth")
+position = Vector2(0, -100)
+texture = ExtResource("b_utility")
+
+[node name="Sign0" type="Node2D" parent="."]
+position = Vector2(417, -224)
+script = ExtResource("7_sign")
+text = "MOVE LAB"
+accent = Color(0.16, 0.78, 0.92, 1)
+
+[node name="Sign1" type="Node2D" parent="."]
+position = Vector2(757, -224)
+script = ExtResource("7_sign")
+text = "JUMP PAD"
+accent = Color(0.16, 0.78, 0.92, 1)
+
+[node name="Sign2" type="Node2D" parent="."]
+position = Vector2(1083, -224)
+script = ExtResource("7_sign")
+text = "DASH TRACK"
+accent = Color(0.16, 0.78, 0.92, 1)
+
+[node name="Sign3" type="Node2D" parent="."]
+position = Vector2(1437, -224)
+script = ExtResource("7_sign")
+text = "WALL GYM"
+accent = Color(0.16, 0.78, 0.92, 1)
+
+[node name="Sign4" type="Node2D" parent="."]
+position = Vector2(1763, -224)
+script = ExtResource("7_sign")
+text = "MINING BAY"
+accent = Color(0.16, 0.78, 0.92, 1)
+
+[node name="Sign5" type="Node2D" parent="."]
+position = Vector2(2082, -224)
+script = ExtResource("7_sign")
+text = "UTILITY KIOSK"
+accent = Color(0.16, 0.78, 0.92, 1)
 
 [node name="RpgHud" type="CanvasLayer" parent="."]
 script = ExtResource("5_hud")
@@ -273,3 +334,8 @@ show_hint = false
 
 [node name="UpgradeShop" type="CanvasLayer" parent="."]
 script = ExtResource("4_shop")
+
+[node name="PlanetLink" type="CanvasLayer" parent="."]
+script = ExtResource("w_link")
+planet = "earth"
+always_open = true

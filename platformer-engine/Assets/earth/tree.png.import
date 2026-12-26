@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qn8ihxa2ague"
-path="res://.godot/imported/city.png-ae5d8a5373259145d2a8779feb8b2515.ctex"
+uid="uid://rqssfmclhp0p"
+path="res://.godot/imported/tree.png-f4922f3eb790ca86800694d4517e38a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/earth/city.png"
-dest_files=["res://.godot/imported/city.png-ae5d8a5373259145d2a8779feb8b2515.ctex"]
+source_file="res://Assets/earth/tree.png"
+dest_files=["res://.godot/imported/tree.png-f4922f3eb790ca86800694d4517e38a7.ctex"]
 
 [params]
 

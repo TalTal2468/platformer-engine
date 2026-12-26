@@ -8,6 +8,7 @@ const HOLD := 1.0
 
 @export var planet := "arcadia"
 @export var pickup: NodePath
+@export var always_open := false   # no story to finish first (Earth): the ship can be called on any visit
 
 var held := 0.0
 var leaving := false
@@ -20,7 +21,7 @@ func _ready() -> void:
 	if ship: ship.connect("departed", func() -> void:
 		GameState.finish_planet(planet)
 		leave())
-	revisit = GameState.planets_done.has(planet)
+	revisit = always_open or GameState.planets_done.has(planet)
 	set_process(revisit)
 	if not revisit: return
 	hint = Node2D.new()

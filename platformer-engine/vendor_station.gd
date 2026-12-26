@@ -17,9 +17,9 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Player
 
 	prompt = WallSign.new()
-	prompt.text = "F - " + title
+	prompt.text = "PRESS F"
 	prompt.accent = accent
-	prompt.position = Vector2(-100, -160)
+	prompt.position = Vector2(-52, -66)
 	prompt.modulate.a = 0.0
 	prompt.z_index = 5
 	add_child(prompt)

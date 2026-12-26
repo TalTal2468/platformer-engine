@@ -106,7 +106,7 @@ func update_hint(delta: float) -> void:
 	if hint == null or not is_instance_valid(player):
 		return
 
-	var show_it := (
+	var show_it: bool = (
 		blocks_placed == 0
 		and GameState.wood_count > 0
 		and player.global_position.distance_to(hint_position) < hint_range

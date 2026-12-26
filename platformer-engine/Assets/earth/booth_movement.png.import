@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cj0gixf1hl86g"
-path="res://.godot/imported/sky.png-9cbbe31492843eca93a51fc17030d116.ctex"
+uid="uid://dflyjaercojmm"
+path="res://.godot/imported/booth_movement.png-21c6223f2ed45946fe3090c057320edb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/earth/sky.png"
-dest_files=["res://.godot/imported/sky.png-9cbbe31492843eca93a51fc17030d116.ctex"]
+source_file="res://Assets/earth/booth_movement.png"
+dest_files=["res://.godot/imported/booth_movement.png-21c6223f2ed45946fe3090c057320edb.ctex"]
 
 [params]
 
