@@ -22,7 +22,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("upgrade_shop")
 
-	_build_ui()
+	# The scene (upgrade_shop.tscn) already holds the window. A bare CanvasLayer with this
+	# script still works: it builds the same window in code (earth.tscn's node does that).
+	if has_node("ShopRoot"):
+		_wire_scene()
+	else:
+		_build_ui()
 	root.visible = false
 
 	Upgrades.changed.connect(_refresh)
@@ -139,6 +144,51 @@ func _divider() -> ColorRect:
 
 
 #region UI construction
+## Hook up the nodes that live in upgrade_shop.tscn (edit the window there).
+func _wire_scene() -> void:
+	root = $ShopRoot
+	title_label = $ShopRoot/Centre/Frame/Layout/Header/Title
+	coin_label = $ShopRoot/Centre/Frame/Layout/Header/CoinBalance
+	detail_label = $ShopRoot/Centre/Frame/Layout/Footer/DetailLine
+
+	var close_button := $ShopRoot/Centre/Frame/Layout/Header/CloseButton as Button
+	close_button.pressed.connect(_close)
+
+	var scroll := $ShopRoot/Centre/Frame/Layout/Scroll as ScrollContainer
+	_build_list($ShopRoot/Centre/Frame/Layout/Scroll/List)
+	_style_scrollbar(scroll)
+
+
+## The rows come from Upgrades, so they are built at runtime in both paths.
+func _build_list(list: VBoxContainer) -> void:
+	for category in Upgrades.CATEGORIES:
+		var ids: Array = []
+		for id in Upgrades.get_ids():
+			if Upgrades.get_def(id).get("category", "") == category:
+				ids.append(id)
+
+		if ids.is_empty():
+			continue
+
+		category_headers[category] = _add_category(list, category)
+		for id in ids:
+			_add_row(list, id)
+
+	var end_spacer := Control.new()
+	end_spacer.custom_minimum_size = Vector2(0, 8)
+	list.add_child(end_spacer)
+
+
+## Flat scrollbar so it matches the window.
+func _style_scrollbar(scroll: ScrollContainer) -> void:
+	var vbar := scroll.get_v_scroll_bar()
+	vbar.custom_minimum_size = Vector2(8, 0)
+	vbar.add_theme_stylebox_override("scroll", PixelUI.box(PixelUI.BG, PixelUI.BG, 0, 0))
+	vbar.add_theme_stylebox_override("grabber", PixelUI.box(PixelUI.BORDER_DIM, PixelUI.BORDER_DIM, 0, 0))
+	vbar.add_theme_stylebox_override("grabber_hover", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
+	vbar.add_theme_stylebox_override("grabber_pressed", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
+
+
 func _build_ui() -> void:
 	root = Control.new()
 	root.name = "ShopRoot"
@@ -213,22 +263,7 @@ func _build_ui() -> void:
 	list.add_theme_constant_override("separation", 0)
 	scroll.add_child(list)
 
-	for category in Upgrades.CATEGORIES:
-		var ids: Array = []
-		for id in Upgrades.get_ids():
-			if Upgrades.get_def(id).get("category", "") == category:
-				ids.append(id)
-
-		if ids.is_empty():
-			continue
-
-		category_headers[category] = _add_category(list, category)
-		for id in ids:
-			_add_row(list, id)
-
-	var end_spacer := Control.new()
-	end_spacer.custom_minimum_size = Vector2(0, 8)
-	list.add_child(end_spacer)
+	_build_list(list)
 
 	layout.add_child(_divider())
 
@@ -248,13 +283,7 @@ func _build_ui() -> void:
 	close_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	footer.add_child(close_hint)
 
-	# Flat scrollbar so it matches the window.
-	var vbar := scroll.get_v_scroll_bar()
-	vbar.custom_minimum_size = Vector2(8, 0)
-	vbar.add_theme_stylebox_override("scroll", PixelUI.box(PixelUI.BG, PixelUI.BG, 0, 0))
-	vbar.add_theme_stylebox_override("grabber", PixelUI.box(PixelUI.BORDER_DIM, PixelUI.BORDER_DIM, 0, 0))
-	vbar.add_theme_stylebox_override("grabber_hover", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
-	vbar.add_theme_stylebox_override("grabber_pressed", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
+	_style_scrollbar(scroll)
 
 
 func _add_category(list: VBoxContainer, text: String) -> HBoxContainer:

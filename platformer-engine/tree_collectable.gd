@@ -31,14 +31,18 @@ func _ready() -> void:
 
 	# Own prompt, in the same ARRO pixel style as the rest of the game, so the tree
 	# works in any level without a scene having to listen for tutorial_prompt_changed.
+	# It lives in test_tree.tscn as the "Prompt" WallSign; a tree scene without one gets
+	# the same sign built in code.
 	if show_tutorial_prompt:
-		prompt = WallSign.new()
-		prompt.text = "F - FELL THE TREE"
-		prompt.accent = Color8(120, 220, 160)
-		prompt.position = Vector2(-100, -168)
+		prompt = get_node_or_null("Prompt") as WallSign
+		if prompt == null:
+			prompt = WallSign.new()
+			prompt.text = "F - FELL THE TREE"
+			prompt.accent = Color8(120, 220, 160)
+			prompt.position = Vector2(-100, -168)
+			prompt.z_index = 20
+			add_child(prompt)
 		prompt.modulate.a = 0.0
-		prompt.z_index = 20
-		add_child(prompt)
 
 
 func _process(delta: float) -> void:
