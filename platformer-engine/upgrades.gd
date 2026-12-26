@@ -26,8 +26,8 @@ const DEFS := {
 		"max_level": 3, "base_cost": 5, "cost_step": 4,
 	},
 	"patch": {
-		"name": "Patch   /   Tether assist", "category": "Drones",
-		"description": "Reel in 15 / 30 / 45% faster with the tether.",
+		"name": "Patch   /   Tree scout", "category": "Drones",
+		"description": "Find standing trees within 480 / 720 / 1000 px.",
 		"max_level": 3, "base_cost": 8, "cost_step": 5,
 	},
 	"move_speed": {

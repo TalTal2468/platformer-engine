@@ -68,19 +68,28 @@ func update_drone(delta: float) -> void:
 	if model.is_empty(): return
 	queue_redraw()
 	var stat := Field.drone_stat(model, Upgrades.get_level(model))
-	if model == "patch": return
 	scan_wait -= delta
 	if scan_wait <= 0:
 		scan_wait = 0.22
 		target_item = scan(stat)
 
+func available(item: Node2D) -> bool:
+	if not is_instance_valid(item) or not item.is_visible_in_tree() or item.is_queued_for_deletion():
+		return false
+	if model == "patch": return not item.get("is_felled") and not item.get("is_falling")
+	return item.get("mined") != true
+
 func scan(radius: int) -> Node2D:
 	var best: Node2D
 	var nearest := float(radius * radius)
-	var group := "scout_coins" if model == "finch" else "scout_ore"
+	var group: String
+	match model:
+		"finch": group = "scout_coins"
+		"mole": group = "scout_ore"
+		"patch": group = "tree_collectable"
+		_: return null
 	for item in get_tree().get_nodes_in_group(group):
-		if not item.is_visible_in_tree() or item.is_queued_for_deletion(): continue
-		if item.get("mined") == true: continue
+		if not available(item): continue
 		var distance := player.global_position.distance_squared_to(item.global_position)
 		if distance < nearest:
 			nearest = distance
@@ -90,10 +99,10 @@ func scan(radius: int) -> Node2D:
 func _draw() -> void:
 	if model.is_empty(): return
 	DroneArt.paint(self, Vector2.ZERO, model, Upgrades.get_level(model), clock)
-	if not is_instance_valid(target_item) or not target_item.is_visible_in_tree(): return
-	if target_item.get("mined") == true: return
+	if not available(target_item): return
 	var dir := to_local(target_item.global_position).normalized()
 	var tint := Color("ffd76b") if model == "finch" else Color("71eced")
+	if model == "patch": tint = Color("ff9277")
 	var tip := (dir * (31 + 2*sin(clock*5))).round()
 	for size in [3,2]:
 		var color := tint if size == 2 else Color("132335")

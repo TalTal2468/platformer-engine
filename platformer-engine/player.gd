@@ -25,7 +25,6 @@ var push_power := 1.0
 var gravity_multiplier := 1.0
 var coin_value_multiplier := 1.0
 var magnet_radius := 0.0
-var expedition: Node = null  # Arcadia attaches the tether controller.
 var last_safe_position := Vector2.ZERO
 
 # Slowed by the ground underfoot (deep snow); 1 = not at all.
@@ -258,7 +257,6 @@ func _physics_process(delta: float) -> void:
 	handle_rotation(delta)
 	handle_timers(delta)
 	if is_dashing:
-		if expedition: expedition.release_rope()
 		dash(delta)
 		return
 	var input_direction := 0.0
@@ -270,7 +268,6 @@ func _physics_process(delta: float) -> void:
 	pushing_against_wall = is_on_wall() and is_moving_into_wall
 	pushing_against_wall_only = is_on_wall_only() and is_moving_into_wall
 	if in_water:
-		if expedition: expedition.release_rope()
 		swim(delta, input_direction)
 	else:
 		if land_snap >= 0.0:
@@ -278,10 +275,8 @@ func _physics_process(delta: float) -> void:
 			land_snap = -1.0
 		handle_ground_air_state(delta)
 		handle_wall_logic(delta)
-		if not expedition or not expedition.rope:
-			handle_jump_input()
-		if not expedition or not expedition.swing(delta, input_direction):
-			handle_horizontal_movement(delta, input_direction)
+		handle_jump_input()
+		handle_horizontal_movement(delta, input_direction)
 	handle_size_change(delta)
 	var pre_move_vel_x = velocity.x
 	move_and_slide()
@@ -726,7 +721,6 @@ func resize_camera() -> void:
 func die() -> void:
 	if is_dead or not can_die: return
 	if not has_flashed_red:
-		if expedition: expedition.release_rope()
 		flash_red()
 		return
 	is_dead = true

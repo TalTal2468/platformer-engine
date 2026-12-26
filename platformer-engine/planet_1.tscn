@@ -1,8 +1,6 @@
 [gd_scene format=4 uid="uid://yaljjreewn41"]
 
 [ext_resource type="Script" path="res://Field/field_kit.gd" id="field_kit"]
-[ext_resource type="Script" path="res://Field/trail.gd" id="trail"]
-[ext_resource type="Script" path="res://Field/trail_prop.gd" id="trail_prop"]
 [ext_resource type="Shader" path="res://Decor/planet1/sky_gradient.gdshader" id="1_dq8ai"]
 [ext_resource type="Texture2D" path="res://Assets/Planet1/clouds.png" id="2_eqtux"]
 [ext_resource type="Texture2D" path="res://Assets/Planet1/mountains_far.png" id="3_n2pis"]
@@ -23350,34 +23348,5 @@ align_right = true
 
 [node name="FieldKit" type="CanvasLayer" parent="."]
 script = ExtResource("field_kit")
-
-[node name="Expedition" type="Node2D" parent="."]
-script = ExtResource("trail")
-
-[node name="Winch1780" type="Node2D" parent="Expedition"]
-position = Vector2(1780, 0)
-script = ExtResource("trail_prop")
-kind = "winch"
-caption = "TAKE TETHER"
-
-[node name="Anchor2180" type="Node2D" parent="Expedition"]
-position = Vector2(2180, -299)
-script = ExtResource("trail_prop")
-kind = "anchor"
-
-[node name="Anchor2550" type="Node2D" parent="Expedition"]
-position = Vector2(2550, -320)
-script = ExtResource("trail_prop")
-kind = "anchor"
-
-[node name="Anchor2940" type="Node2D" parent="Expedition"]
-position = Vector2(2940, -340)
-script = ExtResource("trail_prop")
-kind = "anchor"
-
-[node name="Anchor3300" type="Node2D" parent="Expedition"]
-position = Vector2(3300, -366)
-script = ExtResource("trail_prop")
-kind = "anchor"
 
 [editable path="Gameplay/MovingPlatform"]

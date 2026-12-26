@@ -43,7 +43,6 @@ func test():
 	await scene_changed
 	await frames(3)
 	current_scene.get_node("Gameplay/IntroCutscene").finish(true)
-	var trail = current_scene.get_node("Expedition")
 	var kit = current_scene.get_node("FieldKit")
 	p = current_scene.get_node("Player")
 	await frames(12)
@@ -55,22 +54,6 @@ func test():
 	check(not current_scene.get_node("UpgradeShop").is_open, "modal isolation")
 	await tap(KEY_ESCAPE)
 	check(not paused, "resume")
-	await move_to(1780, -20)
-	await tap(KEY_F)
-	check(f.tether, "found winch " + str(p.position))
-	await move_to(2050, -72)
-	await key(KEY_D, true)
-	await key(KEY_Q, true)
-	check(trail.rope != null, "grapple")
-	var len0 = trail.length
-	await key(KEY_SPACE, true)
-	await frames(20)
-	check(trail.length < len0 and p.position.y < -90, "pull " + str(p.position))
-	await key(KEY_SPACE, false)
-	await key(KEY_Q, false)
-	await key(KEY_D, false)
-	check(trail.rope == null, "release")
-	check(is_equal_approx(trail.reel_speed(),200.0),"standard reel")
 	change_scene_to_file("res://terra.tscn")
 	await scene_changed
 	await frames(8)
@@ -116,7 +99,14 @@ func test():
 	check(pet.scan(100) != deposit, "skip mined ore")
 	p.position = Vector2(300, -4)
 	f.deploy("patch")
-	check(is_equal_approx(current_scene.get_node("Expedition").reel_speed(),290.0),"Mk III reel")
+	await frames(16)
+	var pine = current_scene.get_node("Pine1")
+	check(pet.target_item == pine, "Patch finds nearest pine")
+	pine.is_falling = true
+	check(pet.scan(1000) != pine, "ignore falling trees")
+	pine.is_falling = false
+	pine.is_felled = true
+	check(pet.scan(1000) != pine, "ignore felled trees")
 	f.deploy("")
 	await frames(3)
 	check(pet.texture != null and pet.model == "", "original pet selectable")

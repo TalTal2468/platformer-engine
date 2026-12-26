@@ -1,11 +1,9 @@
 extends CanvasLayer
-@onready var trail = get_node_or_null("../Expedition")
+@onready var hud = $"../RpgHud"
 @onready var player: Player = $"../Player"
-var context := ""
 var screen := Control.new()
 var strip := Control.new()
 var message := PixelUI.label("", 20, PixelUI.GOLD)
-var tip := PixelUI.label("", 20, PixelUI.TEXT)
 var queue: Array[String] = []
 var left := 0.0
 var result := ""
@@ -19,14 +17,13 @@ func _ready() -> void:
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip.draw.connect(draw_strip)
 	Field.notice.connect(enqueue)
-	for label in [message,tip]:
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(label)
-		var bar := PixelUI.box(PixelUI.BG, PixelUI.GOLD if label == message else PixelUI.TEAL, 0, 6)
-		bar.border_width_left = 3
-		bar.content_margin_left = 12
-		bar.content_margin_right = 12
-		label.add_theme_stylebox_override("normal", bar)
+	message.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(message)
+	var bar := PixelUI.box(PixelUI.BG, PixelUI.GOLD, 0, 6)
+	bar.border_width_left = 3
+	bar.content_margin_left = 12
+	bar.content_margin_right = 12
+	message.add_theme_stylebox_override("normal", bar)
 	add_child(screen)
 	screen.hide()
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -82,7 +79,7 @@ func draw_page(page: Control) -> void:
 			page.draw_texture(preload("res://Assets/ui/drone.png"),Vector2(39,y-14))
 		line(page,83,y,id if id else "Scout",PixelUI.GOLD if Field.active == id else PixelUI.TEXT)
 		var stats := Field.drone_stat(id,rank)
-		var role: String = ["Coins  %d px","Ore  %d px","Reel speed  +%d%%"][i] % stats if i < 3 else "Original companion"
+		var role: String = ["Coins  %d px","Ore  %d px","Trees  %d px"][i] % stats if i < 3 else "Original companion"
 		line(page,183,y,role,PixelUI.TEXT_DIM)
 		if rank: line(page,510,y,"MK %d" % rank,PixelUI.TEAL)
 	line(page,24,247,result if result else "Buy and upgrade drones past Terra's Utility Kiosk.",PixelUI.GOLD)
@@ -139,16 +136,13 @@ func _process(delta: float) -> void:
 	var view := get_viewport().get_visible_rect().size
 	var active := not get_tree().paused and not Letterbox.busy(self) and not player.is_dead
 	strip.visible = active
-	tip.visible = active
 	message.visible = active
 	if not active: return
-	strip.position = Vector2(view.x - 150,82 if trail else 16)
+	strip.position = Vector2(view.x - 150,82 if hud.align_right else 16)
 	left -= delta
 	if left <= 0:
 		message.text = "" if queue.is_empty() else queue.pop_front()
 		if message.text: left = 3.0
-	tip.text = context
-	for label in [message,tip]:
-		label.visible = not label.text.is_empty()
-		label.reset_size()
-		label.position = Vector2(roundf((view.x-label.size.x)*0.5),20 if label == message else 64)
+	message.visible = not message.text.is_empty()
+	message.reset_size()
+	message.position = Vector2(roundf((view.x-message.size.x)*0.5),20)

@@ -1,7 +1,6 @@
 extends Node
-## Companion selection and tether ownership persist between scenes.
+## Companion selection persists between scenes.
 signal notice(message: String)
-var tether := false
 const DRONES := ["finch", "mole", "patch"]
 var active := ""
 
@@ -15,5 +14,5 @@ func drone_stat(id: String, rank: int) -> int:
 	match id:
 		"finch": return [320, 520, 760][index]
 		"mole": return [440, 680, 960][index]
-		"patch": return [15, 30, 45][index]
+		"patch": return [480, 720, 1000][index]
 	return 0
