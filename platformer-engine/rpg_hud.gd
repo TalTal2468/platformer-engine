@@ -4,7 +4,7 @@ extends CanvasLayer
 ## level that should show the RPG counters (main_world, level_1, planet_1).
 ## Edit the look in rpg_hud.tscn; the script only fills in the numbers.
 ## A bare CanvasLayer with this script still works: it builds the same HUD in code
-## (earth.tscn's RpgHud node does that).
+## (no level needs that now; they all use the scene).
 
 @export var show_wood := true
 @export var show_hint := true

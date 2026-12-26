@@ -1,5 +1,6 @@
 extends CanvasLayer
-## Upgrade shop. Tab / U opens it; the game pauses while it is open.
+## Upgrade shop. Tab / U shows the list; buying only works at a station on Earth (open_category).
+## The game pauses while it is open.
 ## Built from the same palette, pixel font and icons as the Planet 1 HUD (see pixel_ui.gd).
 
 const SHOP_ACTION := "shop"
@@ -13,6 +14,7 @@ var detail_label: Label
 var rows := {}
 var category_headers := {}
 var filter_category := ""
+var can_shop := false   # true only when opened from a station
 var title_label: Label
 var detail_id := ""
 
@@ -23,7 +25,7 @@ func _ready() -> void:
 	add_to_group("upgrade_shop")
 
 	# The scene (upgrade_shop.tscn) already holds the window. A bare CanvasLayer with this
-	# script still works: it builds the same window in code (earth.tscn's node does that).
+	# script still works: it builds the same window in code (levels use the scene).
 	if has_node("ShopRoot"):
 		_wire_scene()
 	else:
@@ -62,12 +64,14 @@ func _toggle() -> void:
 	if is_open:
 		_close()
 	else:
+		can_shop = false
 		_set_filter("")
 		_open()
 
 
 ## Open the shop showing only one category (used by the vendor booths on Terra).
 func open_category(category: String) -> void:
+	can_shop = true
 	_set_filter(category)
 	if not is_open:
 		_open()
@@ -78,7 +82,7 @@ func open_category(category: String) -> void:
 func _set_filter(category: String) -> void:
 	filter_category = category
 	if title_label:
-		title_label.text = category.to_upper() if category != "" else "UPGRADES"
+		title_label.text = category.to_upper() if category != "" else "UPGRADES - BUY ON TERRA"
 	for cat in category_headers:
 		(category_headers[cat] as Control).visible = category == "" or cat == category
 	for id in rows:
@@ -429,8 +433,8 @@ func _refresh() -> void:
 			cost_label.add_theme_color_override("font_color", PixelUI.GOLD if affordable else PixelUI.BAD)
 			cost_icon.visible = true
 			cost_icon.modulate = Color.WHITE if affordable else Color(1.0, 0.55, 0.5)
-			button.text = "BUY"
-			button.disabled = not affordable
+			button.text = "BUY" if can_shop else "VIEW"
+			button.disabled = not (can_shop and affordable)
 
 	# Do not leave the focus ring on a button that just became disabled.
 	var focus_owner := get_viewport().gui_get_focus_owner()
@@ -439,7 +443,7 @@ func _refresh() -> void:
 
 
 func _on_buy_pressed(id: String) -> void:
-	if Upgrades.buy(id):
+	if can_shop and Upgrades.buy(id):
 		_flash_row(id)
 
 

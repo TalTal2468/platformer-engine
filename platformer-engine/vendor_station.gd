@@ -16,13 +16,16 @@ func _ready() -> void:
 	add_to_group("vendor_station")
 	player = get_tree().get_first_node_in_group("player") as Player
 
-	prompt = WallSign.new()
-	prompt.text = "PRESS F"
-	prompt.accent = accent
-	prompt.position = Vector2(-52, -66)
+	# The sign is the "Prompt" node in terra.tscn; a station without one gets it built in code.
+	prompt = get_node_or_null("Prompt") as WallSign
+	if prompt == null:
+		prompt = WallSign.new()
+		prompt.text = "PRESS F"
+		prompt.accent = accent
+		prompt.position = Vector2(-52, -66)
+		prompt.z_index = 5
+		add_child(prompt)
 	prompt.modulate.a = 0.0
-	prompt.z_index = 5
-	add_child(prompt)
 
 
 func _process(delta: float) -> void:
