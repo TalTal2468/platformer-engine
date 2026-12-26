@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://Field/drone_bay.gd" id="bay"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="field_kit"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://event_trigger.gd" id="2_trigger"]
 [ext_resource type="Script" path="res://checkpoint_event.gd" id="3_checkpoint"]
@@ -1010,6 +1012,20 @@ texture_filter = 1
 position = Vector2(0, -100)
 texture = ExtResource("b_utility")
 
+[node name="DroneBay" type="Node2D" parent="Vendors"]
+position = Vector2(2520, 0)
+script = ExtResource("6_vendor")
+category = "Drones"
+title = "DRONE BAY"
+
+[node name="Dock" type="Node2D" parent="Vendors/DroneBay"]
+script = ExtResource("bay")
+
+[node name="DroneSign" type="Node2D" parent="."]
+position = Vector2(2450, -224)
+script = ExtResource("7_sign")
+text = "DRONE BAY"
+
 [node name="Sign0" type="Node2D" parent="."]
 position = Vector2(417, -224)
 script = ExtResource("7_sign")
@@ -1049,6 +1065,9 @@ accent = Color(0.16, 0.78, 0.92, 1)
 [node name="RpgHud" parent="." instance=ExtResource("s_hud")]
 show_wood = false
 show_hint = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("field_kit")
 
 [node name="UpgradeShop" parent="." instance=ExtResource("s_shop")]
 

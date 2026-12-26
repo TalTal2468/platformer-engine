@@ -47,6 +47,7 @@ func _exit_tree() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if not is_open and get_tree().paused: return
 	if event.is_action_pressed(SHOP_ACTION):
 		# never opens over a cutscene or another screen (closing always works)
 		if not is_open and Letterbox.busy(self):
@@ -326,6 +327,12 @@ func _add_row(list: VBoxContainer, id: String) -> void:
 	row.add_theme_constant_override("separation", 10)
 	row_panel.add_child(row)
 
+	if id in Field.DRONES:
+		var icon := Control.new()
+		icon.custom_minimum_size = Vector2(46,40)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.draw.connect(_paint_drone.bind(icon,id))
+		row.add_child(icon)
 	var name_label := PixelUI.label(def.get("name", id), 20, PixelUI.TEXT)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(name_label)
@@ -382,6 +389,10 @@ func _add_row(list: VBoxContainer, id: String) -> void:
 #endregion
 
 
+func _paint_drone(icon: Control, id: String) -> void:
+	DroneArt.paint(icon, Vector2(23,21), id, 0, 0.0)
+
+
 func _on_row_hover(id: String, hovered: bool) -> void:
 	if not rows.has(id):
 		return
@@ -405,7 +416,7 @@ func _refresh() -> void:
 	if not is_instance_valid(coin_label):
 		return
 
-	coin_label.text = str(GameState.coins)
+	coin_label.text = str(GameState.coins) + "   LV " + str(Field.level)
 
 	for id in rows:
 		var row: Dictionary = rows[id]
@@ -421,7 +432,14 @@ func _refresh() -> void:
 		var cost_icon: TextureRect = row["cost_icon"]
 		var button: Button = row["button"]
 
-		if cost < 0:
+		var lock := Upgrades.requirement(id)
+		if cost >= 0 and lock != "":
+			cost_label.text = lock.to_upper()
+			cost_label.add_theme_color_override("font_color", PixelUI.TEAL)
+			cost_icon.visible = false
+			button.text = "LOCK"
+			button.disabled = true
+		elif cost < 0:
 			cost_label.text = "MAX"
 			cost_label.add_theme_color_override("font_color", PixelUI.TEXT_DIM)
 			cost_icon.visible = false
@@ -434,6 +452,8 @@ func _refresh() -> void:
 			cost_icon.visible = true
 			cost_icon.modulate = Color.WHITE if affordable else Color(1.0, 0.55, 0.5)
 			button.text = "BUY" if can_shop else "VIEW"
+			if can_shop and id in Field.DRONES and level > 0:
+				button.text = "MK %d" % (level+1)
 			button.disabled = not (can_shop and affordable)
 
 	# Do not leave the focus ring on a button that just became disabled.
@@ -443,7 +463,9 @@ func _refresh() -> void:
 
 
 func _on_buy_pressed(id: String) -> void:
-	if can_shop and Upgrades.buy(id):
+	if is_open and can_shop and rows[id].panel.visible and Upgrades.buy(id):
+		if id in Field.DRONES:
+			Field.notice.emit("%s MK %d DEPLOYED   /   J  COMPANIONS" % [id.to_upper(), Upgrades.get_level(id)])
 		_flash_row(id)
 
 

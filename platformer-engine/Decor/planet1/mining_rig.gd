@@ -214,6 +214,7 @@ func open() -> void:
 			if n > 0:
 				s.carried[kind] -= n
 				stored[kind] += n
+				if kind == "iron": Field.delivered(stored[kind])
 				given.append("%d %s" % [n, sys[2]])
 	opened = true
 	keypad = ready_systems()
@@ -500,6 +501,7 @@ func collect(gem: Node2D) -> void:
 	t.parallel().tween_property(self, "shine", 0.0, 0.8)
 	if gem_light: t.parallel().tween_property(gem_light, "energy", 0.0, 0.8)
 	MiningState.say(self, "Rare earth secured. Control will want to hear about this.", true)
+	Field.discover(2)
 	mission_complete.emit()
 
 # ---------------------------------------------------------------- breakthrough effects

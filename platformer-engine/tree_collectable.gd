@@ -194,6 +194,7 @@ func fell_tree() -> void:
 	await fade_tween.finished
 
 	GameState.add_wood(wood_count + Upgrades.get_level("lumberjack"))
+	if GameState.take(self): Field.fell()
 	tree_felled.emit(wood_count)
 
 

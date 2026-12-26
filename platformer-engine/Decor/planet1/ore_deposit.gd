@@ -16,6 +16,7 @@ var busy := false
 var grumbled := 0.0
 
 func _ready() -> void:
+	add_to_group("scout_ore")
 	prompt = MiningState.prompt(self, "F - LOOK AT THE " + MiningState.NAMES[kind], prompt_layer)
 	player = get_tree().get_first_node_in_group("player") as Player
 
@@ -67,7 +68,9 @@ func strike() -> void:
 	t.tween_callback(func() -> void:
 		s.swing()
 		s.carried[kind] += 1
-		if GameState.take(self): player.collect_coin(1 + Upgrades.get_level("deep_pockets"))   # every lump dug out is also worth coins for the upgrade shop
+		if GameState.take(self):
+			Field.earn(10)
+			player.collect_coin(1 + Upgrades.get_level("deep_pockets"))   # every lump dug out is also worth coins for the upgrade shop
 		mined = true
 		busy = false
 		player.can_move = true

@@ -69,6 +69,7 @@ func _physics_process(delta: float) -> void:
 		if absf(d.x) < size().x / 2.0 + 12.0 and d.y > -10.0 and d.y < 40.0:     # its body against the player's legs
 			hit_cooldown = 0.6
 			p.velocity = Vector2(dir * 560.0, -360.0)
+			if p.expedition: p.expedition.hurt()
 			canyon.splash_at(global_position)
 
 func _draw() -> void:
