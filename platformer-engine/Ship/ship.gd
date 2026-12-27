@@ -120,7 +120,13 @@ func _ready() -> void:
 				unlock_to = pl.id
 				locks[pl.id] = 1.0
 	picked = SYSTEM
-	if GameState.ship_seen:
+	if Crew.from_deck:
+		Crew.from_deck = false
+		go_in = Crew.map_inside
+		inside = 1.0 if go_in else 0.0
+		picked = Crew.map_pick
+		enter(MAP)
+	elif GameState.ship_seen:
 		bridge_end = BACK_END
 		enter(BRIDGE)
 	else:
@@ -179,6 +185,12 @@ func next_goal() -> String:
 func _unhandled_input(event: InputEvent) -> void:
 	if phase != MAP:
 		if event.is_action_pressed("ui_cancel"): skip()
+		return
+	if unlock_to == "" and ((event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C) or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and deck_button().has_point(event.position))):
+		Crew.map_inside = go_in
+		Crew.map_pick = picked
+		get_tree().change_scene_to_file.call_deferred("res://Ship/crew_deck.tscn")
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseMotion:
 		var over := planet_at(event.position)
@@ -762,6 +774,16 @@ func plume(from: Vector2, dir: Vector2, length: float, w: float) -> void:
 		var s := roundf(w * (1.0 - f * 0.75))
 		outside_front.draw_rect(Rect2((from + dir * k).round() - Vector2(s, s) / 2.0, Vector2(s, s)), Color(Color(0.95, 1.0, 1.0).lerp(THRUST, minf(f * 4.0, 1.0)).lerp(Color(0.3, 0.45, 1.0), f), 0.8 * (1.0 - f)))
 
+func deck_button() -> Rect2:
+	return Rect2(size.x - 206, 24, 182, 42)
+
 func draw_words() -> void:
-	if phase == MAP or leaving: return
+	if leaving: return
+	if phase == MAP:
+		if unlock_to == "":
+			var b := deck_button()
+			words.draw_rect(b,Color("172537"))
+			words.draw_rect(b,HOLO,false,2)
+			text(words,"C - CREW DECK",b.get_center()+Vector2(0,6),20,PALE,true)
+		return
 	text(words, "ESC - SKIP", Vector2(size.x - 78.0, size.y - 12.0), 10, Color(1, 1, 1, 0.45))

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://Decor/terra/street_shop.gd" id="sshop"]
 [ext_resource type="Script" path="res://Decor/terra/train_station.gd" id="station"]
+[ext_resource type="Script" path="res://Crew/crew_station.gd" id="crew_station"]
+[ext_resource type="Script" path="res://Crew/crew_panel.gd" id="crew_panel"]
 [ext_resource type="Script" path="res://Field/field_kit.gd" id="field_kit"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://event_trigger.gd" id="2_trigger"]
@@ -680,3 +682,22 @@ lines = Array[ExtResource("r3")]([SubResource("line1"), SubResource("line2"), Su
 [node name="CityDay" type="Node" parent="."]
 script = ExtResource("cityday")
 city = 0
+
+[node name="CrewPanel" type="CanvasLayer" parent="."]
+script = ExtResource("crew_panel")
+
+[node name="Mira" type="Node2D" parent="."]
+position = Vector2(2470, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "mira"
+title = "MIRA - ENGINEER"
+outdoor = true
+
+[node name="Ivo" type="Node2D" parent="."]
+position = Vector2(2660, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "ivo"
+title = "IVO - ANALYST"
+outdoor = true

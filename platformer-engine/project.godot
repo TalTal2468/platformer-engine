@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GameState="*uid://cnxpcf4mcgaqr"
 Upgrades="*res://upgrades.gd"
 Field="*res://Field/expedition.gd"
+Crew="*res://Crew/crew_state.gd"
 
 [display]
 

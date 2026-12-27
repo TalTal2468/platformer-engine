@@ -69,6 +69,13 @@ func _process(delta: float) -> void:
 	errand_left -= delta
 	spin = maxf(spin - delta * 2.4, 0.0)
 	var target := errand if errand_left > 0.0 else _target()
+	# Each model has a distinct hovering gait; what it does is the same.
+	if errand_left <= 0.0 and player.can_move:
+		if player.is_on_floor() and absf(player.velocity.x) < 20.0:
+			match model:
+				"finch": target += Vector2(sin(clock * 2.5) * 14.0, -absf(sin(clock * 2.5)) * 10.0)
+				"patch": target += Vector2(sin(clock * 1.3) * 7.0, -10.0)
+		elif player.is_dashing and model != "": target.x -= signf(player.last_direction) * 20.0
 
 	# teleported (respawn, dev warp, scene change): catch up at once instead of streaking across the level
 	if errand_left <= 0.0 and anchor.distance_to(target) > snap_distance + (700.0 if errand_left > -1.0 else 0.0):
@@ -77,7 +84,9 @@ func _process(delta: float) -> void:
 		anchor = anchor.lerp(target, clampf(follow_speed * (2.6 if errand_left > -0.5 else 1.0) * delta, 0.0, 1.0))
 
 	var was := global_position
-	global_position = anchor + Vector2(0.0, sin(clock * bob_speed) * bob_amplitude)
+	var rate: float = {"finch": 6.0, "patch": 4.0}.get(model, bob_speed)
+	var amplitude: float = {"finch": 4.0, "patch": 5.0}.get(model, bob_amplitude)
+	global_position = anchor + Vector2(0.0, sin(clock * rate) * amplitude)
 
 	# face the cadet (out in front of it, the way it is flying)
 	var side := 1.0

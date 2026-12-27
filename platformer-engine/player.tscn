@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://pet_drone.tscn" id="10_petdrone"]
 [ext_resource type="PackedScene" path="res://magnet_gloves.tscn" id="11_gloves"]
 
+[ext_resource type="Script" path="res://Crew/idle_detail.gd" id="crew_idle"]
+
 [sub_resource type="Curve" id="Curve_onrkg"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -321,6 +323,9 @@ scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_dtd1w")
 animation = &"wall_slide"
 frame_progress = 0.20976222
+
+[node name="IdleDetail" type="Node2D" parent="PlayerVisuals"]
+script = ExtResource("crew_idle")
 
 [node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=1866067010]
 position = Vector2(-2.5, -25.5)
