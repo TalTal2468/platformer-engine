@@ -1,18 +1,24 @@
 class_name DevWarp extends Node
 ## Playtesting shortcuts, only in debug runs (never in an exported game). Hold Ctrl and press a number:
 ##   Ctrl+1..9  jump to a section (it also becomes your respawn point)
+##   Ctrl+F1..  jump to one of the places in `more`
 ##   Ctrl+G     god mode: no deaths, suit heat stays full
 ##   Ctrl+Q     jump to the lake on the hidden trail (swimming)
+##   Ctrl+P     drop on the summit pad, clear the snow and call the ship
 ## Jumping to the rig hands you the ore it needs and a pickaxe; jumping to the geyser sets it off.
 
 @export var points: Array[Vector2] = []
 @export var names: PackedStringArray = []
+@export var more: Array[Vector2] = []
+@export var more_names: PackedStringArray = []
 @export var intro: NodePath
 @export var peaks: NodePath
 @export var geyser: NodePath
 @export var rig_index := 3          # which point gets the ore
 @export var geyser_index := 4       # which point sets the geyser off
 @export var lake := Vector2.ZERO     # the shore of the swimming lake
+@export var lake_name := "LAKE"
+@export var pad: NodePath            # the SnowField on the summit
 
 const FONT := preload("res://Assets/Fonts/arro_pixel.fnt")
 
@@ -37,25 +43,30 @@ func _ready() -> void:
 	show_hint()
 
 func show_hint(extra := "") -> void:
-	hint.text = "DEV  CTRL+1-%d WARP  CTRL+Q LAKE  CTRL+G GOD %s  CTRL+T TRIPLE DASH %s  %s" % [points.size(), "ON" if god else "OFF", "ON" if triple() else "OFF", extra]
+	hint.text = "DEV  CTRL+1-%d WARP  CTRL+Q %s%s%s  CTRL+G GOD %s  CTRL+T TRIPLE DASH %s  %s" % [points.size(), lake_name, "  CTRL+F1-F%d MORE" % more.size() if more.size() > 0 else "", "  CTRL+P PAD+SHIP" if not pad.is_empty() else "", "ON" if god else "OFF", "ON" if triple() else "OFF", extra]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo or not event.ctrl_pressed: return
 	var k: int = event.keycode
 	if k == KEY_Q and lake != Vector2.ZERO:
 		go(lake)
-		show_hint("-> LAKE")
+		show_hint("-> " + lake_name)
 	elif k == KEY_G:
 		god = not god
 		var player := get_tree().get_first_node_in_group("player") as Player
 		if player: player.can_die = not god
 		show_hint()
+	elif k == KEY_P and not pad.is_empty():
+		pad_and_call()
 	elif k == KEY_T:
 		var player := get_tree().get_first_node_in_group("player") as Player
 		if player: player.triple_dash = not player.triple_dash
 		show_hint()
 	elif k >= KEY_1 and k <= KEY_9 and k - KEY_1 < points.size():
 		warp(k - KEY_1)
+	elif k >= KEY_F1 and k <= KEY_F12 and k - KEY_F1 < more.size():
+		go(more[k - KEY_F1])
+		show_hint("-> " + more_names[k - KEY_F1])
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -86,6 +97,17 @@ func go(at: Vector2) -> void:
 	if player.camera: player.camera.reset_smoothing()
 	var region := get_node_or_null(peaks) as PeakRegion
 	if region: region.heat = 100.0
+
+## Dev: drop the cadet on the summit pad, clear every block off it and call the ship.
+func pad_and_call() -> void:
+	var field := get_node_or_null(pad) as SnowField
+	if field == null: return
+	if field.called:
+		show_hint("-> PAD ALREADY CALLED")
+		return
+	go(field.global_position + Vector2(field.cols * SnowField.CELL * 0.5, field.rows * SnowField.CELL))
+	field.clear_for_dev()
+	show_hint("-> PAD CLEARED, SHIP CALLED")
 
 func special(i: int) -> void:
 	if i == rig_index:

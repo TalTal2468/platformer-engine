@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pet_drone.gd" id="1_drone"]
+[ext_resource type="Texture2D" path="res://Assets/ui/drone.png" id="2_tex"]
+
+[node name="PetDrone" type="Sprite2D"]
+top_level = true
+z_index = 3
+texture_filter = 1
+texture = ExtResource("2_tex")
+script = ExtResource("1_drone")

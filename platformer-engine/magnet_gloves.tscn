@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://magnet_gloves.gd" id="1_gloves"]
+[ext_resource type="Texture2D" path="res://Assets/ui/glove.png" id="2_tex"]
+
+[node name="MagnetGloves" type="Node2D"]
+script = ExtResource("1_gloves")
+
+[node name="Glove1" type="Sprite2D" parent="."]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("2_tex")
+
+[node name="Glove2" type="Sprite2D" parent="."]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("2_tex")

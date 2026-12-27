@@ -1,0 +1,154 @@
+class_name NorthSky extends Node2D
+## What is behind Nordhavn: stars, the northern lights, the far side of the city with its wind farm,
+## Stockholm's old town under its towers, the container port across the frozen bay, and a little snow in the air. In the level it goes along with the
+## camera; the arrival film gives it its own view (`film`, `box`).
+
+const SKY := preload("res://Assets/earth/nordhavn/sky.png")
+const FAR := preload("res://Assets/earth/nordhavn/far.png")
+const TOWN := preload("res://Assets/earth/nordhavn/town.png")
+const PORT := preload("res://Assets/earth/nordhavn/port.png")
+const P := 2.0
+
+@export var ground := -240.0             # the camera's height down on the quay (world y)
+@export var bay := 130.0                 # the ice (world y)
+
+var film := false
+var box := Vector2(1152, 648)
+var high := 0.0
+var slide := 0.0
+var power := 1.0                         # of the northern lights
+var surge := 0.0                         # a burst of them (1 .. 0)
+var snow := 1.0                          # how much is in the air
+var gale := 0.0                          # and how hard it blows
+var sink := 0.0                          # the town, this far under the picture (the film brings it up)
+var clock := 0.0
+var view := Rect2()
+var lights: ColorRect
+var bands: ColorRect
+var land: Node2D
+var air: Node2D
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	add_to_group("north_sky")
+	add_to_group("city_sky_self")
+	if not film: bands = CityDay.sky_rect(self)
+	lights = ColorRect.new()
+	lights.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://Decor/terra/nordhavn/aurora.gdshader")
+	lights.material = m
+	add_child(lights)
+	land = Node2D.new()
+	land.draw.connect(draw_land)
+	add_child(land)
+	air = Node2D.new()
+	air.draw.connect(draw_air)
+	air.add_to_group("city_sky_self")
+	if not film:
+		air.z_as_relative = false
+		air.z_index = 7
+		var wind := AudioStreamPlayer.new()
+		wind.stream = Sfx.looped("wind")
+		wind.volume_db = -31.0
+		wind.bus = Sfx.nature_bus()
+		add_child(wind)
+		wind.play()
+	add_child(air)
+
+func _process(delta: float) -> void:
+	clock += delta
+	surge = move_toward(surge, 0.0, delta / 14.0)
+	if film: view = Rect2(Vector2.ZERO, box)
+	else:
+		var inv := get_global_transform_with_canvas().affine_inverse()
+		view = Rect2(inv * Vector2.ZERO, Vector2.ZERO).expand(inv * get_viewport_rect().size)
+		high = maxf(ground - view.get_center().y, 0.0)
+		slide = view.position.x
+	lights.position = view.position
+	lights.size = Vector2(view.size.x, view.size.y * 0.9)
+	var m := lights.material as ShaderMaterial
+	m.set_shader_parameter("size", lights.size)
+	m.set_shader_parameter("power", power * (1.0 + 0.9 * minf(surge * 3.0, 1.0)) * (1.0 if film else maxf(CityDay.mixed([0.0, 0.25, 1.0, 0.2]), surge * 0.6)))
+	m.set_shader_parameter("slide", slide * 0.00004)
+	queue_redraw()
+	land.queue_redraw()
+	air.queue_redraw()
+
+func _draw() -> void:
+	var at := view.position
+	var foot := at.y + view.size.y * 0.74 + high * 0.03
+	var top := roundf(foot - SKY.get_height() * P)
+	var night := 1.0 if film else CityDay.stars()
+	if not film:
+		CityDay.fit(bands, view, top, foot)
+		CityDay.draw_sun(self, view, foot, P, 16.0)
+		CityDay.draw_moon(self, view, foot, P)
+		CityDay.draw_clouds(self, view, foot - 190.0, P, slide, 0.8)
+	else:
+		sky_bands(top, foot)
+	if night > 0.03: for i in 130:
+		var a := fposmod(i * 0.61803, 1.0)
+		var y := at.y + view.size.y * 0.6 * pow(fposmod(i * 0.754877, 1.0), 1.2)
+		var on := (0.45 + 0.4 * sin(clock * (0.8 + a) + i * 2.0)) * night
+		var q := (Vector2(at.x + a * view.size.x, y) / P).floor() * P
+		draw_rect(Rect2(q, Vector2(P, P)), Color(0.86, 0.95, 1.0, on))
+		if i % 19 == 0: for d: Vector2 in [Vector2(-P, 0), Vector2(P, 0), Vector2(0, -P), Vector2(0, P)]: draw_rect(Rect2(q + d, Vector2(P, P)), Color(0.7, 0.9, 1.0, on * 0.5))
+
+func sky_bands(top: float, foot: float) -> void:
+	var at := view.position
+	if at.y < top: draw_rect(Rect2(at, Vector2(view.size.x, top - at.y + 1.0)), Color8(7, 12, 34))
+	draw_rect(Rect2(at.x, foot - 1.0, view.size.x, maxf(view.end.y - foot + 1.0, 0.0)), Color8(62, 104, 128))
+	draw_set_transform(Vector2(at.x, top), 0.0, Vector2(P, P))
+	draw_texture_rect(SKY, Rect2(0, 0, ceilf(view.size.x / P), SKY.get_height()), true)
+	draw_set_transform(Vector2.ZERO)
+
+func shore() -> float: return roundf((view.position.y + view.size.y * 0.85 + high * 0.14 + sink) / P) * P
+
+func draw_land() -> void:
+	var at := view.position
+	var foot := at.y + view.size.y * 0.8 + high * 0.05 + minf(sink, 700.0) * 0.2
+	AndesSky.row(land, FAR, view, foot, P, slide * 0.05)
+	if foot < view.end.y: land.draw_rect(Rect2(at.x, foot - 2.0, view.size.x, view.end.y - foot + 2.0), Color8(24, 44, 66))
+	for i in 9:                                               # the wind farm, along the ridge
+		var x := fposmod(i * 367.0 + 70.0 * (i % 3) - slide * 0.05, 3300.0) - 60.0
+		if x > view.size.x + 80.0: continue
+		mill(((Vector2(at.x + x, foot - 214.0 - 22.0 * (i % 3)) / P).floor()) * P, clock * (0.9 + 0.1 * (i % 4)) + i)
+	var y := shore()
+	AndesSky.row(land, TOWN, view, y - 64.0, P, slide * 0.13, Color(0.74, 0.8, 0.94) if not film else Color.WHITE)
+	land.draw_rect(Rect2(at.x, y - 66.0, view.size.x, 70), Color8(40, 58, 100))
+	AndesSky.row(land, PORT, view, y + 6.0, P, slide * 0.2, Color(0.84, 0.88, 0.98) if not film else Color.WHITE)
+	if y > view.end.y: return
+	var end := maxf(view.end.y, bay if not film else 0.0)      # the ice of the bay, out to the town
+	for i in 9:
+		var k := i / 8.0
+		land.draw_rect(Rect2(at.x, floorf(lerpf(y, end, k * k * 0.92)), view.size.x, end - y + 4.0), Color8(38, 74, 112).lerp(Color8(122, 172, 208), k))
+	land.draw_rect(Rect2(at.x, y, view.size.x, P), Color8(150, 176, 216))
+	for i in 120:                                             # the town's lights in it, and where the wind has swept it
+		var u := fposmod(i * 0.61803, 1.0)
+		var x := fposmod(fposmod(i * 0.754877, 1.0) * 2600.0 - slide * lerpf(0.16, 0.8, u), 2600.0)
+		if x > view.size.x: continue
+		var yy := floorf((y + 6.0 + (end - y) * u * u) / P) * P
+		var w := roundf(8.0 + 50.0 * u) * P * 0.5
+		land.draw_rect(Rect2(floorf((at.x + x) / P) * P, yy, w, P), Color(1.0, 0.82, 0.5, 0.5 * (1.0 - u)) if i % 3 == 0 else (Color8(196, 226, 244, 190) if i % 3 == 1 else Color8(34, 66, 108, 150)))
+
+func mill(at: Vector2, turn: float) -> void:
+	land.draw_rect(Rect2(at.x - 2, at.y, 4, 150), Color8(96, 124, 158))
+	land.draw_rect(Rect2(at.x - 2, at.y, 2, 190), Color8(140, 168, 198))
+	for k in 3:
+		var d := Vector2.from_angle(turn + k * TAU / 3.0)
+		for s in range(2, 23): land.draw_rect(Rect2(((at + d * s * 2.0) / P).floor() * P, Vector2(P, P) * (2.0 if s < 10 else 1.0)), Color8(170, 194, 218))
+	land.draw_rect(Rect2(at - Vector2(4, 4), Vector2(8, 8)), Color8(200, 214, 232))
+	if fposmod(clock, 2.0) < 1.0: land.draw_rect(Rect2(at - Vector2(2, 8), Vector2(4, 4)), Color(1.0, 0.3, 0.3))
+
+func draw_air() -> void:
+	var n := int(70 * snow + 260.0 * gale)
+	for i in n:
+		var a := fposmod(i * 0.61803, 1.0)
+		var b := fposmod(i * 0.754877, 1.0)
+		var near := 0.4 + a
+		var x := fposmod(b * view.size.x - clock * (24.0 + 1500.0 * gale) * near - slide * near * 0.6 + sin(clock + i) * 14.0, view.size.x)
+		var y := fposmod(a * view.size.y * 7.0 + clock * (34.0 + 260.0 * gale) * near - (view.position.y if not film else 0.0) * near, view.size.y)
+		var at := ((view.position + Vector2(x, y)) / P).floor() * P
+		air.draw_rect(Rect2(at, Vector2(P * (1.0 + floorf(gale * 9.0 * near)), P) * (2.0 if a > 0.82 else 1.0)), Color(0.86, 0.94, 1.0, 0.35 + 0.4 * b))

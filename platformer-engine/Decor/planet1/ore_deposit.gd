@@ -16,13 +16,14 @@ var busy := false
 var grumbled := 0.0
 
 func _ready() -> void:
+	add_to_group("scout_ore")
 	prompt = MiningState.prompt(self, "F - LOOK AT THE " + MiningState.NAMES[kind], prompt_layer)
 	player = get_tree().get_first_node_in_group("player") as Player
 
 func _process(delta: float) -> void:
 	grumbled -= delta
 	if mined or player == null: return
-	if Upgrades.get_level("ore_sense") > 0:
+	if (Field.equipped("finch") or Field.equipped("iris")):
 		queue_redraw()
 	var st := MiningState.state(self)
 	if st and st.briefed and prompt.text.begins_with("F - LOOK"):
@@ -67,7 +68,7 @@ func strike() -> void:
 	t.tween_callback(func() -> void:
 		s.swing()
 		s.carried[kind] += 1
-		if GameState.take(self): player.collect_coin(1 + Upgrades.get_level("deep_pockets"))   # every lump dug out is also worth coins for the upgrade shop
+		if GameState.take(self): player.collect_coin(1 + Upgrades.get_level("salvager"))   # every lump dug out is also worth coins for the upgrade shop
 		mined = true
 		busy = false
 		player.can_move = true
@@ -100,7 +101,7 @@ func _draw() -> void:
 	var tex := spent_texture if mined else texture
 	if tex: draw_texture_rect(tex, Rect2(Vector2(-tex.get_width(), -tex.get_height() * 2 + 4), tex.get_size() * 2), false)
 	# Ore Sense: a glint over the lump when the player is near
-	if not mined and tex and player != null and Upgrades.get_level("ore_sense") > 0:
+	if not mined and tex and player != null and (Field.equipped("finch") or Field.equipped("iris")):
 		var dist := player.global_position.distance_to(global_position)
 		if dist < 260.0:
 			var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.005)

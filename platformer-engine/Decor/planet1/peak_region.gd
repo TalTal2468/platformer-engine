@@ -67,6 +67,7 @@ func _ready() -> void:
 	player.player_respawned.connect(func() -> void:
 		heat = 100.0
 		told_cold = false)
+	add_to_group("suit_reserve")
 	build_storm()
 	build_hud()
 	wind = AudioStreamPlayer.new()
@@ -203,7 +204,7 @@ func _process(delta: float) -> void:
 	var home := in_any(indoors, player.global_position + Vector2(0, -20))
 	storm.visible = not home
 	if home:
-		heat = minf(heat + warm_rate * delta, 100.0)
+		heat = minf(heat + warm_rate * Field.refill() * delta, 100.0)
 		gust = 0.0
 		gust_left = 0.0
 		wind.volume_db = move_toward(wind.volume_db, -40.0, delta * 30.0)
@@ -216,9 +217,9 @@ func _process(delta: float) -> void:
 	weather(delta)
 	var lee := sheltered()
 	if in_any(shelters, player.global_position + Vector2(0, -20)):
-		heat = minf(heat + warm_rate * delta, 100.0)
+		heat = minf(heat + warm_rate * Field.refill() * delta, 100.0)
 	elif player.can_move and not player.is_dead and not calm:
-		heat -= (gust_drain if gust > 0.3 and not lee else drain) * delta * Upgrades.get_multiplier("thermal_lining")
+		heat -= (gust_drain if gust > 0.3 and not lee else drain) * delta * Field.drain()
 		if heat < 35.0 and not told_cold:
 			told_cold = true
 			say("Can't feel my fingers... I need to find shelter, fast.")
@@ -228,6 +229,12 @@ func _process(delta: float) -> void:
 	if (player.global_position.y > kill_y or in_any(drops, player.global_position)) and not player.is_dead and player.can_move: player.die()
 	frost.modulate.a = pow(clampf(1.0 - heat / 100.0, 0.0, 1.0), 1.4) * 0.95
 	meter.queue_redraw()
+
+## Warmth from the cadet's own kit (see Field).
+func suit_refill(share: float) -> bool:
+	if not inside: return false
+	heat = minf(heat + 100.0 * share, 100.0)
+	return true
 
 func weather(delta: float) -> void:
 	if calm:

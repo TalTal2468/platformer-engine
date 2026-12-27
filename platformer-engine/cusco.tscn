@@ -1,0 +1,608 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/terra/cusco/andes_sky.gd" id="e1"]
+[ext_resource type="Script" path="res://Decor/terra/sky_road.gd" id="e2"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/stone_block.gd" id="e3"]
+[ext_resource type="Script" path="res://Decor/planet1/builder_mark.gd" id="e4"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="e5"]
+[ext_resource type="Script" path="res://Decor/terra/train_station.gd" id="e6"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cusco/stop.png" id="e7"]
+[ext_resource type="Script" path="res://Decor/wall_sign.gd" id="e8"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/cusco_prop.gd" id="e9"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/sun_climb.gd" id="e10"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/sky_gondola.gd" id="e11"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/updraft.gd" id="e12"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/basket_line.gd" id="e13"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/condor.gd" id="e14"]
+[ext_resource type="Script" path="res://vendor_station.gd" id="e15"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/gym_booth.gd" id="e16"]
+[ext_resource type="PackedScene" path="res://coin.tscn" id="e17"]
+[ext_resource type="Script" path="res://event_trigger.gd" id="e18"]
+[ext_resource type="Script" path="res://checkpoint_event.gd" id="e19"]
+[ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="e20"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="e21"]
+[ext_resource type="PackedScene" path="res://upgrade_shop.tscn" id="e22"]
+[ext_resource type="Script" path="res://Ship/planet_link.gd" id="e23"]
+[ext_resource type="Script" path="res://narrator.gd" id="e24"]
+[ext_resource type="Script" path="res://subtitle_box.gd" id="e25"]
+[ext_resource type="Script" path="res://voice_line.gd" id="e26"]
+[ext_resource type="Script" path="res://Decor/terra/cusco/cusco_intro.gd" id="e27"]
+[ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+
+[sub_resource type="Resource" id="line1"]
+script = ExtResource("e26")
+text = "Look down, cadet. People drew those lines two thousand years ago, and only the birds ever saw them whole."
+
+[sub_resource type="Resource" id="line2"]
+script = ExtResource("e26")
+text = "You have company. That is a condor. Three metres of wing, and it hardly ever bothers to flap."
+
+[sub_resource type="Resource" id="line3"]
+script = ExtResource("e26")
+text = "Three thousand four hundred metres up. If your ears pop, that is normal. Welcome to Alto Cusco."
+
+[sub_resource type="Resource" id="line4"]
+script = ExtResource("e26")
+text = "They sell springs and good grip down here. You will want both: the bell in the Sun Gate is a long way up."
+
+[sub_resource type="RectangleShape2D" id="bLeft"]
+size = Vector2(40, 6400)
+
+[sub_resource type="RectangleShape2D" id="bRight"]
+size = Vector2(40, 6000)
+
+[sub_resource type="RectangleShape2D" id="check"]
+size = Vector2(140, 320)
+
+[node name="AltoCusco" type="Node2D"]
+
+[node name="Sky" type="Node2D" parent="."]
+z_index = -100
+script = ExtResource("e1")
+
+[node name="Traffic" type="Parallax2D" parent="."]
+z_index = -60
+scroll_scale = Vector2(0.24, 0.17)
+
+[node name="Road" type="Node2D" parent="Traffic"]
+position = Vector2(0, 60)
+script = ExtResource("e2")
+from_x = -1900.0
+to_x = 3300.0
+cars = 13
+speed = 120.0
+size = 1.0
+lane_gap = 34.0
+shade = Color(0.8, 0.76, 0.96, 1)
+
+[node name="Mountain" type="Node2D" parent="."]
+
+[node name="Plaza" type="StaticBody2D" parent="Mountain"]
+position = Vector2(-4300, 0)
+script = ExtResource("e3")
+size = Vector2(6920, 1400)
+
+[node name="Terrace1" type="StaticBody2D" parent="Mountain"]
+position = Vector2(1400, -150)
+script = ExtResource("e3")
+size = Vector2(300, 150)
+
+[node name="Terrace2" type="StaticBody2D" parent="Mountain"]
+position = Vector2(1700, -310)
+script = ExtResource("e3")
+size = Vector2(300, 310)
+
+[node name="Terrace3" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2000, -470)
+script = ExtResource("e3")
+size = Vector2(620, 470)
+
+[node name="Pillar" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2180, -1150)
+script = ExtResource("e3")
+size = Vector2(220, 530)
+carved = true
+
+[node name="Cliff" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2620, -2200)
+script = ExtResource("e3")
+size = Vector2(2580, 3600)
+rock = true
+
+[node name="Overhang1" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2200, -2200)
+script = ExtResource("e3")
+size = Vector2(420, 700)
+rock = true
+
+[node name="Overhang2" type="StaticBody2D" parent="Mountain"]
+position = Vector2(1800, -2200)
+script = ExtResource("e3")
+size = Vector2(400, 500)
+rock = true
+
+[node name="Overhang3" type="StaticBody2D" parent="Mountain"]
+position = Vector2(1120, -2200)
+script = ExtResource("e3")
+size = Vector2(680, 300)
+rock = true
+
+[node name="High" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2500, -2760)
+script = ExtResource("e3")
+size = Vector2(2700, 430)
+rock = true
+
+[node name="HighFoot" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2880, -2330)
+script = ExtResource("e3")
+size = Vector2(2320, 130)
+rock = true
+
+[node name="Pinnacle" type="StaticBody2D" parent="Mountain"]
+position = Vector2(3500, -3350)
+script = ExtResource("e3")
+size = Vector2(300, 590)
+rock = true
+
+[node name="Beyond" type="StaticBody2D" parent="Mountain"]
+position = Vector2(3800, -4300)
+script = ExtResource("e3")
+size = Vector2(1400, 1540)
+rock = true
+
+[node name="Mirador" type="StaticBody2D" parent="Mountain"]
+position = Vector2(500, -1550)
+script = ExtResource("e3")
+size = Vector2(400, 1120)
+carved = true
+
+[node name="LegLeft" type="StaticBody2D" parent="Mountain"]
+position = Vector2(520, -430)
+script = ExtResource("e3")
+size = Vector2(76, 430)
+back = true
+
+[node name="LegRight" type="StaticBody2D" parent="Mountain"]
+position = Vector2(804, -430)
+script = ExtResource("e3")
+size = Vector2(76, 430)
+back = true
+
+[node name="Doorway" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2180, -620)
+script = ExtResource("e3")
+size = Vector2(220, 150)
+back = true
+
+[node name="Shaft" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2400, -1150)
+script = ExtResource("e3")
+size = Vector2(220, 680)
+back = true
+
+[node name="Mast" type="StaticBody2D" parent="Mountain"]
+position = Vector2(1700, -2930)
+script = ExtResource("e3")
+size = Vector2(60, 730)
+back = true
+
+[node name="Hollow" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2500, -2330)
+script = ExtResource("e3")
+size = Vector2(380, 130)
+rock = true
+back = true
+
+[node name="HollowFace" type="StaticBody2D" parent="Mountain"]
+position = Vector2(2500, -2330)
+script = ExtResource("e3")
+size = Vector2(380, 130)
+rock = true
+cover = true
+found = "THESE STONES ARE OLDER THAN THE CITY   /   NO HAND CUT THEM"
+
+[node name="Glyph" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(2820, -2270)
+script = ExtResource("e4")
+tint = Color(0.32, 0.27, 0.36, 1)
+strength = 0.7
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-1740, -3000)
+shape = SubResource("bLeft")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(3850, -7200)
+shape = SubResource("bRight")
+
+[node name="Rail" type="ColorRect" parent="."]
+z_index = -7
+offset_left = -4300.0
+offset_top = -5.0
+offset_right = -384.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.2, 0.18, 0.29, 1)
+
+[node name="Buffer" type="ColorRect" parent="."]
+z_index = -5
+offset_left = -392.0
+offset_top = -46.0
+offset_right = -380.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.86, 0.6, 0.22, 1)
+
+[node name="Player" parent="." instance=ExtResource("e5")]
+z_index = 3
+position = Vector2(-1100, -2)
+floor_constant_speed = true
+floor_snap_length = 12.0
+base_zoom = 0.85
+can_toggle_gravity = false
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+ignore_rotation = false
+zoom = Vector2(0.25, 0.25)
+position = Vector2(0, -240)
+position_smoothing_enabled = true
+
+[node name="Station" type="Node2D" parent="."]
+position = Vector2(-1100, 0)
+script = ExtResource("e6")
+city = "cusco"
+
+[node name="Roof" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(-1720, -340)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e7")
+
+[node name="Name" type="Node2D" parent="."]
+z_index = -4
+position = Vector2(-985, -210)
+script = ExtResource("e8")
+text = "ALTO CUSCO"
+accent = Color(1, 0.8, 0.35, 1)
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Prop1" type="Node2D" parent="Props"]
+position = Vector2(-330, 0)
+script = ExtResource("e9")
+kind = 0
+
+[node name="Prop2" type="Node2D" parent="Props"]
+position = Vector2(-215, 0)
+script = ExtResource("e9")
+kind = 1
+
+[node name="Prop3" type="Node2D" parent="Props"]
+position = Vector2(-90, 0)
+script = ExtResource("e9")
+kind = 2
+
+[node name="Prop4" type="Node2D" parent="Props"]
+position = Vector2(20, 0)
+script = ExtResource("e9")
+kind = 3
+
+[node name="Prop5" type="Node2D" parent="Props"]
+position = Vector2(420, 0)
+script = ExtResource("e9")
+kind = 5
+
+[node name="Prop6" type="Node2D" parent="Props"]
+position = Vector2(960, 0)
+script = ExtResource("e9")
+kind = 0
+
+[node name="Prop7" type="Node2D" parent="Props"]
+position = Vector2(1010, 0)
+script = ExtResource("e9")
+kind = 6
+
+[node name="Prop8" type="Node2D" parent="Props"]
+position = Vector2(1330, 0)
+script = ExtResource("e9")
+kind = 4
+
+[node name="Prop9" type="Node2D" parent="Props"]
+position = Vector2(1620, -150)
+script = ExtResource("e9")
+kind = 3
+
+[node name="Prop10" type="Node2D" parent="Props"]
+position = Vector2(1900, -310)
+script = ExtResource("e9")
+kind = 4
+
+[node name="Prop11" type="Node2D" parent="Props"]
+position = Vector2(2060, -470)
+script = ExtResource("e9")
+kind = 0
+
+[node name="Prop12" type="Node2D" parent="Props"]
+position = Vector2(2360, -1150)
+script = ExtResource("e9")
+kind = 3
+
+[node name="Prop13" type="Node2D" parent="Props"]
+position = Vector2(560, -1550)
+script = ExtResource("e9")
+kind = 5
+
+[node name="Prop14" type="Node2D" parent="Props"]
+position = Vector2(1180, -2200)
+script = ExtResource("e9")
+kind = 0
+
+[node name="Prop15" type="Node2D" parent="Props"]
+position = Vector2(1300, -2200)
+script = ExtResource("e9")
+kind = 6
+
+[node name="Prop16" type="Node2D" parent="Props"]
+position = Vector2(1440, -2200)
+script = ExtResource("e9")
+kind = 4
+
+[node name="Prop17" type="Node2D" parent="Props"]
+position = Vector2(1640, -2200)
+script = ExtResource("e9")
+kind = 3
+
+[node name="Prop18" type="Node2D" parent="Props"]
+position = Vector2(1990, -2200)
+script = ExtResource("e9")
+kind = 4
+
+[node name="Prop19" type="Node2D" parent="Props"]
+position = Vector2(2320, -2200)
+script = ExtResource("e9")
+kind = 0
+
+[node name="Prop20" type="Node2D" parent="Props"]
+position = Vector2(2590, -2760)
+script = ExtResource("e9")
+kind = 5
+
+[node name="Prop21" type="Node2D" parent="Props"]
+position = Vector2(3110, -2760)
+script = ExtResource("e9")
+kind = 5
+
+[node name="Prop22" type="Node2D" parent="Props"]
+position = Vector2(3190, -2760)
+script = ExtResource("e9")
+kind = 6
+
+[node name="Prop23" type="Node2D" parent="Props"]
+position = Vector2(3270, -2760)
+script = ExtResource("e9")
+kind = 4
+
+[node name="Prop24" type="Node2D" parent="Props"]
+position = Vector2(3770, -3350)
+script = ExtResource("e9")
+kind = 4
+
+[node name="Llama1" type="Node2D" parent="."]
+z_index = 4
+position = Vector2(-520, 0)
+script = ExtResource("e9")
+kind = 7
+roam = 150.0
+
+[node name="Llama2" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(960, 0)
+script = ExtResource("e9")
+kind = 7
+roam = 120.0
+
+[node name="Llama3" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(1500, -2200)
+script = ExtResource("e9")
+kind = 7
+roam = 130.0
+
+[node name="SunClimb" type="Node2D" parent="."]
+position = Vector2(1150, 0)
+script = ExtResource("e10")
+gate = Vector2(1700, -2760)
+
+[node name="Gondola" type="Node2D" parent="."]
+position = Vector2(2100, -1150)
+script = ExtResource("e11")
+to = Vector2(-1120, -400)
+mast_low = Vector2(210, 0)
+mast_high = Vector2(-1420, -400)
+
+[node name="MiradorWind" type="Node2D" parent="."]
+position = Vector2(740, -1550)
+script = ExtResource("e12")
+size = Vector2(240, 970)
+
+[node name="Baskets" type="Node2D" parent="."]
+position = Vector2(1730, -2940)
+script = ExtResource("e13")
+to = Vector2(785, 160)
+sag = 45.0
+decks = PackedVector2Array(160, 600, 370, 460, 580, 320)
+
+[node name="NestWind" type="Node2D" parent="."]
+position = Vector2(3400, -2760)
+script = ExtResource("e12")
+size = Vector2(150, 660)
+mouth = false
+
+[node name="Condor" type="Node2D" parent="."]
+position = Vector2(3680, -3350)
+script = ExtResource("e14")
+
+[node name="Vendors" type="Node2D" parent="."]
+z_index = -4
+
+[node name="SpringHouse" type="Node2D" parent="Vendors"]
+position = Vector2(250, 0)
+script = ExtResource("e15")
+category = "Jump"
+title = "SPRING HOUSE"
+accent = Color(1, 0.8, 0.35, 1)
+
+[node name="Gym" type="Node2D" parent="Vendors/SpringHouse"]
+script = ExtResource("e16")
+kind = 0
+
+[node name="SignSpringHouse" type="Node2D" parent="."]
+z_index = -3
+position = Vector2(178, -252)
+script = ExtResource("e8")
+text = "SPRING HOUSE"
+accent = Color(1, 0.8, 0.35, 1)
+
+[node name="WallGym" type="Node2D" parent="Vendors"]
+position = Vector2(700, 0)
+script = ExtResource("e15")
+category = "Wall"
+title = "WALL GYM"
+accent = Color(1, 0.8, 0.35, 1)
+
+[node name="Gym" type="Node2D" parent="Vendors/WallGym"]
+script = ExtResource("e16")
+kind = 1
+
+[node name="SignWallGym" type="Node2D" parent="."]
+z_index = -3
+position = Vector2(648, -252)
+script = ExtResource("e8")
+text = "WALL GYM"
+accent = Color(1, 0.8, 0.35, 1)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1550, -200)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1850, -360)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2290, -520)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2450, -780)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2570, -920)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2450, -1060)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1820, -1290)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1540, -1390)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1260, -1490)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(740, -1800)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(740, -1980)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(740, -2160)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1980, -2430)
+
+[node name="Coin14" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2210, -2570)
+
+[node name="Coin15" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2420, -2720)
+
+[node name="Coin16" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2620, -2240)
+
+[node name="Coin17" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2670, -2240)
+
+[node name="Coin18" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2720, -2240)
+
+[node name="Coin19" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2770, -2240)
+
+[node name="Coin20" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3400, -3000)
+
+[node name="Coin21" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3400, -3200)
+
+[node name="Coin22" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3545, -3390)
+
+[node name="Coin23" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3585, -3390)
+
+[node name="Coin24" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3625, -3390)
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(-1100, 0)
+script = ExtResource("e18")
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoint"]
+position = Vector2(0, -160)
+shape = SubResource("check")
+
+[node name="RespawnPoint" type="Marker2D" parent="Checkpoint"]
+position = Vector2(0, -2)
+
+[node name="CheckpointEvent" type="Node" parent="Checkpoint"]
+script = ExtResource("e19")
+respawn_point = NodePath("../RespawnPoint")
+
+[node name="RpgHud" parent="." instance=ExtResource("e20")]
+align_right = true
+show_wood = false
+show_hint = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("e21")
+
+[node name="UpgradeShop" parent="." instance=ExtResource("e22")]
+
+[node name="PlanetLink" type="CanvasLayer" parent="."]
+script = ExtResource("e23")
+planet = "earth"
+always_open = true
+
+[node name="Narrator" type="AudioStreamPlayer" parent="."]
+script = ExtResource("e24")
+
+[node name="Subtitles" type="CanvasLayer" parent="."]
+script = ExtResource("e25")
+thought_speakers = PackedStringArray("CADET")
+
+[node name="IntroCutscene" type="CanvasLayer" parent="."]
+script = ExtResource("e27")
+lines = Array[ExtResource("e26")]([SubResource("line1"), SubResource("line2"), SubResource("line3"), SubResource("line4")])
+
+[node name="CityDay" type="Node" parent="."]
+script = ExtResource("cityday")
+city = 2

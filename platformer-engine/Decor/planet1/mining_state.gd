@@ -88,7 +88,7 @@ func total() -> int:
 
 func add_pickaxe() -> void:
 	picks_found += 1
-	swings += SWINGS + Upgrades.get_level("sharp_pickaxe")
+	swings += SWINGS + Upgrades.get_level("field_tools")
 
 ## One swing of the pick; false if there's no pick to swing.
 func swing() -> bool:

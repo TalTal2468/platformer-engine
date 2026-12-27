@@ -1,0 +1,682 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/terra/street_shop.gd" id="sshop"]
+[ext_resource type="Script" path="res://Decor/terra/train_station.gd" id="station"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="field_kit"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://event_trigger.gd" id="2_trigger"]
+[ext_resource type="Script" path="res://checkpoint_event.gd" id="3_checkpoint"]
+[ext_resource type="Script" path="res://vendor_station.gd" id="6_vendor"]
+[ext_resource type="Script" path="res://Decor/wall_sign.gd" id="7_sign"]
+[ext_resource type="Script" path="res://sky_drone.gd" id="12_drone"]
+[ext_resource type="Texture2D" path="res://Assets/ui/drone.png" id="14_drone_tex"]
+
+
+[ext_resource type="Shader" path="res://Decor/planet1/sky_gradient.gdshader" id="y_sky"]
+
+
+[ext_resource type="Script" path="res://Ship/planet_link.gd" id="w_link"]
+
+
+[ext_resource type="PackedScene" path="res://upgrade_shop.tscn" id="s_shop"]
+[ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="s_hud"]
+
+[ext_resource type="Shader" path="res://Decor/terra/neon.gdshader" id="r1"]
+[ext_resource type="Shader" path="res://Decor/terra/wet_street.gdshader" id="r2"]
+[ext_resource type="Script" path="res://voice_line.gd" id="r3"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/far.png" id="r4"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/far_neon.png" id="r5"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/far_glow.png" id="r6"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/mid.png" id="r7"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/mid_neon.png" id="r8"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/mid_glow.png" id="r9"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/near.png" id="r10"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/near_neon.png" id="r11"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/near_glow.png" id="r12"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/street.png" id="r13"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/street_neon.png" id="r14"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/street_glow.png" id="r15"]
+[ext_resource type="Script" path="res://Decor/terra/night_sky.gd" id="r16"]
+[ext_resource type="Script" path="res://Decor/terra/sky_road.gd" id="r17"]
+[ext_resource type="Script" path="res://Decor/terra/bullet_rail.gd" id="r18"]
+[ext_resource type="Script" path="res://Decor/terra/holo_dragon.gd" id="r19"]
+[ext_resource type="Script" path="res://Decor/terra/homecoming.gd" id="home"]
+[ext_resource type="Texture2D" path="res://Assets/earth/city/pave.png" id="r20"]
+[ext_resource type="Script" path="res://Decor/terra/aero_port.gd" id="r21"]
+[ext_resource type="Script" path="res://Decor/terra/lit_prop.gd" id="r22"]
+[ext_resource type="Script" path="res://Decor/wall_sign.gd" id="r23"]
+[ext_resource type="Script" path="res://subtitle_box.gd" id="r24"]
+[ext_resource type="Script" path="res://narrator.gd" id="r25"]
+[ext_resource type="Script" path="res://Decor/terra/retrania_intro.gd" id="r26"]
+[ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+
+[sub_resource type="ShaderMaterial" id="neon"]
+shader = ExtResource("r1")
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="wet"]
+shader = ExtResource("r2")
+
+[sub_resource type="Resource" id="home1"]
+script = ExtResource("r3")
+text = "The Great Wall, cadet. They send lanterns up from it every night, one for everybody who is still out there."
+
+[sub_resource type="Resource" id="home2"]
+script = ExtResource("r3")
+text = "There she is. Retrania, forty million people, and not one of them has ever switched the lights off."
+
+[sub_resource type="Resource" id="home3"]
+script = ExtResource("r3")
+text = "Welcome home. Your ship is still in its cradle at the port, and Upgrade Street is right below you."
+
+[sub_resource type="Resource" id="line1"]
+script = ExtResource("r3")
+text = "Explorer, this is Retrania. Terra by night: a super-earth, lit from coast to coast. Good to have you home."
+
+[sub_resource type="Resource" id="line2"]
+script = ExtResource("r3")
+text = "Follow the bullet line in over the old Beijing rings and mind the traffic. ARRO has a cradle waiting for you."
+
+[sub_resource type="Resource" id="line3"]
+script = ExtResource("r3")
+text = "Spend what you have found on Upgrade Street. When you want the stars again, your ship is right here."
+
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("y_sky")
+shader_parameter/top_color = Color(0.035, 0.03, 0.11, 1)
+shader_parameter/horizon_color = Color(0.42, 0.17, 0.42, 1)
+
+[sub_resource type="RectangleShape2D" id="shape_ground"]
+size = Vector2(5400, 200)
+
+[sub_resource type="RectangleShape2D" id="shape_wall"]
+size = Vector2(40, 900)
+
+[sub_resource type="RectangleShape2D" id="shape_checkpoint"]
+size = Vector2(140, 320)
+
+[node name="Terra" type="Node2D"]
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="SkyGradient" type="ColorRect" parent="Sky"]
+material = SubResource("sky_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="City" type="Node2D" parent="."]
+
+[node name="Far" type="Parallax2D" parent="City"]
+z_index = -66
+scroll_scale = Vector2(0.05, 1)
+repeat_size = Vector2(2400, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="City/Far"]
+texture_filter = 1
+position = Vector2(0, -1120)
+scale = Vector2(2, 2)
+texture = ExtResource("r4")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="City/Far"]
+material = SubResource("add")
+position = Vector2(0, -1120)
+scale = Vector2(8, 8)
+texture = ExtResource("r6")
+centered = false
+
+[node name="Neon" type="Sprite2D" parent="City/Far"]
+texture_filter = 1
+material = SubResource("neon")
+position = Vector2(0, -1120)
+scale = Vector2(2, 2)
+texture = ExtResource("r5")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="City"]
+z_index = -60
+scroll_scale = Vector2(0.17, 1)
+repeat_size = Vector2(2800, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="City/Mid"]
+texture_filter = 1
+position = Vector2(0, -1600)
+scale = Vector2(2, 2)
+texture = ExtResource("r7")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="City/Mid"]
+material = SubResource("add")
+position = Vector2(0, -1600)
+scale = Vector2(8, 8)
+texture = ExtResource("r9")
+centered = false
+
+[node name="Neon" type="Sprite2D" parent="City/Mid"]
+texture_filter = 1
+material = SubResource("neon")
+position = Vector2(0, -1600)
+scale = Vector2(2, 2)
+texture = ExtResource("r8")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="City"]
+z_index = -50
+scroll_scale = Vector2(0.38, 1)
+repeat_size = Vector2(3000, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="City/Near"]
+texture_filter = 1
+position = Vector2(0, -1800)
+scale = Vector2(2, 2)
+texture = ExtResource("r10")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="City/Near"]
+material = SubResource("add")
+position = Vector2(0, -1800)
+scale = Vector2(8, 8)
+texture = ExtResource("r12")
+centered = false
+
+[node name="Neon" type="Sprite2D" parent="City/Near"]
+texture_filter = 1
+material = SubResource("neon")
+position = Vector2(0, -1800)
+scale = Vector2(2, 2)
+texture = ExtResource("r11")
+centered = false
+
+[node name="Street" type="Parallax2D" parent="City"]
+z_index = -30
+scroll_scale = Vector2(0.76, 1)
+repeat_size = Vector2(3000, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="City/Street"]
+texture_filter = 1
+position = Vector2(0, -420)
+scale = Vector2(2, 2)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="City/Street"]
+material = SubResource("add")
+position = Vector2(0, -420)
+scale = Vector2(8, 8)
+texture = ExtResource("r15")
+centered = false
+
+[node name="Neon" type="Sprite2D" parent="City/Street"]
+texture_filter = 1
+material = SubResource("neon")
+position = Vector2(0, -420)
+scale = Vector2(2, 2)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Night" type="Node2D" parent="Sky"]
+script = ExtResource("r16")
+
+[node name="FarRoad" type="Parallax2D" parent="City"]
+z_index = -63
+scroll_scale = Vector2(0.11, 1)
+
+[node name="Road" type="Node2D" parent="City/FarRoad"]
+script = ExtResource("r17")
+position = Vector2(0, -760)
+from_x = -1500.0
+to_x = 2400.0
+cars = 26
+speed = 60.0
+size = 1.0
+lane_gap = 26.0
+shade = Color(0.62, 0.42, 0.72, 1)
+markers = false
+
+[node name="FarRoad2" type="Parallax2D" parent="City"]
+z_index = -62
+scroll_scale = Vector2(0.13, 1)
+
+[node name="Road" type="Node2D" parent="City/FarRoad2"]
+script = ExtResource("r17")
+position = Vector2(0, -430)
+from_x = -1500.0
+to_x = 2400.0
+cars = 30
+speed = 75.0
+size = 1.0
+lane_gap = 26.0
+shade = Color(0.62, 0.42, 0.72, 1)
+markers = false
+
+[node name="MidRoad" type="Parallax2D" parent="City"]
+z_index = -56
+scroll_scale = Vector2(0.28, 1)
+
+[node name="Road" type="Node2D" parent="City/MidRoad"]
+script = ExtResource("r17")
+position = Vector2(0, -620)
+from_x = -3400.0
+to_x = 3000.0
+cars = 26
+speed = 130.0
+size = 1.0
+lane_gap = 34.0
+gates = Array[float]([300.0, 1500.0])
+shade = Color(0.85, 0.72, 0.95, 1)
+
+[node name="FarLine" type="Parallax2D" parent="City"]
+z_index = -54
+scroll_scale = Vector2(0.3, 1)
+
+[node name="Rail" type="Node2D" parent="City/FarLine"]
+position = Vector2(0, -470)
+script = ExtResource("r18")
+from_x = -3600.0
+to_x = 3200.0
+every = 7.0
+speed = 620.0
+carriages = 10
+size = 1.0
+loud = false
+shade = Color(0.78, 0.66, 0.92, 1)
+
+[node name="Dragon" type="Parallax2D" parent="City"]
+z_index = -52
+scroll_scale = Vector2(0.3, 1)
+
+[node name="Light" type="Node2D" parent="City/Dragon"]
+position = Vector2(330, -640)
+script = ExtResource("r19")
+wide = 620.0
+high = 120.0
+
+[node name="SkyRoad" type="Node2D" parent="."]
+z_index = -26
+position = Vector2(0, -410)
+script = ExtResource("r17")
+from_x = -8600.0
+to_x = 4600.0
+cars = 27
+lane_gap = 58.0
+gates = Array[float]([-5200.0, -2700.0, 700.0, 2700.0])
+
+[node name="BulletRail" type="Node2D" parent="."]
+z_index = -28
+position = Vector2(0, -236)
+script = ExtResource("r18")
+from_x = -8600.0
+to_x = 4600.0
+
+[node name="Street" type="Node2D" parent="."]
+z_index = 6
+
+[node name="Paving" type="TextureRect" parent="Street"]
+texture_filter = 1
+offset_left = -4300.0
+offset_right = 2300.0
+offset_bottom = 210.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("r20")
+stretch_mode = 1
+
+[node name="Wet" type="ColorRect" parent="Street"]
+material = SubResource("wet")
+offset_left = -8600.0
+offset_right = 4600.0
+offset_bottom = 420.0
+mouse_filter = 2
+
+[node name="AeroPort" type="Node2D" parent="."]
+position = Vector2(-1200, 0)
+script = ExtResource("r21")
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Prop1" type="Node2D" parent="Props"]
+position = Vector2(130, 0)
+script = ExtResource("r22")
+gate = true
+
+[node name="Prop2" type="Node2D" parent="Props"]
+position = Vector2(-90, 0)
+script = ExtResource("r22")
+kind = 5
+
+[node name="Prop3" type="Node2D" parent="Props"]
+position = Vector2(652, 0)
+script = ExtResource("r22")
+kind = 0
+
+[node name="Prop4" type="Node2D" parent="Props"]
+position = Vector2(880, 0)
+script = ExtResource("r22")
+kind = 3
+
+[node name="Prop5" type="Node2D" parent="Props"]
+position = Vector2(1440, 0)
+script = ExtResource("r22")
+kind = 0
+
+[node name="Prop6" type="Node2D" parent="Props"]
+position = Vector2(1672, 0)
+script = ExtResource("r22")
+kind = 3
+
+[node name="Prop7" type="Node2D" parent="Props"]
+position = Vector2(1950, 0)
+script = ExtResource("r22")
+kind = 0
+
+[node name="Prop8" type="Node2D" parent="Props"]
+position = Vector2(2400, 0)
+script = ExtResource("r22")
+kind = 3
+
+[node name="Prop9" type="Node2D" parent="Props"]
+position = Vector2(2705, 0)
+script = ExtResource("r22")
+kind = 0
+
+[node name="Prop10" type="Node2D" parent="Props"]
+position = Vector2(2750, 0)
+script = ExtResource("r22")
+kind = 1
+
+[node name="Prop13" type="Node2D" parent="Props"]
+position = Vector2(3160, 0)
+script = ExtResource("r22")
+kind = 3
+
+[node name="Prop14" type="Node2D" parent="Props"]
+position = Vector2(3230, 0)
+script = ExtResource("r22")
+kind = 4
+
+[node name="Prop15" type="Node2D" parent="Props"]
+position = Vector2(3330, 0)
+script = ExtResource("r22")
+kind = 4
+
+[node name="Prop16" type="Node2D" parent="Props"]
+position = Vector2(-520, 0)
+script = ExtResource("r22")
+kind = 4
+
+[node name="Prop17" type="Node2D" parent="Props"]
+position = Vector2(-440, 0)
+script = ExtResource("r22")
+kind = 4
+
+[node name="Prop18" type="Node2D" parent="Props"]
+position = Vector2(700, 0)
+script = ExtResource("r22")
+kind = 2
+
+[node name="Prop19" type="Node2D" parent="Props"]
+position = Vector2(790, 0)
+script = ExtResource("r22")
+kind = 1
+
+[node name="Prop20" type="Node2D" parent="Props"]
+position = Vector2(1480, 0)
+script = ExtResource("r22")
+kind = 2
+
+[node name="Prop21" type="Node2D" parent="Props"]
+position = Vector2(1545, 0)
+script = ExtResource("r22")
+kind = 5
+
+[node name="Prop22" type="Node2D" parent="Props"]
+position = Vector2(1790, 0)
+script = ExtResource("r22")
+kind = 1
+
+[node name="Prop23" type="Node2D" parent="Props"]
+position = Vector2(1850, 0)
+script = ExtResource("r22")
+kind = 2
+
+[node name="Prop24" type="Node2D" parent="Props"]
+position = Vector2(1915, 0)
+script = ExtResource("r22")
+kind = 5
+
+[node name="Prop25" type="Node2D" parent="Props"]
+position = Vector2(400, 0)
+script = ExtResource("r22")
+kind = 2
+
+[node name="Prop26" type="Node2D" parent="Props"]
+position = Vector2(470, 0)
+script = ExtResource("r22")
+kind = 1
+
+[node name="Prop27" type="Node2D" parent="Props"]
+position = Vector2(550, 0)
+script = ExtResource("r22")
+kind = 5
+
+[node name="Prop28" type="Node2D" parent="Props"]
+position = Vector2(2490, 0)
+script = ExtResource("r22")
+kind = 2
+
+[node name="Prop29" type="Node2D" parent="Props"]
+position = Vector2(2560, 0)
+script = ExtResource("r22")
+kind = 1
+
+[node name="Prop30" type="Node2D" parent="Props"]
+position = Vector2(2620, 0)
+script = ExtResource("r22")
+kind = 5
+
+[node name="Welcome" type="Node2D" parent="."]
+position = Vector2(130, -350)
+script = ExtResource("r23")
+text = "UPGRADE STREET - RETRANIA"
+accent = Color(1, 0.45, 0.75, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="Shape" type="CollisionShape2D" parent="Ground"]
+position = Vector2(800, 100)
+shape = SubResource("shape_ground")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-1720, -450)
+shape = SubResource("shape_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(3420, -450)
+shape = SubResource("shape_wall")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+z_index = 3
+position = Vector2(-1143, -2)
+floor_constant_speed = true
+floor_snap_length = 12.0
+base_zoom = 0.85
+can_toggle_gravity = false
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+ignore_rotation = false
+zoom = Vector2(0.25, 0.25)
+position = Vector2(0, -240)
+position_smoothing_enabled = true
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(-1143, 0)
+script = ExtResource("2_trigger")
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoint"]
+position = Vector2(0, -160)
+shape = SubResource("shape_checkpoint")
+
+[node name="RespawnPoint" type="Marker2D" parent="Checkpoint"]
+position = Vector2(0, -2)
+
+[node name="CheckpointEvent" type="Node" parent="Checkpoint"]
+script = ExtResource("3_checkpoint")
+respawn_point = NodePath("../RespawnPoint")
+
+[node name="SkyDrones" type="Node2D" parent="."]
+
+[node name="Drone1" type="Sprite2D" parent="SkyDrones"]
+position = Vector2(420, -270.0)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("14_drone_tex")
+script = ExtResource("12_drone")
+speed = 46.0
+lane_y = -270.0
+direction = 1.0
+
+[node name="Drone2" type="Sprite2D" parent="SkyDrones"]
+position = Vector2(1500, -210.0)
+scale = Vector2(-1.9, 1.9)
+texture = ExtResource("14_drone_tex")
+script = ExtResource("12_drone")
+speed = 62.0
+lane_y = -210.0
+direction = -1.0
+
+[node name="Drone3" type="Sprite2D" parent="SkyDrones"]
+position = Vector2(2400, -300.0)
+texture = ExtResource("14_drone_tex")
+script = ExtResource("12_drone")
+speed = 38.0
+lane_y = -300.0
+direction = 1.0
+bob = 11.0
+
+[node name="Drone4" type="Sprite2D" parent="SkyDrones"]
+position = Vector2(900, -250.0)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("14_drone_tex")
+script = ExtResource("12_drone")
+speed = 30.0
+lane_y = -250.0
+direction = 1.0
+light_period = 1.4
+
+[node name="Drone5" type="Sprite2D" parent="SkyDrones"]
+position = Vector2(2900, -150.0)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("14_drone_tex")
+script = ExtResource("12_drone")
+speed = 74.0
+lane_y = -150.0
+direction = -1.0
+
+[node name="Drone6" type="Sprite2D" parent="SkyDrones"]
+position = Vector2(1800, -180.0)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("14_drone_tex")
+script = ExtResource("12_drone")
+speed = 52.0
+lane_y = -180.0
+direction = -1.0
+bob = 6.0
+
+[node name="Vendors" type="Node2D" parent="."]
+
+[node name="UtilityKiosk" type="Node2D" parent="Vendors"]
+position = Vector2(2180, 0)
+script = ExtResource("6_vendor")
+category = "Utility"
+title = "COIN EXCHANGE"
+accent = Color(0.35, 0.85, 0.75, 1)
+
+[node name="Prompt" type="Node2D" parent="Vendors/UtilityKiosk"]
+z_index = 5
+position = Vector2(-52, -66)
+modulate = Color(1, 1, 1, 0)
+script = ExtResource("7_sign")
+text = "F - SHOP"
+accent = Color(0.35, 0.85, 0.75, 1)
+
+[node name="House" type="Node2D" parent="Vendors/UtilityKiosk"]
+script = ExtResource("sshop")
+kind = 1
+
+[node name="DroneBay" type="Node2D" parent="Vendors"]
+position = Vector2(1160, 0)
+script = ExtResource("6_vendor")
+category = "Drones"
+title = "DRONE HANGAR"
+
+[node name="Dock" type="Node2D" parent="Vendors/DroneBay"]
+script = ExtResource("sshop")
+
+[node name="Station" type="Node2D" parent="."]
+position = Vector2(2960, 0)
+script = ExtResource("station")
+city = "retrania"
+lift = true
+
+[node name="LineSign" type="Node2D" parent="."]
+position = Vector2(2893, -286)
+script = ExtResource("7_sign")
+text = "BULLET LINE"
+accent = Color(1, 0.6, 0.32, 1)
+
+[node name="DroneSign" type="Node2D" parent="."]
+position = Vector2(1072, -214)
+script = ExtResource("7_sign")
+text = "DRONE HANGAR"
+
+[node name="Sign5" type="Node2D" parent="."]
+position = Vector2(2094, -194)
+script = ExtResource("7_sign")
+text = "COIN EXCHANGE"
+accent = Color(0.16, 0.78, 0.92, 1)
+
+[node name="RpgHud" parent="." instance=ExtResource("s_hud")]
+align_right = true
+show_wood = false
+show_hint = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("field_kit")
+
+[node name="UpgradeShop" parent="." instance=ExtResource("s_shop")]
+
+[node name="PlanetLink" type="CanvasLayer" parent="."]
+script = ExtResource("w_link")
+planet = "earth"
+always_open = true
+
+[node name="Narrator" type="AudioStreamPlayer" parent="."]
+script = ExtResource("r25")
+
+[node name="Subtitles" type="CanvasLayer" parent="."]
+script = ExtResource("r24")
+thought_speakers = PackedStringArray("CADET")
+
+[node name="Homecoming" type="CanvasLayer" parent="."]
+script = ExtResource("home")
+lines = Array[ExtResource("r3")]([SubResource("home1"), SubResource("home2"), SubResource("home3")])
+
+[node name="IntroCutscene" type="CanvasLayer" parent="."]
+script = ExtResource("r26")
+drop_x = -1143.0
+lines = Array[ExtResource("r3")]([SubResource("line1"), SubResource("line2"), SubResource("line3")])
+
+[node name="CityDay" type="Node" parent="."]
+script = ExtResource("cityday")
+city = 0

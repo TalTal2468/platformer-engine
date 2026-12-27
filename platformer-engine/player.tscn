@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://vdaqp6jeojip" path="res://Assets/New Piskel (2).png" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://yl6qxwsqcfhd" path="res://Assets/New Piskel (3).png" id="3_i3pqv"]
 [ext_resource type="Texture2D" path="res://Assets/cadet_swim.png" id="9_swim"]
+[ext_resource type="PackedScene" path="res://pet_drone.tscn" id="10_petdrone"]
+[ext_resource type="PackedScene" path="res://magnet_gloves.tscn" id="11_gloves"]
 
 [sub_resource type="Curve" id="Curve_onrkg"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -323,3 +325,7 @@ frame_progress = 0.20976222
 [node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=1866067010]
 position = Vector2(-2.5, -25.5)
 shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="PetDrone" parent="." instance=ExtResource("10_petdrone")]
+
+[node name="MagnetGloves" parent="." instance=ExtResource("11_gloves")]

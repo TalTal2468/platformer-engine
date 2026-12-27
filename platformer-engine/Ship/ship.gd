@@ -1,4 +1,5 @@
 class_name ShipScene extends Node2D
+@warning_ignore_start("int_as_enum_without_cast", "shadowed_variable", "shadowed_variable_base_class")
 ## Aboard the ship, between planets:
 ##   CRUISE - the ship leaving Earth behind (the first time only);
 ##   BRIDGE - the cadet at the controls; the big window lights up as the star map and we move in on it;

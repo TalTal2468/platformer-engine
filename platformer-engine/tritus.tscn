@@ -1,0 +1,1389 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/planet2/sea_floor.gd" id="1"]
+[ext_resource type="Script" path="res://Decor/planet2/sea_rock.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/secret_flag.png" id="3"]
+[ext_resource type="Script" path="res://Decor/planet2/sea_plants.gd" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/coral_fan.png" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/coral_stag.png" id="6"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/coral_tube.png" id="7"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/coral_brain.png" id="8"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/anemone.png" id="9"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/seagrass.png" id="10"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/kelp.png" id="11"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/bulb_stalk.png" id="12"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/bulb_glow.png" id="13"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="14"]
+[ext_resource type="Script" path="res://Decor/planet2/ocean.gd" id="15"]
+[ext_resource type="Script" path="res://Decor/planet1/swim_water.gd" id="16"]
+[ext_resource type="Script" path="res://Decor/planet2/fish_school.gd" id="17"]
+[ext_resource type="Script" path="res://Decor/planet2/snapjaw.gd" id="18"]
+[ext_resource type="Script" path="res://Decor/planet2/stingray.gd" id="19"]
+[ext_resource type="Script" path="res://Decor/planet2/jelly.gd" id="20"]
+[ext_resource type="Script" path="res://Decor/planet2/deep_one.gd" id="21"]
+[ext_resource type="Script" path="res://Decor/planet2/air_vent.gd" id="22"]
+[ext_resource type="Script" path="res://Decor/planet2/builder_stones.gd" id="23"]
+[ext_resource type="Script" path="res://Decor/planet2/sea_lab.gd" id="24"]
+[ext_resource type="Script" path="res://Decor/planet2/tide_chamber.gd" id="25"]
+[ext_resource type="PackedScene" path="res://Decor/planet2/tide_pod.tscn" id="26"]
+[ext_resource type="Script" path="res://Decor/planet2/signal_lock.gd" id="27"]
+[ext_resource type="Script" path="res://Decor/planet2/deep_lab.gd" id="28"]
+[ext_resource type="Script" path="res://Decor/planet2/lantern_room.gd" id="29"]
+[ext_resource type="PackedScene" path="res://Decor/planet2/lens_pod.tscn" id="30"]
+[ext_resource type="Script" path="res://Decor/planet2/flooded_ward.gd" id="31"]
+[ext_resource type="Script" path="res://Decor/planet2/outer_lab.gd" id="32"]
+[ext_resource type="Script" path="res://Decor/planet2/pump_hall.gd" id="33"]
+[ext_resource type="Script" path="res://Decor/planet2/float_yard.gd" id="34"]
+[ext_resource type="PackedScene" path="res://Decor/planet2/yard_cell.tscn" id="35"]
+[ext_resource type="Script" path="res://Decor/planet2/drowned_works.gd" id="36"]
+[ext_resource type="Script" path="res://Decor/planet2/ring_vault.gd" id="37"]
+[ext_resource type="Script" path="res://Decor/planet2/core_valves.gd" id="38"]
+[ext_resource type="Script" path="res://Decor/planet2/jet_run.gd" id="39"]
+[ext_resource type="Script" path="res://Decor/planet2/mark_safe.gd" id="40"]
+[ext_resource type="Script" path="res://Decor/planet2/mooring.gd" id="41"]
+[ext_resource type="Script" path="res://Decor/planet2/deep_road.gd" id="42"]
+[ext_resource type="Script" path="res://Decor/planet2/tritus_exit.gd" id="43"]
+[ext_resource type="Script" path="res://Decor/planet2/stalker.gd" id="44"]
+[ext_resource type="Script" path="res://Decor/planet2/sea_secret.gd" id="45"]
+[ext_resource type="Script" path="res://Decor/planet2/sea_crust.gd" id="46"]
+[ext_resource type="Script" path="res://Decor/planet2/sea_current.gd" id="47"]
+[ext_resource type="Script" path="res://Decor/planet2/lab_goals.gd" id="48"]
+[ext_resource type="Script" path="res://Decor/planet2/cradle.gd" id="49"]
+[ext_resource type="Script" path="res://Decor/planet2/tide_locks.gd" id="50"]
+[ext_resource type="Script" path="res://Decor/planet1/lore_terminal.gd" id="51"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/lore_slate.png" id="52"]
+[ext_resource type="Script" path="res://narrator.gd" id="53"]
+[ext_resource type="Script" path="res://subtitle_box.gd" id="54"]
+[ext_resource type="Script" path="res://voice_line.gd" id="55"]
+[ext_resource type="Script" path="res://Decor/planet2/tritus_intro.gd" id="56"]
+[ext_resource type="Script" path="res://Ship/planet_link.gd" id="57"]
+[ext_resource type="Script" path="res://Decor/planet1/dev_warp.gd" id="58"]
+[ext_resource type="Script" path="res://Decor/planet1/thought_zone.gd" id="59"]
+[ext_resource type="PackedScene" path="res://coin.tscn" id="60"]
+[ext_resource type="PackedScene" path="res://upgrade_shop.tscn" id="61"]
+[ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="62"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="63"]
+
+[sub_resource type="Resource" id="line1"]
+script = ExtResource("55")
+text = "Explorer, this is Tritus. One ocean, all the way round. We've scanned it twice and found almost no land at all."
+
+[sub_resource type="Resource" id="line2"]
+script = ExtResource("55")
+text = "Something under the water is giving off power, and it is very old. Follow the seabed down and find it."
+
+[sub_resource type="Resource" id="line3"]
+script = ExtResource("55")
+text = "Your pack holds about a minute of air. Come up to breathe, or find a vent. And explorer... you are not alone down there."
+
+[node name="Tritus" type="Node2D"]
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="SeaFloor" type="Node2D" parent="Map"]
+script = ExtResource("1")
+points = PackedVector2Array(-1200, 420, -600, 380, 0, 300, 420, 240, 700, 310, 1200, 430, 1700, 390, 2100, 520, 2500, 580, 2900, 820, 3400, 900, 3900, 1070, 4400, 1010, 4900, 1240, 5300, 1330, 5700, 1690, 6200, 1780, 6700, 2050, 7200, 2010, 7600, 2150, 8000, 2190, 8180, 2300, 8400, 3250, 8470, 6290, 10090, 6290, 10140, 3200, 10300, 2430, 10480, 2330, 11000, 2360, 12150, 2360, 12210, 2552, 12600, 2552, 12660, 2360, 12900, 2360, 12990, 3800, 22600, 3900, 22690, 6400, 25300, 6400, 26600, 8300, 43600, 8300)
+z_index = 2
+
+[node name="Rocks" type="Node2D" parent="Map"]
+z_index = 1
+
+[node name="TheNeedle" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(250, 330, 279, 200, 480, 200, 480, 110, 313, 110, 330, 60, 338, -22, 366, -46, 420, -58, 474, -46, 492, -16, 506, 60, 560, 170, 610, 340)
+
+[node name="Arch" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(4985, 1330, 4965, 1110, 5050, 950, 5230, 890, 5430, 945, 5530, 1130, 5580, 1680, 5450, 1660, 5405, 1190, 5310, 1070, 5190, 1050, 5115, 1150, 5130, 1340)
+
+[node name="Shelf1" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(3240, 980, 3200, 700, 3150, 640, 3190, 600, 3420, 590, 3500, 625, 3470, 680, 3400, 730, 3380, 980)
+
+[node name="Shelf2" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(6080, 1840, 6070, 1752, 6160, 1752, 6160, 1650, 6058, 1650, 6050, 1580, 5960, 1520, 5990, 1480, 6260, 1465, 6350, 1510, 6300, 1570, 6210, 1620, 6200, 1840)
+
+[node name="Spire" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(6790, 2120, 6820, 1850, 6850, 1640, 6880, 1580, 6920, 1650, 6940, 1860, 6990, 2120)
+
+[node name="CavernRock" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(8880, 1600, 8960, 1470, 9180, 1340, 9560, 1230, 10200, 1160, 11200, 1190, 12400, 1130, 14600, 1150, 26400, 1195, 26400, 4560, 25900, 4560, 25900, 2960, 15074, 2960, 15074, 2546, 15140, 2546, 15140, 1990, 11290, 1990, 11200, 2010, 11120, 1985, 10900, 2030, 10800, 1995, 10745, 2005, 10745, 1800, 10560, 1800, 10560, 1890, 10650, 1890, 10650, 2023, 10560, 2040, 10400, 2010, 10250, 2075, 10196, 2200, 10150, 2080, 9980, 2100, 9820, 2060, 9660, 2120, 9606, 2262, 9560, 2130, 9400, 2095, 9240, 2140, 9150, 2080, 9090, 2180, 9030, 2060, 8940, 1960, 8860, 1780)
+
+[node name="LowRock" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(12990, 2546, 14840, 2546, 14840, 3525, 23380, 3525, 23380, 4040, 22740, 4040, 22740, 4360, 23380, 4360, 23380, 4500, 25330, 4500, 25330, 4560, 25400, 4560, 25400, 5200, 22690, 5200, 22600, 3860, 12990, 3780)
+
+[node name="CradleRock" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(8380, 3230, 8540, 3570, 8700, 3950, 9000, 4080, 9180, 4130, 9180, 4440, 8600, 4440, 8600, 4860, 9840, 4860, 9840, 5000, 8600, 5000, 8600, 5840, 9960, 5840, 9960, 5460, 8720, 5460, 8720, 5330, 9960, 5330, 9960, 4440, 9300, 4440, 9300, 4310, 9470, 4310, 9470, 4350, 9650, 4350, 9650, 4190, 9470, 4190, 9470, 4236, 9300, 4236, 9300, 4140, 9600, 4110, 9850, 4000, 10130, 3200, 10240, 3200, 10240, 6300, 8380, 6300)
+
+[node name="CradlePost1" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(9766,4430, 9814,4430, 9814,4728, 9766,4728)
+
+[node name="CradlePost2" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(8746,4990, 8794,4990, 8794,5198, 8746,5198)
+
+[node name="CradleStep1" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(9046,4716, 9140,4716, 9140,4744, 9046,4744)
+
+[node name="CradleStep2" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(9330,4586, 9424,4586, 9424,4614, 9330,4614)
+
+[node name="CradleStep3" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(9742,5186, 9826,5186, 9826,5214, 9742,5214)
+
+[node name="CradleStep4" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(9904,5036, 9966,5036, 9966,5064, 9904,5064)
+
+[node name="CradleStep7" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(9834,4932, 9872,4932, 9872,4956, 9834,4956)
+
+[node name="CradleStep8" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(8688,5424, 8726,5424, 8726,5450, 8688,5450)
+
+[node name="CradleStep5" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(8766,5696, 8860,5696, 8860,5724, 8766,5724)
+
+[node name="CradleStep6" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+ground = true
+outline = PackedVector2Array(8594,5544, 8664,5544, 8664,5572, 8594,5572)
+
+[node name="Boulder" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(1450, 440, 1435, 350, 1475, 285, 1560, 262, 1655, 280, 1697, 325, 1500, 325, 1500, 440)
+
+[node name="ReefRock" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(3580, 1130, 3590, 966, 3900, 966, 3900, 836, 3690, 836, 3690, 888, 3586, 888, 3610, 810, 3670, 760, 3770, 726, 3880, 746, 3960, 836, 4004, 1130)
+
+[node name="DimRock" type="Node2D" parent="Map/Rocks"]
+script = ExtResource("2")
+outline = PackedVector2Array(7030, 2080, 7060, 1920, 7120, 1820, 7240, 1770, 7400, 1780, 7520, 1840, 7550, 1906, 7290, 1906, 7290, 1860, 7130, 1860, 7130, 1994, 7290, 1994, 7290, 1982, 7556, 1982, 7590, 2260)
+
+[node name="Flag" type="Sprite2D" parent="Map"]
+position = Vector2(410, -86)
+scale = Vector2(2, 2)
+texture = ExtResource("3")
+texture_filter = 1
+z_index = 1
+
+[node name="Plants" type="Node2D" parent="Map"]
+
+[node name="ReefWest" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(3, 3, 2, 3, 3)
+from_x = 880
+pictures = Array[Texture2D]([ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+scale_range = Vector2(2, 2)
+seed_number = 11
+to_x = 1290
+
+[node name="ReefEast" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(3, 3, 2, 2, 2)
+from_x = 1960
+pictures = Array[Texture2D]([ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+scale_range = Vector2(2, 2)
+seed_number = 12
+to_x = 2330
+
+[node name="ReefDeep" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(2, 2, 1, 2, 2)
+from_x = 4380
+pictures = Array[Texture2D]([ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+scale_range = Vector2(2, 2)
+seed_number = 21
+to_x = 4640
+
+[node name="Grass" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(22)
+from_x = 80
+front_share = 0.3
+pictures = Array[Texture2D]([ExtResource("10")])
+scale_range = Vector2(2, 2)
+seed_number = 13
+sway = 3.0
+to_x = 3000
+
+[node name="KelpEdge" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(6)
+from_x = 2560
+lengths = Vector2(120, 210)
+pictures = Array[Texture2D]([ExtResource("11")])
+seed_number = 14
+sway = 4.0
+to_x = 2900
+
+[node name="KelpA" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(6)
+from_x = 3000
+lengths = Vector2(190, 320)
+pictures = Array[Texture2D]([ExtResource("11")])
+seed_number = 15
+sway = 5.0
+to_x = 3180
+
+[node name="KelpB" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(11)
+from_x = 3620
+lengths = Vector2(190, 320)
+pictures = Array[Texture2D]([ExtResource("11")])
+seed_number = 25
+sway = 5.0
+to_x = 3990
+
+[node name="KelpC" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(6)
+from_x = 4720
+lengths = Vector2(190, 320)
+pictures = Array[Texture2D]([ExtResource("11")])
+seed_number = 26
+sway = 5.0
+to_x = 4930
+
+[node name="KelpFloor" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(16)
+from_x = 2800
+pictures = Array[Texture2D]([ExtResource("10")])
+seed_number = 16
+sway = 2.0
+to_x = 5200
+
+[node name="DimPlants" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(2, 3)
+from_x = 5500
+pictures = Array[Texture2D]([ExtResource("6"), ExtResource("5")])
+scale_range = Vector2(2, 2)
+seed_number = 17
+to_x = 7950
+
+[node name="BulbStalks" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(9)
+from_x = 5600
+front_share = 0.0
+pictures = Array[Texture2D]([ExtResource("12")])
+seed_number = 18
+to_x = 7930
+
+[node name="BulbGlow" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(9)
+from_x = 5600
+front_share = 0.0
+glowing = true
+pictures = Array[Texture2D]([ExtResource("13")])
+seed_number = 18
+to_x = 7930
+
+[node name="Player" parent="." instance=ExtResource("14")]
+base_zoom = 1.1
+can_toggle_gravity = false
+floor_constant_speed = true
+floor_snap_length = 12.0
+position = Vector2(820, -2)
+z_index = 3
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+ignore_rotation = false
+position_smoothing_enabled = true
+zoom = Vector2(1.1, 1.1)
+
+[node name="Ocean" type="Node2D" parent="Map"]
+script = ExtResource("15")
+
+[node name="Water" type="Node2D" parent="Map"]
+script = ExtResource("16")
+max_depth = 2480.0
+position = Vector2(-1200, 0)
+size = Vector2(12500, 4400)
+too_deep = "Too deep. The pressure's crushing the pack... I need better aquatic capabilities."
+
+[node name="Life" type="Node2D" parent="Map"]
+
+[node name="School1" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+color = Color(0.78, 0.86, 0.9, 1)
+count = 6
+position = Vector2(900, 170)
+seed_number = 1
+
+[node name="School2" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+color = Color(0.94, 0.47, 0.35, 1)
+count = 7
+position = Vector2(1180, 300)
+seed_number = 2
+
+[node name="School3" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+color = Color(0.86, 0.63, 0.35, 1)
+count = 7
+position = Vector2(2140, 330)
+seed_number = 3
+
+[node name="School4" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+color = Color(0.78, 0.86, 0.9, 1)
+count = 5
+position = Vector2(3080, 560)
+seed_number = 4
+
+[node name="School5" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+color = Color(0.94, 0.47, 0.35, 1)
+count = 6
+position = Vector2(3800, 760)
+seed_number = 5
+
+[node name="School6" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+color = Color(0.86, 0.63, 0.35, 1)
+count = 5
+position = Vector2(4500, 900)
+seed_number = 6
+
+[node name="School7" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+count = 4
+pale = true
+position = Vector2(5250, 1150)
+seed_number = 7
+
+[node name="School8" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+count = 4
+pale = true
+position = Vector2(6000, 1560)
+seed_number = 8
+
+[node name="School9" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+count = 4
+pale = true
+position = Vector2(7150, 1700)
+seed_number = 9
+
+[node name="School10" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+count = 5
+pale = true
+position = Vector2(9360, 2280)
+seed_number = 10
+
+[node name="School11" type="Node2D" parent="Map/Life"]
+script = ExtResource("17")
+count = 4
+pale = true
+position = Vector2(10700, 2200)
+seed_number = 11
+
+[node name="Snapjaw1" type="Node2D" parent="Map/Life"]
+script = ExtResource("18")
+position = Vector2(4120, 900)
+roam = 240.0
+
+[node name="Snapjaw2" type="Node2D" parent="Map/Life"]
+script = ExtResource("18")
+position = Vector2(7120, 1880)
+roam = 230.0
+
+[node name="Stingray1" type="Node2D" parent="Map/Life"]
+script = ExtResource("19")
+position = Vector2(3480, 1000)
+
+[node name="Stingray2" type="Node2D" parent="Map/Life"]
+script = ExtResource("19")
+position = Vector2(4700, 1000)
+
+[node name="Stingray3" type="Node2D" parent="Map/Life"]
+script = ExtResource("19")
+position = Vector2(6560, 1000)
+
+[node name="Stingray4" type="Node2D" parent="Map/Life"]
+script = ExtResource("19")
+position = Vector2(10820, 1000)
+
+[node name="Jelly1" type="Node2D" parent="Map/Life"]
+script = ExtResource("20")
+position = Vector2(5700, 1000)
+tint = Color(0.75, 1.15, 1.1, 1)
+
+[node name="Jelly2" type="Node2D" parent="Map/Life"]
+script = ExtResource("20")
+position = Vector2(6500, 1330)
+tint = Color(1.1, 0.9, 0.85, 1)
+
+[node name="Jelly3" type="Node2D" parent="Map/Life"]
+script = ExtResource("20")
+position = Vector2(7420, 1450)
+tint = Color(1, 1, 1, 1)
+
+[node name="Jelly4" type="Node2D" parent="Map/Life"]
+script = ExtResource("20")
+position = Vector2(8620, 2050)
+tint = Color(0.75, 1.15, 1.1, 1)
+
+[node name="Jelly5" type="Node2D" parent="Map/Life"]
+script = ExtResource("20")
+position = Vector2(9880, 2290)
+tint = Color(1.1, 0.9, 0.85, 1)
+
+[node name="DeepOne" type="Node2D" parent="Map/Life"]
+script = ExtResource("21")
+lights = PackedVector2Array(8218, 2470, 8262, 2650, 8300, 2830, 8342, 3010, 8390, 3190, 8540, 3560, 8800, 3990, 9120, 4112)
+position = Vector2(9250, 3300)
+
+[node name="Vents" type="Node2D" parent="Map"]
+
+[node name="Vent1" type="Node2D" parent="Map/Vents"]
+script = ExtResource("22")
+position = Vector2(2780, 752)
+
+[node name="Vent2" type="Node2D" parent="Map/Vents"]
+script = ExtResource("22")
+position = Vector2(4120, 1046)
+
+[node name="Vent3" type="Node2D" parent="Map/Vents"]
+script = ExtResource("22")
+position = Vector2(5760, 1702)
+
+[node name="Vent4" type="Node2D" parent="Map/Vents"]
+script = ExtResource("22")
+position = Vector2(6480, 1938)
+
+[node name="Vent5" type="Node2D" parent="Map/Vents"]
+script = ExtResource("22")
+position = Vector2(7840, 2166)
+
+[node name="Vent6" type="Node2D" parent="Map/Vents"]
+script = ExtResource("22")
+position = Vector2(10540, 2328)
+
+[node name="Stones" type="Node2D" parent="Map"]
+script = ExtResource("23")
+spots = PackedVector2Array(8030, 2200, 8218, 2470, 8262, 2650, 8300, 2830, 8342, 3010, 8390, 3190, 8540, 3560, 8800, 3990, 9120, 4112, 10420, 2356, 10760, 2342, 11080, 2358)
+
+[node name="Laboratory" type="Node2D" parent="Map"]
+script = ExtResource("24")
+
+[node name="TideChamber" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("25")
+
+[node name="PodShell" parent="Map/Laboratory/TideChamber" instance=ExtResource("26")]
+position = Vector2(13800, 2495)
+symbol = 0
+
+[node name="PodJelly" parent="Map/Laboratory/TideChamber" instance=ExtResource("26")]
+position = Vector2(13480, 2495)
+symbol = 1
+
+[node name="PodFish" parent="Map/Laboratory/TideChamber" instance=ExtResource("26")]
+position = Vector2(13930, 2495)
+symbol = 2
+
+[node name="SignalLock" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("27")
+
+[node name="DeepLab" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("28")
+
+[node name="LanternRoom" type="Node2D" parent="Map/Laboratory/DeepLab"]
+script = ExtResource("29")
+
+[node name="LensA" parent="Map/Laboratory/DeepLab/LanternRoom" instance=ExtResource("30")]
+position = Vector2(16900, 3295)
+
+[node name="LensB" parent="Map/Laboratory/DeepLab/LanternRoom" instance=ExtResource("30")]
+position = Vector2(17200, 3295)
+
+[node name="FloodedWard" type="Node2D" parent="Map/Laboratory/DeepLab"]
+script = ExtResource("31")
+
+[node name="Escaped" type="Node2D" parent="Map/Laboratory/DeepLab/FloodedWard"]
+script = ExtResource("18")
+pen = Rect2(17980, 3100, 730, 180)
+position = Vector2(18520, 3200)
+roam = 300.0
+sight = 250.0
+
+[node name="CrackedPipe" type="Node2D" parent="Map/Laboratory/DeepLab/FloodedWard"]
+script = ExtResource("22")
+position = Vector2(18080, 3320)
+
+[node name="OuterLab" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("32")
+
+[node name="PumpHall" type="Node2D" parent="Map/Laboratory/OuterLab"]
+script = ExtResource("33")
+
+[node name="FloatYard" type="Node2D" parent="Map/Laboratory/OuterLab"]
+script = ExtResource("34")
+
+[node name="PowerCell" parent="Map/Laboratory/OuterLab/FloatYard" instance=ExtResource("35")]
+position = Vector2(21530, 3295)
+
+[node name="DrownedWorks" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("36")
+
+[node name="RingVault" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("37")
+
+[node name="CoreValves" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("38")
+
+[node name="JetRun" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("39")
+
+[node name="MarkSafe" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("40")
+
+[node name="Mooring" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("41")
+
+[node name="DeepRoad" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("42")
+
+[node name="TritusExit" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("43")
+
+[node name="WorksVent1" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("22")
+height = 130.0
+position = Vector2(24700, 3900)
+
+[node name="WorksVent2" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("22")
+height = 130.0
+position = Vector2(23520, 4300)
+
+[node name="WorksVent3" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("22")
+height = 130.0
+position = Vector2(24480, 4140)
+
+[node name="WorksVent4" type="Node2D" parent="Map/Laboratory/DrownedWorks"]
+script = ExtResource("22")
+height = 130.0
+position = Vector2(25200, 3900)
+
+[node name="Stalker" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("44")
+
+[node name="SecretNeedle" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(268, 156)
+hollow = PackedVector2Array(279,200, 480,200, 480,110, 313,110)
+kind = 0
+line = "A hollow, right under the flag. Did they ever look inside?"
+rock = PackedVector2Array(250,330, 292,170, 330,60, 338,-22, 492,-16, 506,60, 560,170, 610,340)
+
+[node name="SecretBoulder" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(1712, 350)
+hollow = PackedVector2Array(1500,440, 1500,325, 1697,325, 1700,440)
+kind = 0
+line = "Hollow. Something used to sleep in here."
+rock = PackedVector2Array(1450,406, 1435,350, 1475,285, 1560,262, 1655,280, 1697,325, 1701,388, 1500,404)
+
+[node name="SecretAstra4" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(2582, 520)
+hollow = PackedVector2Array(2340,476, 2560,476, 2560,582, 2340,582)
+kind = 3
+line = "This is ours. This is a human ship."
+
+[node name="SecretShelf" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(6040, 1700)
+hollow = PackedVector2Array(6070,1752, 6160,1752, 6160,1650, 6058,1650)
+kind = 0
+line = "Dry stone would do for a shelter. Down here it does for a hiding place."
+rock = PackedVector2Array(6050,1580, 6210,1620, 6203,1762, 6071,1760)
+
+[node name="SecretRoof" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(10698, 2040)
+hollow = PackedVector2Array(10745,2005, 10745,1800, 10560,1800, 10560,1890, 10650,1890, 10650,2023)
+kind = 0
+line = "A chimney. Straight up into the rock."
+rock = PackedVector2Array(10500,1700, 10900,1700, 10900,2030, 10800,1995, 10560,2040, 10500,2028)
+strata = true
+
+[node name="SecretHall" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(0, 0)
+grate = Rect2(12500, 2352, 64, 8)
+hollow = PackedVector2Array(12240,2376, 12564,2376, 12564,2470, 12240,2470)
+hull_end = 2560.0
+kind = 1
+line = "Under the floor. Somebody was living in here."
+tone = 1.0
+
+[node name="SecretWard" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(0, 0)
+grate = Rect2(15880, 3320, 64, 8)
+hollow = PackedVector2Array(15620,3344, 15944,3344, 15944,3438, 15620,3438)
+hull_end = 3530.0
+kind = 1
+line = "One of them hid something down here. From the others."
+tone = 0.72
+
+[node name="SecretYard" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(22204, 3440)
+hollow = PackedVector2Array(21960,3400, 22190,3400, 22190,3490, 21960,3490)
+kind = 2
+line = "Under the quay. Nobody would ever look here."
+tone = 1.0
+
+[node name="SecretReef" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(3576, 926)
+hollow = PackedVector2Array(3690,966, 3900,966, 3900,836, 3690,836)
+kind = 0
+line = "Grown shut, all these years. They dashed straight through things like this."
+rock = PackedVector2Array(3580,1080, 3590,966, 3586,888, 3610,810, 3670,760, 3770,726, 3880,746, 3960,836, 4000,1080)
+
+[node name="SecretDim" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(7570, 1944)
+hollow = PackedVector2Array(7130,1994, 7290,1994, 7290,1860, 7130,1860)
+kind = 0
+line = "The current guards it better than any door."
+rock = PackedVector2Array(7030,2060, 7060,1920, 7120,1820, 7240,1770, 7400,1780, 7520,1840, 7550,1906, 7556,1982, 7570,2060)
+
+[node name="SecretThroat" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(9290, 4270)
+hollow = PackedVector2Array(9470,4350, 9650,4350, 9650,4190, 9470,4190)
+kind = 0
+line = "Behind the wall of her own front door. She must have known."
+rock = PackedVector2Array(9300,4170, 9690,4140, 9690,4400, 9300,4400)
+strata = true
+
+[node name="SecretWorks" type="Node2D" parent="Map"]
+script = ExtResource("45")
+glint = Vector2(23150, 4226)
+hollow = PackedVector2Array(22800,4110, 23130,4110, 23130,4300, 22800,4300)
+kind = 2
+line = "One of them stayed behind. All the way to the end."
+tone = 0.9
+
+[node name="DashGate1" type="Node2D" parent="Map"]
+script = ExtResource("46")
+area = Rect2(3594, 884, 44, 86)
+
+[node name="DashGate2" type="Node2D" parent="Map"]
+script = ExtResource("46")
+area = Rect2(9302, 4234, 44, 78)
+
+[node name="DashGate3" type="Node2D" parent="Map"]
+script = ExtResource("47")
+area = Rect2(7312, 1900, 236, 88)
+push = Vector2(640, 0)
+
+[node name="DashGate4" type="Node2D" parent="Map"]
+script = ExtResource("47")
+area = Rect2(23166, 4186, 250, 78)
+push = Vector2(640, 0)
+
+[node name="LabGoals" type="Node2D" parent="Map/Laboratory"]
+script = ExtResource("48")
+
+[node name="Cradle" type="Node2D" parent="Map"]
+script = ExtResource("49")
+
+[node name="TideLocks" type="Node2D" parent="Map/Cradle"]
+script = ExtResource("50")
+
+[node name="CavernBulbs" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(5)
+from_x = 10400
+front_share = 0.0
+pictures = Array[Texture2D]([ExtResource("12")])
+seed_number = 31
+to_x = 11150
+
+[node name="CavernBulbGlow" type="Node2D" parent="Map/Plants"]
+script = ExtResource("4")
+amounts = PackedInt32Array(5)
+from_x = 10400
+front_share = 0.0
+glowing = true
+pictures = Array[Texture2D]([ExtResource("13")])
+seed_number = 31
+to_x = 11150
+
+[node name="Gameplay" type="Node2D" parent="."]
+
+[node name="Record1" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(11720, 2352)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "THE FIRST WORLD WE GAVE WEATHER. THIS ONE WE GAVE WATER. ONE SEA, WITH NO EDGE, SO THAT NOTHING IN IT COULD EVER BE CORNERED.
+
+(My suit's best guess at the writing.)"
+texture = ExtResource("52")
+title = "BUILDER RECORD"
+z_index = 2
+
+[node name="Record2" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(12690, 2352)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "WHAT WE GREW HERE GREW WELL. THEN IT GREW TOWARD US. THE LOWER DOOR IS SHUT. DO NOT OPEN THE LOWER DOOR.
+
+(It repeats the last line eleven times.)"
+texture = ExtResource("52")
+title = "BUILDER RECORD"
+z_index = 2
+
+[node name="Record3" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(13030, 2352)
+prompt_text = "F - READ THE SLATE"
+reach = 30.0
+screen = Rect2(0, 0, 0, 0)
+text = "EACH TO ITS OWN HEIGHT. FILL THE HIGHEST FIRST, THEN FOLLOW THE WATER DOWN. WHAT IS SET DOWN LOW WILL NOT WAIT FOR A SECOND TIDE."
+texture = ExtResource("52")
+title = "TIDE CHAMBER"
+z_index = 2
+
+[node name="Record4" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(15250, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "THE SMALL ONES DREAM WHEN THE LAMPS ARE LOW. THE LARGE ONE DOES NOT SLEEP. IT LISTENS TO US THROUGH THE GLASS."
+texture = ExtResource("52")
+title = "WARD LOG"
+z_index = 2
+
+[node name="Record5" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(16640, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 30.0
+screen = Rect2(0, 0, 0, 0)
+text = "THE EYES OPEN FOR LIGHT. GIVE ALL THREE THE LANTERN AT ONCE. THE LENSES SHARE IT: SOME GOES ON, SOME GOES UP. THE MIRRORS TURN IT ASIDE."
+texture = ExtResource("52")
+title = "LANTERN ROOM"
+z_index = 2
+
+[node name="Record6" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(17486, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "THE NEXT WARD FLOODED FROM WITHIN. THREE VALVES STILL TURN. WHATEVER SWIMS IN THERE WAS ONCE IN TANK FOUR."
+texture = ExtResource("52")
+title = "BY THE DOOR"
+z_index = 2
+
+[node name="Record7" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(19860, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "WE THOUGHT WE GAVE THIS WORLD ITS SEA. THE SEA WAS ALREADY HERE. IT WAS WAITING FOR A PLACE TO STAND."
+texture = ExtResource("52")
+title = "THE LAST RECORD"
+z_index = 2
+
+[node name="Record8" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(21170, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "FROM THE PUMP TO BOTH MOUTHS: THE DOOR'S, AND THE YARD'S. NOTHING MAY LEAK, OR IT ALL COMES TO NOTHING. TWO JOINTS HAVE SEIZED. LEAD THE WATER ROUND THEM."
+texture = ExtResource("52")
+title = "PUMP HALL"
+z_index = 2
+
+[node name="Record9" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(21622, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "TWO DEEP ACROSS THE FIRST DOCK, SO IT STANDS AS HIGH AS THE QUAY. ONE DEEP AND WIDE ACROSS THE SECOND, OR THE CELL WILL SINK IT. LET THE CURRENT DO THE WALKING."
+texture = ExtResource("52")
+title = "YARD ORDERS"
+z_index = 2
+
+[node name="Record10" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(23660, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "TANK NINE. TAKEN FROM THE DROP AS AN EGG. GROWS ONLY WHEN THE LAMPS ARE OUT. IT SINGS. LAST NIGHT SOMETHING OUTSIDE SANG BACK."
+texture = ExtResource("52")
+title = "TANK NINE"
+z_index = 2
+
+[node name="Record11" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(24210, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "WE HAVE HEARD HER AT THE GLASS EVERY NIGHT SINCE. SHE IS NOT HUNTING US. SHE IS COUNTING.
+
+THERE WERE TWO EGGS."
+texture = ExtResource("52")
+title = "THE LISTENER'S LOG"
+z_index = 2
+
+[node name="Record12" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(9250, 4860)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "FOUR TELLINGS, SET OUT OF ORDER SO THAT ONLY ONE WHO READS THEM MAY PASS. TURN EACH STONE TO ITS PLACE IN THE TALE.
+
+FIRST THERE WAS ONE POOL. SECOND, WE POURED. THIRD, WE BUILT IN IT. LAST, THERE WAS ONLY HER."
+texture = ExtResource("52")
+title = "THE FIRST SHORE"
+z_index = 2
+
+[node name="Record13" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(9560, 5330)
+prompt_text = "F - READ THE SLATE"
+reach = 30.0
+screen = Rect2(0, 0, 0, 0)
+text = "SHE LAYS IN THE HIGHEST WATER. WHAT WAS TAKEN DOWN MUST BE FLOATED UP AGAIN, ONE STEP AT A TIME. LET THE WATER IN, OPEN EVERY GATE, AND SHUT EACH ONE BEHIND HER EGG.
+
+WATER KEEPS LEVEL WITH WATER. SHUT THE GATE BEHIND YOU, OR IT ALL RUNS OUT BELOW."
+texture = ExtResource("52")
+title = "THE LOCKS"
+z_index = 2
+
+[node name="Record14" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(8990, 5840)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "WE CAME TO THIS WORLD THINKING IT DRY. THERE WAS ONE POOL, AND SHE WAS IN IT, AND SHE WAS THE LAST. SO WE GAVE HER A SEA.
+
+WE SHOULD HAVE GONE HOME THEN."
+texture = ExtResource("52")
+title = "THE LAST OF THEM"
+z_index = 2
+
+[node name="Record15" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(24080, 3900)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "EACH LEVER TURNS THE RINGS OF ITS OWN COLOURS, AN EIGHTH FOR EVERY CHIP. BRING ALL THREE GAPS ROUND TO THE LIGHT, AND THE WAY IN IS STRAIGHT."
+texture = ExtResource("52")
+title = "THE RING VAULT"
+z_index = 2
+
+[node name="Record16" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(23700, 4300)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "FEED ALL THREE GAUGES INTO THE GREEN AND HOLD THEM THERE. THEY SINK AGAIN BY THEMSELVES. THE CORE WILL COME UP."
+texture = ExtResource("52")
+title = "THE REACTOR"
+z_index = 2
+
+[node name="Record17" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(24620, 4140)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "A SHELL, A RAY, AN EYE. EACH IS PAINTED IN ANOTHER ROOM, WITH ITS COUNT BESIDE IT. SET THE DIALS THE SAME."
+texture = ExtResource("52")
+title = "THE SAFE"
+z_index = 2
+
+[node name="Record18" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(25180, 3320)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "THE ROAD'S KEEPER IS ALL BUT BLIND. IT HUNTS WHAT IT HEARS.
+
+IT CANNOT RESIST A BUOY'S SONG. IT CANNOT BEAR THE BURNING LAMP IN ITS EYE. IT CANNOT HEAR A BOAT THAT CREEPS."
+texture = ExtResource("52")
+title = "THE BOAT"
+z_index = 2
+
+[node name="Record19" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(22860, 4300)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "THE OTHERS WENT UP THE ROAD. I TOOK THE BOAT APART BEHIND THEM, SO THAT NOTHING COULD FOLLOW THEM OUT.
+
+IT TAPS ON THE WALL AT NIGHT. I HAVE STARTED TAPPING BACK."
+texture = ExtResource("52")
+title = "THE ONE WHO STAYED"
+z_index = 2
+
+[node name="Record20" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(9560, 4350)
+prompt_text = "F - READ THE SLATE"
+reach = 30.0
+screen = Rect2(0, 0, 0, 0)
+text = "HER KIND SING. THE KEEPER DOES NOT. WE MADE IT OUT OF WHAT WAS LEFT, AND WE NEVER GAVE IT A VOICE."
+texture = ExtResource("52")
+title = "UNDER THE THROAT"
+z_index = 2
+
+[node name="Record21" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(350, 200)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "THE TOP OF A MOUNTAIN. IT WAS THE HIGHEST PLACE THERE WAS. WE LEFT IT SHOWING, SO THAT WE WOULD REMEMBER THERE HAD BEEN LAND."
+texture = ExtResource("52")
+title = "SCRATCHED IN THE STONE"
+z_index = 2
+
+[node name="Record22" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(2350, 566)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "DAY 31. THE FLAG'S UP. OSEI HEARD SINGING ON THE SONAR LAST NIGHT. WE'RE GOING DOWN TO LOOK.
+
+(There is no day 32.)"
+texture = ExtResource("52")
+title = "ASTRA-4 LOG"
+z_index = 2
+
+[node name="Record23" type="Node2D" parent="Gameplay"]
+script = ExtResource("51")
+alien = true
+position = Vector2(15790, 3438)
+prompt_text = "F - READ THE SLATE"
+reach = 60.0
+screen = Rect2(0, 0, 0, 0)
+text = "THEY WANT TO WAKE THE SECOND EGG. I HAVE CARRIED IT BACK DOWN, UNDER THE DROP, WHERE THEY ARE AFRAID TO GO. LET THEM THINK IT DIED."
+texture = ExtResource("52")
+title = "HIDDEN UNDER THE FLOOR"
+z_index = 2
+
+[node name="Narrator" type="AudioStreamPlayer" parent="Gameplay"]
+script = ExtResource("53")
+
+[node name="Subtitles" type="CanvasLayer" parent="Gameplay"]
+script = ExtResource("54")
+thought_speakers = PackedStringArray("CADET")
+
+[node name="IntroCutscene" type="CanvasLayer" parent="Gameplay"]
+script = ExtResource("56")
+drop_x = 820.0
+lines = Array[ExtResource("55")]([SubResource("line1"), SubResource("line2"), SubResource("line3")])
+
+[node name="PlanetLink" type="CanvasLayer" parent="Gameplay"]
+script = ExtResource("57")
+always = true
+pickup = NodePath("../../Map/Laboratory/TritusExit")
+planet = "tritus"
+
+[node name="DevWarp" type="Node" parent="Gameplay"]
+script = ExtResource("58")
+geyser_index = -1
+intro = NodePath("../IntroCutscene")
+lake = Vector2(8130, 2170)
+lake_name = "THE DROP"
+more = Array[Vector2]([Vector2(24560, 3310), Vector2(24860, 3600), Vector2(25700, 4760), Vector2(27850, 4850), Vector2(34000, 6700), Vector2(38640, 5820)])
+more_names = PackedStringArray("THE MOORING", "DROWNED WORKS", "THE DEEP ROAD", "THE HOLLOW", "THE SLAB", "THE THROAT")
+names = PackedStringArray("START", "THE DIM", "CAVERN", "LABORATORY", "OBSERVATORY", "LOWER WARD", "PUMP HALL", "FLOATING YARD", "LISTENING ROOM")
+points = Array[Vector2]([Vector2(820, 120), Vector2(5760, 1640), Vector2(10540, 2290), Vector2(11420, 2340), Vector2(14488, 2340), Vector2(15140, 3310), Vector2(20230, 3310), Vector2(21450, 3310), Vector2(23470, 3310)])
+rig_index = -1
+
+[node name="Thought1" type="Node2D" parent="Gameplay"]
+script = ExtResource("59")
+area = Rect2(250, -220, 260, 190)
+cooldown = 1000000000.0
+text = "Somebody planted a flag. ASTRA-4... they made it this far out?"
+
+[node name="Thought2" type="Node2D" parent="Gameplay"]
+script = ExtResource("59")
+area = Rect2(2420, 100, 200, 700)
+cooldown = 1000000000.0
+text = "The bottom's falling away. Kelp ahead, taller than the trees back on Arcadia."
+
+[node name="Thought3" type="Node2D" parent="Gameplay"]
+script = ExtResource("59")
+area = Rect2(5480, 700, 220, 1100)
+cooldown = 1000000000.0
+text = "It's getting dark. Headlamp's on. Those lights... they're alive."
+
+[node name="Thought4" type="Node2D" parent="Gameplay"]
+script = ExtResource("59")
+area = Rect2(8110, 1900, 260, 480)
+cooldown = 1000000000.0
+text = "It just drops. No bottom. But those stones carry on across, into the rock..."
+
+[node name="Thought5" type="Node2D" parent="Gameplay"]
+script = ExtResource("59")
+area = Rect2(13040, 2100, 150, 260)
+cooldown = 1000000000.0
+text = "The whole floor's a tide pool. Bring the water up, and those pods will float."
+
+[node name="Thought6" type="Node2D" parent="Gameplay"]
+script = ExtResource("59")
+area = Rect2(14860, 2100, 200, 260)
+cooldown = 1000000000.0
+text = "The lower door. Sealed, from this side. Whatever's down there, they shut it in and left."
+
+[node name="Coins" type="Node2D" parent="Map"]
+z_index = 1
+
+[node name="Coin1" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(390, -90)
+
+[node name="Coin2" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(430, -90)
+
+[node name="Coin3" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(1100, 330)
+
+[node name="Coin4" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(1140, 330)
+
+[node name="Coin5" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(1560, 240)
+
+[node name="Coin6" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(2080, 430)
+
+[node name="Coin7" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(2120, 440)
+
+[node name="Coin8" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3300, 540)
+
+[node name="Coin9" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3350, 535)
+
+[node name="Coin10" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3560, 840)
+
+[node name="Coin11" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3600, 850)
+
+[node name="Coin12" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(4330, 930)
+
+[node name="Coin13" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(5250, 970)
+
+[node name="Coin14" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(5290, 975)
+
+[node name="Coin15" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(7170, 1970)
+
+[node name="Coin16" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(7210, 1970)
+
+[node name="Coin17" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(7250, 1970)
+
+[node name="Coin18" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3740, 946)
+
+[node name="Coin19" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3780, 946)
+
+[node name="Coin20" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3820, 946)
+
+[node name="Coin21" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(3860, 946)
+
+[node name="Coin22" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9510, 4330)
+
+[node name="Coin23" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9610, 4330)
+
+[node name="Coin24" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(22920, 4280)
+
+[node name="Coin25" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(22960, 4280)
+
+[node name="Coin26" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(23000, 4280)
+
+[node name="Coin27" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(23040, 4280)
+
+[node name="Coin28" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(23900, 3880)
+
+[node name="Coin29" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(24400, 3880)
+
+[node name="Coin30" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(24940, 4420)
+
+[node name="Coin31" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(23980, 4280)
+
+[node name="Coin32" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(6100, 1420)
+
+[node name="Coin33" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(6150, 1415)
+
+[node name="Coin34" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(6880, 1530)
+
+[node name="Coin35" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(7180, 1750)
+
+[node name="Coin36" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(7220, 1745)
+
+[node name="Coin37" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(7650, 2060)
+
+[node name="Coin38" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9200, 2280)
+
+[node name="Coin39" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9240, 2290)
+
+[node name="Coin40" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9720, 2300)
+
+[node name="Coin41" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(10900, 2280)
+
+[node name="Coin42" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(11630, 2330)
+
+[node name="Coin43" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(12060, 2330)
+
+[node name="Coin44" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(12500, 2330)
+
+[node name="Coin45" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(13440, 2500)
+
+[node name="Coin46" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(13770, 2500)
+
+[node name="Coin47" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(14620, 2330)
+
+[node name="Coin48" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(14740, 2330)
+
+[node name="Coin49" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(15400, 3300)
+
+[node name="Coin50" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(16160, 3300)
+
+[node name="Coin51" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(17150, 3300)
+
+[node name="Coin52" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(18560, 3300)
+
+[node name="Coin53" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(18600, 3010)
+
+[node name="Coin54" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(19580, 3300)
+
+[node name="Coin55" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(19620, 3300)
+
+[node name="Coin56" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(400, 175)
+
+[node name="Coin57" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(440, 175)
+
+[node name="Coin58" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(1540, 375)
+
+[node name="Coin59" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(1580, 375)
+
+[node name="Coin60" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(2380, 545)
+
+[node name="Coin61" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(2420, 545)
+
+[node name="Coin62" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(6110, 1730)
+
+[node name="Coin63" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(6136, 1730)
+
+[node name="Coin64" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(10590, 1870)
+
+[node name="Coin65" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(10620, 1870)
+
+[node name="Coin66" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(12280, 2450)
+
+[node name="Coin67" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(12320, 2450)
+
+[node name="Coin68" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(15660, 3420)
+
+[node name="Coin69" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(15700, 3420)
+
+[node name="Coin70" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(15740, 3420)
+
+[node name="Coin71" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(22000, 3470)
+
+[node name="Coin72" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(22040, 3470)
+
+[node name="Coin73" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(22080, 3470)
+
+[node name="Coin74" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(20300, 3300)
+
+[node name="Coin75" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(22040, 3322)
+
+[node name="Coin76" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(23600, 3300)
+
+[node name="Coin77" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(24100, 3300)
+
+[node name="Coin78" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(8680, 4840)
+
+[node name="Coin79" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9060, 4700)
+
+[node name="Coin80" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9380, 4570)
+
+[node name="Coin81" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9700, 5170)
+
+[node name="Coin82" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9000, 5310)
+
+[node name="Coin83" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(8720, 5680)
+
+[node name="Coin84" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(8630, 5540)
+
+[node name="Coin85" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9100, 5820)
+
+[node name="Coin86" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9560, 5820)
+
+[node name="Coin87" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9700, 5820)
+
+[node name="Coin88" parent="Map/Coins" instance=ExtResource("60")]
+position = Vector2(9760, 5820)
+
+[node name="UpgradeShop" parent="." instance=ExtResource("61")]
+
+[node name="RpgHud" parent="." instance=ExtResource("62")]
+align_right = true
+show_wood = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("63")

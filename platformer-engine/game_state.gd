@@ -51,18 +51,51 @@ const STARS := preload("res://Ship/star_system.gd")
 var planets_done := {}     # planets whose story is finished, e.g. {"arcadia": true}
 var ship_seen := false     # the opening cutscene aboard the ship has played
 var news := ""             # a planet finished since the star map was last open (it plays the unlock)
+var planets_reached := {}  # planets the cadet has landed on: those stay open for good
 var taken := {}            # coins picked up and ore paid for, so revisiting a planet doesn't pay twice
+
+## Which planets are finished and reached is kept on disk, so closing the game (or starting it in the middle) doesn't
+## lock them again. Delete the file to start over. Not while a tool script runs the game, so tests never touch it.
+var save_path := "user://planets.json"
+var saving := not OS.get_cmdline_args().has("--script")
+
+
+func _ready() -> void:
+	load_planets()
+
+
+func load_planets() -> void:
+	if not saving or not FileAccess.file_exists(save_path): return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
+	if not data is Dictionary: return
+	for id: String in data.get("done", []): planets_done[id] = true
+	for id: String in data.get("reached", []): planets_reached[id] = true
+
+
+func save_planets() -> void:
+	if not saving: return
+	var file := FileAccess.open(save_path, FileAccess.WRITE)
+	if file: file.store_string(JSON.stringify({"done": planets_done.keys(), "reached": planets_reached.keys()}))
 
 
 func finish_planet(id: String) -> void:
 	if planets_done.has(id): return
 	planets_done[id] = true
 	news = id
+	save_planets()
+
+
+## The cadet has landed there (every planet's PlanetLink says so).
+func reach_planet(id: String) -> void:
+	ship_seen = true          # nobody gets there without the ship
+	if planets_reached.has(id): return
+	planets_reached[id] = true
+	save_planets()
 
 
 func planet_unlocked(id: String) -> bool:
 	var needs: String = STARS.find(id).needs
-	return needs == "" or planets_done.has(needs)
+	return needs == "" or planets_done.has(needs) or planets_reached.has(id)
 
 
 ## Marks something in the level as taken for good. False if it already was, on an earlier visit.

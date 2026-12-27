@@ -1,5 +1,6 @@
 extends CanvasLayer
-## Upgrade shop. Tab / U opens it; the game pauses while it is open.
+## Upgrade shop. Tab / U shows the list; buying only works at a station on Earth (open_category).
+## The game pauses while it is open.
 ## Built from the same palette, pixel font and icons as the Planet 1 HUD (see pixel_ui.gd).
 
 const SHOP_ACTION := "shop"
@@ -13,6 +14,7 @@ var detail_label: Label
 var rows := {}
 var category_headers := {}
 var filter_category := ""
+var can_shop := false   # true only when opened from a station
 var title_label: Label
 var detail_id := ""
 
@@ -22,7 +24,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("upgrade_shop")
 
-	_build_ui()
+	# The scene (upgrade_shop.tscn) already holds the window. A bare CanvasLayer with this
+	# script still works: it builds the same window in code (levels use the scene).
+	if has_node("ShopRoot"):
+		_wire_scene()
+	else:
+		_build_ui()
 	root.visible = false
 
 	Upgrades.changed.connect(_refresh)
@@ -40,6 +47,7 @@ func _exit_tree() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if not is_open and get_tree().paused: return
 	if event.is_action_pressed(SHOP_ACTION):
 		# never opens over a cutscene or another screen (closing always works)
 		if not is_open and Letterbox.busy(self):
@@ -57,12 +65,14 @@ func _toggle() -> void:
 	if is_open:
 		_close()
 	else:
+		can_shop = false
 		_set_filter("")
 		_open()
 
 
 ## Open the shop showing only one category (used by the vendor booths on Terra).
 func open_category(category: String) -> void:
+	can_shop = true
 	_set_filter(category)
 	if not is_open:
 		_open()
@@ -73,7 +83,7 @@ func open_category(category: String) -> void:
 func _set_filter(category: String) -> void:
 	filter_category = category
 	if title_label:
-		title_label.text = category.to_upper() if category != "" else "UPGRADES"
+		title_label.text = category.to_upper() if category != "" else "UPGRADES - BUY ON TERRA"
 	for cat in category_headers:
 		(category_headers[cat] as Control).visible = category == "" or cat == category
 	for id in rows:
@@ -139,6 +149,51 @@ func _divider() -> ColorRect:
 
 
 #region UI construction
+## Hook up the nodes that live in upgrade_shop.tscn (edit the window there).
+func _wire_scene() -> void:
+	root = $ShopRoot
+	title_label = $ShopRoot/Centre/Frame/Layout/Header/Title
+	coin_label = $ShopRoot/Centre/Frame/Layout/Header/CoinBalance
+	detail_label = $ShopRoot/Centre/Frame/Layout/Footer/DetailLine
+
+	var close_button := $ShopRoot/Centre/Frame/Layout/Header/CloseButton as Button
+	close_button.pressed.connect(_close)
+
+	var scroll := $ShopRoot/Centre/Frame/Layout/Scroll as ScrollContainer
+	_build_list($ShopRoot/Centre/Frame/Layout/Scroll/List)
+	_style_scrollbar(scroll)
+
+
+## The rows come from Upgrades, so they are built at runtime in both paths.
+func _build_list(list: VBoxContainer) -> void:
+	for category in Upgrades.CATEGORIES:
+		var ids: Array = []
+		for id in Upgrades.get_ids():
+			if Upgrades.get_def(id).get("category", "") == category:
+				ids.append(id)
+
+		if ids.is_empty():
+			continue
+
+		category_headers[category] = _add_category(list, category)
+		for id in ids:
+			_add_row(list, id)
+
+	var end_spacer := Control.new()
+	end_spacer.custom_minimum_size = Vector2(0, 8)
+	list.add_child(end_spacer)
+
+
+## Flat scrollbar so it matches the window.
+func _style_scrollbar(scroll: ScrollContainer) -> void:
+	var vbar := scroll.get_v_scroll_bar()
+	vbar.custom_minimum_size = Vector2(8, 0)
+	vbar.add_theme_stylebox_override("scroll", PixelUI.box(PixelUI.BG, PixelUI.BG, 0, 0))
+	vbar.add_theme_stylebox_override("grabber", PixelUI.box(PixelUI.BORDER_DIM, PixelUI.BORDER_DIM, 0, 0))
+	vbar.add_theme_stylebox_override("grabber_hover", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
+	vbar.add_theme_stylebox_override("grabber_pressed", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
+
+
 func _build_ui() -> void:
 	root = Control.new()
 	root.name = "ShopRoot"
@@ -185,6 +240,17 @@ func _build_ui() -> void:
 	coin_label.name = "CoinBalance"
 	header.add_child(coin_label)
 
+	# Click-to-close X so the window does not depend on knowing the Esc key.
+	var close_button := Button.new()
+	close_button.name = "CloseButton"
+	close_button.text = "X"
+	close_button.focus_mode = Control.FOCUS_NONE
+	close_button.custom_minimum_size = Vector2(28, 28)
+	close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_style_button(close_button)
+	close_button.pressed.connect(_close)
+	header.add_child(close_button)
+
 	layout.add_child(_divider())
 
 	# Scrollable upgrade list.
@@ -202,38 +268,27 @@ func _build_ui() -> void:
 	list.add_theme_constant_override("separation", 0)
 	scroll.add_child(list)
 
-	for category in Upgrades.CATEGORIES:
-		var ids: Array = []
-		for id in Upgrades.get_ids():
-			if Upgrades.get_def(id).get("category", "") == category:
-				ids.append(id)
-
-		if ids.is_empty():
-			continue
-
-		category_headers[category] = _add_category(list, category)
-		for id in ids:
-			_add_row(list, id)
-
-	var end_spacer := Control.new()
-	end_spacer.custom_minimum_size = Vector2(0, 8)
-	list.add_child(end_spacer)
+	_build_list(list)
 
 	layout.add_child(_divider())
 
-	# One line for the upgrade under the cursor / keyboard focus.
+	# One line for the upgrade under the cursor / keyboard focus, plus the close key.
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 12)
+	layout.add_child(footer)
+
 	detail_label = PixelUI.label("", 20, PixelUI.TEXT_DIM)
 	detail_label.name = "DetailLine"
+	detail_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	detail_label.custom_minimum_size = Vector2(0, 22)
-	layout.add_child(detail_label)
+	footer.add_child(detail_label)
 
-	# Flat scrollbar so it matches the window.
-	var vbar := scroll.get_v_scroll_bar()
-	vbar.custom_minimum_size = Vector2(8, 0)
-	vbar.add_theme_stylebox_override("scroll", PixelUI.box(PixelUI.BG, PixelUI.BG, 0, 0))
-	vbar.add_theme_stylebox_override("grabber", PixelUI.box(PixelUI.BORDER_DIM, PixelUI.BORDER_DIM, 0, 0))
-	vbar.add_theme_stylebox_override("grabber_hover", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
-	vbar.add_theme_stylebox_override("grabber_pressed", PixelUI.box(PixelUI.BORDER, PixelUI.BORDER, 0, 0))
+	var close_hint := PixelUI.label("ESC - CLOSE", 14, PixelUI.TEXT_DIM)
+	close_hint.name = "CloseHint"
+	close_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	footer.add_child(close_hint)
+
+	_style_scrollbar(scroll)
 
 
 func _add_category(list: VBoxContainer, text: String) -> HBoxContainer:
@@ -244,6 +299,7 @@ func _add_category(list: VBoxContainer, text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	list.add_child(row)
+	row.visibility_changed.connect(func() -> void: spacer.visible = row.visible)      # (a hidden category takes no room)
 
 	var label := PixelUI.label(text.to_upper(), 10, PixelUI.BORDER)
 	row.add_child(label)
@@ -260,6 +316,11 @@ func _add_row(list: VBoxContainer, id: String) -> void:
 	var rest_box := PixelUI.box(PixelUI.BG_ROW, PixelUI.BG_ROW, 0, 5)
 	var hover_box := PixelUI.box(PixelUI.BG_ROW_HOVER, PixelUI.BG_ROW_HOVER, 0, 5)
 
+	if def.has("badge"):
+		for box: StyleBoxFlat in [rest_box, hover_box]:
+			box.border_width_left = 4
+			box.border_color = PixelUI.GOLD
+
 	var row_panel := PanelContainer.new()
 	row_panel.name = "Row_" + id
 	row_panel.add_theme_stylebox_override("panel", rest_box)
@@ -272,9 +333,22 @@ func _add_row(list: VBoxContainer, id: String) -> void:
 	row.add_theme_constant_override("separation", 10)
 	row_panel.add_child(row)
 
+	if id in Field.DRONES:
+		var icon := Control.new()
+		icon.custom_minimum_size = Vector2(76,60)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.draw.connect(_paint_drone.bind(icon,id))
+		row.add_child(icon)
 	var name_label := PixelUI.label(def.get("name", id), 20, PixelUI.TEXT)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(name_label)
+	if def.has("badge"):                                       # the one to buy first
+		var words := VBoxContainer.new()
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.alignment = BoxContainer.ALIGNMENT_CENTER
+		words.add_child(name_label)
+		words.add_child(PixelUI.label(def.badge, 20, PixelUI.GOLD))
+		row.add_child(words)
+	else: row.add_child(name_label)
 
 	# One square per level: filled when bought.
 	var pips := HBoxContainer.new()
@@ -328,6 +402,10 @@ func _add_row(list: VBoxContainer, id: String) -> void:
 #endregion
 
 
+func _paint_drone(icon: Control, id: String) -> void:
+	DroneArt.paint(icon, Vector2(38,30), id, 0, 0.0)
+
+
 func _on_row_hover(id: String, hovered: bool) -> void:
 	if not rows.has(id):
 		return
@@ -379,8 +457,10 @@ func _refresh() -> void:
 			cost_label.add_theme_color_override("font_color", PixelUI.GOLD if affordable else PixelUI.BAD)
 			cost_icon.visible = true
 			cost_icon.modulate = Color.WHITE if affordable else Color(1.0, 0.55, 0.5)
-			button.text = "BUY"
-			button.disabled = not affordable
+			button.text = "BUY" if can_shop else "VIEW"
+			if can_shop and id in Field.DRONES and level > 0:
+				button.text = "MK %d" % (level+1)
+			button.disabled = not (can_shop and affordable)
 
 	# Do not leave the focus ring on a button that just became disabled.
 	var focus_owner := get_viewport().gui_get_focus_owner()
@@ -389,7 +469,9 @@ func _refresh() -> void:
 
 
 func _on_buy_pressed(id: String) -> void:
-	if Upgrades.buy(id):
+	if is_open and can_shop and rows[id].panel.visible and Upgrades.buy(id):
+		if id in Field.DRONES:
+			Field.notice.emit("%s MK %d   /   %s" % [id.to_upper(), Upgrades.get_level(id), "MAIN DRONE, X USES ITS POWER" if Field.active == id else ("SUPPORT DRONE, V SWAPS" if Field.support == id else "J TO EQUIP IT")])
 		_flash_row(id)
 
 

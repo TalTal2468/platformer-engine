@@ -1,7 +1,10 @@
 extends CanvasLayer
-## Top-left RPG HUD: log icon + wood count, coin icon + coin count, and the shop hint.
-## Drop one of these into any level that should show the RPG counters (main_world,
-## level_1, planet_1). Uses the same PixelUI palette and ARRO pixel font as the shop.
+## The RPG HUD — scene: res://rpg_hud.tscn.
+## Log icon + wood count, coin icon + coin count, and the shop hint. Drop the scene into any
+## level that should show the RPG counters (main_world, level_1, planet_1).
+## Edit the look in rpg_hud.tscn; the script only fills in the numbers.
+## A bare CanvasLayer with this script still works: it builds the same HUD in code
+## (no level needs that now; they all use the scene).
 
 @export var show_wood := true
 @export var show_hint := true
@@ -22,7 +25,14 @@ var current_coin_amount: int = 0
 func _ready() -> void:
 	layer = 10
 
-	_build()
+	if has_node("HudPanel"):
+		_wire_scene()
+	else:
+		_build()
+
+	wood_cell.visible = show_wood
+	hint.visible = show_hint
+
 	GameState.wood_changed.connect(_on_wood_changed)
 	GameState.coins_changed.connect(_on_coins_changed)
 
@@ -33,10 +43,20 @@ func _ready() -> void:
 		call_deferred("_place_right")
 		get_viewport().size_changed.connect(_place_right)
 		panel.resized.connect(_place_right)
-		if hint:
-			hint.resized.connect(_place_right)
+		hint.resized.connect(_place_right)
 
 
+## Hook up the nodes that live in rpg_hud.tscn (edit the HUD there).
+func _wire_scene() -> void:
+	panel = $HudPanel
+	wood_cell = $HudPanel/Row/WoodCell
+	coin_cell = $HudPanel/Row/CoinCell
+	wood_label = $HudPanel/Row/WoodCell/Value
+	coin_label = $HudPanel/Row/CoinCell/Value
+	hint = $ShopHint
+
+
+## Fallback for a bare CanvasLayer: builds the same HUD in code.
 func _build() -> void:
 	panel = PanelContainer.new()
 	panel.name = "HudPanel"
@@ -52,22 +72,20 @@ func _build() -> void:
 	row.add_theme_constant_override("separation", 18)
 	panel.add_child(row)
 
-	if show_wood:
-		wood_cell = _cell(row, PixelUI.WOOD_ICON, Vector2(112, 24), PixelUI.TEXT)
-		wood_label = wood_cell.get_node("Value")
+	wood_cell = _cell(row, PixelUI.WOOD_ICON, Vector2(112, 24), PixelUI.TEXT)
+	wood_label = wood_cell.get_node("Value")
 
 	coin_cell = _cell(row, PixelUI.COIN_ICON, Vector2(28, 28), PixelUI.GOLD)
 	coin_label = coin_cell.get_node("Value")
 
-	if show_hint:
-		hint = Label.new()
-		hint.name = "ShopHint"
-		hint.position = Vector2(18, 62)
-		hint.text = "TAB - UPGRADES"
-		PixelUI.apply_label(hint, 14, Color(PixelUI.TEXT_DIM, 0.85))
-		hint.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.06))
-		hint.add_theme_constant_override("outline_size", 4)
-		add_child(hint)
+	hint = Label.new()
+	hint.name = "ShopHint"
+	hint.position = Vector2(18, 62)
+	hint.text = "TAB - UPGRADES"
+	PixelUI.apply_label(hint, 14, Color(PixelUI.TEXT_DIM, 0.85))
+	hint.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.06))
+	hint.add_theme_constant_override("outline_size", 4)
+	add_child(hint)
 
 
 ## Out of the way during cutscenes.
@@ -81,8 +99,7 @@ func _place_right() -> void:
 
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	panel.position = Vector2(view.x - panel.size.x - 16, 16)
-	if hint:
-		hint.position = Vector2(view.x - hint.size.x - 18, 62)
+	hint.position = Vector2(view.x - hint.size.x - 18, 62)
 
 
 func _cell(parent: HBoxContainer, icon_path: String, icon_size: Vector2, color: Color) -> HBoxContainer:

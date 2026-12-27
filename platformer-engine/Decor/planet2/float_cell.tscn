@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Planet2/float_cell.png" id="1_art"]
+
+[node name="FloatCell" type="Node2D"]
+z_index = 6
+
+[node name="Art" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_art")

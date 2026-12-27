@@ -1,0 +1,462 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/terra/cape/cape_sky.gd" id="e1"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cape/clouds.png" id="e2"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cape/far.png" id="e3"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cape/pads.png" id="e4"]
+[ext_resource type="Script" path="res://Decor/terra/cape/rocket_launch.gd" id="e5"]
+[ext_resource type="Script" path="res://Decor/terra/sky_road.gd" id="e6"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cape/near.png" id="e7"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cape/ground.png" id="e8"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="e9"]
+[ext_resource type="Script" path="res://Decor/terra/train_station.gd" id="e10"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cape/station.png" id="e11"]
+[ext_resource type="Script" path="res://Decor/wall_sign.gd" id="e12"]
+[ext_resource type="Texture2D" path="res://Assets/earth/cape/hall.png" id="e13"]
+[ext_resource type="Script" path="res://Decor/terra/cape/cape_prop.gd" id="e14"]
+[ext_resource type="Script" path="res://Decor/terra/cape/dive_tank.gd" id="e15"]
+[ext_resource type="Script" path="res://Decor/terra/cape/launch_board.gd" id="e16"]
+[ext_resource type="Script" path="res://vendor_station.gd" id="e17"]
+[ext_resource type="Script" path="res://Field/suit_bay.gd" id="e18"]
+[ext_resource type="Script" path="res://event_trigger.gd" id="e19"]
+[ext_resource type="Script" path="res://checkpoint_event.gd" id="e20"]
+[ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="e21"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="e22"]
+[ext_resource type="PackedScene" path="res://upgrade_shop.tscn" id="e23"]
+[ext_resource type="Script" path="res://Ship/planet_link.gd" id="e24"]
+[ext_resource type="Script" path="res://narrator.gd" id="e25"]
+[ext_resource type="Script" path="res://subtitle_box.gd" id="e26"]
+[ext_resource type="Script" path="res://voice_line.gd" id="e27"]
+[ext_resource type="Script" path="res://Decor/terra/cape/cape_intro.gd" id="e28"]
+[ext_resource type="Shader" path="res://Decor/terra/cape/sea.gdshader" id="e29"]
+[ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+
+[sub_resource type="Resource" id="line1"]
+script = ExtResource("e27")
+text = "Cape line, express. Twelve thousand kilometres, most of them under water. Sit back, cadet."
+
+[sub_resource type="Resource" id="line2"]
+script = ExtResource("e27")
+text = "That is the floor of the Pacific. And those are whales. Friendly ones, for a change."
+
+[sub_resource type="Resource" id="line3"]
+script = ExtResource("e27")
+text = "Good morning, Cape Meridian! Look out of the window. That one is ours, and she is right on time."
+
+[sub_resource type="Resource" id="line4"]
+script = ExtResource("e27")
+text = "The Suit Works is just past the station. Whatever stands between you and the vacuum is made there."
+
+[sub_resource type="ShaderMaterial" id="sea"]
+shader = ExtResource("e29")
+shader_parameter/size = Vector2(5000, 200)
+
+[sub_resource type="RectangleShape2D" id="west"]
+size = Vector2(5564, 1000)
+
+[sub_resource type="RectangleShape2D" id="east"]
+size = Vector2(2164, 1000)
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(1000, 1000)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(40, 900)
+
+[sub_resource type="RectangleShape2D" id="check"]
+size = Vector2(140, 320)
+
+[node name="CapeMeridian" type="Node2D"]
+
+[node name="Sky" type="Node2D" parent="."]
+z_index = -100
+position = Vector2(0, -190)
+script = ExtResource("e1")
+
+[node name="Coast" type="Node2D" parent="."]
+
+[node name="Clouds" type="Parallax2D" parent="Coast"]
+z_index = -90
+scroll_scale = Vector2(0.02, 1)
+repeat_size = Vector2(2400, 0)
+autoscroll = Vector2(-4, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Coast/Clouds"]
+position = Vector2(0, -600)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e2")
+
+[node name="Far" type="Parallax2D" parent="Coast"]
+z_index = -80
+scroll_scale = Vector2(0.05, 1)
+repeat_size = Vector2(2400, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Coast/Far"]
+position = Vector2(0, -646)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e3")
+
+[node name="Sea" type="Parallax2D" parent="Coast"]
+z_index = -75
+scroll_scale = Vector2(0.05, 1)
+
+[node name="Water" type="ColorRect" parent="Coast/Sea"]
+material = SubResource("sea")
+offset_left = -1400.0
+offset_top = -190.0
+offset_right = 3600.0
+offset_bottom = 10.0
+mouse_filter = 2
+
+[node name="Pads" type="Parallax2D" parent="Coast"]
+z_index = -60
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(3200, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Coast/Pads"]
+position = Vector2(-458, -692)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e4")
+
+[node name="Rocket" type="Node2D" parent="Coast/Pads"]
+position = Vector2(1142, -108)
+scale = Vector2(2, 2)
+script = ExtResource("e5")
+
+[node name="Traffic" type="Parallax2D" parent="Coast"]
+z_index = -58
+scroll_scale = Vector2(0.24, 1)
+
+[node name="Road" type="Node2D" parent="Coast/Traffic"]
+position = Vector2(0, -470)
+script = ExtResource("e6")
+from_x = -1900.0
+to_x = 3300.0
+cars = 14
+speed = 130.0
+size = 1.0
+lane_gap = 34.0
+shade = Color(0.86, 0.7, 0.86, 1)
+
+[node name="Near" type="Parallax2D" parent="Coast"]
+z_index = -40
+scroll_scale = Vector2(0.5, 1)
+
+[node name="Art" type="Sprite2D" parent="Coast/Near"]
+position = Vector2(-2300, -540)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e7")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="West" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-1518, 500)
+shape = SubResource("west")
+
+[node name="East" type="CollisionShape2D" parent="Ground"]
+position = Vector2(3318, 500)
+shape = SubResource("east")
+
+[node name="TankFloor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(1750, 1264)
+shape = SubResource("floor")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-1740, -450)
+shape = SubResource("wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(3580, -450)
+shape = SubResource("wall")
+
+[node name="DeckWest" type="TextureRect" parent="."]
+z_index = -2
+texture_filter = 1
+offset_left = -4300.0
+offset_right = -1525.0
+offset_bottom = 420.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("e8")
+stretch_mode = 1
+
+[node name="DeckEast" type="TextureRect" parent="."]
+z_index = -2
+texture_filter = 1
+offset_left = 2250.0
+offset_right = 4275.0
+offset_bottom = 420.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("e8")
+stretch_mode = 1
+
+[node name="DarkWest" type="ColorRect" parent="."]
+z_index = -2
+offset_left = -4300.0
+offset_top = 840.0
+offset_right = 1250.0
+offset_bottom = 2400.0
+mouse_filter = 2
+color = Color(0.0784, 0.0706, 0.1412, 1)
+
+[node name="DarkMid" type="ColorRect" parent="."]
+z_index = -2
+offset_left = 1250.0
+offset_top = 780.0
+offset_right = 2250.0
+offset_bottom = 2400.0
+mouse_filter = 2
+color = Color(0.0784, 0.0706, 0.1412, 1)
+
+[node name="DarkEast" type="ColorRect" parent="."]
+z_index = -2
+offset_left = 2250.0
+offset_top = 840.0
+offset_right = 6300.0
+offset_bottom = 2400.0
+mouse_filter = 2
+color = Color(0.0784, 0.0706, 0.1412, 1)
+
+[node name="Rail" type="ColorRect" parent="."]
+z_index = -7
+offset_left = -4300.0
+offset_top = -5.0
+offset_right = -384.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.15, 0.16, 0.29, 1)
+
+[node name="Buffer" type="ColorRect" parent="."]
+z_index = -5
+offset_left = -392.0
+offset_top = -46.0
+offset_right = -380.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.92, 0.5, 0.3, 1)
+
+[node name="Player" parent="." instance=ExtResource("e9")]
+z_index = 3
+position = Vector2(-1100, -2)
+floor_constant_speed = true
+floor_snap_length = 12.0
+base_zoom = 0.85
+can_toggle_gravity = false
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+ignore_rotation = false
+zoom = Vector2(0.25, 0.25)
+position = Vector2(0, -240)
+position_smoothing_enabled = true
+
+[node name="Station" type="Node2D" parent="."]
+position = Vector2(-1100, 0)
+script = ExtResource("e10")
+
+[node name="Roof" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(-1720, -340)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e11")
+
+[node name="Name" type="Node2D" parent="."]
+z_index = -4
+position = Vector2(-1000, -196)
+script = ExtResource("e12")
+text = "CAPE MERIDIAN"
+accent = Color(1, 0.62, 0.35, 1)
+
+[node name="Hall" type="Sprite2D" parent="."]
+z_index = -9
+position = Vector2(10, -460)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e13")
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Prop1" type="Node2D" parent="Props"]
+position = Vector2(-330, 0)
+script = ExtResource("e14")
+kind = 6
+
+[node name="Prop2" type="Node2D" parent="Props"]
+position = Vector2(-250, 0)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop3" type="Node2D" parent="Props"]
+position = Vector2(-150, 0)
+script = ExtResource("e14")
+kind = 3
+
+[node name="Prop4" type="Node2D" parent="Props"]
+position = Vector2(-70, 0)
+script = ExtResource("e14")
+kind = 2
+
+[node name="Prop5" type="Node2D" parent="Props"]
+position = Vector2(985, 0)
+script = ExtResource("e14")
+kind = 2
+
+[node name="Prop6" type="Node2D" parent="Props"]
+position = Vector2(1040, 0)
+script = ExtResource("e14")
+kind = 7
+
+[node name="Prop7" type="Node2D" parent="Props"]
+position = Vector2(2330, 0)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop8" type="Node2D" parent="Props"]
+position = Vector2(2400, 0)
+script = ExtResource("e14")
+kind = 8
+
+[node name="Prop9" type="Node2D" parent="Props"]
+position = Vector2(2500, 0)
+script = ExtResource("e14")
+kind = 1
+
+[node name="Prop10" type="Node2D" parent="Props"]
+position = Vector2(2610, 0)
+script = ExtResource("e14")
+kind = 3
+
+[node name="Prop11" type="Node2D" parent="Props"]
+position = Vector2(2700, 0)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop12" type="Node2D" parent="Props"]
+position = Vector2(2780, 0)
+script = ExtResource("e14")
+kind = 2
+
+[node name="Prop13" type="Node2D" parent="Props"]
+position = Vector2(3010, 0)
+script = ExtResource("e14")
+kind = 1
+
+[node name="Prop14" type="Node2D" parent="Props"]
+position = Vector2(3110, 0)
+script = ExtResource("e14")
+kind = 5
+
+[node name="Prop15" type="Node2D" parent="Props"]
+position = Vector2(3200, 0)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop16" type="Node2D" parent="Props"]
+position = Vector2(3290, 0)
+script = ExtResource("e14")
+kind = 4
+
+[node name="Prop17" type="Node2D" parent="Props"]
+position = Vector2(3400, 0)
+script = ExtResource("e14")
+kind = 6
+
+[node name="Prop18" type="Node2D" parent="Props"]
+position = Vector2(3480, 0)
+script = ExtResource("e14")
+kind = 3
+
+[node name="DiveTank" type="Node2D" parent="."]
+position = Vector2(1250, 0)
+script = ExtResource("e15")
+
+[node name="LaunchBoard" type="Node2D" parent="."]
+position = Vector2(2900, 0)
+script = ExtResource("e16")
+
+[node name="PierSign" type="Node2D" parent="."]
+z_index = -4
+position = Vector2(2560, -190)
+script = ExtResource("e12")
+text = "LAUNCH VIEW PIER"
+accent = Color(1, 0.62, 0.35, 1)
+
+[node name="Vendors" type="Node2D" parent="."]
+
+[node name="SuitWorks" type="Node2D" parent="Vendors"]
+position = Vector2(480, 0)
+script = ExtResource("e17")
+category = "Suit"
+title = "SUIT WORKS"
+
+[node name="Bay" type="Node2D" parent="Vendors/SuitWorks"]
+z_index = -4
+script = ExtResource("e18")
+
+[node name="SuitSign" type="Node2D" parent="."]
+z_index = -3
+position = Vector2(415, -226)
+script = ExtResource("e12")
+text = "SUIT WORKS"
+accent = Color(1, 0.6, 0.32, 1)
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(-1100, 0)
+script = ExtResource("e19")
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoint"]
+position = Vector2(0, -160)
+shape = SubResource("check")
+
+[node name="RespawnPoint" type="Marker2D" parent="Checkpoint"]
+position = Vector2(0, -2)
+
+[node name="CheckpointEvent" type="Node" parent="Checkpoint"]
+script = ExtResource("e20")
+respawn_point = NodePath("../RespawnPoint")
+
+[node name="RpgHud" parent="." instance=ExtResource("e21")]
+align_right = true
+show_wood = false
+show_hint = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("e22")
+
+[node name="UpgradeShop" parent="." instance=ExtResource("e23")]
+
+[node name="PlanetLink" type="CanvasLayer" parent="."]
+script = ExtResource("e24")
+planet = "earth"
+always_open = true
+
+[node name="Narrator" type="AudioStreamPlayer" parent="."]
+script = ExtResource("e25")
+
+[node name="Subtitles" type="CanvasLayer" parent="."]
+script = ExtResource("e26")
+thought_speakers = PackedStringArray("CADET")
+
+[node name="IntroCutscene" type="CanvasLayer" parent="."]
+script = ExtResource("e28")
+lines = Array[ExtResource("e27")]([SubResource("line1"), SubResource("line2"), SubResource("line3"), SubResource("line4")])
+
+[node name="CityDay" type="Node" parent="."]
+script = ExtResource("cityday")
+city = 1
+water = NodePath("../Coast/Sea/Water")

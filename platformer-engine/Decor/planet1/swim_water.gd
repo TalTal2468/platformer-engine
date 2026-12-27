@@ -21,6 +21,7 @@ var puff := 0.0
 var ripple := 0.0
 
 func _ready() -> void:
+	add_to_group("swim_water")
 	z_index = 6
 	z_as_relative = false
 	process_physics_priority = -10      # before the player moves, so it swims from this frame on

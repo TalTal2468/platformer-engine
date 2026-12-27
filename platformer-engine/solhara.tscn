@@ -1,0 +1,547 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/terra/solhara/desert_sky.gd" id="e1"]
+[ext_resource type="Script" path="res://Decor/terra/sky_road.gd" id="e2"]
+[ext_resource type="Texture2D" path="res://Assets/earth/solhara/near.png" id="e3"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/sand_block.gd" id="e4"]
+[ext_resource type="Script" path="res://Decor/planet1/builder_mark.gd" id="e5"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/speed_belt.gd" id="e6"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/sun_ring.gd" id="e7"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/shade_sail.gd" id="e8"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/sun_run.gd" id="e9"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="e10"]
+[ext_resource type="Script" path="res://Decor/terra/train_station.gd" id="e11"]
+[ext_resource type="Texture2D" path="res://Assets/earth/solhara/stop.png" id="e12"]
+[ext_resource type="Script" path="res://Decor/wall_sign.gd" id="e13"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/sol_prop.gd" id="e14"]
+[ext_resource type="Script" path="res://vendor_station.gd" id="e15"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/speed_booth.gd" id="e16"]
+[ext_resource type="PackedScene" path="res://coin.tscn" id="e17"]
+[ext_resource type="Script" path="res://event_trigger.gd" id="e18"]
+[ext_resource type="Script" path="res://checkpoint_event.gd" id="e19"]
+[ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="e20"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="e21"]
+[ext_resource type="PackedScene" path="res://upgrade_shop.tscn" id="e22"]
+[ext_resource type="Script" path="res://Ship/planet_link.gd" id="e23"]
+[ext_resource type="Script" path="res://narrator.gd" id="e24"]
+[ext_resource type="Script" path="res://subtitle_box.gd" id="e25"]
+[ext_resource type="Script" path="res://voice_line.gd" id="e26"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/sol_intro.gd" id="e27"]
+[ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+
+[sub_resource type="Resource" id="line1"]
+script = ExtResource("e26")
+text = "See that falcon? They keep them for racing, out here. That one has never lost to anything, and it knows it."
+
+[sub_resource type="Resource" id="line2"]
+script = ExtResource("e26")
+text = "Do not trust that, cadet. It is the heat. The city is there, though. Give it a moment."
+
+[sub_resource type="Resource" id="line3"]
+script = ExtResource("e26")
+text = "Solhara. All day it drinks the sun, and every evening it gives it back."
+
+[sub_resource type="Resource" id="line4"]
+script = ExtResource("e26")
+text = "Want to go fast? This is the place. The falcon waits in the plaza, and the tower at the end is the finish."
+
+[sub_resource type="RectangleShape2D" id="bLeft"]
+size = Vector2(40, 6400)
+
+[sub_resource type="RectangleShape2D" id="bRight"]
+size = Vector2(40, 6000)
+
+[sub_resource type="RectangleShape2D" id="check"]
+size = Vector2(140, 320)
+
+[node name="Solhara" type="Node2D"]
+
+[node name="Sky" type="Node2D" parent="."]
+z_index = -100
+script = ExtResource("e1")
+
+[node name="Traffic" type="Parallax2D" parent="."]
+z_index = -60
+scroll_scale = Vector2(0.24, 0.17)
+
+[node name="Road" type="Node2D" parent="Traffic"]
+position = Vector2(0, -60)
+script = ExtResource("e2")
+from_x = -1900.0
+to_x = 3300.0
+cars = 8
+speed = 110.0
+size = 1.0
+lane_gap = 34.0
+shade = Color(1, 0.78, 0.86, 1)
+
+[node name="Street" type="TextureRect" parent="."]
+z_index = -9
+texture_filter = 1
+texture_repeat = 2
+offset_left = -5560.0
+offset_top = -452.0
+offset_right = -2360.0
+offset_bottom = -222.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+modulate = Color(0.86, 0.74, 0.86, 1)
+texture = ExtResource("e3")
+stretch_mode = 1
+
+[node name="Shore" type="Node2D" parent="."]
+
+[node name="Plaza" type="StaticBody2D" parent="Shore"]
+position = Vector2(-4300, 0)
+script = ExtResource("e4")
+size = Vector2(5200, 1400)
+
+[node name="Stair" type="StaticBody2D" parent="Shore"]
+position = Vector2(900, 90)
+script = ExtResource("e4")
+size = Vector2(100, 1310)
+
+[node name="Desert" type="StaticBody2D" parent="Shore"]
+position = Vector2(1000, 180)
+script = ExtResource("e4")
+size = Vector2(7300, 1220)
+rock = true
+
+[node name="HouseA" type="StaticBody2D" parent="Shore"]
+position = Vector2(2820, -60)
+script = ExtResource("e4")
+size = Vector2(320, 80)
+carved = true
+
+[node name="HouseARear" type="StaticBody2D" parent="Shore"]
+position = Vector2(2820, 20)
+script = ExtResource("e4")
+size = Vector2(320, 160)
+back = true
+
+[node name="HouseAFront" type="StaticBody2D" parent="Shore"]
+position = Vector2(2820, 20)
+script = ExtResource("e4")
+size = Vector2(320, 160)
+cover = true
+found = "UNDER THE OLD HOUSE   /   THE BUILDERS CAME HERE FOR THE SUN TOO."
+
+[node name="HouseB" type="StaticBody2D" parent="Shore"]
+position = Vector2(3240, -300)
+script = ExtResource("e4")
+size = Vector2(280, 270)
+carved = true
+
+[node name="HouseBRear" type="StaticBody2D" parent="Shore"]
+position = Vector2(3240, -30)
+script = ExtResource("e4")
+size = Vector2(280, 210)
+back = true
+
+[node name="Wall" type="StaticBody2D" parent="Shore"]
+position = Vector2(6640, -240)
+script = ExtResource("e4")
+size = Vector2(1660, 1640)
+
+[node name="WallStep" type="StaticBody2D" parent="Shore"]
+position = Vector2(6540, -30)
+script = ExtResource("e4")
+size = Vector2(100, 1430)
+
+[node name="Glyph" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(2980, 130)
+script = ExtResource("e5")
+tint = Color(1, 0.72, 0.4, 1)
+strength = 0.8
+
+[node name="Belt1" type="StaticBody2D" parent="."]
+position = Vector2(1110, 0)
+script = ExtResource("e6")
+long = 650.0
+drop = 180.0
+
+[node name="Belt2" type="StaticBody2D" parent="."]
+position = Vector2(4560, -480)
+script = ExtResource("e6")
+long = 840.0
+drop = 660.0
+
+[node name="Rings" type="Node2D" parent="."]
+
+[node name="Ring1" type="Node2D" parent="Rings"]
+position = Vector2(1960, -200)
+script = ExtResource("e7")
+rise = 0.0
+
+[node name="Ring2" type="Node2D" parent="Rings"]
+position = Vector2(2280, -200)
+script = ExtResource("e7")
+rise = 0.0
+
+[node name="Ring3" type="Node2D" parent="Rings"]
+position = Vector2(2600, -200)
+script = ExtResource("e7")
+rise = 60.0
+
+[node name="Ring4" type="Node2D" parent="Rings"]
+position = Vector2(3760, -490)
+script = ExtResource("e7")
+rise = 220.0
+
+[node name="Ring5" type="Node2D" parent="Rings"]
+position = Vector2(4080, -570)
+script = ExtResource("e7")
+rise = 160.0
+
+[node name="Ring6" type="Node2D" parent="Rings"]
+position = Vector2(6010, -960)
+script = ExtResource("e7")
+rise = 0.0
+carry = 0.16
+
+[node name="Sails" type="Node2D" parent="."]
+
+[node name="Sail1" type="Node2D" parent="Sails"]
+position = Vector2(5560, -430)
+script = ExtResource("e8")
+mast = 610.0
+
+[node name="Sail2" type="Node2D" parent="Sails"]
+position = Vector2(5800, -640)
+script = ExtResource("e8")
+mast = 820.0
+tint = Color(0.19, 0.63, 0.64, 1)
+
+[node name="Tower" type="Node2D" parent="."]
+position = Vector2(6300, 180)
+script = ExtResource("e9")
+course = Array[Vector2]([Vector2(620, -104), Vector2(900, -190), Vector2(1900, -220), Vector2(2600, -230), Vector2(3000, -260), Vector2(3400, -440), Vector2(4100, -540), Vector2(5400, -620), Vector2(5800, -860), Vector2(6200, -1010), Vector2(6300, -1010)])
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-1740, -3000)
+shape = SubResource("bLeft")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(6700, -2700)
+shape = SubResource("bRight")
+
+[node name="Rail" type="ColorRect" parent="."]
+z_index = -7
+offset_left = -4300.0
+offset_top = -5.0
+offset_right = -284.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.13, 0.16, 0.29, 1)
+
+[node name="Buffer" type="ColorRect" parent="."]
+z_index = -5
+offset_left = -292.0
+offset_top = -46.0
+offset_right = -280.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.86, 0.6, 0.22, 1)
+
+[node name="Player" parent="." instance=ExtResource("e10")]
+z_index = 3
+position = Vector2(-1000, -2)
+floor_constant_speed = true
+floor_snap_length = 12.0
+base_zoom = 0.85
+can_toggle_gravity = false
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+ignore_rotation = false
+zoom = Vector2(0.25, 0.25)
+position = Vector2(0, -240)
+position_smoothing_enabled = true
+
+[node name="Station" type="Node2D" parent="."]
+position = Vector2(-1000, 0)
+script = ExtResource("e11")
+city = "solhara"
+
+[node name="Roof" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(-1620, -340)
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("e12")
+
+[node name="Name" type="Node2D" parent="."]
+z_index = -4
+position = Vector2(-880, -210)
+script = ExtResource("e13")
+text = "SOLHARA"
+accent = Color(1, 0.82, 0.45, 1)
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Prop1" type="Node2D" parent="Props"]
+position = Vector2(-230, 0)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop2" type="Node2D" parent="Props"]
+position = Vector2(-150, 0)
+script = ExtResource("e14")
+kind = 5
+
+[node name="Prop3" type="Node2D" parent="Props"]
+position = Vector2(130, 0)
+script = ExtResource("e14")
+kind = 3
+
+[node name="Prop4" type="Node2D" parent="Props"]
+position = Vector2(480, 0)
+script = ExtResource("e14")
+kind = 1
+
+[node name="Prop5" type="Node2D" parent="Props"]
+position = Vector2(560, 0)
+script = ExtResource("e14")
+kind = 2
+
+[node name="Prop6" type="Node2D" parent="Props"]
+position = Vector2(-420, 0)
+script = ExtResource("e14")
+kind = 6
+
+[node name="Prop7" type="Node2D" parent="Props"]
+position = Vector2(-560, 0)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop8" type="Node2D" parent="Props"]
+position = Vector2(-1240, 0)
+script = ExtResource("e14")
+kind = 5
+
+[node name="Prop9" type="Node2D" parent="Props"]
+position = Vector2(-700, 0)
+script = ExtResource("e14")
+kind = 1
+
+[node name="Prop10" type="Node2D" parent="Props"]
+position = Vector2(880, 0)
+script = ExtResource("e14")
+kind = 4
+
+[node name="Prop11" type="Node2D" parent="Props"]
+position = Vector2(2760, 180)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop12" type="Node2D" parent="Props"]
+position = Vector2(3180, 180)
+script = ExtResource("e14")
+kind = 3
+
+[node name="Prop13" type="Node2D" parent="Props"]
+position = Vector2(3560, 180)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop14" type="Node2D" parent="Props"]
+position = Vector2(4440, 180)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop15" type="Node2D" parent="Props"]
+position = Vector2(6100, 180)
+script = ExtResource("e14")
+kind = 7
+
+[node name="Prop16" type="Node2D" parent="Props"]
+position = Vector2(6460, 180)
+script = ExtResource("e14")
+kind = 0
+
+[node name="Prop17" type="Node2D" parent="Props"]
+position = Vector2(6500, 180)
+script = ExtResource("e14")
+kind = 6
+
+[node name="Vendors" type="Node2D" parent="."]
+z_index = -4
+
+[node name="MoveLab" type="Node2D" parent="Vendors"]
+position = Vector2(-20, 0)
+script = ExtResource("e15")
+category = "Movement"
+title = "MOVE LAB"
+accent = Color(1, 0.82, 0.45, 1)
+
+[node name="House" type="Node2D" parent="Vendors/MoveLab"]
+script = ExtResource("e16")
+
+[node name="DashTrack" type="Node2D" parent="Vendors"]
+position = Vector2(320, 0)
+script = ExtResource("e15")
+category = "Dash"
+title = "DASH TRACK"
+accent = Color(1, 0.82, 0.45, 1)
+
+[node name="House" type="Node2D" parent="Vendors/DashTrack"]
+script = ExtResource("e16")
+kind = 1
+
+[node name="SignMove" type="Node2D" parent="."]
+z_index = -3
+position = Vector2(-72, -276)
+script = ExtResource("e13")
+text = "MOVE LAB"
+accent = Color(1, 0.82, 0.45, 1)
+
+[node name="SignDash" type="Node2D" parent="."]
+z_index = -3
+position = Vector2(258, -276)
+script = ExtResource("e13")
+text = "DASH TRACK"
+accent = Color(1, 0.82, 0.45, 1)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1200, -50)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1300, -50)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1400, -50)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(1500, -50)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2120, -200)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2440, -200)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2760, -220)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2900, -110)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3060, -110)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3300, -350)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3380, -350)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3460, -350)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3920, -530)
+
+[node name="Coin14" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(4240, -610)
+
+[node name="Coin15" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(4700, -530)
+
+[node name="Coin16" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(4800, -530)
+
+[node name="Coin17" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(4900, -530)
+
+[node name="Coin18" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5000, -530)
+
+[node name="Coin19" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5100, -530)
+
+[node name="Coin20" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5560, -560)
+
+[node name="Coin21" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5560, -640)
+
+[node name="Coin22" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5800, -780)
+
+[node name="Coin23" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5800, -860)
+
+[node name="Coin24" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2880, 140)
+
+[node name="Coin25" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2930, 140)
+
+[node name="Coin26" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(2980, 140)
+
+[node name="Coin27" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3030, 140)
+
+[node name="Coin28" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3080, 140)
+
+[node name="Coin29" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(3380, 140)
+
+[node name="Coin30" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5000, 140)
+
+[node name="Coin31" parent="Coins" instance=ExtResource("e17")]
+position = Vector2(5060, 140)
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(-1000, 0)
+script = ExtResource("e18")
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoint"]
+position = Vector2(0, -160)
+shape = SubResource("check")
+
+[node name="RespawnPoint" type="Marker2D" parent="Checkpoint"]
+position = Vector2(0, -2)
+
+[node name="CheckpointEvent" type="Node" parent="Checkpoint"]
+script = ExtResource("e19")
+respawn_point = NodePath("../RespawnPoint")
+
+[node name="RpgHud" parent="." instance=ExtResource("e20")]
+align_right = true
+show_wood = false
+show_hint = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("e21")
+
+[node name="UpgradeShop" parent="." instance=ExtResource("e22")]
+
+[node name="PlanetLink" type="CanvasLayer" parent="."]
+script = ExtResource("e23")
+planet = "earth"
+always_open = true
+
+[node name="Narrator" type="AudioStreamPlayer" parent="."]
+script = ExtResource("e24")
+
+[node name="Subtitles" type="CanvasLayer" parent="."]
+script = ExtResource("e25")
+thought_speakers = PackedStringArray("CADET")
+
+[node name="IntroCutscene" type="CanvasLayer" parent="."]
+script = ExtResource("e27")
+lines = Array[ExtResource("e26")]([SubResource("line1"), SubResource("line2"), SubResource("line3"), SubResource("line4")])
+
+[node name="CityDay" type="Node" parent="."]
+script = ExtResource("cityday")
+city = 4

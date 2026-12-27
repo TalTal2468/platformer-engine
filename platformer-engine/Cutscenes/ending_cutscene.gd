@@ -1,4 +1,5 @@
 class_name EndingCutscene extends CanvasLayer
+@warning_ignore_start("shadowed_variable")
 ## The tutorial's ending, about 10 seconds away from play. It starts by itself when the Narrator starts `line`:
 ## a suit check (the oxygen / electronics pack locks on, fills up and powers the visor, the readout ticks each one
 ## off and the rank turns from cadet to explorer), then an airlock opens over Earth and the cadet walks out.

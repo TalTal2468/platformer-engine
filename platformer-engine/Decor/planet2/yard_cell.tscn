@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/planet2/yard_cell.gd" id="1_lens"]
+[ext_resource type="Texture2D" path="res://Assets/Planet2/yard_cell.png" id="2_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pod"]
+size = Vector2(50, 50)
+
+[node name="YardCell" type="CharacterBody2D"]
+z_index = 2
+script = ExtResource("1_lens")
+
+[node name="Art" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_art")
+hframes = 2
+
+[node name="BoxHitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pod")
+
+[node name="BoxSpawnPoint" type="Marker2D" parent="."]
+top_level = true

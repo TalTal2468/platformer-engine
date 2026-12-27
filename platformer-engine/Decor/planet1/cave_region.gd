@@ -92,10 +92,14 @@ func _process(_delta: float) -> void:
 	if not inside: return
 	var cm := get_node_or_null(tint) as CanvasModulate
 	if cm: cm.color = darkness
+	var reach := Field.lamp_reach()
+	if not is_equal_approx(lamp.texture_scale, 1.9 * reach):
+		lamp.texture_scale = 1.9 * reach
+		lamp.offset.x = 128.0 * lamp.texture_scale
 	var facing := 1.0 if player.player_visuals == null or player.player_visuals.scale.x >= 0.0 else -1.0
 	var head := Vector2(7.0 * facing, -20.0)
 	lamp.position = head
 	lamp.rotation = 0.0 if facing > 0.0 else PI
 	aura.position = Vector2(0, -14)
 	beam.global_position = player.global_position + head
-	beam.scale = Vector2(facing, 1.0)
+	beam.scale = Vector2(facing, 1.0) * reach
