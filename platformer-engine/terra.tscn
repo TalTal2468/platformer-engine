@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://Crew/crew_station.gd" id="crew_station"]
+[ext_resource type="Script" path="res://Crew/crew_panel.gd" id="crew_panel"]
+
 [ext_resource type="Script" path="res://Field/drone_bay.gd" id="bay"]
 [ext_resource type="Script" path="res://Field/field_kit.gd" id="field_kit"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
@@ -1075,3 +1078,22 @@ script = ExtResource("field_kit")
 script = ExtResource("w_link")
 planet = "earth"
 always_open = true
+
+[node name="CrewPanel" type="CanvasLayer" parent="."]
+script = ExtResource("crew_panel")
+
+[node name="Mira" type="Node2D" parent="."]
+position = Vector2(2850, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "mira"
+title = "MIRA - ENGINEER"
+outdoor = true
+
+[node name="Ivo" type="Node2D" parent="."]
+position = Vector2(3130, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "ivo"
+title = "IVO - ANALYST"
+outdoor = true

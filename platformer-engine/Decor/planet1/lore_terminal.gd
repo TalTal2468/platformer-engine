@@ -2,6 +2,7 @@ class_name LoreTerminal extends Node2D
 ## A half-working computer in a wreck: its screen flickers; walk up and press F (or click it) to read the log on it.
 ## The log comes up on a flickering old screen and types out; F, Escape or a click closes it.
 
+@export var archive_id := ""
 @export var texture: Texture2D
 @export var pixel_scale := 2.0
 @export var title := "LOG"
@@ -59,6 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			open()
 
 func open() -> void:
+	if not archive_id.is_empty(): Crew.record(archive_id, text)
 	reading = true
 	if alien: Sfx.play(self, Sfx.alien(), -12.0)
 	elif tech: Sfx.play_part(self, "activate", -10.0)

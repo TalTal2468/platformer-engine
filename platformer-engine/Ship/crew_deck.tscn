@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Crew/crew_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://Crew/crew_station.gd" id="station"]
+[ext_resource type="Script" path="res://Crew/crew_panel.gd" id="panel"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="kit"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(2240, 200)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(80, 640)
+
+[sub_resource type="RectangleShape2D" id="roof"]
+size = Vector2(2240, 80)
+
+[node name="CrewDeck" type="Node2D"]
+texture_filter = 1
+script = ExtResource("deck")
+
+[node name="Hull" type="StaticBody2D" parent="."]
+
+[node name="Floor" type="CollisionShape2D" parent="Hull"]
+position = Vector2(1120,100)
+shape = SubResource("floor")
+
+[node name="West" type="CollisionShape2D" parent="Hull"]
+position = Vector2(-10,-200)
+shape = SubResource("wall")
+
+[node name="East" type="CollisionShape2D" parent="Hull"]
+position = Vector2(2250,-200)
+shape = SubResource("wall")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Hull"]
+position = Vector2(1120,-396)
+shape = SubResource("roof")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(220,-2)
+z_index = 3
+base_zoom = 1.1
+can_toggle_gravity = false
+can_change_size = false
+can_dash = false
+can_die = false
+floor_constant_speed = true
+floor_snap_length = 12.0
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+offset = Vector2(0,-150)
+position_smoothing_enabled = true
+limit_left = 0
+limit_right = 2240
+
+[node name="CrewPanel" type="CanvasLayer" parent="."]
+script = ExtResource("panel")
+
+[node name="Navigation" type="Node2D" parent="."]
+position = Vector2(200,0)
+script = ExtResource("station")
+role = "map"
+title = "STAR MAP"
+
+[node name="Mira" type="Node2D" parent="."]
+position = Vector2(680,0)
+script = ExtResource("station")
+role = "mira"
+title = "MIRA"
+
+[node name="Archive" type="Node2D" parent="."]
+position = Vector2(1064,0)
+script = ExtResource("station")
+role = "archive"
+title = "ARCHIVE"
+
+[node name="Ivo" type="Node2D" parent="."]
+position = Vector2(1260,0)
+script = ExtResource("station")
+role = "ivo"
+title = "IVO"
+
+[node name="DroneDock" type="Node2D" parent="."]
+position = Vector2(1572,0)
+script = ExtResource("station")
+role = "drones"
+title = "DRONE DOCK"
+
+[node name="Outfitter" type="Node2D" parent="."]
+position = Vector2(1970,0)
+script = ExtResource("station")
+role = "outfit"
+title = "QUARTERS"
+
+[node name="RpgHud" parent="." instance=ExtResource("hud")]
+show_wood = false
+show_hint = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("kit")

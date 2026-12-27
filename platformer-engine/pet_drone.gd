@@ -31,6 +31,15 @@ func _process(delta: float) -> void:
 
 	clock += delta
 	var target := _target()
+	# Each model has a distinct hovering gait; scan ranges and rewards are unchanged.
+	var resting := player.is_on_floor() and absf(player.velocity.x) < 20.0
+	if resting and player.can_move:
+		match Field.active:
+			"finch": target += Vector2(sin(clock * 2.5) * 14, -absf(sin(clock * 2.5)) * 10)
+			"mole": target += Vector2(sin(clock * 0.9) * 5, 8)
+			"patch": target += Vector2(sin(clock * 1.3) * 7, -10)
+	elif player.is_dashing and Field.active != "":
+		target.x -= signf(player.last_direction) * 20
 
 	# teleported (respawn, dev warp, scene change): catch up at once instead of streaking across the level
 	if anchor.distance_to(target) > snap_distance:
@@ -38,7 +47,13 @@ func _process(delta: float) -> void:
 	else:
 		anchor = anchor.lerp(target, clampf(follow_speed * delta, 0.0, 1.0))
 
-	global_position = anchor + Vector2(0.0, sin(clock * bob_speed) * bob_amplitude)
+	var rate := bob_speed
+	var amplitude := bob_amplitude
+	match Field.active:
+		"finch": rate = 6.0; amplitude = 4.0
+		"mole": rate = 1.7; amplitude = 2.0
+		"patch": rate = 4.0; amplitude = 5.0
+	global_position = anchor + Vector2(0.0, sin(clock * rate) * amplitude)
 
 	# face the cadet
 	var side := 1.0

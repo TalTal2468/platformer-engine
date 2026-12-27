@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://yaljjreewn41"]
 
+[ext_resource type="Script" path="res://Crew/footprints.gd" id="crew_tracks"]
+
 [ext_resource type="Script" path="res://Field/field_kit.gd" id="field_kit"]
 [ext_resource type="Shader" path="res://Decor/planet1/sky_gradient.gdshader" id="1_dq8ai"]
 [ext_resource type="Texture2D" path="res://Assets/Planet1/clouds.png" id="2_eqtux"]
@@ -2994,6 +2996,7 @@ z_index = -2
 z_as_relative = false
 position = Vector2(20627.2, -1630)
 script = ExtResource("27_i56t0")
+archive_id = "arrival"
 texture = ExtResource("62_l76v6")
 title = "CARVED TABLET"
 text = "Pictures cut into the stone. A storm, and ships like seeds falling out of it onto bare rock. Not one tree anywhere.
@@ -3007,6 +3010,7 @@ z_index = -2
 z_as_relative = false
 position = Vector2(20720, -1630)
 script = ExtResource("27_i56t0")
+archive_id = "forest"
 texture = ExtResource("63_dvmib")
 title = "CARVED TABLET"
 text = "The sun, carved three times over a sundial: rising, setting, rising again. Rain over all of it, and under the rain, the first trees.
@@ -3020,6 +3024,7 @@ z_index = -2
 z_as_relative = false
 position = Vector2(20812.8, -1630)
 script = ExtResource("27_i56t0")
+archive_id = "star"
 texture = ExtResource("64_ujp2t")
 title = "CARVED TABLET"
 text = "Figures kneeling, every face turned up, like the stone heads in the forest. One star is cut deeper than all the rest, and a line runs up to it from here."
@@ -3144,6 +3149,7 @@ max_depth = 176.0
 z_as_relative = false
 position = Vector2(25328, 107)
 script = ExtResource("27_i56t0")
+archive_id = "astra"
 texture = ExtResource("63_kmhag")
 title = "ASTRA-4 // TRANSMISSION LOG"
 text = "Test-01. Through arcadia unique home star conditions and planetary movements, it is the perfect planet to manipulate weather and time. Sent by astra-4 expedition team"
@@ -3202,6 +3208,7 @@ z_index = -2
 z_as_relative = false
 position = Vector2(68064, 226)
 script = ExtResource("27_i56t0")
+archive_id = "keepers"
 texture = ExtResource("78_gn5vk")
 title = "CARVED TABLET"
 text = "The ships going up into the storm, every one of them. Below them, one figure that stays, eyes shut, in rings and rings like the years in a tree trunk. More than I can count.
@@ -23350,3 +23357,8 @@ align_right = true
 script = ExtResource("field_kit")
 
 [editable path="Gameplay/MovingPlatform"]
+
+[node name="Footprints" type="Node2D" parent="."]
+z_index = 3
+z_as_relative = false
+script = ExtResource("crew_tracks")
