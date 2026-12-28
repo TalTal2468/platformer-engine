@@ -15,7 +15,7 @@ static func open(station: Node, city: String) -> LineMap:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 40
-	get_tree().paused = true
+	Alive.pause(get_tree())
 	for i in TerraLine.CITIES.size(): if can_go(i): choice = i
 	var dim := ColorRect.new()
 	dim.color = Color(0.02, 0.03, 0.06, 0.7)
@@ -69,7 +69,7 @@ func go(i: int) -> void:
 	picked.emit(TerraLine.CITIES[i].id)
 
 func close() -> void:
-	get_tree().paused = false
+	Alive.resume(get_tree())
 	queue_free()
 
 func word(x: float, y: float, s: String, c: Color, fs := 20) -> void: page.draw_string(PixelUI.font(), Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, c)
@@ -92,6 +92,10 @@ func draw_page() -> void:
 		word(84, r.position.y + 23, c.name, PixelUI.TEXT if open_now else PixelUI.TEXT_DIM)
 		word(84, r.position.y + 43, c.land, tint)
 		word(270, r.position.y + 33, c.sells if open_now else "LINE NOT OPEN YET", PixelUI.TEXT_DIM)
+		if c.id == Trader.city:
+			page.draw_rect(Rect2(500, r.position.y + 14, 116, 26), Color("3a2a14"))
+			page.draw_rect(Rect2(500, r.position.y + 14, 116, 26), PixelUI.GOLD, false, 2)
+			word(508, r.position.y + 34, "MERCHANT", PixelUI.GOLD)
 		if c.id == here: word(630, r.position.y + 33, "HERE", PixelUI.GOLD)
 		elif open_now: word(630, r.position.y + 33, "%d  TRAVEL" % (i + 1), PixelUI.TEAL)
 	word(24, 390, "F / ENTER  BOARD     ESC  STAY", PixelUI.TEXT_DIM)

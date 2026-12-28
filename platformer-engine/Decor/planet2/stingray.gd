@@ -1,15 +1,18 @@
 class_name Stingray extends Node2D
 @warning_ignore_start("int_as_enum_without_cast")
-## Lies under the sand of the seabed with only its eyes out. Swim low over it and it bursts up, glides after the cadet
-## and brings its tail over its back (the warning: the barb lights up), then stings where the cadet was. A sting
-## punctures the pack: air goes at once, and then it leaks (Ocean.puncture). After that it goes back under the sand.
+## Lies under the sand of the seabed with only its eyes out, and wants to be left alone. Swim low over it and it bursts up,
+## backs off and brings its tail over its back (the warning: the barb lights up). Stay close and it stings where the cadet
+## was: that punctures the pack, so air goes at once, and then it leaks (Ocean.puncture). Leave it alone, or get stung, and
+## it goes away from the cadet and under the sand somewhere else. It never comes after anybody.
 ## stingray.png is 10 frames of 72 x 48: 0-7 a wingbeat, 8-9 lying flat. The tail is drawn here.
 
 @export var sight := 215.0
-@export var roam := 520.0
+@export var roam := 170.0             # how far from its own place it lies down again
 @export var sting := 9.0
 @export var leak := 8.0             # seconds the pack leaks for
-enum { BURIED, RISE, GLIDE, WIND, STRIKE, RECOVER, LEAVE }
+enum { BURIED, RISE, WIND, STRIKE, RECOVER, LEAVE }
+const CLOSE := 145.0                # nearer than this, and it may sting
+const PATIENCE := 0.75              # seconds of that it puts up with
 const N := 20
 const LINK := 7.0
 const DARK := Color8(96, 77, 77)
@@ -28,7 +31,8 @@ var beat := 0.0
 var curl := 0.0                    # how far the tail comes up and over
 var reach := 0.0                   # 0 curled .. 1 stung out to `aim`
 var aim := Vector2.ZERO            # (world)
-var tries := 0
+var bother := 0.0                  # how long the cadet has been too close
+var rest_x := 0.0
 var hit := false
 var tail := PackedVector2Array()
 var ocean: Ocean
@@ -38,6 +42,7 @@ var barb: Sprite2D
 
 func _ready() -> void:
 	home_x = position.x
+	rest_x = home_x
 	clock = fposmod(home_x, 7.0)
 	way = 1.0 if fposmod(home_x, 2.0) < 1.0 else -1.0
 	face = way
@@ -61,6 +66,13 @@ func _ready() -> void:
 func go(s: int) -> void:
 	state = s
 	t = 0.0
+
+## Away from the cadet (`side`: which way they are), but not far from its own place.
+func flee(side: float) -> void:
+	var off := -roam if side > 0.0 else roam
+	if absf(home_x + off - position.x) < 60.0: off = 0.0
+	rest_x = home_x + off
+	go(LEAVE)
 
 func sand(amount: int) -> void:
 	Puff.burst(self, Vector2(global_position.x, ground.height_at(global_position.x) - 4.0), Vector2(48, 4), amount, Color8(176, 160, 132), 1.5, Vector2(20, 110), 80.0, 40.0, Vector2(2, 6), 0.75)
@@ -87,29 +99,28 @@ func _physics_process(delta: float) -> void:
 			tilt = slope
 			bend = 0.0
 			vel = Vector2.ZERO
-			if prey and to.length() < sight and to.y < 40.0 and t > 1.5:
+			if prey and to.length() < sight and to.y < 40.0 and t > 3.0:
 				if to.x != 0.0: way = signf(to.x)
-				tries = 0
+				bother = 0.0
+				aim = Vector2.ZERO
 				go(RISE)
 				sand(34)
 				Sfx.play_part(self, "sand", 0.0, 0.8, 1.7, 1.1)
 		RISE:
-			want = Vector2(way * 60.0, -170.0)
-			if t > 0.45: go(GLIDE)
-		GLIDE:
-			var spot := me + Vector2(-signf(to.x) * 70.0, 34.0) - global_position            # a little under the cadet, and behind
-			want = spot.limit_length(1.0) * 205.0 if spot.length() > 12.0 else Vector2.ZERO
-			if absf(to.x) > 14.0: way = signf(to.x)
-			if not prey or t > 6.0 or absf(me.x - home_x) > roam: go(LEAVE)
-			elif to.length() < 125.0 and t > 0.35: go(WIND)
-		WIND:
-			want = Vector2(way * 20.0, 0)
+			want = Vector2(way * -70.0, -150.0)
+			if t > 0.45: go(WIND)
+		WIND:                                                   # it faces what it is afraid of, and backs away from it
+			want = Vector2(way * -34.0, 0)
 			bend = 4.3
-			if to.x != 0.0 and t < 0.3: way = signf(to.x)
-			if t > 0.38 and aim == Vector2.ZERO: aim = me       # it has made up its mind: move now
-			if t > 0.6:
+			if to.x != 0.0 and aim == Vector2.ZERO: way = signf(to.x)
+			if to.length() < CLOSE: bother += delta
+			elif aim == Vector2.ZERO: bother = maxf(bother - delta, 0.0)
+			if bother > PATIENCE - 0.22 and aim == Vector2.ZERO: aim = me       # it has made up its mind: move now
+			if bother > 0.0 and aim != Vector2.ZERO: bother += delta if to.length() >= CLOSE else 0.0
+			if bother > PATIENCE:
 				hit = false
 				go(STRIKE)
+			elif aim == Vector2.ZERO and (not prey or to.length() > sight + 25.0 or t > 2.6): flee(to.x)
 		STRIKE:
 			bend = 4.3
 			reach = move_toward(reach, 1.0, delta / 0.11)
@@ -124,11 +135,10 @@ func _physics_process(delta: float) -> void:
 			reach = move_toward(reach, 0.0, delta / 0.35)
 			if t > 0.7:
 				aim = Vector2.ZERO
-				tries += 1
-				go(LEAVE if hit or tries > 2 else GLIDE)
+				flee(to.x)
 		LEAVE:
-			var spot := Vector2(home_x, ground.height_at(home_x) - 6.0) - position
-			want = spot.limit_length(1.0) * minf(150.0, 30.0 + spot.length() * 1.6)
+			var spot := Vector2(rest_x, ground.height_at(rest_x) - 6.0) - position
+			want = spot.limit_length(1.0) * minf(230.0, 30.0 + spot.length() * 1.6)
 			if absf(spot.x) > 14.0: way = signf(spot.x)
 			if spot.length() < 12.0:
 				go(BURIED)

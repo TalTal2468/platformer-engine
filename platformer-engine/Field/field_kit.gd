@@ -95,6 +95,8 @@ func draw_strip() -> void:
 		DroneArt.paint(strip,Vector2(38,84),Field.support,Upgrades.get_level(Field.support),0.0,1.0)
 		strip.draw_string(PixelUI.font(),Vector2(80,92),other.title,HORIZONTAL_ALIGNMENT_LEFT,-1,20,PixelUI.TEXT_DIM)
 		strip.draw_string(PixelUI.font(),Vector2(168,92),"V",HORIZONTAL_ALIGNMENT_LEFT,-1,20,PixelUI.TEAL)
+	var suit := player.get_node_or_null("SuitPower")
+	if suit: suit.draw_strip(strip, 36.0 if id == "" and Field.support == "" else (70.0 if Field.support == "" else 104.0))
 	if Field.has_shield():
 		var at := Vector2(-34 if id != "" else 22,4)
 		var up := Field.shield_left <= 0.0
@@ -173,7 +175,7 @@ func take_off(slot: int) -> void:
 func open() -> void:
 	if get_tree().paused or Letterbox.busy(self) or player.is_dead or player.has_flashed_red: return
 	owns_pause = true
-	get_tree().paused = true
+	Alive.pause(get_tree())
 	result = ""
 	pointed = -1
 	screen.show()
@@ -183,7 +185,7 @@ func close() -> void:
 	if not owns_pause: return
 	screen.hide()
 	owns_pause = false
-	get_tree().paused = false
+	Alive.resume(get_tree())
 
 func _exit_tree() -> void:
 	close()

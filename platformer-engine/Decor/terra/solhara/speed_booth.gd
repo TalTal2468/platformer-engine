@@ -77,7 +77,7 @@ func lab(accent: Color) -> void:
 	for i in 6: draw_rect(Rect2(floorf((-52.0 + fposmod(i * 17.0 - clock * 130.0 * pace, 98.0)) / 2.0) * 2.0, -22, 6, 4), TURQ)
 	draw_rect(Rect2(48, -78, 6, 58), Color8(150, 116, 170))
 	draw_rect(Rect2(36, -82, 20, 6), accent)
-	Explorer.paint(self, Vector2(-8, -22), "move", "walk", clock * pace, 2.0)
+	Explorer.paint(self, Vector2(-8, -22), "move", "walk", clock * pace, 1.5)
 	for i in 4: draw_rect(Rect2(-76 - (i * 13) % 20, -70 + i * 11, 12.0 + 8.0 * pace, 2), Color(1, 1, 1, 0.12 + 0.12 * pace))
 
 ## Across the shop in a blink, through a ring.
@@ -89,8 +89,8 @@ func track(accent: Color) -> void:
 	for y in range(-52, 54, 4):
 		var w := roundf(sqrt(1.0 - pow(y / 56.0, 2.0)) * 9.0) * 2.0
 		draw_rect(Rect2(-w - 4, -72 + y, 6, 4), GOLD.darkened(0.25))
-	if go > 0.0 and go < 1.0: for i in 5: Explorer.paint(self, Vector2(x - (i + 1) * 16.0 * (-1.0 if back else 1.0), -10), "dash", "walk", clock, 2.0, back, Color(accent, 0.34 - i * 0.06))
-	Explorer.paint(self, Vector2(x, -10), "dash", "idle" if go <= 0.0 or go >= 1.0 else "walk", clock, 2.0, back)
+	if go > 0.0 and go < 1.0: for i in 5: Explorer.paint(self, Vector2(x - (i + 1) * 16.0 * (-1.0 if back else 1.0), -10), "dash", "walk", clock, 1.5, back, Color(accent, 0.34 - i * 0.06))
+	Explorer.paint(self, Vector2(x, -10), "dash", "idle" if go <= 0.0 or go >= 1.0 else "walk", clock, 1.5, back)
 	var hit := 1.0 if go > 0.2 and go < 1.0 else maxf(0.0, 1.0 - (u - 0.68) * 5.0) if u > 0.68 else 0.0
 	for y in range(-52, 54, 4):
 		var w := roundf(sqrt(1.0 - pow(y / 56.0, 2.0)) * 9.0) * 2.0

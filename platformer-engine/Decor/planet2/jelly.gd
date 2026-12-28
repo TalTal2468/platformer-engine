@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 	position = home + Vector2(sin(clock * 0.17) * 60.0, sin(clock * 0.22) * travel - absf(sin(clock * 1.5)) * 10.0)
 	var d := ocean.player.global_position + Vector2(0, -25) - global_position
 	if d.length() > 1100.0: return
-	if wait <= 0.0 and absf(d.x) < 14.0 * size and d.y > -10.0 * size and d.y < 44.0 * size and ocean.player.can_move and not ocean.player.is_dead:
+	if wait <= 0.0 and not Wildlife.friend("jelly") and absf(d.x) < 14.0 * size and d.y > -10.0 * size and d.y < 44.0 * size and ocean.player.can_move and not ocean.player.is_dead:
 		wait = 1.2
 		ocean.hurt(9.0, global_position, 260.0)
 		Sfx.play(self, TritusSfx.sting(), -14.0)

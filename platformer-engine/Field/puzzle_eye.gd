@@ -14,6 +14,7 @@ const READERS := {
 	"TideChamber": "tides", "SignalLock": "signals", "LanternRoom": "lanterns", "FloodedWard": "ward", "PumpHall": "pipes", "FloatYard": "floats",
 	"RingVault": "rings", "CoreValves": "gauges", "JetRun": "jets", "MarkSafe": "dials", "Mooring": "boat", "Cradle": "carvings", "TideLocks": "locks",
 	"EventButton": "button", "DiveTank": "tank", "SunClimb": "climb", "HarbourLight": "harbour", "SunRun": "falcon",
+	"SunMirrors": "mirrors", "RailPuzzle": "console", "FuelPuzzle": "console", "IcePuzzle": "console", "NumberLock": "console", "Saltplate": "console", "SaltSpring": "console", "SaltGate": "console", "FrozenMachine": "console", "CrewLocker": "console", "StarBowl": "console", "CartTable": "console", "SongBird": "console",
 }
 const FEET := Vector2(0, -25)
 const SYMBOLS := ["MOON", "SUN", "BLOOD"]
@@ -485,3 +486,16 @@ func course(title: String, goal: String, from: Vector2, to: Vector2, running: bo
 func climb(s: Variant) -> Dictionary: return course("THE SUN CLIMB", "From the sun stone up to the bell. The wind and the baskets lift you.", s.global_position + Vector2(0, -60), s.global_position + s.bell(), s.running, "RING THE BELL")
 func harbour(s: Variant) -> Dictionary: return course("THE HARBOUR RUN", "Pallets only hold while the beam has touched them. Go with the light.", s.global_position + s.post + Vector2(0, -60), s.global_position + s.LAMP, s.running, "LIGHT THE LAMP")
 func falcon(s: Variant) -> Dictionary: return course("THE FALCON RACE", "Be on the deck of the sun tower before the falcon.", s.perch + Vector2(0, -60), s.global_position + s.CROWN, s.running, "STAND ON THE DECK")
+
+func mirrors(m: Variant) -> Dictionary:
+	if m.solved or not Quests.active(m.quest): return {}
+	var steps := []
+	for i: int in m.to_pull(): steps.append([m.global_position + Vector2(m.LEVERS[i][0], -60.0), "PULL THIS ONE"])
+	return {"title": "THE ROOM OF MIRRORS", "goal": "Lead the sunlight to the lens on the right. Some levers turn two mirrors at once.", "steps": steps, "done": 5 - steps.size(), "of": 5,
+		"pieces": [[m.global_position + m.LENS, "LENS"], [m.global_position + Vector2(m.MIRRORS[0].x, m.roof + 30.0), "SUNLIGHT"]] + range(5).map(func(i: int) -> Array: return [m.global_position + Vector2(m.LEVERS[i][0], -60.0), "LEVER"])}
+
+## The quests' machines with a puzzle on their screen: each says itself what it would do next.
+func console(c: Variant) -> Dictionary:
+	if not c.wanted(): return {}
+	var at: Vector2 = c.global_position + Vector2(0, -70)
+	return {"title": String(c.title).replace("  /  ", ", "), "goal": c.hint, "steps": [[at, c.advice()]], "done": 0, "of": 1, "pieces": [[at, "HERE"]]}

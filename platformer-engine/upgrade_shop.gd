@@ -42,7 +42,7 @@ func _on_coins_changed(_new_amount: int) -> void:
 
 func _exit_tree() -> void:
 	if paused_by_shop:
-		get_tree().paused = false
+		Alive.resume(get_tree())
 		paused_by_shop = false
 
 
@@ -98,7 +98,7 @@ func _open() -> void:
 	_refresh()
 
 	if not get_tree().paused:
-		get_tree().paused = true
+		Alive.pause(get_tree())
 		paused_by_shop = true
 
 	# Put keyboard focus on the first affordable upgrade so arrows + Enter work.
@@ -114,7 +114,7 @@ func _close() -> void:
 	root.visible = false
 
 	if paused_by_shop:
-		get_tree().paused = false
+		Alive.resume(get_tree())
 		paused_by_shop = false
 
 	var focus_owner := get_viewport().gui_get_focus_owner()

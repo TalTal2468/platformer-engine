@@ -123,12 +123,11 @@ func puzzles(world: Transform2D, view: Vector2) -> void:
 	var a := clampf(drone.hint_left, 0.0, 1.0)
 	var r: Dictionary = drone.hinted[1]
 	var rank := Upgrades.get_level("ojos")
-	var steps: Array = r.steps.slice(0, [0, 0, 1, 9][clampi(rank, 0, 3)])
 	var gold := Color(PixelUI.GOLD, a)
 	var inside := Rect2(Vector2(30, 70), view - Vector2(60, 130))
 	var taken: Array[Vector2] = []                             # where a step's words are already
-	for s: Array in steps: taken.append(world * (s[0] as Vector2))
-	for q: Array in r.pieces:                                  # the pieces, in brackets
+	if not drone.pointed.is_empty(): taken.append(world * (drone.pointed[0] as Vector2))
+	for q: Array in r.pieces if rank > 1 else []:                                  # the pieces, in brackets
 		var at := world * (q[0] as Vector2)
 		if not inside.grow(20.0).has_point(at): continue
 		for k: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
@@ -136,34 +135,21 @@ func puzzles(world: Transform2D, view: Vector2) -> void:
 			paper.draw_rect(Rect2(p.x - (8.0 if k.x > 0.0 else 0.0), p.y - 1.0, 8, 2), Color(green, 0.8 * a))
 			paper.draw_rect(Rect2(p.x - 1.0, p.y - (8.0 if k.y > 0.0 else 0.0), 2, 8), Color(green, 0.8 * a))
 		plate(at + Vector2(0, 36), q[1], 10, Color(green, a), view)
-	var numbers := {}                                          # where -> the steps to do there
-	for i in range(steps.size() - 1, -1, -1):
-		var s: Array = steps[i]
-		var at := world * (s[0] as Vector2)
-		var c := gold if i == 0 else Color(PixelUI.TEXT, 0.75 * a)
-		if s.size() > 2 and s[2] != null and (i == 0 or rank > 2):       # a thread to where it has to go
-			var to := world * (s[2] as Vector2)
-			var n := int(at.distance_to(to) / 14.0)
-			for k in n: paper.draw_rect(Rect2((at.lerp(to, (k + fposmod(clock * 1.6, 1.0)) / n)).round() - Vector2(2, 2), Vector2(4, 4)), Color(c, c.a * (0.9 if i == 0 else 0.45)))
-			if i == 0: arrow(to + Vector2(0, -10.0 + 3.0 * sin(clock * 6.0)), Vector2.DOWN, c)
-		if rank > 2:
-			var key := Vector2i(at / 24.0)
-			numbers[key] = [at, (str(i + 1) + ("  " + numbers[key][1] if numbers.has(key) else "")), i]
-		if i > 0: continue
-		if inside.has_point(at): arrow(at + Vector2(0, -26.0 + 3.0 * sin(clock * 6.0)), Vector2.DOWN, c)
+	if not drone.pointed.is_empty():                            # the one place he points at
+		var at := world * (drone.pointed[0] as Vector2)
+		if inside.has_point(at): arrow(at + Vector2(0, -26.0 + 3.0 * sin(clock * 6.0)), Vector2.DOWN, gold)
 		else:
 			var mid := inside.get_center()
 			var d := (at - mid).normalized()
 			at = mid + d * minf(inside.size.x / 2.0 / maxf(absf(d.x), 0.001), inside.size.y / 2.0 / maxf(absf(d.y), 0.001))
-			arrow(at, d, c)
+			arrow(at, d, gold)
 			at -= d * 26.0 - Vector2(0, 30)
-		plate(at + Vector2(0, -46), s[1], 20, c, view)
-	for q: Array in numbers.values(): if inside.has_point(q[0]) and steps.size() > 1:
-		plate(q[0] + Vector2(0, 5), q[1], 10, gold if q[2] == 0 else Color(PixelUI.TEXT, a), view)
+		plate(at + Vector2(0, -46), drone.pointed[1], 20, gold, view)
+	var later := "" if rank < 3 or not drone.pointed.is_empty() else ("TRY IT FIRST. HE POINTS IN %d S" % ceili(drone.thinks()) if drone.thinks() > 0.0 else "ASK AGAIN, HE POINTS NOW")
 	var lines := FONT.get_multiline_string_size(r.goal, HORIZONTAL_ALIGNMENT_LEFT, 276, 20).y
-	var box := Rect2(view.x - 316.0, 156.0 if Field.support != "iris" else 250.0, 300, 46.0 + lines)      # (under Iris, if she is along; clear of what the narrator says)
-	if not steps.is_empty():
-		var on := func(b: Rect2) -> bool: return [steps[0][0], steps[0][2] if steps[0].size() > 2 and steps[0][2] != null else steps[0][0]].any(func(q: Vector2) -> bool: return b.grow_individual(110, 20, 110, 70).has_point(world * q))
+	var box := Rect2(view.x - 316.0, 156.0 if Field.support != "iris" else 250.0, 300, 46.0 + lines + (22.0 if later != "" else 0.0))      # (under Iris, if she is along; clear of what the narrator says)
+	if not taken.is_empty():
+		var on := func(b: Rect2) -> bool: return b.grow_individual(110, 20, 110, 70).has_point(taken[0])
 		var left := Rect2(Vector2(16, 156), box.size)
 		if on.call(left if card_left else box) and not on.call(box if card_left else left): card_left = not card_left
 		if card_left: box = left
@@ -173,3 +159,4 @@ func puzzles(world: Transform2D, view: Vector2) -> void:
 	word(box.position + Vector2(14, 24), r.title, 20, Color(green, a))
 	if r.of > 0 and r.of < 13: pips(box.position + Vector2(box.size.x - 12.0 - r.of * 10.0, 13), r.done, r.of, Color(green, a))
 	paper.draw_multiline_string(FONT, box.position + Vector2(14, 48), r.goal, HORIZONTAL_ALIGNMENT_LEFT, 276, 20, -1, Color(PixelUI.TEXT, a))
+	if later != "": word(box.position + Vector2(14, box.size.y - 12.0), later, 10, Color(PixelUI.GOLD, a))

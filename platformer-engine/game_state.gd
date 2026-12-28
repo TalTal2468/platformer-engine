@@ -3,12 +3,14 @@ extends Node
 
 signal wood_changed(new_amount: int)
 signal coins_changed(new_amount: int)
+signal style_changed(new_amount: int)
 
 var solved := {}   # e.g. {"guardian_1": true}
 var insight := 1   # RPG stat: number of hints per duel
 
 var wood_count: int = 0
 var coins: int = 0
+var style_coins: int = 0   # customization coins, from quests: only for looks (the ship's fittings)
 
 
 func add_wood(amount: int) -> void:
@@ -45,6 +47,19 @@ func spend_coins(amount: int) -> bool:
 	return true
 
 
+func add_style(amount: int) -> void:
+	if amount <= 0: return
+	style_coins += amount
+	style_changed.emit(style_coins)
+
+
+func spend_style(amount: int) -> bool:
+	if amount <= 0 or amount > style_coins: return false
+	style_coins -= amount
+	style_changed.emit(style_coins)
+	return true
+
+
 # ---------------------------------------------------------------- the journey (see Ship/)
 const STARS := preload("res://Ship/star_system.gd")
 
@@ -55,7 +70,7 @@ var planets_reached := {}  # planets the cadet has landed on: those stay open fo
 var taken := {}            # coins picked up and ore paid for, so revisiting a planet doesn't pay twice
 
 ## Which planets are finished and reached is kept on disk, so closing the game (or starting it in the middle) doesn't
-## lock them again. Delete the file to start over. Not while a tool script runs the game, so tests never touch it.
+## lock them again. (Coins, upgrades, quests and the rest: Quests/progress.gd.) Not while a tool script runs the game, so tests never touch it.
 var save_path := "user://planets.json"
 var saving := not OS.get_cmdline_args().has("--script")
 

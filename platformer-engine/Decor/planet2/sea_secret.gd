@@ -119,6 +119,7 @@ func _process(delta: float) -> void:
 func find() -> void:
 	found = true
 	GameState.take(self)
+	Quests.secret(self)
 	if ocean and ocean.player: ocean.player.collect_coin(2 + 3 * Upgrades.get_level("salvager"))
 	var all := get_tree().get_nodes_in_group("sea_secrets")
 	var n := 0

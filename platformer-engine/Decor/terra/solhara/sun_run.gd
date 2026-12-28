@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 		if home <= 0.0: fly = 0.0
 	if player == null: player = get_tree().get_first_node_in_group("player") as Player
 	if player == null: return
-	var near := player.can_move and player.global_position.distance_to(perch) < 90.0
+	var near := player.can_move and not TraderStop.at_counter and player.global_position.distance_to(perch) < 90.0
 	prompt.modulate.a = move_toward(prompt.modulate.a, 1.0 if near and not (running and run < 3.0) else 0.0, delta * 6.0)
 	var down := Input.is_action_pressed("interact")
 	if near and down and not key_down: start()
@@ -117,6 +117,7 @@ func finish() -> void:
 	won += int(first)
 	var pay := 0
 	if GameState.take(self): pay += PRIZE
+	Quests.solved(self, "THE FALCON RACE")
 	if first and GameState.take(over): pay += FAST
 	if pay > 0: GameState.add_coins(pay)
 	Field.notice.emit("%s %.1f S   /   %s" % ["YOU BEAT IT BY" if first else "IT BEAT YOU BY", absf(PAR - run), "+%d COINS" % pay if pay > 0 else "YOUR TIME %.1f" % run])

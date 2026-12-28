@@ -14,6 +14,7 @@ const MIST := Color8(88, 84, 150)
 @export var ground := -240.0             # the camera's height down in the plaza (world y)
 
 var bands: ColorRect
+var ore := OreLine.new()                 # the ore train, across the valley
 var parts: Array[Node2D] = []            # the land in layers, each lit on its own
 
 func _ready() -> void:
@@ -34,7 +35,9 @@ func _ready() -> void:
 	add_child(wind)
 	wind.play()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if ore.step(delta) and not Letterbox.cutscene(self):         # it blows its horn out there, and the mountains give it back
+		for i in 2: get_tree().create_timer(0.1 + i * 1.3, false).timeout.connect(func() -> void: Sfx.play_part(self, "diesel_horn", -30.0 - i * 8.0, 0.0, 0.0, 0.72, CitySound.far_bus()))
 	queue_redraw()
 	for n in parts: n.queue_redraw()
 
@@ -44,6 +47,7 @@ func layer(on: Node2D, part: int) -> void:
 	var inv := get_global_transform_with_canvas().affine_inverse()
 	var view := Rect2(inv * Vector2.ZERO, Vector2.ZERO).expand(inv * get_viewport_rect().size)
 	paint(on, view, 2.0, Time.get_ticks_msec() / 1000.0, maxf(ground - view.get_center().y, 0.0), view.position.x, true, 2, part, bands)
+	if part == 1: ore.paint(on, view, maxf(ground - view.get_center().y, 0.0), view.position.x)
 
 ## view: what of it to cover; p: how big an art pixel is; high: how far up (px); slide: how far along (px); part: only this layer, at the hour it is, over its
 ## own bands (0 sky .. 3 the cloud in the valley); -1: all of it at the blue hour

@@ -15,7 +15,10 @@ const KNOWN := {
 	"AirVent": [Kind.HELP, "AIR VENT", "Fills your tank. Hunters stay away."],
 	"SeaCrust": [Kind.THING, "BRITTLE CRUST", "A hard enough dash breaks it."],
 	"SeaSecret": [Kind.SECRET, "HOLLOW BEHIND THIS", "There is a way in close by."],
+	"SaltSpring": [Kind.HELP, "SALT SPRING", "Air comes up with the water. It keeps a beat."],
 	# the forest and the mountains
+	"Saltplate": [Kind.THING, "SOMETHING VERY OLD", "Harmless. Slowly, or it swims off."],
+	"SaltGate": [Kind.THING, "STONE GATE", "Six stones over it. It listens."],
 	"Thicket": [Kind.THING, "THICK BRUSH", "A Power Dash goes straight through."],
 	"CrackedIce": [Kind.DANGER, "CRACKED ICE", "It won't hold you for long."],
 	"OreDeposit": [Kind.THING, "RARE EARTH ORE", "Dig it out with a pickaxe."],

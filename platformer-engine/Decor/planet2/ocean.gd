@@ -46,6 +46,7 @@ var place_light := 0.0             # how much of its own light it has
 var goal := ""                      # what the room the cadet is in wants (LabGoals)
 var goal_shown := ""
 var goal_a := 0.0
+var room: SeaRoom                   # one of the quests' rooms, while the cadet is in it (SeaRoom): air to breathe, its own light
 var place := ""                     # somewhere with a name of its own (the laboratory)
 var card_t := 99.0
 var warned := 0
@@ -273,6 +274,7 @@ func _process(delta: float) -> void:
 	var c := light_at(maxf(cam.y, 0.0)) * day.lerp(Color.WHITE, clampf(cam.y / 1500.0, 0.0, 1.0))
 	place_light = move_toward(place_light, 1.0 if place != "" else 0.0, delta * 0.7)
 	c = c.lerp(place_tint, place_light)
+	if room: c = room.light
 	tint.color = c
 	if lamp:
 		var dark := clampf(1.0 - c.g, 0.0, 1.0)
@@ -379,6 +381,11 @@ func mark_safe(delta: float) -> void:
 	player.last_safe_position = player.global_position
 
 func breathe_step(delta: float) -> void:
+	if room:
+		leaking = 0.0
+		jet.emitting = false
+		air = minf(air + AIR * 0.5 * delta, AIR)
+		return
 	mark_safe(delta)
 	leaking = maxf(leaking - delta, 0.0) if player.in_water and not player.is_dead else 0.0
 	jet.emitting = leaking > 0.0
@@ -404,6 +411,7 @@ func breathe_step(delta: float) -> void:
 		player.die()
 
 func zones() -> void:
+	if room or depth() > 12000.0: return
 	var z := 0
 	for i in ZONES.size(): if depth() >= ZONES[i][1] - (0.0 if i > zone else 60.0): z = i
 	if z == zone or Letterbox.cutscene(self): return
@@ -444,8 +452,8 @@ func draw_hud() -> void:
 	for i in n:
 		var full := air / AIR * n > i
 		hud.draw_rect(Rect2(at + Vector2(96 + i * 11, 10), Vector2(8, 12)), col if full else PixelUI.BORDER_DIM)
-	text(at + Vector2(14, 50), "%d M" % int(depth() / PX_PER_M), 20, PixelUI.GOLD)
-	text(at + Vector2(96, 50), place if place != "" else ZONES[maxi(zone, 0)][0], 10, PixelUI.TEXT_DIM)
+	text(at + Vector2(14, 50), "%d M" % (room.metres if room else int(depth() / PX_PER_M)), 20, PixelUI.GOLD)
+	text(at + Vector2(96, 50), (room.title if room else (place if place != "" else ZONES[maxi(zone, 0)][0])), 10, PixelUI.TEXT_DIM)
 	if leaking > 0.0:                                  # the pack is holed
 		hud.draw_rect(Rect2(at + Vector2(0, 72), Vector2(236, 26)), PixelUI.BG)
 		hud.draw_rect(Rect2(at + Vector2(0, 72), Vector2(4, 26)), PixelUI.BAD)

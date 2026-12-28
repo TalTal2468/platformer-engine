@@ -17,7 +17,7 @@ const DRONES := ["ojos", "finch", "iris", "mason", "lumen", "patch", "magpie"]
 ## job: what it does all the time; power / act: what X does, for `cost` power (`costs`: less with every mark). The numbers are per mark (MK 1, 2, 3).
 const CARD := {
 	"ojos": {"title": "OJOS", "role": "PUZZLES", "color": Color8(158, 230, 104), "job": "Spots puzzles, counts what is done.",
-		"power": "HINT", "act": "Explains the puzzle. MK 2 shows the next step, MK 3 all of them.", "cost": 30.0, "costs": [30.0, 20.0, 10.0], "reach": [700, 1000, 1400], "time": [9.0, 14.0, 22.0]},
+		"power": "HINT", "act": "Says what a puzzle wants. MK 2 marks its parts. MK 3 points to one place, if you have tried.", "cost": 50.0, "costs": [50.0, 45.0, 40.0], "reach": [500, 650, 800], "time": [8.0, 10.0, 12.0]},
 	"finch": {"title": "FINCH", "role": "FINDER", "color": Color8(246, 186, 72), "job": "Points to coins and ore.",
 		"power": "SWEEP", "act": "Marks everything of value around you.", "cost": 25.0, "reach": [420, 640, 900]},
 	"iris": {"title": "IRIS", "role": "GUIDE", "color": Color8(78, 206, 214), "job": "Tells you what is near.",
@@ -105,10 +105,10 @@ func spend(amount: float) -> bool:
 # ---------------------------------------------------------------- the suit
 ## What the planet takes from the reserve is multiplied by this ...
 func drain() -> float:
-	return Upgrades.get_multiplier("suit_reserve") * (1.0 - (stat("patch", "saves") if equipped("patch") else 0.0))
+	return Upgrades.get_multiplier("suit_reserve") * Suits.num("drain") * (1.0 - (stat("patch", "saves") if equipped("patch") else 0.0))
 
 ## ... and what comes back by this.
-func refill() -> float: return Upgrades.get_multiplier("quick_recharge")
+func refill() -> float: return Upgrades.get_multiplier("quick_recharge") * Suits.num("refill")
 
 ## Give back that share of the reserve (0..1). False when this planet asks nothing of the suit just now.
 func suit_refill(share: float) -> bool:
@@ -116,19 +116,20 @@ func suit_refill(share: float) -> bool:
 	for n in get_tree().get_nodes_in_group("suit_reserve"): did = n.call("suit_refill", share) or did
 	return did
 
-func lamp_reach() -> float: return Upgrades.get_multiplier("bright_lamp")
+func lamp_reach() -> float: return Upgrades.get_multiplier("bright_lamp") * Suits.num("lamp")
 
 func magnet_reach() -> float: return stat("magpie", "pull") if equipped("magpie") else 0.0
 
 # ---------------------------------------------------------------- the shield
-func has_shield() -> bool: return Upgrades.get_level("shield") > 0
+func shield_mark() -> int: return mini(Upgrades.get_level("shield") + int(Suits.has("armour")), 2)      # (the Loader Suit has one of its own)
+func has_shield() -> bool: return shield_mark() > 0
 
 ## Something is about to kill the cadet: true if the shield takes it. On land it puts them back on the last safe ground
 ## (so a fall is survived too); in the water it leaves them where they are, with some air.
 func shield_saves(player: Player) -> bool:
 	if safe_left > 0.0: return true
 	if not has_shield() or shield_left > 0.0: return false
-	shield_left = SHIELD_WAIT[clampi(Upgrades.get_level("shield"), 1, 2) - 1]
+	shield_left = SHIELD_WAIT[clampi(shield_mark(), 1, 2) - 1]
 	safe_left = 2.5
 	if not player.in_water:
 		if player.last_safe_position != Vector2.ZERO: player.global_position = player.last_safe_position

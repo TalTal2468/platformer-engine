@@ -28,6 +28,12 @@
 [ext_resource type="Script" path="res://voice_line.gd" id="e26"]
 [ext_resource type="Script" path="res://Decor/terra/cusco/cusco_intro.gd" id="e27"]
 [ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+[ext_resource type="Script" path="res://Crew/crew_station.gd" id="crew_station"]
+[ext_resource type="Script" path="res://Quests/quest_corner.gd" id="q_corner"]
+[ext_resource type="Script" path="res://Quests/lost_parcel.gd" id="q_parcel"]
+[ext_resource type="Script" path="res://Quests/builder_sign.gd" id="q_sign"]
+[ext_resource type="Script" path="res://Quests/photo_spot.gd" id="q_photo"]
+[ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
 
 [sub_resource type="Resource" id="line1"]
 script = ExtResource("e26")
@@ -295,7 +301,7 @@ script = ExtResource("e9")
 kind = 3
 
 [node name="Prop5" type="Node2D" parent="Props"]
-position = Vector2(420, 0)
+position = Vector2(404, 0)
 script = ExtResource("e9")
 kind = 5
 
@@ -545,7 +551,7 @@ position = Vector2(2670, -2240)
 position = Vector2(2720, -2240)
 
 [node name="Coin19" parent="Coins" instance=ExtResource("e17")]
-position = Vector2(2770, -2240)
+position = Vector2(2570, -2240)
 
 [node name="Coin20" parent="Coins" instance=ExtResource("e17")]
 position = Vector2(3400, -3000)
@@ -606,3 +612,57 @@ lines = Array[ExtResource("e26")]([SubResource("line1"), SubResource("line2"), S
 [node name="CityDay" type="Node" parent="."]
 script = ExtResource("cityday")
 city = 2
+
+[node name="Illari" type="Node2D" parent="."]
+position = Vector2(478, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "illari"
+stops = PackedFloat32Array(0, -30, 26)
+title = "ILLARI - SKY WATCHER"
+outdoor = true
+sign_up = 14.0
+
+[node name="Parcel1" type="Node2D" parent="."]
+position = Vector2(2140, -470)
+script = ExtResource("q_parcel")
+quest = "line"
+words = "F - PICK IT UP"
+puzzled = "Somebody's parcel. It has a bullet line label on it."
+prompt_height = 60.0
+
+[node name="Sign1" type="Node2D" parent="."]
+position = Vector2(2820, -2200)
+script = ExtResource("q_sign")
+quest = "signs"
+words = "F - COUNT THE MARKS"
+puzzled = "The same signs as on ARCADIA. Up here, too."
+prompt_height = 100.0
+reach = 80.0
+look = 0
+bright = false
+title = "A SIGN OF THE BUILDERS"
+how = "Count the marks in each group ..."
+won_line = "Two, and three. There is nothing else on the stone."
+marks = PackedInt32Array(2, 3)
+
+[node name="Camera2" type="Node2D" parent="."]
+position = Vector2(1880, -310)
+script = ExtResource("q_photo")
+quest = "photos"
+words = "F - SET UP THE PICTURE"
+puzzled = "A camera on three legs. The harbour master of Nordhavn's name is on it."
+prompt_height = 100.0
+hour = 3
+subject = "DAWN IN THE ANDES"
+aim = Vector2(0.44, 0.33)
+
+[node name="SkyTable" type="Node2D" parent="."]
+position = Vector2(488, 0)
+script = ExtResource("q_corner")
+spot = 1
+
+[node name="TraderStop" type="Node2D" parent="."]
+position = Vector2(-170, 0)
+script = ExtResource("trader_stop")
+city = "cusco"

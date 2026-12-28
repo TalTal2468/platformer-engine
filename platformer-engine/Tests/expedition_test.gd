@@ -134,7 +134,23 @@ func test():
 	p.global_position = Vector2(9060, -140)
 	await frames(20)
 	check(not pet.puzzle.is_empty() and pet.puzzle[0][0] == totems, "Ojos sees the totems")
-	check(pet.use_power() and f.power > 85.0 and pet.hinted[1].steps.size() == 3, "and explains them")
+	check(pet.use_power() and f.power < 65.0 and pet.hinted[0][0] == totems and pet.pointed.is_empty(), "he says what they want, and points at nothing yet")
+	f.power = 100.0
+	pet.use_power()
+	check(pet.pointed.is_empty() and pet.thinks() > 50.0, "asking twice in a row doesn't help")
+	pet.out_for += 61.0
+	f.power = 100.0
+	pet.use_power()
+	check(pet.pointed.size() == 4 and pet.pointed[1] == "LOOK HERE", "after a minute he points to one place, without saying what to do")
+	pet.pointed[2] = "something else"
+	await frames(4)
+	check(pet.pointed.is_empty() and not pet.hinted.is_empty(), "one move, then he is quiet again")
+	up.levels["ojos"] = 2
+	pet.out_for += 200.0
+	f.power = 100.0
+	pet.use_power()
+	check(pet.pointed.is_empty(), "MK 2 never points")
+	up.levels["ojos"] = 3
 	totems.solved = true
 	await frames(30)
 	check(pet.hinted.is_empty() or pet.hinted[0][0] != totems, "solved: nothing more to say")

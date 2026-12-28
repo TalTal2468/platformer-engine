@@ -122,7 +122,7 @@ func _process(delta: float) -> void:
 	if time > CITY_END - 0.7: c = Color(FLASH, clampf((time - CITY_END + 0.7) / 0.6, 0.0, 1.0))
 	if not burst and time > WALL_END:        # out of the tunnel
 		burst = true
-		Sfx.play(self, preload("res://Assets/Sounds/train_pass.wav"), -15.0)
+		Sfx.play_part(self, "train_passing", -17.0, 7.0, 6.0, 1.1)
 	cover.color = c
 	var out := time < WALL_END
 	for n: CanvasItem in [back, front]: n.visible = out
@@ -289,9 +289,10 @@ func into_the_level() -> void:
 		rail.runs[1].on = false
 		rail.runs[0].on = true
 		var stop := home.x - rail.global_position.x + rail.long() * 0.5
-		pull(stop - 4200.0)
-		film.parallel().tween_method(pull, stop - 4200.0, stop, 4.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		Sfx.play(self, preload("res://Assets/Sounds/train_pass.wav"), -18.0)
+		var from := stop - rail.long() * 0.5 - 3144.0                    # out of the picture, however long it is
+		pull(from)
+		film.parallel().tween_method(pull, from, stop, 4.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		Sfx.play_part(self, "train_passing", -21.0, 10.6, 3.6)
 	film.parallel().tween_property(station, "cam_at", home + Vector2(0, -300), 4.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	film.parallel().tween_property(station, "cam_zoom", 0.8, 4.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	film.tween_callback(func() -> void:

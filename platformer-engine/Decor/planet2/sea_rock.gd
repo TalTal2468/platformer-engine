@@ -10,16 +10,19 @@ class_name SeaRock extends Node2D
 
 ## Part of the ground (its strata), not a boulder.
 @export var ground := false
+## Off: it stands behind everything, and one swims past in front of it.
+@export var solid := true
 
 func _ready() -> void:
 	if Engine.is_editor_hint() or outline.size() < 3: return
-	var body := StaticBody2D.new()
-	body.collision_layer = 255
-	body.collision_mask = 0
-	var c := CollisionPolygon2D.new()
-	c.polygon = outline
-	body.add_child(c)
-	add_child(body, false, Node.INTERNAL_MODE_FRONT)
+	if solid:
+		var body := StaticBody2D.new()
+		body.collision_layer = 255
+		body.collision_mask = 0
+		var c := CollisionPolygon2D.new()
+		c.polygon = outline
+		body.add_child(c)
+		add_child(body, false, Node.INTERNAL_MODE_FRONT)
 	var skin := Polygon2D.new()                      # the stone, on its own so its shader leaves the edges alone
 	skin.polygon = Pix.steps(outline)
 	skin.material = ShaderMaterial.new()

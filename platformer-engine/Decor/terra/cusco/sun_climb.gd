@@ -78,6 +78,7 @@ func ring(loud := -7.0) -> void:
 	best = run if best <= 0.0 else minf(best, run)
 	var pay := 0
 	if GameState.take(self): pay += PRIZE
+	Quests.solved(self, "THE SUN CLIMB")
 	if run <= PAR and GameState.take(over): pay += FAST
 	if pay > 0: GameState.add_coins(pay)
 	Field.notice.emit("%.1f SECONDS   /   %s" % [run, "+%d COINS" % pay if pay > 0 else ("INSIDE THE BONUS TIME" if run <= PAR else "BONUS UNDER %d" % int(PAR))])

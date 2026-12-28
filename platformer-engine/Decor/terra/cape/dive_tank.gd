@@ -112,6 +112,7 @@ func done() -> void:
 	best = run if best <= 0.0 else minf(best, run)
 	var pay := 0
 	if GameState.take(self): pay += PRIZE
+	Quests.solved(self, "THE DIVE TANK")
 	if run <= PAR and GameState.take(over): pay += FAST
 	if pay > 0: GameState.add_coins(pay)
 	Sfx.play_part(self, "start_chime", -8.0, 0.0, 0.0, 1.2)

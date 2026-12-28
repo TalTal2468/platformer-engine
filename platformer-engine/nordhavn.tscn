@@ -29,6 +29,16 @@
 [ext_resource type="Script" path="res://voice_line.gd" id="e27"]
 [ext_resource type="Script" path="res://Decor/terra/nordhavn/nord_intro.gd" id="e28"]
 [ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+[ext_resource type="Script" path="res://Crew/crew_station.gd" id="crew_station"]
+[ext_resource type="Script" path="res://Quests/quest_corner.gd" id="q_corner"]
+[ext_resource type="Script" path="res://Quests/room_door.gd" id="q_door"]
+[ext_resource type="Script" path="res://Quests/side_room.gd" id="q_room"]
+[ext_resource type="Script" path="res://Quests/ice_puzzle.gd" id="q_ice"]
+[ext_resource type="Script" path="res://Quests/lost_parcel.gd" id="q_parcel"]
+[ext_resource type="Script" path="res://Quests/builder_sign.gd" id="q_sign"]
+[ext_resource type="Script" path="res://Quests/photo_spot.gd" id="q_photo"]
+[ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
+[ext_resource type="Script" path="res://Quests/stowaway.gd" id="q_crab"]
 
 [sub_resource type="Resource" id="line1"]
 script = ExtResource("e27")
@@ -261,12 +271,12 @@ accent = Color(0.45, 0.95, 0.9, 1)
 z_index = -4
 
 [node name="Prop1" type="Node2D" parent="Props"]
-position = Vector2(-230, 0)
+position = Vector2(-1150, 0)
 script = ExtResource("e15")
 kind = 0
 
 [node name="Prop2" type="Node2D" parent="Props"]
-position = Vector2(-120, 0)
+position = Vector2(-655, 0)
 script = ExtResource("e15")
 kind = 5
 
@@ -281,7 +291,7 @@ script = ExtResource("e15")
 kind = 3
 
 [node name="Prop5" type="Node2D" parent="Props"]
-position = Vector2(-60, 0)
+position = Vector2(-575, 0)
 script = ExtResource("e15")
 kind = 1
 
@@ -296,7 +306,7 @@ script = ExtResource("e15")
 kind = 6
 
 [node name="Prop8" type="Node2D" parent="Props"]
-position = Vector2(880, 0)
+position = Vector2(840, 0)
 script = ExtResource("e15")
 kind = 7
 
@@ -316,7 +326,7 @@ script = ExtResource("e15")
 kind = 3
 
 [node name="Prop12" type="Node2D" parent="Props"]
-position = Vector2(-420, 0)
+position = Vector2(-745, 0)
 script = ExtResource("e15")
 kind = 6
 
@@ -326,7 +336,7 @@ script = ExtResource("e15")
 kind = 0
 
 [node name="Prop14" type="Node2D" parent="Props"]
-position = Vector2(800, 0)
+position = Vector2(872, 0)
 script = ExtResource("e15")
 kind = 0
 
@@ -494,3 +504,129 @@ lines = Array[ExtResource("e27")]([SubResource("line1"), SubResource("line2"), S
 [node name="CityDay" type="Node" parent="."]
 script = ExtResource("cityday")
 city = 3
+
+[node name="Astrid" type="Node2D" parent="."]
+position = Vector2(-464, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "astrid"
+stops = PackedFloat32Array(0, -28, 24)
+title = "ASTRID - HARBOUR MASTER"
+outdoor = true
+sign_up = 94.0
+
+[node name="ColdIn" type="Node2D" parent="."]
+position = Vector2(-210, 0)
+script = ExtResource("q_door")
+look = 1
+quest = "cold"
+to = NodePath("../ColdOut")
+prompt_text = "F - GO IN"
+reach = 56.0
+
+[node name="ColdStore" type="Node2D" parent="."]
+position = Vector2(-900, 3000)
+script = ExtResource("q_room")
+size = Vector2(1900, 600)
+ledges = Array[Rect2]([Rect2(566, -86, 110, 12), Rect2(700, -168, 360, 12), Rect2(1084, -86, 110, 12)])
+place = 1
+title = "THE COLD STORE"
+flag = "cold"
+quest = "cold"
+
+[node name="ColdOut" type="Node2D" parent="."]
+position = Vector2(-810, 3000)
+script = ExtResource("q_door")
+look = 6
+quest = ""
+to = NodePath("../ColdIn")
+prompt_text = "F - BACK OUT"
+reach = 56.0
+
+[node name="CraneDesk1" type="Node2D" parent="."]
+position = Vector2(-460, 3000)
+script = ExtResource("q_ice")
+quest = "cold"
+words = "F - USE THE CRANE"
+puzzled = "A crane desk, white with frost."
+prompt_height = 95.0
+look = 2
+title = "CRANE DESK 1 OF 3"
+how = "WASD OR ARROWS: PUSH THE CRATE"
+won_line = "It stops, right on the hatch."
+floor_plan = PackedStringArray("...#.......", "..##.......", "......##..G", ".#........#", "S..#.......", "...........", "...##......")
+
+[node name="CraneDesk2" type="Node2D" parent="."]
+position = Vector2(-20, 2832)
+script = ExtResource("q_ice")
+quest = "cold"
+words = "F - USE THE CRANE"
+puzzled = "A crane desk, white with frost."
+prompt_height = 95.0
+look = 2
+title = "CRANE DESK 2 OF 3"
+how = "WASD OR ARROWS: PUSH THE CRATE"
+won_line = "It stops, right on the hatch."
+floor_plan = PackedStringArray("#......#.##", "...#.#....G", "....#......", "#.......#..", "..#.......#", "..........#", "S.#.#......")
+
+[node name="CraneDesk3" type="Node2D" parent="."]
+position = Vector2(600, 3000)
+script = ExtResource("q_ice")
+quest = "cold"
+words = "F - USE THE CRANE"
+puzzled = "A crane desk, white with frost."
+prompt_height = 95.0
+look = 2
+title = "CRANE DESK 3 OF 3"
+how = "WASD OR ARROWS: PUSH THE CRATE"
+won_line = "It stops, right on the hatch."
+floor_plan = PackedStringArray(".#.........", "..........#", "S..#.......", "...#.......", "..#....#.##", "#...#.....G", "...##......")
+
+[node name="Parcel3" type="Node2D" parent="."]
+position = Vector2(4050, 60)
+script = ExtResource("q_parcel")
+quest = "line"
+words = "F - PICK IT UP"
+puzzled = "Somebody's parcel. It has a bullet line label on it."
+prompt_height = 60.0
+
+[node name="Sign2" type="Node2D" parent="."]
+position = Vector2(740, 130)
+script = ExtResource("q_sign")
+quest = "signs"
+words = "F - COUNT THE MARKS"
+puzzled = "The same signs as on ARCADIA. Under a harbour."
+prompt_height = 100.0
+reach = 80.0
+look = 0
+bright = false
+title = "A SIGN OF THE BUILDERS"
+how = "Count the marks in the group ..."
+won_line = "Five. The ice has not touched it."
+marks = PackedInt32Array(5)
+
+[node name="Camera1" type="Node2D" parent="."]
+position = Vector2(326, 0)
+script = ExtResource("q_photo")
+quest = "photos"
+words = "F - SET UP THE PICTURE"
+puzzled = "A camera on three legs. Astrid's name is on it."
+prompt_height = 100.0
+hour = 2
+subject = "THE NORTHERN LIGHTS"
+aim = Vector2(0.53, 0.24)
+
+[node name="HarbourDesk" type="Node2D" parent="."]
+position = Vector2(-466, 0)
+script = ExtResource("q_corner")
+spot = 3
+
+[node name="TraderStop" type="Node2D" parent="."]
+position = Vector2(465, 0)
+script = ExtResource("trader_stop")
+city = "nordhavn"
+
+[node name="CrabNordhavn" type="Node2D" parent="."]
+position = Vector2(-335, 0)
+script = ExtResource("q_crab")
+quest = "crab"

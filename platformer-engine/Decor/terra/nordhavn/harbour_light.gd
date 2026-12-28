@@ -81,7 +81,7 @@ func _process(delta: float) -> void:
 	if player == null: player = get_tree().get_first_node_in_group("player") as Player
 	if player == null: return
 	var me := player.global_position - global_position
-	var spots: Array[bool] = [player.can_move and me.distance_to(post) < 90.0, player.can_move and me.distance_to(Vector2(0, GALLERY)) < 90.0 and glory <= 0.0]
+	var spots: Array[bool] = [player.can_move and not TraderStop.at_counter and me.distance_to(post) < 90.0, player.can_move and me.distance_to(Vector2(0, GALLERY)) < 90.0 and glory <= 0.0]
 	for i in 2: prompts[i].modulate.a = move_toward(prompts[i].modulate.a, 1.0 if spots[i] and not (i == 0 and running and run < 3.0) else 0.0, delta * 6.0)
 	var down := Input.is_action_pressed("interact")
 	if down and not key_down:
@@ -116,6 +116,7 @@ func light_up() -> void:
 	best = run if best <= 0.0 else minf(best, run)
 	var pay := 0
 	if GameState.take(self): pay += PRIZE
+	Quests.solved(self, "THE HARBOUR RUN")
 	if run <= PAR and GameState.take(over): pay += FAST
 	if pay > 0: GameState.add_coins(pay)
 	Field.notice.emit("%.1f SECONDS   /   %s" % [run, "+%d COINS" % pay if pay > 0 else ("INSIDE THE BONUS TIME" if run <= PAR else "BONUS UNDER %d" % int(PAR))])

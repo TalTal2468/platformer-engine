@@ -21,8 +21,8 @@ func _process(_delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 
-	# Only while the upgrade is owned, and not during a death or a cutscene.
-	visible = player.magnet_radius > 0.0 and not player.is_dead and player.can_move
+	# Only while the upgrade is owned, not during a death or a cutscene, and not when switched off in the settings.
+	visible = player.magnet_radius > 0.0 and not player.is_dead and player.can_move and Menu.settings.gloves
 	if not visible:
 		return
 

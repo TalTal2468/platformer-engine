@@ -24,6 +24,10 @@ var eye := PuzzleEye.new()          # Ojos: what he knows of the puzzles here
 var puzzle: Array = []             # ... the nearest one that is not solved: [entry, what it says]
 var hinted: Array = []             # ... and the one he is explaining
 var hint_left := 0.0
+var pointed: Array = []            # the one place he points at (MK 3): [where, words, the step's own words, how far along it was]
+var asked := {}                    # puzzle -> when he will point at something there again
+var out_for := 0.0
+const THINK := 60.0                # ... seconds after he was first asked, and between two times
 var built := 0                     # platforms since the cadet last stood on real ground
 var lifted := false                # ... and whether they have left it since
 var errand := Vector2.ZERO         # Magpie, out fetching
@@ -130,6 +134,7 @@ func update_drone(delta: float) -> void:
 	queue_redraw()
 	glow.queue_redraw()
 	hint_left -= delta
+	out_for += delta
 	scan_wait -= delta
 	if scan_wait <= 0:
 		scan_wait = 0.22
@@ -140,7 +145,7 @@ func update_drone(delta: float) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo or slot != 0 or player == null or not visible or Letterbox.busy(self): return
+	if k == null or not k.pressed or k.echo or slot != 0 or player == null or not visible or get_tree().paused or Letterbox.busy(self): return
 	if k.physical_keycode == KEY_X: use_power()
 	elif k.physical_keycode == KEY_V: Field.swap_drones()
 
@@ -183,6 +188,8 @@ func watch() -> void:
 	var now := eye.read(hinted[0]) if hint_left > 0.0 else {}
 	if now.is_empty(): hinted = []
 	else: hinted[1] = now
+	if pointed.is_empty(): return                              # one place, once: when that is done he says no more
+	if now.is_empty() or now.steps.is_empty() or now.done != pointed[3] or now.steps[0][1] != pointed[2] or (now.steps[0][0] as Vector2).distance_to(pointed[0]) > 60.0: pointed = []
 
 # ---------------------------------------------------------------- X
 func use_power() -> bool:
@@ -201,12 +208,22 @@ func use_power() -> bool:
 
 func reach() -> float: return Field.stat(model)
 
+## Seconds until he points at something in the puzzle he explains (0: he would now).
+func thinks() -> float: return 0.0 if hinted.is_empty() else maxf(float(asked.get(hinted[0][0].get_instance_id(), 0.0)) - out_for, 0.0)
+
+## MK 1 says what the puzzle wants, MK 2 marks its parts, MK 3 points to one place, after a minute of trying. Never the answer.
 func do_ojos() -> bool:
 	var found := eye.nearest(player.global_position + PuzzleEye.FEET, reach())
 	if found.is_empty():
 		Field.notice.emit("OJOS SEES NO PUZZLE AROUND HERE")
 		return false
 	hinted = found
+	pointed = []
+	var id: int = found[0][0].get_instance_id()
+	var steps: Array = found[1].steps
+	if Upgrades.get_level("ojos") >= 3 and not steps.is_empty():
+		if asked.has(id) and out_for >= asked[id]: pointed = [steps[0][0], steps[0][1] if found[0][1] == "console" else "LOOK HERE", steps[0][1], found[1].done]
+		if not asked.has(id) or not pointed.is_empty(): asked[id] = out_for + THINK
 	hint_left = Field.stat("ojos", "time")
 	view.show_marks([], 0.0, player.global_position, reach())
 	Sfx.play(self, preload("res://Assets/Sounds/drone_scan.wav"), -13.0)

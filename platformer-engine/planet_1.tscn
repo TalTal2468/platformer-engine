@@ -218,6 +218,23 @@
 [ext_resource type="PackedScene" path="res://plank_block.tscn" id="912_block"]
 [ext_resource type="PackedScene" path="res://coin.tscn" id="913_coin"]
 [ext_resource type="Script" path="res://Ship/planet_link.gd" id="914_link"]
+[ext_resource type="Script" path="res://Quests/ember_crystal.gd" id="q_crystal"]
+[ext_resource type="Script" path="res://Quests/astra_beacon.gd" id="q_beacon"]
+[ext_resource type="Script" path="res://Quests/room_door.gd" id="q_door"]
+[ext_resource type="Script" path="res://Quests/side_room.gd" id="q_room"]
+[ext_resource type="Script" path="res://Quests/sun_mirrors.gd" id="q_mirrors"]
+[ext_resource type="Script" path="res://Quests/feather_run.gd" id="q_feather"]
+[ext_resource type="Script" path="res://Quests/field_radio.gd" id="915_radio"]
+[ext_resource type="Script" path="res://Quests/song_bird.gd" id="916_bird"]
+[ext_resource type="Script" path="res://Quests/old_film.gd" id="917_film"]
+[ext_resource type="Script" path="res://Quests/sorting_yard.gd" id="918_yard"]
+[ext_resource type="Script" path="res://Quests/cart_table.gd" id="919_carts"]
+[ext_resource type="Script" path="res://Quests/star_bowl.gd" id="920_bowl"]
+[ext_resource type="Script" path="res://Quests/torn_note.gd" id="921_note"]
+[ext_resource type="Script" path="res://Quests/crew_locker.gd" id="922_locker"]
+[ext_resource type="Script" path="res://Quests/frozen_machine.gd" id="923_machine"]
+[ext_resource type="Script" path="res://Quests/salt_gate.gd" id="q_sgate"]
+[ext_resource type="Script" path="res://Quests/saltplate.gd" id="q_splate"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyaim"]
 shader = ExtResource("1_dq8ai")
@@ -2352,6 +2369,7 @@ z_index = 1
 z_as_relative = false
 position = Vector2(-3616, -771)
 script = ExtResource("27_i56t0")
+archive_id = "pod"
 texture = ExtResource("28_pfvob")
 title = "ARRO // DROP POD 07 // FLIGHT RECORDER"
 text = "ENTRY 1. Down hard behind the tree line. Control says I'm the first ARRO cadet ever sent to ARCADIA. Rare earth samples, then home. Simple.
@@ -4934,6 +4952,18 @@ peaks_texture = ExtResource("103_lvmgx")
 [node name="PlanetLink" type="CanvasLayer" parent="Gameplay"]
 script = ExtResource("914_link")
 pickup = NodePath("../ShipPickup")
+
+[node name="FieldRadio1" type="Node2D" parent="Gameplay"]
+position = Vector2(664, 0)
+script = ExtResource("915_radio")
+
+[node name="FieldRadio2" type="Node2D" parent="Gameplay"]
+position = Vector2(25170, 72)
+script = ExtResource("915_radio")
+
+[node name="FieldRadio3" type="Node2D" parent="Gameplay"]
+position = Vector2(48405, -19)
+script = ExtResource("915_radio")
 
 [node name="GeyserEscape" type="Node2D" parent="Gameplay" unique_id=383594626]
 script = ExtResource("116_a2srt")
@@ -23207,3 +23237,285 @@ script = ExtResource("field_kit")
 z_index = 3
 z_as_relative = false
 script = ExtResource("crew_tracks")
+
+[node name="EmberCrystal1" type="Node2D" parent="Gameplay"]
+position = Vector2(36980, 352)
+script = ExtResource("q_crystal")
+quest = "spare"
+words = "F - DRILL IT OUT"
+prompt_layer = NodePath("../Caves/CaveGlow")
+puzzled = "Ember crystal. A pick would shatter it. Mira would know how to get it out whole."
+
+[node name="EmberCrystal2" type="Node2D" parent="Gameplay"]
+position = Vector2(38200, 400)
+script = ExtResource("q_crystal")
+quest = "spare"
+words = "F - DRILL IT OUT"
+prompt_layer = NodePath("../Caves/CaveGlow")
+puzzled = "Ember crystal. A pick would shatter it. Mira would know how to get it out whole."
+
+[node name="EmberCrystal3" type="Node2D" parent="Gameplay"]
+position = Vector2(42720, 400)
+script = ExtResource("q_crystal")
+quest = "spare"
+words = "F - DRILL IT OUT"
+prompt_layer = NodePath("../Caves/CaveGlow")
+puzzled = "Ember crystal. A pick would shatter it. Mira would know how to get it out whole."
+
+[node name="AstraBeacon1" type="Node2D" parent="Gameplay"]
+position = Vector2(17840, -1007)
+script = ExtResource("q_beacon")
+quest = "signals"
+words = "F - TUNE IN"
+crests = 6.4
+height = 0.8
+puzzled = "An old ASTRA-4 beacon, still blinking. All I get is noise. Ivo collects these things."
+message = "ASTRA-4 TO ANYONE. IT RAINS HERE ON TIME. NOT NEARLY ON TIME. TO THE SECOND, EVERY DAY."
+
+[node name="AstraBeacon2" type="Node2D" parent="Gameplay"]
+position = Vector2(25930, 135)
+script = ExtResource("q_beacon")
+quest = "signals"
+words = "F - TUNE IN"
+crests = 3.4
+height = 0.45
+puzzled = "An old ASTRA-4 beacon, still blinking. All I get is noise. Ivo collects these things."
+message = "ASTRA-4 TO ANYONE. SOMEBODY KEEPS THE CLOCK HERE. WE HEAR IT COUNTING, UNDER THE LAKE."
+
+[node name="AstraBeacon3" type="Node2D" parent="Gameplay"]
+position = Vector2(53500, -1472)
+script = ExtResource("q_beacon")
+quest = "signals"
+words = "F - TUNE IN"
+crests = 7.7
+height = 0.6
+puzzled = "An old ASTRA-4 beacon, still blinking. All I get is noise. Ivo collects these things."
+message = "ASTRA-4 TO ANYONE. IT ONLY EVER COUNTS TO ELEVEN. IF IT ASKS YOU FOR THE NEXT NUMBER, DO NOT ANSWER."
+
+[node name="MirrorIn" type="Node2D" parent="Gameplay"]
+position = Vector2(15600, -896)
+script = ExtResource("q_door")
+look = 2
+depth = 1
+quest = "sunroom"
+to = NodePath("../MirrorOut")
+prompt_text = "F - GO DOWN"
+reach = 56.0
+
+[node name="MirrorRoom" type="Node2D" parent="Gameplay"]
+position = Vector2(15100, 6000)
+script = ExtResource("q_room")
+size = Vector2(1090, 440)
+place = 2
+title = "THE ROOM OF MIRRORS"
+flag = "sunroom"
+quest = "sunroom"
+outside = Array[NodePath]([NodePath("../../Sky"), NodePath("../../Backdrop"), NodePath("../../Decor/Rain")])
+
+[node name="MirrorOut" type="Node2D" parent="Gameplay"]
+position = Vector2(15150, 6000)
+script = ExtResource("q_door")
+look = 4
+quest = ""
+to = NodePath("../MirrorIn")
+prompt_text = "F - BACK UP"
+reach = 46.0
+
+[node name="SunMirrors" type="Node2D" parent="Gameplay"]
+position = Vector2(15100, 6000)
+script = ExtResource("q_mirrors")
+
+[node name="Feather1" type="Node2D" parent="Gameplay"]
+position = Vector2(16200, -904)
+script = ExtResource("q_feather")
+quest = "feathers"
+words = "F - TOUCH THE FEATHER"
+puzzled = "A falcon's feather. On ARCADIA?"
+prompt_height = 100.0
+limit = 9.0
+trail = Array[Vector2]([Vector2(240, -90), Vector2(480, -110), Vector2(740, -70), Vector2(980, -110), Vector2(1240, -190), Vector2(1500, -160), Vector2(1760, -230), Vector2(2000, -160)])
+
+[node name="Bird0" type="Node2D" parent="Gameplay"]
+position = Vector2(1340, -90)
+script = ExtResource("916_bird")
+quest = "birds"
+words = "F - WHISTLE BACK"
+reach = 84.0
+prompt_height = 96.0
+which = 0
+perch = Vector2(24, -188)
+
+[node name="Bird1" type="Node2D" parent="Gameplay"]
+position = Vector2(4732, -386)
+script = ExtResource("916_bird")
+quest = "birds"
+words = "F - WHISTLE BACK"
+reach = 84.0
+prompt_height = 96.0
+which = 1
+perch = Vector2(24, -178)
+
+[node name="Bird2" type="Node2D" parent="Gameplay"]
+position = Vector2(8407, -378)
+script = ExtResource("916_bird")
+quest = "birds"
+words = "F - WHISTLE BACK"
+reach = 84.0
+prompt_height = 96.0
+which = 2
+perch = Vector2(24, -186)
+
+[node name="Bird3" type="Node2D" parent="Gameplay"]
+position = Vector2(10246, -890)
+script = ExtResource("916_bird")
+quest = "birds"
+words = "F - WHISTLE BACK"
+reach = 84.0
+prompt_height = 96.0
+which = 3
+perch = Vector2(4, -84)
+
+[node name="Film1" type="Node2D" parent="Gameplay"]
+position = Vector2(9010, -127)
+script = ExtResource("917_film")
+quest = "film"
+words = "F - HOLD UP THE FILM"
+puzzled = "An old camera. There's still film in it: just a wobbly line, like hills."
+shot_at = Vector2(9640, -127)
+tin = Vector2(9290, -128)
+
+[node name="Film2" type="Node2D" parent="Gameplay"]
+position = Vector2(16960, -896)
+script = ExtResource("917_film")
+quest = "film"
+words = "F - HOLD UP THE FILM"
+puzzled = "An old camera. There's still film in it: just a wobbly line, like hills."
+shot_at = Vector2(17610, -1004)
+tin = Vector2(17130, -895)
+left_over = Vector2(0.3, 0.72)
+picture = 1
+
+[node name="Film3" type="Node2D" parent="Gameplay"]
+position = Vector2(24560, -224)
+script = ExtResource("917_film")
+quest = "film"
+words = "F - HOLD UP THE FILM"
+puzzled = "An old camera. There's still film in it: just a wobbly line, like hills."
+shot_at = Vector2(25100, 44)
+tin = Vector2(24760, -127)
+wrong_way = true
+picture = 2
+
+[node name="YardIn" type="Node2D" parent="Gameplay"]
+position = Vector2(36300, 353)
+script = ExtResource("q_door")
+look = 8
+quest = "yard"
+to = NodePath("../YardOut")
+prompt_text = "F - GO IN"
+reach = 56.0
+
+[node name="SortingYard" type="Node2D" parent="Gameplay"]
+position = Vector2(36000, 6000)
+script = ExtResource("918_yard")
+size = Vector2(1240, 430)
+place = 3
+title = "THE SORTING YARD"
+flag = "yard"
+quest = "yard"
+outside = Array[NodePath]([NodePath("../../Sky"), NodePath("../../Backdrop"), NodePath("../../Decor/Rain")])
+
+[node name="YardOut" type="Node2D" parent="Gameplay"]
+position = Vector2(36110, 6000)
+script = ExtResource("q_door")
+look = 9
+quest = ""
+to = NodePath("../YardIn")
+prompt_text = "F - BACK OUT"
+reach = 46.0
+
+[node name="CartTable" type="Node2D" parent="Gameplay"]
+position = Vector2(36620, 6000)
+script = ExtResource("919_carts")
+quest = "yard"
+words = "F - THE TIMETABLE"
+prompt_height = 130.0
+room = NodePath("../SortingYard")
+
+[node name="StarBowl" type="Node2D" parent="Gameplay"]
+position = Vector2(19128, -991)
+script = ExtResource("920_bowl")
+quest = "blink"
+words = "F - LOOK INTO THE WATER"
+puzzled = "A stone bowl, full to the rim. Not a leaf in it."
+prompt_height = 104.0
+
+[node name="NoteMori" type="Node2D" parent="Gameplay"]
+position = Vector2(25720, 114)
+script = ExtResource("921_note")
+quest = "lastday"
+words = "F - READ THE NOTE"
+prompt_height = 112.0
+spot = 0
+
+[node name="NoteCamp" type="Node2D" parent="Gameplay"]
+position = Vector2(24010, -350)
+script = ExtResource("921_note")
+quest = "lastday"
+words = "F - READ THE NOTE"
+prompt_height = 112.0
+spot = 1
+
+[node name="NoteRope" type="Node2D" parent="Gameplay"]
+position = Vector2(34100, 303)
+script = ExtResource("921_note")
+quest = "lastday"
+words = "F - READ THE NOTE"
+prompt_height = 112.0
+spot = 2
+prompt_layer = NodePath("../Caves/CaveGlow")
+
+[node name="NoteFlare" type="Node2D" parent="Gameplay"]
+position = Vector2(41290, 400)
+script = ExtResource("921_note")
+quest = "lastday"
+words = "F - READ THE NOTE"
+prompt_height = 112.0
+spot = 3
+prompt_layer = NodePath("../Caves/CaveGlow")
+
+[node name="CrewLocker" type="Node2D" parent="Gameplay"]
+position = Vector2(25570, 104)
+script = ExtResource("922_locker")
+quest = "lastday"
+words = "F - THE CREW LOCKER"
+puzzled = "Four doors, four names, and wheels instead of keys."
+prompt_height = 130.0
+
+[node name="HeatingWorks" type="Node2D" parent="Gameplay"]
+position = Vector2(51470, -896)
+script = ExtResource("923_machine")
+quest = "gears"
+words = "F - THE STEAM HOSE"
+puzzled = "ASTRA-4's, by the stripe on it. Frozen right through."
+reach = 90.0
+prompt_height = 190.0
+region = NodePath("../Peaks")
+
+[node name="SaltGate" type="Node2D" parent="Gameplay"]
+position = Vector2(28080, 318)
+script = ExtResource("q_sgate")
+fish = NodePath("../Saltplate")
+quest = "salt"
+words = "F - THE STONE GATE"
+reach = 120.0
+prompt_height = 96.0
+puzzled = "A gate, as tall as a house. Six stones over it, all dark. It's waiting for something."
+
+[node name="Saltplate" type="Node2D" parent="Gameplay"]
+position = Vector2(27300, 390)
+script = ExtResource("q_splate")
+look = 0
+quest = "salt"
+words = "F - READ ITS PLATES"
+prompt_height = 150.0

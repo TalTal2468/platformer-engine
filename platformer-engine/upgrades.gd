@@ -111,7 +111,7 @@ const DEFS := {
 		"max_level": 3, "base_cost": 10, "cost_step": 8, "per_level": -0.1, "unit": "percent"},
 	# ---- Drones: two can be equipped. X uses the main one's power, V swaps them (see Field.CARD)
 	"ojos": {"name": "Ojos   /   Puzzle Helper", "category": "Drones", "badge": "HIGHLY RECOMMENDED, BUY HIM FIRST",
-		"description": "Stuck on a puzzle? X gives a hint. Every mark tells you more.",
+		"description": "Stuck on a puzzle? X tells you what it wants. He never gives the answer away.",
 		"max_level": 3, "base_cost": 3, "cost_step": 3, "per_level": 1, "unit": "flat"},
 	"finch": {"name": "Finch   /   Finder", "category": "Drones",
 		"description": "Points to coins and ore. X marks everything of value.",

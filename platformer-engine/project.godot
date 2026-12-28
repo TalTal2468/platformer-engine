@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Platformer Engine"
-run/main_scene="res://main_world.tscn"
+run/main_scene="res://Title/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -21,6 +21,11 @@ GameState="*uid://cnxpcf4mcgaqr"
 Upgrades="*res://upgrades.gd"
 Field="*res://Field/expedition.gd"
 Crew="*res://Crew/crew_state.gd"
+Quests="*res://Quests/quests.gd"
+Suits="*res://Suits/suits.gd"
+Trader="*res://Trader/trader.gd"
+Progress="*res://Quests/progress.gd"
+Menu="*res://Title/menu.gd"
 
 [display]
 

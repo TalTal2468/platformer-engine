@@ -21,10 +21,11 @@ func _draw() -> void:
 	var rise := roundf(clampf(minf(t/0.24,(1.8-t)/0.26),0.0,1.0)*6)
 	if rise <= 0: return
 	var at := Vector2(21,20-rise*2)
+	var pal := SuitArt.palette(Suits.shown(Suits.worn), Suits.look.paint)
 	# Raised forearm and cuff; the screen projects just above the glove, not the visor.
-	draw_rect(Rect2(8,12,10,6),Color("6b7378"))
-	draw_rect(Rect2(8,12,8,4),Color("dfddd6"))
-	draw_rect(Rect2(16,10,8,6),Color("bfc4c2"))
+	draw_rect(Rect2(8,12,10,6),SuitArt.swap(Color("6b7378"), pal))
+	draw_rect(Rect2(8,12,8,4),SuitArt.swap(Color("dfddd6"), pal))
+	draw_rect(Rect2(16,10,8,6),SuitArt.swap(Color("bfc4c2"), pal))
 	draw_rect(Rect2(21,10,4,5),Color("314758"))
 	draw_rect(Rect2(22,10,3,2),Color("9cdae0"))
 	draw_rect(Rect2(at,Vector2(16,rise*2)),Color("284b59"))

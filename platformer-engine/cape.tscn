@@ -30,6 +30,12 @@
 [ext_resource type="Script" path="res://Decor/terra/cape/cape_intro.gd" id="e28"]
 [ext_resource type="Shader" path="res://Decor/terra/cape/sea.gdshader" id="e29"]
 [ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+[ext_resource type="Script" path="res://Crew/crew_station.gd" id="crew_station"]
+[ext_resource type="Script" path="res://Quests/quest_corner.gd" id="q_corner"]
+[ext_resource type="Script" path="res://Quests/lost_parcel.gd" id="q_parcel"]
+[ext_resource type="Script" path="res://Quests/fuel_puzzle.gd" id="q_fuel"]
+[ext_resource type="Script" path="res://Quests/feather_run.gd" id="q_feather"]
+[ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
 
 [sub_resource type="Resource" id="line1"]
 script = ExtResource("e27")
@@ -322,17 +328,17 @@ script = ExtResource("e14")
 kind = 7
 
 [node name="Prop7" type="Node2D" parent="Props"]
-position = Vector2(2330, 0)
+position = Vector2(2440, 0)
 script = ExtResource("e14")
 kind = 0
 
 [node name="Prop8" type="Node2D" parent="Props"]
-position = Vector2(2400, 0)
+position = Vector2(2520, 0)
 script = ExtResource("e14")
 kind = 8
 
 [node name="Prop9" type="Node2D" parent="Props"]
-position = Vector2(2500, 0)
+position = Vector2(2560, 0)
 script = ExtResource("e14")
 kind = 1
 
@@ -377,7 +383,7 @@ script = ExtResource("e14")
 kind = 6
 
 [node name="Prop18" type="Node2D" parent="Props"]
-position = Vector2(3480, 0)
+position = Vector2(3560, 0)
 script = ExtResource("e14")
 kind = 3
 
@@ -407,6 +413,14 @@ title = "SUIT WORKS"
 [node name="Bay" type="Node2D" parent="Vendors/SuitWorks"]
 z_index = -4
 script = ExtResource("e18")
+
+[node name="WardrobeStation" type="Node2D" parent="."]
+position = Vector2(230, 0)
+script = ExtResource("crew_station")
+role = "wardrobe"
+title = "WARDROBE"
+outdoor = true
+sign_up = 14.0
 
 [node name="SuitSign" type="Node2D" parent="."]
 z_index = -3
@@ -460,3 +474,64 @@ lines = Array[ExtResource("e27")]([SubResource("line1"), SubResource("line2"), S
 script = ExtResource("cityday")
 city = 1
 water = NodePath("../Coast/Sea/Water")
+
+[node name="Marisol" type="Node2D" parent="."]
+position = Vector2(2322, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "marisol"
+stops = PackedFloat32Array(0, 26, -20)
+title = "MARISOL - DIVE CHIEF"
+outdoor = true
+sign_up = 24.0
+
+[node name="Parcel2" type="Node2D" parent="."]
+position = Vector2(3476, 0)
+script = ExtResource("q_parcel")
+quest = "line"
+words = "F - PICK IT UP"
+puzzled = "Somebody's parcel. It has a bullet line label on it."
+prompt_height = 60.0
+
+[node name="FuelStand" type="Node2D" parent="."]
+position = Vector2(2720, 0)
+script = ExtResource("q_fuel")
+quest = "fuel"
+words = "F - USE THE FUEL STAND"
+puzzled = "The rocket's fuel stand. Its gauge is dead. Marisol runs this pier."
+prompt_height = 150.0
+look = 3
+bright = false
+title = "FUEL STAND"
+how = "1 2 3: PICK A TANK, THEN THE ONE TO POUR INTO     (OR CLICK)
+It pours until one is empty or the other is full."
+won_line = "Exactly 4. The valves open, and the pad starts to rumble."
+
+[node name="Feather2" type="Node2D" parent="."]
+position = Vector2(3060, 0)
+script = ExtResource("q_feather")
+quest = "feathers"
+words = "F - TOUCH THE FEATHER"
+puzzled = "A falcon's feather, hanging in the air. How?"
+prompt_height = 100.0
+limit = 9.0
+trail = Array[Vector2]([Vector2(150, -90), Vector2(300, -140), Vector2(390, -60), Vector2(240, -150), Vector2(40, -80), Vector2(-230, -140), Vector2(-450, -70), Vector2(-690, -130)])
+
+[node name="DiveRack" type="Node2D" parent="."]
+position = Vector2(2318, 0)
+script = ExtResource("q_corner")
+spot = 2
+
+[node name="TraderStop" type="Node2D" parent="."]
+position = Vector2(-230, 0)
+script = ExtResource("trader_stop")
+city = "cape"
+
+[node name="Nila" type="Node2D" parent="."]
+position = Vector2(860, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "nila"
+stops = PackedFloat32Array(0, 34, -30)
+title = "NILA - SEA BIOLOGIST"
+outdoor = true

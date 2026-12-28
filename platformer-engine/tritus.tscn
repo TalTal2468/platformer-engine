@@ -63,6 +63,23 @@
 [ext_resource type="PackedScene" path="res://upgrade_shop.tscn" id="61"]
 [ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="62"]
 [ext_resource type="Script" path="res://Field/field_kit.gd" id="63"]
+[ext_resource type="Script" path="res://Quests/ratlia_shrimp.gd" id="q_shrimp"]
+[ext_resource type="Script" path="res://Quests/lost_capsule.gd" id="q_capsule"]
+[ext_resource type="Script" path="res://Quests/radio_buoy.gd" id="w_buoy"]
+[ext_resource type="Script" path="res://Quests/sea_door.gd" id="w_door"]
+[ext_resource type="Script" path="res://Quests/warm_egg.gd" id="w_egg"]
+[ext_resource type="Script" path="res://Quests/hillback.gd" id="w_hill"]
+[ext_resource type="Script" path="res://Quests/look_spot.gd" id="w_look"]
+[ext_resource type="Script" path="res://Quests/tide_organ.gd" id="w_organ"]
+[ext_resource type="Script" path="res://Quests/room_door.gd" id="w_out"]
+[ext_resource type="Script" path="res://Quests/plate_stone.gd" id="w_plate"]
+[ext_resource type="Script" path="res://Quests/hurt_ray.gd" id="w_ray"]
+[ext_resource type="Script" path="res://Quests/night_road.gd" id="w_road"]
+[ext_resource type="Script" path="res://Quests/sea_room.gd" id="w_room"]
+[ext_resource type="Script" path="res://Quests/shoal.gd" id="w_shoal"]
+[ext_resource type="Script" path="res://Quests/singing_jelly.gd" id="w_sing"]
+[ext_resource type="Script" path="res://Quests/wild_watch.gd" id="w_watch"]
+[ext_resource type="Script" path="res://Quests/salt_spring.gd" id="w_salt"]
 
 [sub_resource type="Resource" id="line1"]
 script = ExtResource("55")
@@ -93,7 +110,10 @@ script = ExtResource("2")
 outline = PackedVector2Array(250, 330, 279, 200, 480, 200, 480, 110, 313, 110, 330, 60, 338, -22, 366, -46, 420, -58, 474, -46, 492, -16, 506, 60, 560, 170, 610, 340)
 
 [node name="Arch" type="Node2D" parent="Map/Rocks"]
+modulate = Color(0.74, 0.82, 0.9, 1)
+z_index = -1
 script = ExtResource("2")
+solid = false
 outline = PackedVector2Array(4985, 1330, 4965, 1110, 5050, 950, 5230, 890, 5430, 945, 5530, 1130, 5580, 1680, 5450, 1660, 5405, 1190, 5310, 1070, 5190, 1050, 5115, 1150, 5130, 1340)
 
 [node name="Shelf1" type="Node2D" parent="Map/Rocks"]
@@ -754,6 +774,7 @@ to_x = 11150
 
 [node name="Record1" type="Node2D" parent="Gameplay"]
 script = ExtResource("51")
+archive_id = "sea"
 alien = true
 position = Vector2(11720, 2352)
 prompt_text = "F - READ THE SLATE"
@@ -878,6 +899,7 @@ z_index = 2
 
 [node name="Record11" type="Node2D" parent="Gameplay"]
 script = ExtResource("51")
+archive_id = "eggs"
 alien = true
 position = Vector2(24210, 3320)
 prompt_text = "F - READ THE SLATE"
@@ -920,6 +942,7 @@ z_index = 2
 
 [node name="Record14" type="Node2D" parent="Gameplay"]
 script = ExtResource("51")
+archive_id = "her"
 alien = true
 position = Vector2(8990, 5840)
 prompt_text = "F - READ THE SLATE"
@@ -984,6 +1007,7 @@ z_index = 2
 
 [node name="Record19" type="Node2D" parent="Gameplay"]
 script = ExtResource("51")
+archive_id = "stayed"
 alien = true
 position = Vector2(22860, 4300)
 prompt_text = "F - READ THE SLATE"
@@ -998,6 +1022,7 @@ z_index = 2
 
 [node name="Record20" type="Node2D" parent="Gameplay"]
 script = ExtResource("51")
+archive_id = "throat"
 alien = true
 position = Vector2(9560, 4350)
 prompt_text = "F - READ THE SLATE"
@@ -1022,6 +1047,7 @@ z_index = 2
 
 [node name="Record22" type="Node2D" parent="Gameplay"]
 script = ExtResource("51")
+archive_id = "flag"
 alien = true
 position = Vector2(2350, 566)
 prompt_text = "F - READ THE SLATE"
@@ -1387,3 +1413,378 @@ show_wood = false
 
 [node name="FieldKit" type="CanvasLayer" parent="."]
 script = ExtResource("63")
+
+[node name="RatliaShrimp1" type="Node2D" parent="Gameplay"]
+position = Vector2(3060, 600)
+script = ExtResource("q_shrimp")
+quest = "shrimp"
+words = "F - USE THE JAR"
+reach = 80.0
+prompt_height = 60.0
+puzzled = "A tiny shrimp, and it's glowing. Ivo should see this."
+perches = Array[Vector2]([Vector2(3060, 600), Vector2(3190, 700), Vector2(2950, 520), Vector2(3240, 470)])
+
+[node name="RatliaShrimp2" type="Node2D" parent="Gameplay"]
+position = Vector2(3700, 640)
+script = ExtResource("q_shrimp")
+quest = "shrimp"
+words = "F - USE THE JAR"
+reach = 80.0
+prompt_height = 60.0
+puzzled = "A tiny shrimp, and it's glowing. Ivo should see this."
+perches = Array[Vector2]([Vector2(3700, 640), Vector2(3920, 690), Vector2(3960, 540), Vector2(3620, 500)])
+
+[node name="RatliaShrimp3" type="Node2D" parent="Gameplay"]
+position = Vector2(4760, 800)
+script = ExtResource("q_shrimp")
+quest = "shrimp"
+words = "F - USE THE JAR"
+reach = 80.0
+prompt_height = 60.0
+puzzled = "A tiny shrimp, and it's glowing. Ivo should see this."
+perches = Array[Vector2]([Vector2(4760, 800), Vector2(4900, 870), Vector2(4840, 660), Vector2(4990, 760)])
+
+[node name="LostCapsule1" type="Node2D" parent="Gameplay"]
+position = Vector2(2300, 543)
+script = ExtResource("q_capsule")
+quest = "capsules"
+words = "F - DIG IT OUT"
+reach = 90.0
+prompt_height = 70.0
+puzzled = "An ARRO supply capsule! Marisol at Cape Meridian would want to know."
+
+[node name="LostCapsule2" type="Node2D" parent="Gameplay"]
+position = Vector2(4500, 1028)
+script = ExtResource("q_capsule")
+quest = "capsules"
+words = "F - DIG IT OUT"
+reach = 90.0
+prompt_height = 70.0
+puzzled = "An ARRO supply capsule! Marisol at Cape Meridian would want to know."
+
+[node name="LostCapsule3" type="Node2D" parent="Gameplay"]
+position = Vector2(7750, 2165)
+script = ExtResource("q_capsule")
+quest = "capsules"
+words = "F - DIG IT OUT"
+reach = 90.0
+prompt_height = 70.0
+puzzled = "An ARRO supply capsule! Marisol at Cape Meridian would want to know."
+
+[node name="WildWatch" type="Node2D" parent="Gameplay"]
+script = ExtResource("w_watch")
+
+[node name="RadioBuoy" type="Node2D" parent="Gameplay"]
+position = Vector2(970, 0)
+script = ExtResource("w_buoy")
+
+[node name="Jelly1" type="Node2D" parent="Gameplay"]
+position = Vector2(3345, 275)
+script = ExtResource("w_sing")
+quest = "soft"
+words = "F - SING WITH IT"
+reach = 190.0
+prompt_height = 150.0
+puzzled = "It's blinking at me. Up, left, down, right... Nila at Cape Meridian would love this."
+
+[node name="Jelly2" type="Node2D" parent="Gameplay"]
+position = Vector2(5270, 700)
+script = ExtResource("w_sing")
+which = 1
+quest = "soft"
+words = "F - SING WITH IT"
+reach = 190.0
+prompt_height = 150.0
+puzzled = "It's blinking at me. Up, left, down, right... Nila at Cape Meridian would love this."
+
+[node name="Jelly3" type="Node2D" parent="Gameplay"]
+position = Vector2(7060, 1360)
+script = ExtResource("w_sing")
+which = 2
+quest = "soft"
+words = "F - SING WITH IT"
+reach = 190.0
+prompt_height = 150.0
+puzzled = "It's blinking at me. Up, left, down, right... Nila at Cape Meridian would love this."
+
+[node name="Shoal1" type="Node2D" parent="Gameplay"]
+position = Vector2(1250, 210)
+script = ExtResource("w_shoal")
+ring = Vector2(1880, 320)
+quest = "herd"
+
+[node name="Shoal2" type="Node2D" parent="Gameplay"]
+position = Vector2(2490, 240)
+script = ExtResource("w_shoal")
+ring = Vector2(2150, 380)
+quest = "herd"
+
+[node name="Shoal3" type="Node2D" parent="Gameplay"]
+position = Vector2(2720, 340)
+script = ExtResource("w_shoal")
+ring = Vector2(2985, 730)
+quest = "herd"
+
+[node name="HurtRay" type="Node2D" parent="Gameplay"]
+position = Vector2(2750, 630)
+script = ExtResource("w_ray")
+way = Array[Vector2]([Vector2(2750, 630), Vector2(3000, 480), Vector2(3700, 420), Vector2(4500, 640), Vector2(5300, 720), Vector2(6100, 1120), Vector2(6900, 1200), Vector2(7700, 1420), Vector2(8400, 1500), Vector2(8850, 1280), Vector2(9230, 1190)])
+door = NodePath("../NurseryDoor")
+quest = "splinter"
+words = "F - HELP IT"
+reach = 170.0
+prompt_height = 130.0
+puzzled = "It's caught in a cable. ARRO's colours. Nila at Cape Meridian knows about animals."
+
+[node name="Hillback" type="Node2D" parent="Gameplay"]
+position = Vector2(9820, 1206)
+script = ExtResource("w_hill")
+door = NodePath("../HillHatch")
+quest = "giant"
+words = "F - HOLD TO SCRAPE"
+
+[node name="WarmEgg1" type="Node2D" parent="Gameplay"]
+position = Vector2(3500, 936)
+script = ExtResource("w_egg")
+nest = Vector2(9500, 1244)
+draws_nest = true
+quest = "eggs"
+words = "F - PICK IT UP"
+reach = 80.0
+prompt_height = 80.0
+
+[node name="WarmEgg2" type="Node2D" parent="Gameplay"]
+position = Vector2(4800, 1190)
+script = ExtResource("w_egg")
+nest = Vector2(9500, 1244)
+quest = "eggs"
+words = "F - PICK IT UP"
+reach = 80.0
+prompt_height = 80.0
+
+[node name="WarmEgg3" type="Node2D" parent="Gameplay"]
+position = Vector2(6380, 1870)
+script = ExtResource("w_egg")
+nest = Vector2(9500, 1244)
+quest = "eggs"
+words = "F - PICK IT UP"
+reach = 80.0
+prompt_height = 80.0
+
+[node name="ShelfVent" type="Node2D" parent="Gameplay"]
+position = Vector2(10180, 1160)
+script = ExtResource("22")
+
+[node name="NightRoad" type="Node2D" parent="Gameplay"]
+script = ExtResource("w_road")
+spots = PackedFloat32Array(1250, 1720, 2180, 2680, 3060, 4090, 4420, 4840, 5290, 5850, 6420)
+door = NodePath("../BonesDoor")
+quest = "night"
+
+[node name="OrganDoor" type="Node2D" parent="Gameplay"]
+position = Vector2(5270, 1322)
+script = ExtResource("w_door")
+calls = "organ"
+name_of_it = "SOMETHING HAS OPENED"
+to = NodePath("../OrganRoom/Out")
+prompt_text = "F - GO DOWN"
+reach = 90.0
+
+[node name="NurseryDoor" type="Node2D" parent="Gameplay"]
+position = Vector2(9300, 1308)
+script = ExtResource("w_door")
+name_of_it = "A WAY INTO THE SHELF"
+to = NodePath("../NurseryRoom/Out")
+prompt_text = "F - GO IN"
+reach = 90.0
+
+[node name="HillHatch" type="Node2D" parent="Gameplay"]
+position = Vector2(9820, 1206)
+script = ExtResource("w_door")
+shape = 1
+name_of_it = "WHAT IT WAS LYING ON"
+to = NodePath("../HatchRoom/Out")
+prompt_text = "F - CLIMB DOWN"
+reach = 100.0
+
+[node name="BonesDoor" type="Node2D" parent="Gameplay"]
+position = Vector2(6660, 2030)
+script = ExtResource("w_door")
+name_of_it = "THE END OF THE ROAD"
+to = NodePath("../BonesRoom/Out")
+prompt_text = "F - GO IN"
+reach = 90.0
+
+[node name="OrganRoom" type="Node2D" parent="Gameplay"]
+position = Vector2(3000, 14000)
+script = ExtResource("w_room")
+size = Vector2(1220, 500)
+title = "THE TIDE ORGAN"
+flag = "organ"
+quest = "organ"
+
+[node name="Out" type="Node2D" parent="Gameplay/OrganRoom"]
+position = Vector2(110, 0)
+script = ExtResource("w_out")
+look = 4
+to = NodePath("../../OrganDoor/Step")
+prompt_text = "F - BACK OUT"
+reach = 70.0
+
+[node name="TideOrgan" type="Node2D" parent="Gameplay/OrganRoom"]
+position = Vector2(760, 0)
+script = ExtResource("w_organ")
+quest = "organ"
+words = "F - PLAY"
+reach = 110.0
+prompt_height = 130.0
+look = 0
+title = "THE TIDE ORGAN"
+how = "W A S D: PLAY A PIPE     (OR CLICK ONE)"
+
+[node name="NurseryRoom" type="Node2D" parent="Gameplay"]
+position = Vector2(3000, 18000)
+script = ExtResource("w_room")
+kind = 1
+metres = 126
+size = Vector2(1760, 620)
+title = "THE NURSERY"
+flag = "nursery"
+quest = "splinter"
+
+[node name="Out" type="Node2D" parent="Gameplay/NurseryRoom"]
+position = Vector2(110, 0)
+script = ExtResource("w_out")
+look = 4
+to = NodePath("../../NurseryDoor/Step")
+prompt_text = "F - BACK OUT"
+reach = 80.0
+
+[node name="Look" type="Node2D" parent="Gameplay/NurseryRoom"]
+position = Vector2(1130, -10)
+script = ExtResource("w_look")
+always = true
+words = "F - LOOK CLOSER"
+reach = 110.0
+prompt_height = 90.0
+says = "A whole room of them, no bigger than my hand. Each one already has its own little barb. They keep to the far side of wherever I am. Good. That's what keeps them alive."
+
+[node name="HatchRoom" type="Node2D" parent="Gameplay"]
+position = Vector2(3000, 22000)
+script = ExtResource("w_room")
+kind = 2
+metres = 124
+size = Vector2(1250, 520)
+title = "UNDER THE HILL"
+flag = "hatch"
+quest = "giant"
+
+[node name="Out" type="Node2D" parent="Gameplay/HatchRoom"]
+position = Vector2(190, 0)
+script = ExtResource("w_out")
+look = 4
+to = NodePath("../../HillHatch/Step")
+prompt_text = "F - CLIMB OUT"
+reach = 70.0
+
+[node name="PlateStone" type="Node2D" parent="Gameplay/HatchRoom"]
+position = Vector2(710, 0)
+script = ExtResource("w_plate")
+quest = "giant"
+words = "F - TOUCH THE PLATES"
+reach = 80.0
+prompt_height = 110.0
+title = "ELEVEN PLATES"
+
+[node name="Look" type="Node2D" parent="Gameplay/HatchRoom"]
+position = Vector2(1010, 0)
+script = ExtResource("w_look")
+always = true
+words = "F - LOOK CLOSER"
+reach = 80.0
+prompt_height = 100.0
+says = "An egg. A small one, a bigger one, and then a hill. They carved its whole life in here, and then it came and lay down on the roof."
+
+[node name="BonesRoom" type="Node2D" parent="Gameplay"]
+position = Vector2(3000, 26000)
+script = ExtResource("w_room")
+kind = 3
+metres = 198
+size = Vector2(2060, 600)
+title = "THE LONG BONES"
+flag = "bones"
+quest = "bones"
+
+[node name="Out" type="Node2D" parent="Gameplay/BonesRoom"]
+position = Vector2(110, 0)
+script = ExtResource("w_out")
+look = 4
+to = NodePath("../../BonesDoor/Step")
+prompt_text = "F - BACK OUT"
+reach = 80.0
+
+[node name="Sand" type="Node2D" parent="Gameplay/BonesRoom"]
+position = Vector2(560, 0)
+script = ExtResource("w_look")
+quest = "bones"
+words = "F - LOOK AT THE SAND"
+reach = 95.0
+prompt_height = 100.0
+says = "Lines in the sand, all the way along it. Straight, and even. Somebody raked this. By hand."
+
+[node name="Lamps" type="Node2D" parent="Gameplay/BonesRoom"]
+position = Vector2(905, 0)
+script = ExtResource("w_look")
+quest = "bones"
+words = "F - LOOK AT THE LAMPS"
+reach = 95.0
+prompt_height = 100.0
+says = "Nine lamps, one beside the other, still burning. You don't light a thing you're afraid of. You light a thing you'll miss."
+
+[node name="Ribs" type="Node2D" parent="Gameplay/BonesRoom"]
+position = Vector2(1200, -190)
+script = ExtResource("w_look")
+quest = "bones"
+words = "F - LOOK AT THE RIBS"
+reach = 95.0
+prompt_height = 100.0
+says = "I could swim through its ribs in a line with ten others. Not one of them is broken. Not a scratch on them, either."
+
+[node name="Teeth" type="Node2D" parent="Gameplay/BonesRoom"]
+position = Vector2(1790, -80)
+script = ExtResource("w_look")
+quest = "bones"
+words = "F - LOOK AT THE TEETH"
+reach = 95.0
+prompt_height = 100.0
+says = "They're flat. Worn right down, every single one. This wasn't young. It must have been the oldest thing in the sea."
+
+[node name="SaltSpring1" type="Node2D" parent="Gameplay"]
+position = Vector2(1735, 394)
+script = ExtResource("w_salt")
+beats = Array[int]([1, 0, 1, 0, 0, 1])
+quest = "salt"
+words = "F - KEEP TIME WITH IT"
+reach = 105.0
+prompt_height = 150.0
+puzzled = "It blows in beats. Long, short... always the same. Like a tune with one note."
+
+[node name="SaltSpring2" type="Node2D" parent="Gameplay"]
+position = Vector2(4225, 1030)
+script = ExtResource("w_salt")
+beats = Array[int]([0, 1, 1, 0, 0, 1])
+quest = "salt"
+words = "F - KEEP TIME WITH IT"
+reach = 105.0
+prompt_height = 150.0
+puzzled = "It blows in beats. Long, short... always the same. Like a tune with one note."
+
+[node name="SaltSpring3" type="Node2D" parent="Gameplay"]
+position = Vector2(5850, 1734)
+script = ExtResource("w_salt")
+beats = Array[int]([1, 0, 0, 1, 1, 0])
+quest = "salt"
+words = "F - KEEP TIME WITH IT"
+reach = 105.0
+prompt_height = 150.0
+puzzled = "It blows in beats. Long, short... always the same. Like a tune with one note."

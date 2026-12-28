@@ -94,7 +94,7 @@ func hangar() -> void:
 	block(-204, -tall + 94, 108, 20, gold)
 	draw_string(preload("res://Assets/Fonts/arro_pixel.fnt"), Vector2(-204, -tall + 111), "TOP PICK", HORIZONTAL_ALIGNMENT_CENTER, 108, 20, INK)
 	for j in 3: block(-166 + j * 11, -tall + 88, 8, 4, Color8(158, 230, 104) if j < Upgrades.get_level(Field.DRONES[0]) else Color8(58, 66, 104))
-	Explorer.paint(self, Vector2(-150, -14), "drones", "idle", clock, 2.0)
+	Explorer.paint(self, Vector2(-150, -32), "drones", "idle", clock, 1.5)
 	counter(-206, 112)
 	for k in 3: block(-120 + k * 7, -58 - k * 2, 5, 8, [neon_2, neon, Color8(255, 212, 108)][k])
 	for i in others.size():                                                    # their bays
@@ -132,7 +132,7 @@ func exchange() -> void:
 				for q in n:
 					block(x0 + 4 + k * 10, y - 4 - q * 4, 8, 4, Color8(214, 140, 48))
 					block(x0 + 4 + k * 10, y - 4 - q * 4, 8, 2, Color8(255, 214, 110))
-	Explorer.paint(self, Vector2(-72, -14), "utility", "idle", clock, 2.0)
+	Explorer.paint(self, Vector2(-72, -32), "utility", "idle", clock, 1.5)
 	counter(-120, 240)
 	var paw := -86.0 - 10.0 * absf(sin(clock * 2.6))                              # the lucky cat, waving them in
 	var gold := [Color8(255, 246, 214), Color8(236, 214, 190), Color8(236, 74, 62), Color8(255, 212, 108)]

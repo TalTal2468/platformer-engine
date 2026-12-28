@@ -61,6 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open() -> void:
 	if not archive_id.is_empty(): Crew.record(archive_id, text)
+	Quests.saw(title)
 	reading = true
 	if alien: Sfx.play(self, Sfx.alien(), -12.0)
 	elif tech: Sfx.play_part(self, "activate", -10.0)

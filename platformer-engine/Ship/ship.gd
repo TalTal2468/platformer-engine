@@ -18,7 +18,6 @@ const NO_CLOUDS := preload("res://Ship/no_clouds.png")
 const NEBULA := preload("res://Ship/nebula.png")
 const GALAXY := preload("res://Ship/galaxy_soft.png")
 const BRIDGE_ART := preload("res://Ship/bridge.png")
-const CADET := preload("res://Cutscenes/cadet_back.png")
 const SIDE_SHIP := preload("res://Assets/Planet1/ship_tilt_0.png")
 const TOP_SHIP := preload("res://Assets/Planet1/ship_top.png")
 const SIDE_MAINS := [Vector2(-95, -1), Vector2(-87, 14), Vector2(-78, -20)]    # nozzles, from SIDE_C
@@ -187,6 +186,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_cancel"): skip()
 		return
 	if unlock_to == "" and ((event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C) or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and deck_button().has_point(event.position))):
+		Crew.from_map = true
 		Crew.map_inside = go_in
 		Crew.map_pick = picked
 		get_tree().change_scene_to_file.call_deferred("res://Ship/crew_deck.tscn")
@@ -253,6 +253,9 @@ func fly_in() -> void:
 	go_in = true
 	hovering = false
 	Sfx.play_part(self, "activate", -12.0)
+
+## Nothing is playing and there is nothing to go back out of: ESC opens the menu (Title/menu.gd).
+func at_rest() -> bool: return phase == MAP and not go_in and unlock_to == "" and not leaving
 
 func back_out() -> void:
 	if not go_in or unlock_to != "": return
@@ -673,7 +676,7 @@ func draw_frame(a: float) -> void:
 			var q := Vector2(m if sx == 0 else size.x - m, m if sy == 0 else size.y - m)
 			map_front.draw_rect(Rect2(q - Vector2(0 if sx == 0 else 26, 0 if sy == 0 else 2), Vector2(26, 2)), Color(HOLO, 0.7 * a))
 			map_front.draw_rect(Rect2(q - Vector2(0 if sx == 0 else 2, 0 if sy == 0 else 26), Vector2(2, 26)), Color(HOLO, 0.7 * a))
-	text(map_front, "CLICK THE NEW SYSTEM TO FLY IN   -   ARROW KEYS AND ENTER WORK TOO" if inside < 0.5 else "CLICK A PLANET TO WARP   -   ESC OR RIGHT CLICK TO GO BACK OUT", Vector2(size.x / 2.0, size.y - m - 6.0), 10, Color(DIM, a), true)
+	text(map_front, "CLICK THE NEW SYSTEM TO FLY IN   -   ARROW KEYS AND ENTER WORK TOO   -   ESC MENU" if inside < 0.5 else "CLICK A PLANET TO WARP   -   ESC OR RIGHT CLICK TO GO BACK OUT", Vector2(size.x / 2.0, size.y - m - 6.0), 10, Color(DIM, a), true)
 
 ## What we know about the picked planet.
 func draw_panel(a: float) -> void:
@@ -722,7 +725,7 @@ func draw_bridge() -> void:
 		y += roundf((1.0 - t / 1.8) * 26.0) - absf(roundf(sin(t * 9.0)))
 	else: y += roundf(sin(clock * 2.0) * 0.5 + 0.4)
 	bridge.draw_rect(Rect2(150, 174 + maxf(0.0, y - 147.0), 20, 2), Color(0, 0, 0, 0.35))
-	bridge.draw_texture(CADET, Vector2(148, y))
+	SuitArt.back(bridge, Vector2(148, y), 1.0, clock)
 
 # ---------------------------------------------------------------- drawing: outside the ship
 func draw_outside() -> void:
@@ -775,15 +778,18 @@ func plume(from: Vector2, dir: Vector2, length: float, w: float) -> void:
 		outside_front.draw_rect(Rect2((from + dir * k).round() - Vector2(s, s) / 2.0, Vector2(s, s)), Color(Color(0.95, 1.0, 1.0).lerp(THRUST, minf(f * 4.0, 1.0)).lerp(Color(0.3, 0.45, 1.0), f), 0.8 * (1.0 - f)))
 
 func deck_button() -> Rect2:
-	return Rect2(size.x - 206, 24, 182, 42)
+	return Rect2(size.x - 218, 30, 190, 40)
 
 func draw_words() -> void:
 	if leaving: return
 	if phase == MAP:
 		if unlock_to == "":
 			var b := deck_button()
-			words.draw_rect(b,Color("172537"))
-			words.draw_rect(b,HOLO,false,2)
-			text(words,"C - CREW DECK",b.get_center()+Vector2(0,6),20,PALE,true)
+			var over := b.has_point(get_viewport().get_mouse_position())
+			var a := clampf(reveal * 3.0 - 2.0, 0.0, 1.0)
+			words.draw_rect(b, Color(0.08, 0.16, 0.26, 0.95 * a) if over else Color(0.04, 0.08, 0.15, 0.82 * a))
+			words.draw_rect(Rect2(b.position, Vector2(b.size.x, 2)), Color(HOLO, (1.0 if over else 0.6) * a))
+			words.draw_rect(Rect2(b.position, Vector2(4, b.size.y)), Color(ORANGE, a))
+			text(words, "C - CREW DECK", b.get_center() + Vector2(2, 7), 20, Color(PALE, a), true)
 		return
 	text(words, "ESC - SKIP", Vector2(size.x - 78.0, size.y - 12.0), 10, Color(1, 1, 1, 0.45))

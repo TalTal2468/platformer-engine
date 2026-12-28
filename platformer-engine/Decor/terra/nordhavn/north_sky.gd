@@ -27,6 +27,8 @@ var lights: ColorRect
 var bands: ColorRect
 var land: Node2D
 var air: Node2D
+var line: FreightLine                      # and the freight trains
+var traffic: HarbourTraffic                 # who passes by, out on the bay
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -43,6 +45,14 @@ func _ready() -> void:
 	land = Node2D.new()
 	land.draw.connect(draw_land)
 	add_child(land)
+	if not film:
+		traffic = HarbourTraffic.new()
+		traffic.add_to_group("city_near")                    # (lit as the ARRO Nord is)
+		add_child(traffic)
+		line = FreightLine.new()
+		line.traffic = traffic
+		line.add_to_group("city_near")
+		add_child(line)
 	air = Node2D.new()
 	air.draw.connect(draw_air)
 	air.add_to_group("city_sky_self")
@@ -51,7 +61,7 @@ func _ready() -> void:
 		air.z_index = 7
 		var wind := AudioStreamPlayer.new()
 		wind.stream = Sfx.looped("wind")
-		wind.volume_db = -31.0
+		wind.volume_db = -40.0
 		wind.bus = Sfx.nature_bus()
 		add_child(wind)
 		wind.play()
@@ -125,13 +135,31 @@ func draw_land() -> void:
 		var k := i / 8.0
 		land.draw_rect(Rect2(at.x, floorf(lerpf(y, end, k * k * 0.92)), view.size.x, end - y + 4.0), Color8(38, 74, 112).lerp(Color8(122, 172, 208), k))
 	land.draw_rect(Rect2(at.x, y, view.size.x, P), Color8(150, 176, 216))
-	for i in 120:                                             # the town's lights in it, and where the wind has swept it
+	for r in 9:                                               # waves, row behind row, never the same twice
+		var u := (r + 0.5) / 9.0
+		var row := y + 5.0 + (end - y) * u * u
+		if row > view.end.y: break
+		var wide := roundf(10.0 + 14.0 * u) * P
+		var go := slide * lerpf(0.16, 0.8, u)
+		var first := floorf(go / wide)
+		for k in int(view.size.x / wide) + 2:
+			var n := first + k
+			var bow := n * wide * 0.016 * (1.4 - u)
+			var up := roundf((sin(bow + clock * (0.9 + 0.5 * u) + r * 2.1) * (1.5 + 3.0 * u) + sin(bow * 2.7 - clock * 2.0 + r) * (0.8 + 1.4 * u)) / P) * P
+			var lit := sin(n * 1.7 + r * 3.1 + clock * (0.8 + 0.13 * r)) + 0.5 * sin(n * 0.6 - clock * 0.5)
+			var spot := Vector2(floorf((at.x + n * wide - go) / P) * P, floorf(row / P) * P + up)
+			land.draw_rect(Rect2(spot + Vector2(0, P * 2.0), Vector2(wide, P * (1.0 + roundf(u * 2.0)))), Color8(30, 60, 100, 90))
+			if lit > 0.1: land.draw_rect(Rect2(spot, Vector2(wide * clampf(lit, 0.3, 1.0), P)), Color8(170, 212, 238, 80 + int(110.0 * minf(lit, 1.0))))
+			if lit > 1.1: land.draw_rect(Rect2(spot - Vector2(0, P), Vector2(roundf(wide * 0.2) * P, P)), Color8(236, 248, 255, 220))      # it breaks
+	for i in 60:                                              # the town's lights, dancing in it
 		var u := fposmod(i * 0.61803, 1.0)
 		var x := fposmod(fposmod(i * 0.754877, 1.0) * 2600.0 - slide * lerpf(0.16, 0.8, u), 2600.0)
 		if x > view.size.x: continue
-		var yy := floorf((y + 6.0 + (end - y) * u * u) / P) * P
-		var w := roundf(8.0 + 50.0 * u) * P * 0.5
-		land.draw_rect(Rect2(floorf((at.x + x) / P) * P, yy, w, P), Color(1.0, 0.82, 0.5, 0.5 * (1.0 - u)) if i % 3 == 0 else (Color8(196, 226, 244, 190) if i % 3 == 1 else Color8(34, 66, 108, 150)))
+		var lit := 0.5 + 0.5 * sin(clock * (1.4 + u) + i * 2.6)
+		var w := roundf((6.0 + 40.0 * u) * (0.4 + 0.6 * lit)) * P * 0.5
+		land.draw_rect(Rect2(floorf((at.x + x + sin(clock * 1.2 + i) * 4.0) / P) * P, floorf((y + 6.0 + (end - y) * u * u + 2.0 * sin(clock * 1.7 + i)) / P) * P, w, P), Color(1.0, 0.82, 0.5, 0.6 * (1.0 - u) * lit))
+	if traffic: traffic.lay(view, minf(y + (end - y) * 0.2 + 12.0, bay - 8.0))
+	if line: line.queue_redraw()
 
 func mill(at: Vector2, turn: float) -> void:
 	land.draw_rect(Rect2(at.x - 2, at.y, 4, 150), Color8(96, 124, 158))

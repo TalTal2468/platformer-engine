@@ -11,6 +11,7 @@ var bubbles: Node2D
 static var told := false
 
 func _ready() -> void:
+	add_to_group("air_vents")
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	z_index = 2
 	z_as_relative = false

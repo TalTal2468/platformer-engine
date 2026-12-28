@@ -108,7 +108,8 @@ func depart(id: String) -> void:
 		t.tween_property(player.player_visuals, "modulate:a", 0.0, 0.35)
 		t.tween_callback(func() -> void: train.cadet = face())
 		t.tween_property(train, "door", 0.0, 0.4)
-		t.tween_callback(func() -> void: Sfx.play(self, preload("res://Assets/Sounds/train_pass.wav"), -20.0))
+		t.tween_callback(func() -> void: Sfx.play_part(self, "diesel_horn", -19.0, 0.0, 0.0, 1.25))      # the horn first; then it leaves
+		t.tween_interval(1.1)
 		t.tween_property(train, "position:x", stop_x() - 1900.0, 2.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.parallel().tween_property(cover, "color:a", 1.0, 0.7).set_delay(1.2)
 	t.tween_callback(func() -> void:
@@ -146,7 +147,8 @@ func arrive(quick := true) -> void:
 		train.position.x = stop_x() + TRAIN_FROM
 		cam_at = global_position + Vector2(-160, -190)
 		cam_zoom = 0.95
-		Sfx.play(self, preload("res://Assets/Sounds/train_pass.wav"), -18.0)
+		Sfx.play_part(self, "train_passing", -22.0, 10.6, 3.4)
+		Sfx.play_part(self, "train_screech", -27.0, 0.4, 3.2, 1.1)
 		t.parallel().tween_property(train, "position:x", stop_x(), 3.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		t.parallel().tween_property(self, "cam_at", global_position + Vector2(0, -130), 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		t.parallel().tween_property(self, "cam_zoom", 1.3, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

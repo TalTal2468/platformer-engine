@@ -82,11 +82,43 @@ static func draw_sun(c: CanvasItem, view: Rect2, foot: float, p: float, r := 19.
 	Pix.disc(c, at, (r - 3.0) * p, Color8(255, 252, 226).lerp(Color8(255, 226, 170), low), p)
 
 static func draw_moon(c: CanvasItem, view: Rect2, foot: float, p: float) -> void:
-	var at := (moon_at(view, foot) / p).floor() * p
+	var at := moon_at(view, foot)
 	if at.y > foot + 40.0: return
-	for i in 3: Pix.disc(c, at, (30.0 - i * 5.0) * p, Color(0.7, 0.82, 1.0, 0.05), p)
-	Pix.disc(c, at, 14.0 * p, Color8(240, 240, 232), p)
-	for q: Vector3 in [Vector3(-5, -3, 3), Vector3(4, 4, 4), Vector3(5, -6, 2), Vector3(-5, 6, 2)]: Pix.disc(c, at + Vector2(q.x, q.y) * p, q.z * p, Color8(206, 210, 214), p)
+	paint_moon(c, at, minf(p, 2.0), Color(0.72, 0.84, 1.0), Color8(240, 241, 236))
+
+## The moon itself, painted once: lit from the upper left, its seas and craters, and a halo that thins out in dots.
+const MOON_R := 19
+static var moon: ImageTexture
+static var halo: ImageTexture
+static func paint_moon(c: CanvasItem, at: Vector2, p: float, air: Color, tone: Color) -> void:
+	if moon == null: make_moon()
+	var spot := (at / p).floor() * p
+	c.draw_texture_rect(halo, Rect2(spot - halo.get_size() * p / 2.0, halo.get_size() * p), false, air)
+	c.draw_texture_rect(moon, Rect2(spot - moon.get_size() * p / 2.0, moon.get_size() * p), false, tone)
+
+static func make_moon() -> void:
+	const DOTS: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+	const SEAS := [[-6, -5, 6.2], [-1, -8, 4.0], [-9, 2, 4.4], [4, -4, 3.4], [6, 6, 3.0]]
+	const HOLES := [[8, -9, 2.4], [2, 5, 2.6], [-4, 10, 2.8], [11, 1, 2.0], [-12, -4, 1.8], [7, 12, 1.8], [-1, 14, 1.4], [13, -4, 1.2]]
+	var face := Image.create(MOON_R * 2, MOON_R * 2, false, Image.FORMAT_RGBA8)
+	for y in MOON_R * 2: for x in MOON_R * 2:
+		var q := Vector2(x - MOON_R + 0.5, y - MOON_R + 0.5)
+		if q.length() > MOON_R - 0.1: continue
+		var dot: float = (DOTS[y % 4 * 4 + x % 4] + 0.5) / 16.0
+		var lit: float = 1.0 - 0.34 * floorf(clampf((q.dot(Vector2(0.62, 0.78)) / MOON_R - 0.18) * 2.6, 0.0, 1.99) + dot) / 2.0
+		for s: Array in SEAS: if q.distance_to(Vector2(s[0], s[1])) < s[2] + (dot - 0.5) * 1.4: lit = minf(lit, 0.84) * 0.97
+		for h: Array in HOLES:
+			var to := q - Vector2(h[0], h[1])
+			if to.length() < h[2]: lit = lit * (0.84 if to.dot(Vector2(0.6, 0.8)) < 0.0 else 0.95)
+			elif to.length() < h[2] + 1.0 and to.dot(Vector2(0.6, 0.8)) > 0.0: lit = minf(lit * 1.1, 1.0)
+		face.set_pixel(x, y, Color(lit, lit * (0.97 + 0.03 * lit), lerpf(1.0, lit, 0.75) * minf(lit + 0.12, 1.0)))
+	moon = ImageTexture.create_from_image(face)
+	var r := MOON_R * 3
+	var ring := Image.create(r * 2, r * 2, false, Image.FORMAT_RGBA8)
+	for y in r * 2: for x in r * 2:
+		var u := 1.0 - (Vector2(x - r + 0.5, y - r + 0.5).length() - MOON_R) / float(r - MOON_R)
+		if u > 0.0 and u < 1.02: ring.set_pixel(x, y, Color(1, 1, 1, floorf(u * u * 7.0 + (DOTS[y % 4 * 4 + x % 4] + 0.5) / 16.0) / 7.0 * 0.26))
+	halo = ImageTexture.create_from_image(ring)
 
 ## Fair-weather clouds, at a time of day when one sees them.
 static func draw_clouds(c: CanvasItem, view: Rect2, y: float, p: float, slide: float, strong := 1.0) -> void:
@@ -119,6 +151,7 @@ static func fit(r: ColorRect, view: Rect2, top: float, foot: float, p := 2.0) ->
 	m.set_shader_parameter("px", p)
 
 func _ready() -> void:
+	Crew.visit(city)
 	for i in 5:
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://Decor/terra/daylight.gdshader")
@@ -128,6 +161,9 @@ func _ready() -> void:
 			m.set_shader_parameter("pale", PALE[city] if i == 0 else 0.1)
 		lights.append(m)
 	if hour < 0.0: hour = HOME[city]
+	var sound := CitySound.new()
+	sound.city = city
+	add_child(sound)
 	dress.call_deferred(get_parent(), 0, -1)
 	begin.call_deferred()
 

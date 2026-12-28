@@ -16,14 +16,16 @@ func _draw() -> void:
 	var trim := Color("96b4ca")
 	var blue := Color("54d9eb")
 	var warm := Color("ff9a52")
-	for i in 4: Explorer.paint(self, Vector2([-304, -196, 196, 304][i], -16), "rack%d" % (i + 1), "idle", 0.0, 2.0, i > 1)      # the suits in the windows
+	for i in 4:                                                                # the suits in the windows: the one after the cadet's rank, still dark, and those around it
+		var id: String = Suits.ids()[clampi(Quests.rank() - 2, 0, Suits.LIST.size() - 4) + i]
+		SuitArt.paint(self, Vector2([-304, -196, 196, 304][i], -16), id, {}, 0.0, 1.5, i > 1, Color.WHITE if Suits.open(id) else Color(0.3, 0.36, 0.5))
 	draw_rect(Rect2(-126,-176,252,176),dark)                                   # the back wall
 	draw_rect(Rect2(-120,-170,240,162),Color("22394f"))
 	for i in 9: draw_rect(Rect2(-116+i*27,-170,3,162),Color("2b465f"))
 	draw_rect(Rect2(-44,-158,88,146),dark)                                     # the tube
 	draw_rect(Rect2(-40,-154,80,138),Color("173a55"))
 	for i in 6: draw_rect(Rect2(-36+i*3,-30-i*20,72-i*6,20),Color(0.4,0.9,1.0,0.05))
-	Explorer.paint(self, Vector2(0, -20), "suit", "idle", clock * 0.7, 2.5)
+	Explorer.paint(self, Vector2(0, -20), "suit", "idle", clock * 0.7, 1.5)
 	var sweep := -150.0 + 126.0 * (0.5 + 0.5 * sin(clock * 0.9))
 	draw_rect(Rect2(-40,roundf(sweep/2.0)*2.0,80,2),Color(0.6,1.0,1.0,0.8))      # a light going over it
 	draw_rect(Rect2(-40,roundf(sweep/2.0)*2.0+2,80,10),Color(0.4,0.9,1.0,0.12))

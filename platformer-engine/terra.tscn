@@ -51,6 +51,11 @@
 [ext_resource type="Script" path="res://narrator.gd" id="r25"]
 [ext_resource type="Script" path="res://Decor/terra/retrania_intro.gd" id="r26"]
 [ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+[ext_resource type="Script" path="res://Quests/room_door.gd" id="q_door"]
+[ext_resource type="Script" path="res://Quests/side_room.gd" id="q_room"]
+[ext_resource type="Script" path="res://Quests/rail_puzzle.gd" id="q_rail"]
+[ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
+[ext_resource type="Script" path="res://Quests/stowaway.gd" id="q_crab"]
 
 [sub_resource type="ShaderMaterial" id="neon"]
 shader = ExtResource("r1")
@@ -374,7 +379,7 @@ script = ExtResource("r22")
 kind = 0
 
 [node name="Prop6" type="Node2D" parent="Props"]
-position = Vector2(1672, 0)
+position = Vector2(3560, 0)
 script = ExtResource("r22")
 kind = 3
 
@@ -434,12 +439,12 @@ script = ExtResource("r22")
 kind = 1
 
 [node name="Prop20" type="Node2D" parent="Props"]
-position = Vector2(1480, 0)
+position = Vector2(3410, 0)
 script = ExtResource("r22")
 kind = 2
 
 [node name="Prop21" type="Node2D" parent="Props"]
-position = Vector2(1545, 0)
+position = Vector2(3480, 0)
 script = ExtResource("r22")
 kind = 5
 
@@ -691,6 +696,7 @@ position = Vector2(2470, 0)
 z_index = 2
 script = ExtResource("crew_station")
 role = "mira"
+stops = PackedFloat32Array(0, -36, 24)
 title = "MIRA - ENGINEER"
 outdoor = true
 
@@ -699,5 +705,66 @@ position = Vector2(2660, 0)
 z_index = 2
 script = ExtResource("crew_station")
 role = "ivo"
+stops = PackedFloat32Array(0, 34, -26)
 title = "IVO - ANALYST"
 outdoor = true
+
+[node name="Wen" type="Node2D" parent="."]
+position = Vector2(1744, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "wen"
+stops = PackedFloat32Array(0, 30, -24)
+title = "WEN - LINE KEEPER"
+outdoor = true
+
+[node name="OldLineDown" type="Node2D" parent="."]
+position = Vector2(1560, 0)
+script = ExtResource("q_door")
+look = 0
+quest = "oldline"
+to = NodePath("../OldLineUp")
+prompt_text = "F - GO DOWN"
+reach = 56.0
+
+[node name="OldLine" type="Node2D" parent="."]
+position = Vector2(1400, 3000)
+script = ExtResource("q_room")
+size = Vector2(2000, 560)
+ledges = Array[Rect2]([Rect2(540, -84, 100, 12), Rect2(652, -166, 100, 12), Rect2(764, -248, 300, 14)])
+place = 0
+title = "THE OLD LINE"
+flag = "oldline"
+quest = "oldline"
+
+[node name="OldLineUp" type="Node2D" parent="."]
+position = Vector2(1525, 3000)
+script = ExtResource("q_door")
+look = 5
+quest = ""
+to = NodePath("../OldLineDown")
+prompt_text = "F - BACK UP"
+reach = 56.0
+
+[node name="SwitchBox" type="Node2D" parent="."]
+position = Vector2(2280, 2752)
+script = ExtResource("q_rail")
+quest = "oldline"
+words = "F - OPEN THE SWITCH BOX"
+puzzled = "The old switch box of the line. Wen would know if I may touch it."
+prompt_height = 100.0
+look = 1
+title = "THE OLD LINE  /  TRACK POWER"
+how = "WASD OR ARROWS: PICK A PIECE     F: TURN IT     (OR CLICK)
+Lead the current from POWER to LAMPS."
+won_line = "The lamps cough, flicker, and stay on. The old train hums."
+
+[node name="TraderStop" type="Node2D" parent="."]
+position = Vector2(3215, 0)
+script = ExtResource("trader_stop")
+city = "retrania"
+
+[node name="CrabRetrania" type="Node2D" parent="."]
+position = Vector2(-270, 0)
+script = ExtResource("q_crab")
+quest = "crab"

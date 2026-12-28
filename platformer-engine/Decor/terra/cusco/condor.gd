@@ -26,6 +26,7 @@ func _process(delta: float) -> void:
 
 func go() -> void:
 	flying = 0.0
+	Sfx.play_part(self, "condor_call", -13.0, 0.0, 0.0, 0.85, Sfx.nature_bus())
 	Sfx.play_part(self, "leaves", -16.0, 0.0, 1.0, 0.7, Sfx.nature_bus())
 
 func _draw() -> void:

@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_texture_rect(ART, Rect2(-190, -300, 380, 300), false)
-	Explorer.paint(self, Vector2(-54, -4), "tools", "idle", clock)
+	Explorer.paint(self, Vector2(-54, -4), "tools", "idle", clock, 1.5)
 	for i in IDS.size():
 		for j in Upgrades.get_max_level(IDS[i]): draw_rect(Rect2(34 + j * 10, -46 + i * 10, 8, 6), Color(0.45, 0.95, 0.9) if j < Upgrades.get_level(IDS[i]) else Color8(70, 60, 88))
 

@@ -28,6 +28,17 @@
 [ext_resource type="Script" path="res://voice_line.gd" id="e26"]
 [ext_resource type="Script" path="res://Decor/terra/solhara/sol_intro.gd" id="e27"]
 [ext_resource type="Script" path="res://Decor/terra/city_day.gd" id="cityday"]
+[ext_resource type="Script" path="res://Crew/crew_station.gd" id="crew_station"]
+[ext_resource type="Script" path="res://Quests/quest_corner.gd" id="q_corner"]
+[ext_resource type="Script" path="res://Quests/room_door.gd" id="q_door"]
+[ext_resource type="Script" path="res://Quests/side_room.gd" id="q_room"]
+[ext_resource type="Script" path="res://Quests/number_lock.gd" id="q_lock"]
+[ext_resource type="Script" path="res://Quests/lost_parcel.gd" id="q_parcel"]
+[ext_resource type="Script" path="res://Quests/builder_sign.gd" id="q_sign"]
+[ext_resource type="Script" path="res://Quests/photo_spot.gd" id="q_photo"]
+[ext_resource type="Script" path="res://Quests/feather_run.gd" id="q_feather"]
+[ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
+[ext_resource type="Script" path="res://Quests/stowaway.gd" id="q_crab"]
 
 [sub_resource type="Resource" id="line1"]
 script = ExtResource("e26")
@@ -309,7 +320,7 @@ script = ExtResource("e14")
 kind = 2
 
 [node name="Prop6" type="Node2D" parent="Props"]
-position = Vector2(-420, 0)
+position = Vector2(-470, 0)
 script = ExtResource("e14")
 kind = 6
 
@@ -349,7 +360,7 @@ script = ExtResource("e14")
 kind = 0
 
 [node name="Prop14" type="Node2D" parent="Props"]
-position = Vector2(4440, 180)
+position = Vector2(4760, 180)
 script = ExtResource("e14")
 kind = 0
 
@@ -484,7 +495,7 @@ position = Vector2(2880, 140)
 position = Vector2(2930, 140)
 
 [node name="Coin26" parent="Coins" instance=ExtResource("e17")]
-position = Vector2(2980, 140)
+position = Vector2(2980, 64)
 
 [node name="Coin27" parent="Coins" instance=ExtResource("e17")]
 position = Vector2(3030, 140)
@@ -545,3 +556,114 @@ lines = Array[ExtResource("e26")]([SubResource("line1"), SubResource("line2"), S
 [node name="CityDay" type="Node" parent="."]
 script = ExtResource("cityday")
 city = 4
+
+[node name="Samir" type="Node2D" parent="."]
+position = Vector2(-320, 0)
+z_index = 2
+script = ExtResource("crew_station")
+role = "samir"
+stops = PackedFloat32Array(0, 20, -16)
+title = "SAMIR - FALCONER"
+outdoor = true
+sign_up = 74.0
+
+[node name="SandIn" type="Node2D" parent="."]
+position = Vector2(4270, 180)
+script = ExtResource("q_door")
+look = 3
+quest = "engine"
+to = NodePath("../SandOut")
+prompt_text = "F - GO IN"
+reach = 56.0
+
+[node name="EngineHall" type="Node2D" parent="."]
+position = Vector2(3700, 3200)
+script = ExtResource("q_room")
+size = Vector2(1700, 640)
+ledges = Array[Rect2]([Rect2(560, -28, 580, 28), Rect2(630, -56, 440, 28)])
+place = 3
+title = "UNDER THE WARM SAND"
+flag = "engine"
+quest = "engine"
+
+[node name="SandOut" type="Node2D" parent="."]
+position = Vector2(3790, 3200)
+script = ExtResource("q_door")
+look = 7
+quest = ""
+to = NodePath("../SandIn")
+prompt_text = "F - BACK OUT"
+reach = 56.0
+
+[node name="Asker" type="Node2D" parent="."]
+position = Vector2(4550, 3144)
+script = ExtResource("q_lock")
+quest = "engine"
+words = "F - READ THE STONE"
+puzzled = "It hums. Samir knows this place."
+prompt_height = 95.0
+look = 4
+title = "IT ASKS. IT WAITS."
+how = "WASD OR ARROWS, OR THE NUMBER KEYS     F: ANSWER"
+won_line = "One. Two. Three ... ten. Then it stops, and waits."
+asks = PackedStringArray("THE DAY THE ONES BEFORE YOU FELL SILENT.", "THE NUMBER YOU WEAR.", "THE NUMBER THE COUNT STOPS BEFORE.")
+answers = PackedStringArray("31", "07", "11")
+
+[node name="Parcel4" type="Node2D" parent="."]
+position = Vector2(3490, -300)
+script = ExtResource("q_parcel")
+quest = "line"
+words = "F - PICK IT UP"
+puzzled = "Somebody's parcel. It has a bullet line label on it."
+prompt_height = 60.0
+
+[node name="Sign3" type="Node2D" parent="."]
+position = Vector2(2980, 180)
+script = ExtResource("q_sign")
+quest = "signs"
+words = "F - COUNT THE MARKS"
+puzzled = "The same signs as on ARCADIA. Under a house."
+prompt_height = 100.0
+reach = 80.0
+look = 0
+bright = false
+title = "A SIGN OF THE BUILDERS"
+how = "Count the marks in the group ..."
+won_line = "Seven. And next to it an empty place, never carved."
+marks = PackedInt32Array(7)
+
+[node name="Camera3" type="Node2D" parent="."]
+position = Vector2(3310, -300)
+script = ExtResource("q_photo")
+quest = "photos"
+words = "F - SET UP THE PICTURE"
+puzzled = "A camera on three legs. The harbour master of Nordhavn's name is on it."
+prompt_height = 100.0
+hour = 1
+subject = "DUSK OVER SOLHARA"
+aim = Vector2(0.62, 0.36)
+
+[node name="Feather3" type="Node2D" parent="."]
+position = Vector2(3680, 180)
+script = ExtResource("q_feather")
+quest = "feathers"
+words = "F - TOUCH THE FEATHER"
+puzzled = "A falcon's feather, hanging in the air. How?"
+prompt_height = 100.0
+limit = 8.0
+trail = Array[Vector2]([Vector2(150, -90), Vector2(300, -140), Vector2(460, -60), Vector2(620, -140), Vector2(760, -70), Vector2(560, -140), Vector2(330, -80), Vector2(120, -140)])
+
+[node name="FalconPost" type="Node2D" parent="."]
+position = Vector2(-310, 0)
+script = ExtResource("q_corner")
+spot = 0
+
+[node name="TraderStop" type="Node2D" parent="."]
+position = Vector2(615, 0)
+script = ExtResource("trader_stop")
+city = "solhara"
+
+[node name="CrabSolhara" type="Node2D" parent="."]
+position = Vector2(-630, 0)
+script = ExtResource("q_crab")
+quest = "crab"

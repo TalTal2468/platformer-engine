@@ -249,8 +249,10 @@ func _ready() -> void:
 	capture_base_stats()
 	Upgrades.changed.connect(apply_upgrades)
 	Field.swapped.connect(apply_upgrades)
+	Suits.changed.connect(apply_upgrades)
 	apply_upgrades()
 	initiate_size_change(default_size, 0.1)
+	add_child(preload("res://Suits/suit_power.gd").new())      # the worn suit: its looks, and what C does
 
 func _physics_process(delta: float) -> void:
 	if is_dead or not can_move: return
@@ -321,7 +323,7 @@ func handle_timers(delta: float) -> void:
 	tap_timer -= delta
 	wall_coyote_timer -= delta
 	
-	if not is_dashing and dash_cooldown_timer <= 0 and can_dash and not input_disabled_this_frame:
+	if not is_dashing and dash_cooldown_timer <= 0 and can_dash and Suits.dashes() and not input_disabled_this_frame:
 		if Input.is_action_just_pressed("right"): handle_tap("right")
 		elif Input.is_action_just_pressed("left"): handle_tap("left")
 #endregion
@@ -645,12 +647,12 @@ func _apply_scale(new_scale_val: float) -> void:
 	update_movement_stats()
 
 func update_movement_stats() -> void:
-	var speed_multiplier: float = Upgrades.get_multiplier("move_speed")
+	var speed_multiplier: float = Upgrades.get_multiplier("move_speed") * Suits.num("speed")
 	speed = base_speed * stats_multiplier * speed_multiplier * terrain_slow
 	acceleration = base_acceleration * stats_multiplier * speed_multiplier
 	max_speedX = base_max_speedX * stats_multiplier
 	max_speedY = base_max_speedY * stats_multiplier
-	jump_force = base_jump_force * stats_multiplier * Upgrades.get_multiplier("jump_height")
+	jump_force = base_jump_force * stats_multiplier * Upgrades.get_multiplier("jump_height") * Suits.num("jump")
 	ice_acceleration = base_ice_acceleration * stats_multiplier
 	wall_slide_speed = base_wall_slide_speed * stats_multiplier
 	wall_pushback = base_wall_pushback * stats_multiplier * Upgrades.get_multiplier("wall_push")
@@ -674,7 +676,7 @@ func capture_base_stats() -> void:
 func apply_upgrades() -> void:
 	max_jumps = base_max_jumps + Upgrades.get_level("air_jumps")
 	dash_duration = base_dash_duration + Upgrades.get_level("dash_reach") * 0.03
-	dash_cooldown = base_dash_cooldown * Upgrades.get_multiplier("dash_cooldown")
+	dash_cooldown = base_dash_cooldown * Upgrades.get_multiplier("dash_cooldown") * Suits.num("recover")
 	max_wall_slide_time = base_max_wall_slide_time + Upgrades.get_level("wall_cling") * 0.25
 	max_coyote_time = base_max_coyote_time + Upgrades.get_level("coyote_time") * 0.03
 	growth_rate = base_growth_rate * Upgrades.get_multiplier("elasticity")
@@ -682,10 +684,10 @@ func apply_upgrades() -> void:
 	min_size = maxf(0.2, base_min_size - Upgrades.get_level("elasticity") * 0.08)
 	inf_wall_jumps = base_inf_wall_jumps or Upgrades.get_level("wall_master") > 0
 	gravity_multiplier = Upgrades.get_multiplier("gravity")
-	push_power = Upgrades.get_multiplier("push_power") * Field.push()
+	push_power = Upgrades.get_multiplier("push_power") * Field.push() * Suits.num("push")
 	coin_value_multiplier = Upgrades.get_multiplier("greed")
 	magnet_radius = Upgrades.get_level("magnet") * 60.0 + Field.magnet_reach()
-	aquatic = base_aquatic or Upgrades.get_level("fins") > 0
+	aquatic = base_aquatic or Upgrades.get_level("fins") > 0 or Suits.has("deep")
 	triple_dash = base_triple_dash or Upgrades.get_level("phantom_dash") > 0
 	update_movement_stats()
 #endregion

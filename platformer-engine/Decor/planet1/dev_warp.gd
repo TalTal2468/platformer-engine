@@ -38,12 +38,12 @@ func _ready() -> void:
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.5))
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	hint.position = Vector2(-560, -26)
+	hint.position = Vector2(-660, -26)
 	layer.add_child(hint)
 	show_hint()
 
 func show_hint(extra := "") -> void:
-	hint.text = "DEV  CTRL+1-%d WARP  CTRL+Q %s%s%s  CTRL+G GOD %s  CTRL+T TRIPLE DASH %s  %s" % [points.size(), lake_name, "  CTRL+F1-F%d MORE" % more.size() if more.size() > 0 else "", "  CTRL+P PAD+SHIP" if not pad.is_empty() else "", "ON" if god else "OFF", "ON" if triple() else "OFF", extra]
+	hint.text = "DEV  CTRL+M PANEL  CTRL+1-%d WARP  CTRL+Q %s%s%s  CTRL+G GOD %s  CTRL+T TRIPLE DASH %s  %s" % [points.size(), lake_name, "  CTRL+F1-F%d MORE" % more.size() if more.size() > 0 else "", "  CTRL+P PAD+SHIP" if not pad.is_empty() else "", "ON" if god else "OFF", "ON" if triple() else "OFF", extra]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo or not event.ctrl_pressed: return

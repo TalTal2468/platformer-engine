@@ -60,4 +60,8 @@ func draw_hint() -> void:
 	var at := Vector2(size.x - w - 16.0, size.y - 16.0 - (18.0 if OS.is_debug_build() else 0.0)).round()        # (clear of the playtesting line)
 	hint.draw_string(FONT, at + Vector2(1, 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0, 0, 0, 0.7))
 	hint.draw_string(FONT, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.9, 0.95, 1.0, 0.85))
+	var menu := "ESC - MENU"
+	var left := at - Vector2(FONT.get_string_size(menu, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + 20.0, 0)
+	hint.draw_string(FONT, left + Vector2(1, 1), menu, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0, 0, 0, 0.7))
+	hint.draw_string(FONT, left, menu, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.9, 0.95, 1.0, 0.85))
 	if held > 0.0: hint.draw_rect(Rect2(at.x, at.y + 5.0, roundf(w * held / HOLD), 2.0), Color(1.0, 0.62, 0.3))

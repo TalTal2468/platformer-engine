@@ -1,6 +1,6 @@
 class_name BulletRail extends Node2D
 ## Retrania's high speed line: the viaduct (its rails at this node's height) and the trains on it. One comes by every
-## `every` seconds or so, near track to the right, far track to the left: eight carriages in a couple of seconds, all lit
+## `every` seconds or so, near track to the right, far track to the left: sixteen carriages in a few seconds, as long as the sound of it lasts, all lit
 ## windows, pushing the air ahead of it.
 
 const TRAIN := preload("res://Assets/earth/city/train.png")
@@ -11,7 +11,7 @@ const CAR := Vector2(132, 26)
 @export var to_x := 4300.0
 @export var every := 9.0
 @export var speed := 1500.0
-@export var carriages := 8
+@export var carriages := 16
 @export var size := 2.0
 @export var viaduct := true
 @export var loud := true
@@ -44,6 +44,9 @@ func _ready() -> void:
 
 func long() -> float: return carriages * CAR.x * size
 
+## How long one is heard: from just before it is here until its last carriage is out of the picture, and a breath more.
+func passing() -> float: return 0.9 + (long() + get_viewport_rect().size.x / get_global_transform_with_canvas().get_scale().x / 2.0) / speed + 0.8
+
 ## The middle of what the camera sees, along the line.
 func middle() -> float:
 	return (get_global_transform_with_canvas().affine_inverse() * (get_viewport_rect().size / 2.0)).x
@@ -56,7 +59,7 @@ func _process(delta: float) -> void:
 			var to_go: float = (mid - t.x) * t.way
 			if loud and not t.heard and to_go < speed * 0.9:         # heard coming, loudest as it goes by
 				t.heard = true
-				if to_go > -speed: Sfx.play(self, preload("res://Assets/Sounds/train_pass.wav"), -16.0 if t.way > 0.0 else -20.0)
+				if to_go > -speed: Sfx.play_part(self, "train_passing", -23.0 if t.way > 0.0 else -27.0, 6.4, passing(), 1.15, Sfx.nature_bus())
 			if to_go < -OUT - long():
 				t.on = false
 				t.wait = every * randf_range(0.7, 1.4)
