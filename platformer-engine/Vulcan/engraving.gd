@@ -248,7 +248,7 @@ func spring():
 		for side in [-1,1]:
 			var q=Vector2(x+side*half,-320)
 			gear(q,17,m.age*side*.5)
-		var seed=m.MOTES[i]
+		var seed=m.MOTES[1-i]
 		var at=m.MOLDS[i]
 		for j in range(6):
 			var u=Vector2.from_angle(j*TAU/6+m.age*.16)

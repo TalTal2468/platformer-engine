@@ -1,6 +1,9 @@
+class_name WorksEngine
 extends Node2D
 ## The player and the remote occupy one continuous chamber. A parked drone
 ## stays in its socket and the machine runs with either operator in control.
+## Ojos reads every engine through PuzzleEye.works(), the same way he reads
+## the puzzles of Arcadia and Tritus.
 const TITLES=["THE HANGING SPRING","THE TIDAL FOUNDRY","THE NEGATIVE CHOIR","THE HELIOGRAPH","THE ECLIPSE ENGINE"]
 const ART=preload("res://Vulcan/engraving.gd")
 const WIDTH=2240
@@ -66,14 +69,12 @@ var tilt=1
 var last_note=""
 var timer=0.0
 var age=0.0
-var hint_time=0.0
 var connection=0.0
 var camera:Camera2D
 var illustration
 var world
 var cadet
 var carried_from=Vector2.ZERO
-var guide_rank=0
 var landed=0
 var trail=[]
 var last_hit=0.0
@@ -209,7 +210,8 @@ func latch():
 
 func sockets():
 	match kind:
-		0:return [MOTES[phase],MOLDS[phase]] if not solved else []
+		# The seeds are crossed: the seed on the far side thaws the near cabin.
+		0:return [MOTES[1-phase],MOLDS[phase]] if not solved else []
 		1:return VALVES
 		2:return TONES
 		_:
@@ -263,7 +265,7 @@ func remote_action():
 		0:
 			if which==0:
 				cargo=phase
-				message("COLD SEED   /   CARRY IT BELOW THE SHUTTER")
+				message("COLD SEED   /   CARRY IT DOWN TO THE CABIN")
 			elif cargo==phase:
 				cargo=-1
 				latch()
@@ -456,7 +458,6 @@ func tick(dt,p,use):
 		return
 	age+=dt
 	timer-=dt
-	hint_time-=dt
 	connection-=dt
 	last_hit-=dt
 	immunity-=dt
@@ -499,7 +500,6 @@ func tick(dt,p,use):
 func prompts(at):
 	if timer>0:return last_note
 	if migration.playback:return "THE BROOD IS FOLLOWING YOUR FLIGHT"
-	if hint_time>0:return hint()
 	if guiding():
 		if migration.group==4:return "Q   PARK AT THE ARCH" if flying else "F   BLACKOUT AT THE RIGHT LEVER"
 		if flying:return "F   MARK THE EXIT" if migration.group==3 else "F   MARK ROOST   /   AVOID THE HEAT"
@@ -518,7 +518,7 @@ func prompts(at):
 				return ["F   /   TAKE SEED" if i==0 else "F   /   THAW CABIN","F   /   CONNECT HOSE","F   /   SAMPLE IMPRINT","F   /   SET OR TURN LENS","F   /   SET OR TURN LENS"][kind]
 		return "WASD   F  DOCK   Q  PARK   SPACE  BRAKE %s"%("READY" if cool<=0 else str(ceili(cool)))
 	var h=hand(at)
-	if kind==0:return "Q  FLY FROM THE TREADLE   /   CARRY COLD SEEDS TO THE CABINS"
+	if kind==0:return "Q  FLY FROM THE TREADLE   /   THE FAR SEED THAWS THIS CABIN"
 	if h>=0:
 		match kind:
 			1:
@@ -527,28 +527,6 @@ func prompts(at):
 			2:return "F   STRIKE GLASS   /   "+("OVERLAP CANCELS" if chord<2 else "INVERT THE RESULT")+"   /   Q   FLY"
 			_:return ("F  SHIFT SOURCE" if kind==4 and h==0 else "F  TURN MIRROR") + "   /   Q  FLY" if h%2==0 else "F   LOCK BEAM   /   Q   FLY"
 	return ["","Q   ROUTE THE HOSE   /   F   PUMP","Q   SAMPLE THE BELLS   /   F   STRIKE A KEY","Q   PLACE THE MISSING MIRROR","Q   PLACE THE MISSING MIRROR"][kind]
-
-func guide(rank):
-	guide_rank=rank
-	hint_time=7
-	timer=0
-
-func hint():
-	if guiding():return ["PAIR ABOVE   /   WEST","THROUGH THE CENTRAL GAP THEN UNDER THE HEAT","PASS HIGH OVER THE SECOND VENT","PARK AT THE OPEN ARCH","CUT THE LAMP AT THE RIGHT LEVER"][migration.group]
-	if kind==1 and phase==1 and inspected.has(false):return "FLY CLOSE TO THE NESTS ABOVE THE THREE TANKS"
-	if guide_rank==1:return ["YOUR WEIGHT OPENS THE CEILING","THE PLUNGER MOVES TWO UNLESS A TANK RUNS DRY","TWO LIT PANES CANCEL EACH OTHER","FOLLOW THE RAY BACK FROM THE GOLD EYE","THE SOURCE CAN MOVE BETWEEN TWO HEIGHTS"][kind]
-	match kind:
-		0:return "STAND AT THE %s FLUE   /   TAKE THE BLUE SEED THROUGH IT"%("CENTRAL" if phase else "WEST")
-		1:
-			var route=flow_path()
-			var notes=[]
-			for step in route:
-				notes.append(["AB PUSH","AB PULL","BC PUSH","BC PULL","CA PUSH","CA PULL"][step])
-				if guide_rank<3:break
-			return "   /   ".join(notes)
-		2:return ["LEFT BELL   /   MIDDLE KEY","MIDDLE BELL   /   RIGHT KEY","RIGHT BELL   /   MIDDLE KEY","NO BELL   /   LEFT KEY"][chord]
-		3:return "TURN THE WEST MIRROR   /   DOCK HIGH LEFT" if phase==0 else "TURN THE CENTRAL MIRROR   /   USE THE LOW SOCKET"
-		_:return "LOW SOURCE   /   HIGH SOCKET" if phase==0 else "HIGH SOURCE   /   TURN THE CENTRAL MIRROR AND USE THE EAST SOCKET"
 
 func _draw():
 	if not get_viewport().get_camera_2d():return

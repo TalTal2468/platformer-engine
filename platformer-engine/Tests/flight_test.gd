@@ -83,6 +83,7 @@ func run():
 	await scene_changed
 	w=current_scene
 	p=w.p
+	p.can_dash=false                     # the scripted walk taps the arrows; a double tap would dash into the lava
 	await wait(30)
 	for room in w.locks:
 		m=room
@@ -93,13 +94,16 @@ func run():
 			0:
 				for i in 2:
 					var x=m.HATCH[i]
+					var seed=m.MOTES[1-i]                         # the seeds are crossed: the far seed thaws this cabin
 					await walk(x)
 					await swap()
-					if i:await fly(Vector2(x,-157))
-					await fly(Vector2(x,-520))
-					await fly(m.MOTES[i])
+					await fly(Vector2(x,-157))
+					await fly(Vector2(x,-570))                     # over the turbine
+					await fly(Vector2(seed.x,-570))
+					await fly(seed)
 					await use()
-					await fly(Vector2(x,-520))
+					await fly(Vector2(seed.x,-570))
+					await fly(Vector2(x,-570))
 					await fly(Vector2(x,-157))
 					await fly(m.MOLDS[i])
 					await use()

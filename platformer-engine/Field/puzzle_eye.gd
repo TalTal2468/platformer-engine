@@ -14,6 +14,7 @@ const READERS := {
 	"TideChamber": "tides", "SignalLock": "signals", "LanternRoom": "lanterns", "FloodedWard": "ward", "PumpHall": "pipes", "FloatYard": "floats",
 	"RingVault": "rings", "CoreValves": "gauges", "JetRun": "jets", "MarkSafe": "dials", "Mooring": "boat", "Cradle": "carvings", "TideLocks": "locks",
 	"EventButton": "button", "DiveTank": "tank", "SunClimb": "climb", "HarbourLight": "harbour", "SunRun": "falcon",
+	"WorksEngine": "works",
 }
 const FEET := Vector2(0, -25)
 const SYMBOLS := ["MOON", "SUN", "BLOOD"]
@@ -485,3 +486,129 @@ func course(title: String, goal: String, from: Vector2, to: Vector2, running: bo
 func climb(s: Variant) -> Dictionary: return course("THE SUN CLIMB", "From the sun stone up to the bell. The wind and the baskets lift you.", s.global_position + Vector2(0, -60), s.global_position + s.bell(), s.running, "RING THE BELL")
 func harbour(s: Variant) -> Dictionary: return course("THE HARBOUR RUN", "Pallets only hold while the beam has touched them. Go with the light.", s.global_position + s.post + Vector2(0, -60), s.global_position + s.LAMP, s.running, "LIGHT THE LAMP")
 func falcon(s: Variant) -> Dictionary: return course("THE FALCON RACE", "Be on the deck of the sun tower before the falcon.", s.perch + Vector2(0, -60), s.global_position + s.CROWN, s.running, "STAND ON THE DECK")
+
+# ================================================================ VULCAN
+## The five engines of the glass city, read from the machine itself: what it wants, what it has,
+## and the one move that is next. The rule is also carved beside every one of them.
+func works(m: Variant) -> Dictionary:
+	if m.solved: return {}
+	var at: Vector2 = m.position
+	if m.guiding(): return works_route(m, at)
+	match m.kind:
+		0: return works_spring(m, at)
+		1: return works_foundry(m, at)
+		2: return works_choir(m, at)
+	return works_optics(m, at)
+
+func works_spring(m: Variant, at: Vector2) -> Dictionary:
+	var hatch := at + Vector2(m.HATCH[m.phase], -9)
+	var seed: Vector2 = at + m.MOTES[1 - m.phase]
+	var cabin: Vector2 = at + m.MOLDS[m.phase]
+	var pieces := [[hatch, "TREADLE"], [seed, "COLD SEED"], [cabin, "CABIN"]]
+	var steps := []
+	if m.cargo < 0:
+		if m.aperture() < 0: steps.append([hatch, "STAND ON THIS TREADLE"])
+		steps.append([seed, "FLY THROUGH THE OPEN FLUE AND TAKE THE FAR SEED"])
+	else: steps.append([cabin, "CARRY THE SEED DOWN TO THIS CABIN"])
+	return {"title": m.TITLES[0], "goal": "Your weight on a brass treadle lifts the shutter above it. Fly the drone through the open flue, take the cold seed above the roof and bring it down to the cabin. The seeds are crossed: the far seed thaws the near row.", "pieces": pieces, "steps": steps, "done": m.phase, "of": 2}
+
+func works_foundry(m: Variant, at: Vector2) -> Dictionary:
+	var pieces := []
+	for i in 3: pieces.append([at + m.VALVES[i], ["A TO B", "B TO C", "C TO A"][i] + " HOSE"])
+	var steps := []
+	if m.phase == 1 and m.inspected.has(false):
+		for i in 3:
+			if not m.inspected[i]: steps.append([at + m.VALVES[i] + Vector2(0, -61), "FLY CLOSE AND COUNT THE WINGS IN THIS NEST"])
+	else:
+		var route: Array = m.flow_path()
+		if route.is_empty(): return {}
+		var move: int = route[0]
+		if m.dock != move >> 1: steps.append([at + m.VALVES[move >> 1], "PARK THE DRONE ON THIS HOSE"])
+		steps.append([at + m.STATIONS[2 * m.phase + (move & 1)], "PUSH THE PLUNGER" if (move & 1) == 0 else "PULL THE PLUNGER"])
+	return {"title": m.TITLES[1], "goal": "A stroke moves two cups along the hose the drone is clamped to. Raise tank B to its third mark, then set the three tanks to the wings you counted above them.", "pieces": pieces, "steps": steps, "done": m.phase, "of": 2}
+
+func works_choir(m: Variant, at: Vector2) -> Dictionary:
+	var pieces := []
+	for i in 3: pieces.append([at + m.TONES[i], ["WEST", "MIDDLE", "EAST"][i] + " BELL"])
+	for i in 6: pieces.append([at + m.INSTRUMENTS[i], "GLASS KEY"])
+	var ring: int = m.chord
+	var bell := -1
+	var key := -1
+	for t in [-1, 0, 1, 2]:
+		for i in 6:
+			if (i < 3) != (ring < 2): continue                          # the near bank answers the first two, the far bank the last two
+			if t < 0 and not m.listen(): continue
+			if t >= 0 and not m.listen() and t != ring: continue        # a bell only answers the step it is numbered for
+			var mask: int = m.KEYS[i % 3] ^ (m.BELLS[t] if t >= 0 else 0)
+			if ring >= 2: mask = 15 ^ mask
+			if mask == m.CHORD[ring] and (bell < 0 or t < 0):
+				bell = t
+				key = i
+	if key < 0: return {}
+	var steps := []
+	if m.tone != bell:
+		if bell < 0: steps.append([at + m.TONES[maxi(m.tone, 0)], "MUTE THIS BELL"])
+		else: steps.append([at + m.TONES[bell], "SAMPLE THIS BELL WITH THE DRONE"])
+	steps.append([at + m.INSTRUMENTS[key], "STRIKE THIS GLASS KEY"])
+	return {"title": m.TITLES[2], "goal": "A bell's light stays on the drone's wings; strike a glass key and the lights that meet cancel. The near bank holds the first two answers, the far bank the last two, and the last one has no bell at all. The wings you counted at the foundry are the ones that answer here.", "pieces": pieces, "steps": steps, "done": ring, "of": 4}
+
+func works_optics(m: Variant, at: Vector2) -> Dictionary:
+	var pieces := [[at + m.beam[0], "LAMP"]]
+	for j in [0, 2]: pieces.append([at + Vector2(1877, m.cell(4 * j).y), "RECEIVER"])
+	for i in 2:
+		var gear: int = m.GEARS[m.kind - 3][i]
+		if gear >= 0: pieces.append([at + m.cell(gear) + Vector2(0, -51), ["WEST", "MIDDLE"][i] + " MIRROR"])
+	for i in m.LENSES[m.kind - 3].size(): pieces.append([at + m.cell(m.LENSES[m.kind - 3][i]), "LENS"])
+	var best := []
+	for a in 2:
+		for b in 2:
+			for socket in range(-1, 3):
+				for turn in [1, 2]:
+					if best.is_empty() and _works_exit(m, [a, b], socket, turn) == 2 * m.phase: best = [a, b, socket, turn]
+	if best.is_empty(): return {}
+	var steps := []
+	if m.kind == 4 and m.cargo < 0:
+		if m.aperture() < 0: steps.append([at + Vector2(m.IRIS[m.phase], -9), "STAND ON THE LIT TREADLE"])
+		steps.append([at + m.MOTES[m.phase], "TAKE A COLD SEED THROUGH THE OPEN IRIS"])
+	for i in 2:
+		if m.hinges[i] != best[i]: steps.append([at + m.STATIONS[2 * i], "SHIFT THE SOURCE" if m.kind == 4 and i == 0 else "TURN THIS MIRROR"])
+	if m.dock != best[2] or m.tilt != best[3]: steps.append([at + m.cell(m.LENSES[m.kind - 3][best[2]]), "SET THE LENS WITH THE DRONE"])
+	steps.append([at + m.STATIONS[2 * m.phase + 1], "LOCK THE BEAM"])
+	var goal := "The lamp throws a ray. A mirror turns it and a lens takes it: set them so the ray lands in the gold receiver."
+	if m.kind == 4: goal = "The same glass turned to the sun. Charge the lens from a cold seed, set the source, the mirror and the lens, and land the ray in the lit receiver."
+	return {"title": m.TITLES[m.kind], "goal": goal, "pieces": pieces, "steps": steps, "done": m.phase, "of": 2}
+
+func works_route(m: Variant, at: Vector2) -> Dictionary:
+	var pieces := []
+	for i in 3: pieces.append([at + m.migration.ROOSTS[i], ["PAIR", "LONE", "THREE"][i] + " ROOST"])
+	pieces.append([at + m.migration.ROUTE_END, "OPEN ARCH"])
+	pieces.append([at + m.STATIONS[3], "LAMP LEVER"])
+	var steps := []
+	var group: int = m.migration.group
+	if group < 3: steps.append([at + m.migration.ROOSTS[group], "PARK THE DRONE ON THIS ROOST"])
+	elif group == 3: steps.append([at + m.migration.ROUTE_END, "PARK THE DRONE AT THE OPEN ARCH"])
+	elif m.flying: steps.append([at + m.STATIONS[3], "PARK THE DRONE, THEN CUT THE LAMP"])
+	else: steps.append([at + m.STATIONS[3], "CUT THE LAMP HERE"])
+	return {"title": "THE LAST FLIGHT", "goal": "The brood copies the flight they see. Fly it once: park on the three roosts in the order of the nursery count, then at the open arch. Then put out the lamp and they follow it out.", "pieces": pieces, "steps": steps, "done": group, "of": 4}
+
+## The same trace the engine runs, on a copy of the grid: the reader never moves anything.
+func _works_exit(m: Variant, hinges: Array, socket: int, turn: int) -> int:
+	var grid: Array = m.GRIDS[m.kind - 3].duplicate()
+	for i in 2:
+		var index: int = m.GEARS[m.kind - 3][i]
+		if index >= 0 and hinges[i] == 1: grid[index] = 3 - grid[index]
+	if socket >= 0: grid[m.LENSES[m.kind - 3][socket]] = turn
+	var row: int = 1 if m.kind == 3 else hinges[0] * 2
+	var col := 0
+	var dir := 0
+	var seen := {}
+	while col >= 0 and col < 4 and row >= 0 and row < 3:
+		var index: int = row * 4 + col
+		var key: int = index * 4 + dir
+		if seen.has(key): return -1
+		seen[key] = true
+		if grid[index] == 1: dir = [3, 2, 1, 0][dir]
+		elif grid[index] == 2: dir = [1, 0, 3, 2][dir]
+		col += [1, 0, -1, 0][dir]
+		row += [0, 1, 0, -1][dir]
+	return row if col == 4 else -1

@@ -93,6 +93,14 @@ func run():
 	spring.release()
 	check(spring.parked and p.can_move,"drone holds position")
 	spring.disengage()
+	check(spring.sockets()==[spring.MOTES[1],spring.MOLDS[0]],"seeds are crossed")
+	spring.drone=spring.MOTES[0]
+	spring.remote_action()
+	check(spring.cargo<0,"the near seed is not this cabin's")
+	spring.drone=spring.MOTES[1]
+	spring.remote_action()
+	check(spring.cargo==0,"the far seed is")
+	spring.disengage()
 	var tide=w.locks[1]
 	tide.ground_action(0)
 	check(tide.liquid==[6,0,0],"disconnected piston has no effect")
@@ -148,6 +156,28 @@ func run():
 	sun.drone=sun.cell(2)
 	sun.remote_action()
 	check(sun.dock==-1,"a bare drone cannot reflect the eclipse")
+	var eye=load("res://Field/puzzle_eye.gd").new()
+	eye.survey(w)
+	for m in w.locks:
+		var before=[m.hinges.duplicate(),m.dock,m.tilt,m.light_exit,m.beam.duplicate()]
+		var read=eye.read([m,"works"])
+		check(read.get("title","")==m.TITLES[m.kind] and read.get("goal","")!="" and read.get("pieces",[]).size()>0,"ojos reads "+m.TITLES[m.kind])
+		check(read.get("steps",[]).size()>0 and read.get("of",0)>0,"ojos gives the next step "+m.TITLES[m.kind])
+		check(m.hinges==before[0] and m.dock==before[1] and m.tilt==before[2] and m.light_exit==before[3],"the reader moves nothing "+m.TITLES[m.kind])
+	tide.phase=1
+	tide.inspected=[false,false,false]
+	var nest_read=eye.read([tide,"works"])
+	check(nest_read.get("steps",[]).size()==3 and nest_read.steps[0][0]==tide.position+tide.VALVES[0]+Vector2(0,-61),"the foundry asks for the nest count first")
+	tide.phase=0
+	choir.chord=3
+	choir.tone=-1
+	var last=eye.read([choir,"works"])
+	check(last.get("steps",[]).size()==1 and last.steps[0][0]==choir.position+choir.INSTRUMENTS[3],"ojos answers the last call")
+	choir.chord=0
+	w.locks[4].phase=1
+	var flight=eye.read([w.locks[4],"works"])
+	check(flight.get("title","")=="THE LAST FLIGHT" and flight.get("steps",[]).size()>0,"ojos reads the last flight")
+	w.locks[4].phase=0
 	var field=root.get_node("Field")
 	var up=root.get_node("Upgrades")
 	for id in field.DRONES:

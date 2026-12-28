@@ -4,12 +4,12 @@ const FONT = preload("res://Assets/Fonts/arro_pixel.fnt")
 const COIN = preload("res://coin.tscn")
 const AREAS = ["ASHFALL SHELF","OBSIDIAN REACH","GLASS CAUSEWAY","THERMAL ARRAY","BLACKGLASS CITY","FAULT ENGINE","CALDERA CROWN"]
 const ARCHIVE = [
-	"THE FIRST MOTH FOLLOWED US OUT OF THE FISSURE.",
-	"THE GLASS HOLDS A SHADOW OF EVERY ERUPTION.",
-	"OUR STREETS WERE CAST FROM THE FIRST FLOW.",
+	"WE GAVE THE FOREST WORLD ITS TREES. WE GAVE THE WATER WORLD ITS SEA. HERE WE GAVE THE ASH ITS WINGS. THE FIRST MOTH FOLLOWED US OUT OF THE FISSURE.",
+	"THE GLASS HOLDS A SHADOW OF EVERY ERUPTION. THE STAR WE CUT DEEP ON THE FOREST WORLD IS THE ONE WE STEER THE RING BY.",
+	"OUR STREETS WERE CAST FROM THE FIRST FLOW. WE BUILT THEM A SPAN BACK FROM THE NESTS.",
 	"ONE HEART. THREE DISTRICTS. NEVER ALL AT ONCE.",
 	"WE CLOSED THE RING OURSELVES. THE NESTS WERE STILL WARM.",
-	"WE MOVED THE CITY ONE SPAN TO SPARE THE HATCHERY.",
+	"WE MOVED THE CITY ONE SPAN TO SPARE THE HATCHERY. THE FOREST WORLD WE LEFT TO GROW. THE WATER WORLD WE LEFT TO SWIM.",
 	"WHEN THE WINGS RETURN, TURN THE RING TOWARD THE SKY."]
 @onready var p: Player = $Player
 var story=preload("res://Vulcan/six_returns.gd").new()
@@ -402,10 +402,3 @@ func _unhandled_key_input(event):
 			m.change_focus()
 			get_viewport().set_input_as_handled()
 			return
-
-func drone_hint(rank):
-	for m in locks:
-		if m.solved or p.position.x<m.position.x-300 or p.position.x>m.position.x+m.width+100:continue
-		m.guide(rank)
-		return true
-	return false
