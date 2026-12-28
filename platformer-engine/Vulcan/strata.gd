@@ -242,10 +242,10 @@ func crown(w,at):
 	w.draw_circle(q,r-5,brass)
 	w.draw_circle(q,r-11,Color("ffb450"))
 	w.draw_circle(q,(r-13)*(1-rising),dark)
-	for k in 5:
-		var a=TAU*k/5+t*.22
-		w.draw_arc(q,r-22,a,a+1.07,32,brass,9)
-		var u=Vector2.from_angle(a+.535)
+	for k in 6:
+		var a=TAU*k/6+t*.22
+		w.draw_arc(q,r-22,a,a+0.9,32,brass,9)
+		var u=Vector2.from_angle(a+.45)
 		var b=q+u*(r-23)
 		w.draw_circle(b,16,dark)
 		w.draw_arc(b,14,0,TAU,18,gold,3)
