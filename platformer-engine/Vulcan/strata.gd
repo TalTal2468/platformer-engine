@@ -1,3 +1,4 @@
+@tool
 extends RefCounted
 ## A seamless basalt skin in world coordinates. Grain and fractured plates are
 ## baked once. Moving lava, reflections and silhouette detail remain separate.

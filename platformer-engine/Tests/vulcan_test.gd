@@ -18,6 +18,23 @@ func interact():
 	await frames(3)
 
 func run():
+	# A level must contain editable geometry before any gameplay script runs.
+	var authored=load("res://vulcan.tscn").instantiate()
+	var shelves=authored.get_node("Map/Terrain").get_child_count()
+	var pools=authored.get_node("Map/Lava").get_child_count()
+	check(authored.get_node("Map/Checkpoints").get_child_count()==44,"44 saved checkpoints before _ready")
+	check(authored.get_node("Map/Records").get_child_count()==5,"5 saved lore terminals")
+	for i in 5:
+		var chamber=authored.get_node("Engine%d"%i)
+		shelves+=chamber.get_node("Terrain").get_child_count()
+		pools+=chamber.get_node("Lava").get_child_count()
+		check(chamber.get_node("ExitGate/CollisionShape2D").shape!=null and chamber.get_node("MachineryPreview").texture!=null,"saved chamber %d collision and art"%i)
+	check(shelves==137 and pools==114,"all saved terrain and lava before _ready")
+	var coin_count=0
+	for child in authored.get_children():
+		if child.scene_file_path=="res://coin.tscn":coin_count+=1
+	check(coin_count==215,"all 215 coins authored")
+	authored.free()
 	var progress=root.get_node("GameState")
 	check(not progress.planet_unlocked("vulcan"),"locked before Tritus")
 	progress.finish_planet("tritus")

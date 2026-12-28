@@ -36,55 +36,6 @@ var hud := Node2D.new()
 var found := 0
 var voice := AudioStreamPlayer.new()
 
-func solid(r:Rect2, moving := false):
-	var b = AnimatableBody2D.new() if moving else StaticBody2D.new()
-	var c := CollisionShape2D.new()
-	c.shape = RectangleShape2D.new()
-	c.shape.size = r.size
-	c.position = r.size/2
-	b.position = r.position
-	b.add_child(c)
-	add_child(b)
-	return b
-
-func coin(at:Vector2):
-	var c = COIN.instantiate()
-	c.position = at
-	c.name = "Amber_%d_%d" % [at.x,at.y]
-	add_child(c)
-
-func bank(w:int):
-	var r = Rect2(x,y,w,1200)
-	shelves.append([r,zone])
-	solid(r)
-	x += w
-
-func cross(gap:int, rise:int, width:int):
-	var sy = y
-	y -= rise
-	pools.append(Rect2(x,maxi(y,sy)+98,gap,1000))
-	x += gap
-	coin(Vector2(x+55,y-42))
-	bank(width)
-
-func section():
-	zone += 1
-	zones.append(x)
-	bank(560)
-	markers.append(Vector2(x-420,y))
-	# Optional upper archive balconies are one-way so the low route stays open.
-	var r = Rect2(x-290,y-244,192,26)
-	solid(r).get_child(0).one_way_collision = true
-	extras.append([r,false,zone])
-	coin(r.position+Vector2(42,-38))
-
-func trail(steps:Array):
-	for s in steps: cross(s[0],s[1],s[2])
-
-func shutter():
-	var r = Rect2(x-105,y-460,34,460)
-	glass.append([r,solid(r)])
-
 var ledges=[]
 var sights=[]
 const SIGHTS=[
@@ -101,58 +52,47 @@ const SIGHTS=[
 	["THE CHIMNEYS","SIX DOTS RISING THROUGH THE ASH."],
 	["SKYLINE SPUR","THE BEACON SWITCH IS ON THE FAR SIDE OF THE LIFT."]]
 
-func overlook(steps):
-	# Each ridge has an upper route that lands beyond the low traverse.
-	var region=sights.size()
-	var x0=x
-	var y0=y
-	markers.append(Vector2(x-90,y))
-	trail(steps)
-	var count=int((x-x0-220)/310.0)
-	sights.append(Vector2(x0-145,y0))
-	for i in count:
-		var arc=float(i)/count
-		var h=lerpf(y0,y,arc)-252-110*sin(PI*arc)
-		var shelf_y=10000
-		for slab in shelves:
-			if slab[0].end.x>x0+i*310-320 and slab[0].position.x<x0+i*310+240:shelf_y=minf(shelf_y,slab[0].position.y)
-		match region%4:
-			1:h-=min(i,count-i)*75
-			2:h-=100*sin(arc*PI*2)
-			3:h-=55*(i%2)
-		# Several routes climb to a lookout, others cross the entire gorge.
-		if region in [2,5,7,10] and i>4:break
-		h=minf(h,shelf_y-244)
-		var r=Rect2(x0+i*310-70,round(h),186,24)
-		solid(r).get_child(0).one_way_collision=true
-		ledges.append(r)
-		coin(r.position+Vector2(88,-46))
-		if i==4 and region in [2,5,7,10]:
-			for offset in [-54,54]:coin(r.position+Vector2(88+offset,-48))
-	markers.append(Vector2(x-114,y))
+# All geometry, hazards, records and checkpoints are authored in vulcan.tscn.
+# Cache the scene nodes' world rectangles for the animated effects and logic.
+func bounds(body):
+	var shape=body.get_node("CollisionShape2D")
+	var size=shape.shape.size*shape.global_scale.abs()
+	return Rect2(shape.global_position-size/2,size)
 
-func puzzle():
-	bank(530)
-	var m=preload("res://Vulcan/works.gd").new()
-	m.name="Engine"+str(locks.size())
-	add_child(m)
-	m.setup(locks.size(),Vector2(x,y))
-	locks.append(m)
-	markers.append(Vector2(x-135,y))
-	x+=m.width
-	bank(540)
-	markers.append(Vector2(x-190,y))
+func order_nodes(a,b):
+	return a.get_meta("order")<b.get_meta("order")
 
-func lift():
-	var at = Vector2(x,y)
-	markers.append(at-Vector2(100,0))
-	lifts.append([at,solid(Rect2(x,y,210,28),true)])
-	pools.append(Rect2(x,y+110,210,1100))
-	x += 210
-	y -= 450
-	bank(320)
+func load_layout():
+	var terrain=$Map/Terrain.get_children()
+	var lava=$Map/Lava.get_children()
+	for m in get_children():
+		if m.has_method("bind_room"):
+			locks.append(m)
+			m.bind_room(self)
+			terrain.append_array(m.get_node("Terrain").get_children())
+			lava.append_array(m.get_node("Lava").get_children())
+	locks.sort_custom(func(a,b):return a.kind<b.kind)
+	terrain.sort_custom(order_nodes)
+	lava.sort_custom(order_nodes)
+	for body in terrain:shelves.append([bounds(body),body.get_meta("district")])
+	for body in lava:pools.append(bounds(body))
+	for body in $Map/Platforms.get_children():ledges.append(bounds(body))
+	for marker in $Map/Checkpoints.get_children():markers.append(marker.global_position)
+	for marker in $Map/Overlooks.get_children():sights.append(marker.global_position)
+	for marker in $Map/Regions.get_children():zones.append(marker.global_position.x)
+	for body in $Map/Archives.get_children():extras.append([bounds(body),false,body.get_meta("district")])
+	for body in $Map/Glass.get_children():glass.append([bounds(body),body])
+	for body in $Map/Lifts.get_children():lifts.append([body.global_position,body])
+	for body in $Map/GalleryPlatforms.get_children():
+		steps.append([body,body.global_position,body.get_meta("gallery"),body.get_meta("step")])
+	for marker in $Map/GalleryNests.get_children():nests.append([marker.global_position,marker.get_meta("gallery"),false])
+	x=int($Map/End.global_position.x)
+	y=int($Map/End.global_position.y)
+	for preview in get_tree().get_nodes_in_group("vulcan_editor_preview"):preview.hide()
 
 func _ready():
+	$UpgradeShop.visible=true
+	$RpgHud.visible=true
 	sky = [preload("res://Vulcan/view0.png"),preload("res://Vulcan/view1.png"),
 		preload("res://Vulcan/view2.png"),preload("res://Vulcan/view3.png")]
 	var layer = CanvasLayer.new()
@@ -162,54 +102,7 @@ func _ready():
 	layer.add_child(hud)
 	hud.draw.connect(draw_hud)
 	add_child(voice)
-	section()
-	trail([[130,55,350],[160,-80,340],[140,90,270],[180,-65,420]])
-	puzzle()
-	overlook([[129, 68, 423], [180, 102, 335], [155, -54, 465], [150, -104, 394], [124, -12, 475]])
-	section()
-	trail([[170,118,220],[136,92,270],[170,-150,300],[154,96,410]])
-	shutter()
-	trail([[112,-168,242],[170,-132,360],[122,-94,270]])
-	overlook([[180, -94, 405], [122, -95, 310], [157, 58, 446], [166, 106, 395], [184, 25, 460]])
-	section()
-	overlook([[152, 94, 416], [134, 110, 358], [173, 35, 315], [176, -104, 380], [148, -135, 456]])
-	puzzle()
-	trail([[165,-90,255],[156,-100,342]])
-	overlook([[168, -122, 421], [139, -114, 372], [167, 64, 448], [180, 95, 339], [128, 77, 417]])
-	trail([[150,108,276],[172,-48,352],[126,-60,370]])
-	section()
-	overlook([[176, 85, 352], [130, -40, 405], [139, 87, 410], [157, -112, 495], [166, -20, 435]])
-	puzzle()
-	trail([[145,80,220],[180,-100,320]])
-	overlook([[150, -80, 407], [171, 92, 412], [140, -120, 374], [173, 48, 420], [152, 60, 385]])
-	trail([[150,108,276],[172,-48,352],[126,-60,370]])
-	trail([[180,-160,350],[124,-102,300]])
-	section()
-	shutter()
-	trail([[158,-114,275],[135,95,260],[172,100,310]])
-	overlook([[180, 75, 314], [177, 93, 475], [147, -125, 405], [134, 82, 413], [153, -125, 460]])
-	puzzle()
-	trail([[170,-70,340],[140,105,350]])
-	overlook([[128, -85, 449], [176, -125, 412], [154, 94, 351], [168, 76, 318], [140, 40, 415]])
-	trail([[150,108,276],[172,-48,352],[126,-60,370]])
-	section()
-	overlook([[140, 88, 404], [175, 65, 352], [183, 80, 373], [163, -120, 430], [155, -113, 420]])
-	trail([[150,108,276],[172,-48,352],[126,-60,370]])
-	trail([[154,120,264],[148,90,350],[166,115,296]])
-	overlook([[170, -87, 438], [148, 58, 351], [168, -103, 436], [170, 112, 343], [147, 20, 461]])
-	puzzle()
-	section()
-	overlook([[140, 105, 350], [160, 120, 377], [170, -68, 373], [170, 81, 330], [150, -105, 450]])
-	lift()
-	trail([[150,112,254],[152,118,306]])
-	overlook([[180, 97, 404], [158, 108, 390], [165, -53, 353], [120, 94, 407], [168, 85, 458]])
-	lift()
-	trail([[140,110,240],[180,80,360]])
-	lift()
-	bank(1080)
-	solid(Rect2(-50,-1200,50,2400))
-	solid(Rect2(x-40,y-1200,40,1400))
-	build_galleries()
+	load_layout()
 	ambience()
 	p.camera.limit_right = x
 	p.player_respawned.connect(func(): p.camera.reset_smoothing())
@@ -429,21 +322,6 @@ func ambience():
 
 func gallery_at(i):
 	return Vector2(zones[i]+200,-3300)
-
-func build_galleries():
-	for i in GALLERIES:
-		var a = gallery_at(i)
-		for j in 6:
-			var rise = [0,115,230,145,230,316][j]
-			var b = a+Vector2(310*j-90,-rise)
-			var r = Rect2(b,Vector2(186,26))
-			var body = solid(r,i==3 and j in [2,4])
-			body.get_child(0).one_way_collision = true
-			steps.append([body,b,i,j])
-			if j>0:
-				coin(b+Vector2(54,-42))
-			if j in [1,3,5]:
-				nests.append([b+Vector2(120,0),i,false])
 
 func travel(at):
 	p.velocity = Vector2.ZERO

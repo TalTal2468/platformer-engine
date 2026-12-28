@@ -50,21 +50,7 @@ var finished=false
 
 func install(w):
 	world=w
-	for i in LOGS.size():
-		var t=LoreTerminal.new()
-		t.name="FieldRecord"+str(i)
-		t.position=w.locks[i].position-Vector2(340,0)
-		t.texture=SLATE if i in [1,2,4] else COMMS
-		t.alien=t.texture==SLATE
-		t.tech=not t.alien
-		if t.alien:t.screen=Rect2()
-		t.archive_id=LOGS[i][0]
-		t.title=LOGS[i][1]
-		t.text=LOGS[i][2]
-		t.prompt_text="F - READ THE SLATE" if t.alien else "F - PLAY RECORDER"
-		t.reach=96
-		w.add_child(t)
-		terminals.append(t)
+	terminals=w.get_node("Map/Records").get_children()
 	say("MISSION CONTROL","Cadet, we've picked up an ASTRA-4 distress call on Vulcan. Six returns. Find the crew.")
 	say("MIRA","Take your drone. The signal moves every time we get a fix.")
 

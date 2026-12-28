@@ -5,7 +5,7 @@ const TITLES=["THE HANGING SPRING","THE TIDAL FOUNDRY","THE NEGATIVE CHOIR","THE
 const ART=preload("res://Vulcan/engraving.gd")
 const WIDTH=2240
 const CENTRES=[670,1570]
-const STATIONS=[Vector2(170,0),Vector2(340,0),Vector2(1020,0),Vector2(1210,0)]
+var STATIONS=[Vector2(170,0),Vector2(340,0),Vector2(1020,0),Vector2(1210,0)]
 const LENSES=[[10,3,2],[2,5,6]]
 const GRIDS=[[2,2,0,0,0,2,1,0,2,1,0,0],[2,2,0,0,2,0,0,1,0,0,1,0]]
 const GEARS=[[0,6],[-1,10]]
@@ -25,15 +25,15 @@ func listen():
 
 const BELLS=[1,4,8]
 const KEYS=[3,6,12]
-const MOTES=[Vector2(560,-520),Vector2(1510,-520)]
-const MOLDS=[Vector2(670,-157),Vector2(1570,-157)]
-const HATCH=[240,1120]
-const VALVES=[Vector2(480,-425),Vector2(1090,-495),Vector2(1700,-425)]
+var MOTES=[Vector2(560,-520),Vector2(1510,-520)]
+var MOLDS=[Vector2(670,-157),Vector2(1570,-157)]
+var HATCH=[240,1120]
+var VALVES=[Vector2(480,-425),Vector2(1090,-495),Vector2(1700,-425)]
 const CAP=[6,4,3]
 const CYLINDERS=[Vector2(280,-190),Vector2(880,-190),Vector2(1450,-190)]
-const TONES=[Vector2(330,-462),Vector2(1120,-490),Vector2(1760,-460)]
-const INSTRUMENTS=[Vector2(75,0),Vector2(220,0),Vector2(365,0),Vector2(985,0),Vector2(1120,0),Vector2(1255,0)]
-var kind:int
+var TONES=[Vector2(330,-462),Vector2(1120,-490),Vector2(1760,-460)]
+var INSTRUMENTS=[Vector2(75,0),Vector2(220,0),Vector2(365,0),Vector2(985,0),Vector2(1120,0),Vector2(1255,0)]
+@export_range(0,4) var kind:int
 var width=WIDTH
 var solved=false
 var barrier
@@ -81,21 +81,32 @@ var remote_art:Node2D
 const IRIS=[170,1020]
 const VEIL=-428
 
-func setup(id,at):
-	world=get_parent()
+func bind_room(level):
+	world=level
 	cadet=world.p
-	kind=id
-	position=at
-	for x in CENTRES:
-		var body=world.solid(Rect2(at+Vector2(x-113,-88),Vector2(226,26)))
-		body.get_child(0).one_way_collision=true
-		body.collision_layer=0
-		decks.append(body)
-		world.pools.append(Rect2(at+Vector2(x-250,116),Vector2(500,1600)))
-	for r in [Rect2(0,0,420,1500),Rect2(920,0,400,1500),Rect2(1820,0,420,1500)]:
-		world.solid(Rect2(at+r.position,r.size))
-		world.shelves.append([Rect2(at+r.position,r.size),world.zone])
-	barrier=world.solid(Rect2(at+Vector2(2050,-1400),Vector2(56,1430)))
+	decks=[$Span0,$Span1]
+	barrier=$ExitGate
+	var control=$Controls
+	match kind:
+		0:
+			HATCH=[control.get_node("Ground0").position.x,control.get_node("Ground1").position.x]
+			MOTES=[control.get_node("Socket0").position,control.get_node("Socket1").position]
+			MOLDS=[control.get_node("Socket2").position,control.get_node("Socket3").position]
+		1,2:
+			var stations=[]
+			for i in (4 if kind==1 else 6):
+				stations.append(control.get_node("Ground%d"%i).position)
+			var sockets=[]
+			for i in 3:sockets.append(control.get_node("Socket%d"%i).position)
+			if kind==1:
+				STATIONS=stations
+				VALVES=sockets
+			else:
+				INSTRUMENTS=stations
+				TONES=sockets
+		3,4:
+			for i in 4:STATIONS[i]=control.get_node("Ground%d"%i).position
+
 	camera=Camera2D.new()
 	camera.enabled=false
 	camera.position_smoothing_enabled=true
