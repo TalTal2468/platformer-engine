@@ -7,6 +7,7 @@ const AMBER=Color("ffbb63")
 const DARK=Color("111c30")
 const WALL=Color("43516a")
 const PALE=Color("ede3c8")
+var paper=Node2D.new()
 var mission=-1
 var title=""
 var objective=""
