@@ -16,7 +16,6 @@ const READERS := {
 	"EventButton": "button", "DiveTank": "tank", "SunClimb": "climb", "HarbourLight": "harbour", "SunRun": "falcon",
 	"SunMirrors": "mirrors", "RailPuzzle": "console", "FuelPuzzle": "console", "IcePuzzle": "console", "NumberLock": "console", "Saltplate": "console", "SaltSpring": "console", "SaltGate": "console", "FrozenMachine": "console", "CrewLocker": "console", "StarBowl": "console", "CartTable": "console", "SongBird": "console",
 	"WorksEngine": "works",
-	"EmberLamps": "lamps", "CinderCisterns": "cisterns", "BellFoundry": "bells", "KilnMirrors": "kilns", "VentValves": "vents", "FlueRun": "flue",
 }
 const FEET := Vector2(0, -25)
 const SYMBOLS := ["MOON", "SUN", "BLOOD"]
@@ -626,80 +625,3 @@ func _works_exit(m: Variant, hinges: Array, socket: int, turn: int) -> int:
 		col += [1, 0, -1, 0][dir]
 		row += [0, 1, 0, -1][dir]
 	return row if col == 4 else -1
-
-# ================================================================ VULCAN ROOMS
-## The glass city's five rooms, read from the machine itself: what it wants, what it holds,
-## and the one move that is next. Every rule is also cut beside the room.
-func lamps(m: Variant) -> Dictionary:
-	if m.solved: return {}
-	var pieces := [[m.position + m.BRAZIER, "BRAZIER"]]
-	for i in 3: pieces.append([m.position + m.LAMPS[i], "LAMP " + m.NAMES[i]])
-	var steps := []
-	if m.carrying: steps.append([m.position + m.LAMPS[m.ORDER[m.next]], "LIGHT THIS LAMP NEXT"])
-	else: steps.append([m.position + m.BRAZIER, "TAKE AN EMBER FROM THE BRAZIER"])
-	return {"title": m.TITLE, "goal": "Take an ember from the brazier and light the three lamps in the order cut into the wall. A lamp lit out of turn puts them all out.", "pieces": pieces, "steps": steps, "done": m.next, "of": 3}
-
-func cisterns(m: Variant) -> Dictionary:
-	if m.solved: return {}
-	var pieces := []
-	var done := 0
-	for i in 3:
-		pieces.append([m.position + m.TANKS[i], ["TANK A", "TANK B", "TANK C"][i]])
-		if roundi(m.liquid[i]) == m.GOAL[i]: done += 1
-	var steps := []
-	for v in 2: steps.append([m.position + m.VALVES[v], "TURN THIS VALVE"])
-	return {"title": m.TITLE, "goal": "A stroke of a valve moves two cups along its pipe, no more than the source holds or the target takes. Set the three tanks to two, one and three.", "pieces": pieces, "steps": steps, "done": done, "of": 3}
-
-func bells(m: Variant) -> Dictionary:
-	if m.solved: return {}
-	var pieces := []
-	for i in 3: pieces.append([m.position + m.BELLS[i], "BELL"])
-	var steps := []
-	var want := [true, false, true]                       # 1 ^ 8: the mark cut into the wall
-	for i in 3:
-		if m.on[i] != want[i]: steps.append([m.position + m.BELLS[i], "RING THIS BELL"])
-	return {"title": m.TITLE, "goal": "Each bell carries a mark; ringed marks add and two that meet cancel. Ring the bells so the sum left is the mark in the wall.", "pieces": pieces, "steps": steps, "done": 3 - steps.size(), "of": 3}
-
-func kilns(m: Variant) -> Dictionary:
-	if m.solved: return {}
-	var pieces := []
-	for i in 3: pieces.append([m.position + m.cell(m.MIRRORS[i].x, m.MIRRORS[i].y), "MIRROR"])
-	pieces.append([m.position + m.cell(3, 2) + Vector2(0, 80), "GOLD BOWL"])
-	var steps := []
-	var want := [0, 0, 1]
-	for i in 3:
-		if m.tilt[i] != want[i]: steps.append([m.position + m.spot(i), "TURN THE %s MIRROR" % ("UPPER" if m.MIRRORS[i].y == 0 else "LOWER")])
-	return {"title": m.TITLE, "goal": "The lamp throws a ray along the kiln wall and each mirror turns it a quarter. Turn the three mirrors so the ray lands in the gold bowl.", "pieces": pieces, "steps": steps, "done": 3 - steps.size(), "of": 3}
-
-func vents(m: Variant) -> Dictionary:
-	if m.solved: return {}
-	var pieces := []
-	for i in 3: pieces.append([m.position + m.VENTS[i], "VENT"])
-	var steps := []
-	var need := []
-	for mask in 8:
-		var h: Array = m.hot.duplicate()
-		var presses := []
-		for v in 3:
-			if mask & (1 << v):
-				h[v] = not h[v]
-				h[(v + 1) % 3] = not h[(v + 1) % 3]
-				presses.append(v)
-		if h[0] and h[1] and h[2] and (need.is_empty() or presses.size() < need.size()): need = presses
-	for v in need: steps.append([m.position + m.VALVES[v], "TURN THIS VALVE"])
-	return {"title": m.TITLE, "goal": "Turning a valve opens its own vent and the one beside it. Light all three vents.", "pieces": pieces, "steps": steps, "done": 3 - steps.size(), "of": 3}
-
-func flue(m: Variant) -> Dictionary:
-	if m.solved: return {}
-	var pieces := [[m.position + m.DOCK, "DRONE DOCK"], [m.position + m.HOPPER, "EMBER HOPPER"]]
-	for i in 3: pieces.append([m.position + m.MOUTHS[i], ["UPPER MOUTH", "MIDDLE MOUTH", "LOWER MOUTH"][i]])
-	var steps := []
-	var next_mouth := -1
-	for i in 3:
-		if not m.filled[i]: next_mouth = i; break
-	if not m.flying: steps.append([m.position + m.DOCK, "PRESS Q TO LAUNCH THE DRONE"])
-	elif not m.cargo: steps.append([m.position + m.HOPPER, "FLY TO THE HOPPER AND PRESS F FOR AN EMBER"])
-	elif next_mouth >= 0: steps.append([m.position + m.MOUTHS[next_mouth], "CARRY THE EMBER THROUGH THE FLUE TO THIS MOUTH"])
-	var done := 0
-	for f in m.filled: if f: done += 1
-	return {"title": m.TITLE, "goal": "Q launches the remote; steer it with the movement keys and F to take an ember or set it in a kiln mouth. Carry three embers through the flue, past the steam jets, to the three mouths.", "pieces": pieces, "steps": steps, "done": done, "of": 3}

@@ -24,12 +24,6 @@
 [ext_resource type="Texture2D" path="res://Vulcan/view1.png" id="vista1"]
 [ext_resource type="Texture2D" path="res://Vulcan/view2.png" id="vista2"]
 [ext_resource type="Texture2D" path="res://Vulcan/view3.png" id="vista3"]
-[ext_resource type="Script" path="res://Vulcan/rooms/ember_lamps.gd" id="room0"]
-[ext_resource type="Script" path="res://Vulcan/rooms/cinder_cisterns.gd" id="room1"]
-[ext_resource type="Script" path="res://Vulcan/rooms/bell_foundry.gd" id="room2"]
-[ext_resource type="Script" path="res://Vulcan/rooms/kiln_mirrors.gd" id="room3"]
-[ext_resource type="Script" path="res://Vulcan/rooms/vent_valves.gd" id="room4"]
-[ext_resource type="Script" path="res://Vulcan/rooms/flue_run.gd" id="room5"]
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(226, 26)
@@ -412,10 +406,10 @@ size = Vector2(320, 1200)
 size = Vector2(300, 1200)
 
 [sub_resource type="RectangleShape2D" id="VBox4"]
-size = Vector2(400, 1200)
+size = Vector2(530, 1200)
 
 [sub_resource type="RectangleShape2D" id="VBox5"]
-size = Vector2(900, 1200)
+size = Vector2(540, 1200)
 
 [sub_resource type="RectangleShape2D" id="VBox6"]
 size = Vector2(600, 1200)
@@ -564,7 +558,7 @@ z_index = -10
 texture = ExtResource("vista0")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 10200, 3000)
+region_rect = Rect2(0, 0, 11810, 3000)
 texture_repeat = 2
 position = Vector2(0, -3000)
 modulate = Color(1, 1, 1, 0.72)
@@ -573,27 +567,27 @@ modulate = Color(1, 1, 1, 0.72)
 texture = ExtResource("vista0")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 10760, 3000)
+region_rect = Rect2(0, 0, 12370, 3000)
 texture_repeat = 2
-position = Vector2(10200, -3000)
+position = Vector2(11810, -3000)
 modulate = Color(1, 1, 1, 0.72)
 
 [node name="Region2" type="Sprite2D" parent="Map/SkyPreview"]
 texture = ExtResource("vista1")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 10130, 3000)
+region_rect = Rect2(0, 0, 11740, 3000)
 texture_repeat = 2
-position = Vector2(20960, -3000)
+position = Vector2(24180, -3000)
 modulate = Color(1, 1, 1, 0.72)
 
 [node name="Region3" type="Sprite2D" parent="Map/SkyPreview"]
 texture = ExtResource("vista1")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 11330, 3000)
+region_rect = Rect2(0, 0, 12940, 3000)
 texture_repeat = 2
-position = Vector2(31090, -3000)
+position = Vector2(35920, -3000)
 modulate = Color(1, 1, 1, 0.72)
 
 [node name="Region4" type="Sprite2D" parent="Map/SkyPreview"]
@@ -602,25 +596,25 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 8360, 3000)
 texture_repeat = 2
-position = Vector2(42420, -3000)
+position = Vector2(48860, -3000)
 modulate = Color(1, 1, 1, 0.72)
 
 [node name="Region5" type="Sprite2D" parent="Map/SkyPreview"]
 texture = ExtResource("vista1")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 10650, 3000)
+region_rect = Rect2(0, 0, 12260, 3000)
 texture_repeat = 2
-position = Vector2(50780, -3000)
+position = Vector2(57220, -3000)
 modulate = Color(1, 1, 1, 0.72)
 
 [node name="Region6" type="Sprite2D" parent="Map/SkyPreview"]
 texture = ExtResource("vista3")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 7580, 3000)
+region_rect = Rect2(0, 0, 5880, 3000)
 texture_repeat = 2
-position = Vector2(61430, -3000)
+position = Vector2(69480, -3000)
 modulate = Color(1, 1, 1, 0.72)
 
 [node name="Basalt000" type="StaticBody2D" parent="Map/Terrain"]
@@ -713,7 +707,7 @@ metadata/order = 6
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt006"]
-position = Vector2(200, 600)
+position = Vector2(265, 600)
 shape = SubResource("VBox4")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt006"]
@@ -722,12 +716,12 @@ style = 0
 district = 0
 
 [node name="Basalt007" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(3280, -60)
+position = Vector2(5650, -60)
 metadata/order = 7
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt007"]
-position = Vector2(450, 600)
+position = Vector2(270, 600)
 shape = SubResource("VBox5")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt007"]
@@ -736,13 +730,13 @@ style = 0
 district = 0
 
 [node name="Basalt008" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(4180, -60)
+position = Vector2(6190, -60)
 metadata/order = 8
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt008"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(300, 600)
+shape = SubResource("VBox6")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt008"]
 script = ExtResource("surface")
@@ -750,13 +744,13 @@ style = 0
 district = 0
 
 [node name="Basalt009" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(4580, -60)
+position = Vector2(7890, -120)
 metadata/order = 9
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt009"]
-position = Vector2(300, 600)
-shape = SubResource("VBox6")
+position = Vector2(120, 600)
+shape = SubResource("VBox7")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt009"]
 script = ExtResource("surface")
@@ -764,13 +758,13 @@ style = 0
 district = 0
 
 [node name="Basalt010" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(6280, -120)
+position = Vector2(8280, -200)
 metadata/order = 10
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt010"]
-position = Vector2(120, 600)
-shape = SubResource("VBox7")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt010"]
 script = ExtResource("surface")
@@ -778,7 +772,7 @@ style = 0
 district = 0
 
 [node name="Basalt011" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(6670, -200)
+position = Vector2(8720, -130)
 metadata/order = 11
 metadata/district = 0
 
@@ -792,13 +786,13 @@ style = 0
 district = 0
 
 [node name="Basalt012" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(7110, -130)
+position = Vector2(9180, -220)
 metadata/order = 12
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt012"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt012"]
 script = ExtResource("surface")
@@ -806,13 +800,13 @@ style = 0
 district = 0
 
 [node name="Basalt013" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(7570, -220)
+position = Vector2(9500, -220)
 metadata/order = 13
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt013"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt013"]
 script = ExtResource("surface")
@@ -820,13 +814,13 @@ style = 0
 district = 0
 
 [node name="Basalt014" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(7890, -220)
+position = Vector2(10350, -280)
 metadata/order = 14
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt014"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt014"]
 script = ExtResource("surface")
@@ -834,13 +828,13 @@ style = 0
 district = 0
 
 [node name="Basalt015" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(8740, -280)
+position = Vector2(10790, -210)
 metadata/order = 15
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt015"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt015"]
 script = ExtResource("surface")
@@ -848,13 +842,13 @@ style = 0
 district = 0
 
 [node name="Basalt016" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(9180, -210)
+position = Vector2(11110, -210)
 metadata/order = 16
 metadata/district = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt016"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt016"]
 script = ExtResource("surface")
@@ -862,27 +856,27 @@ style = 0
 district = 0
 
 [node name="Basalt017" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(9500, -210)
+position = Vector2(11810, -210)
 metadata/order = 17
-metadata/district = 0
+metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt017"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(280, 600)
+shape = SubResource("VBox9")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt017"]
 script = ExtResource("surface")
 style = 0
-district = 0
+district = 1
 
 [node name="Basalt018" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(10200, -210)
+position = Vector2(12580, -660)
 metadata/order = 18
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt018"]
-position = Vector2(280, 600)
-shape = SubResource("VBox9")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt018"]
 script = ExtResource("surface")
@@ -890,13 +884,13 @@ style = 0
 district = 1
 
 [node name="Basalt019" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(10970, -660)
+position = Vector2(13050, -720)
 metadata/order = 19
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt019"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt019"]
 script = ExtResource("surface")
@@ -904,7 +898,7 @@ style = 0
 district = 1
 
 [node name="Basalt020" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(11440, -720)
+position = Vector2(13510, -650)
 metadata/order = 20
 metadata/district = 1
 
@@ -918,7 +912,7 @@ style = 0
 district = 1
 
 [node name="Basalt021" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(11900, -650)
+position = Vector2(13960, -740)
 metadata/order = 21
 metadata/district = 1
 
@@ -932,13 +926,13 @@ style = 0
 district = 1
 
 [node name="Basalt022" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(12350, -740)
+position = Vector2(15460, -800)
 metadata/order = 22
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt022"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(120, 600)
+shape = SubResource("VBox7")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt022"]
 script = ExtResource("surface")
@@ -946,13 +940,13 @@ style = 0
 district = 1
 
 [node name="Basalt023" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(13850, -800)
+position = Vector2(15850, -870)
 metadata/order = 23
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt023"]
-position = Vector2(120, 600)
-shape = SubResource("VBox7")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt023"]
 script = ExtResource("surface")
@@ -960,13 +954,13 @@ style = 0
 district = 1
 
 [node name="Basalt024" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(14240, -870)
+position = Vector2(16150, -870)
 metadata/order = 24
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt024"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(265, 600)
+shape = SubResource("VBox4")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt024"]
 script = ExtResource("surface")
@@ -974,13 +968,13 @@ style = 0
 district = 1
 
 [node name="Basalt025" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(14540, -870)
+position = Vector2(18920, -870)
 metadata/order = 25
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt025"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(270, 600)
+shape = SubResource("VBox5")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt025"]
 script = ExtResource("surface")
@@ -988,13 +982,13 @@ style = 0
 district = 1
 
 [node name="Basalt026" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(14940, -870)
+position = Vector2(19460, -870)
 metadata/order = 26
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt026"]
-position = Vector2(450, 600)
-shape = SubResource("VBox5")
+position = Vector2(300, 600)
+shape = SubResource("VBox6")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt026"]
 script = ExtResource("surface")
@@ -1002,13 +996,13 @@ style = 0
 district = 1
 
 [node name="Basalt027" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(15840, -870)
+position = Vector2(20210, -790)
 metadata/order = 27
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt027"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt027"]
 script = ExtResource("surface")
@@ -1016,13 +1010,13 @@ style = 0
 district = 1
 
 [node name="Basalt028" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(16240, -870)
+position = Vector2(20670, -890)
 metadata/order = 28
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt028"]
-position = Vector2(300, 600)
-shape = SubResource("VBox6")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt028"]
 script = ExtResource("surface")
@@ -1030,13 +1024,13 @@ style = 0
 district = 1
 
 [node name="Basalt029" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(16990, -790)
+position = Vector2(21200, -1340)
 metadata/order = 29
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt029"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt029"]
 script = ExtResource("surface")
@@ -1044,13 +1038,13 @@ style = 0
 district = 1
 
 [node name="Basalt030" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(17450, -890)
+position = Vector2(21670, -1400)
 metadata/order = 30
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt030"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt030"]
 script = ExtResource("surface")
@@ -1058,13 +1052,13 @@ style = 0
 district = 1
 
 [node name="Basalt031" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(17980, -1340)
+position = Vector2(21970, -1400)
 metadata/order = 31
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt031"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(300, 600)
+shape = SubResource("VBox6")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt031"]
 script = ExtResource("surface")
@@ -1072,7 +1066,7 @@ style = 0
 district = 1
 
 [node name="Basalt032" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(18450, -1400)
+position = Vector2(22720, -1470)
 metadata/order = 32
 metadata/district = 1
 
@@ -1086,13 +1080,13 @@ style = 0
 district = 1
 
 [node name="Basalt033" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(18750, -1400)
+position = Vector2(23160, -1390)
 metadata/order = 33
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt033"]
-position = Vector2(300, 600)
-shape = SubResource("VBox6")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt033"]
 script = ExtResource("surface")
@@ -1100,13 +1094,13 @@ style = 0
 district = 1
 
 [node name="Basalt034" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(19500, -1470)
+position = Vector2(23480, -1390)
 metadata/order = 34
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt034"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt034"]
 script = ExtResource("surface")
@@ -1114,41 +1108,41 @@ style = 0
 district = 1
 
 [node name="Basalt035" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(19940, -1390)
+position = Vector2(24180, -1390)
 metadata/order = 35
-metadata/district = 1
+metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt035"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(280, 600)
+shape = SubResource("VBox9")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt035"]
 script = ExtResource("surface")
 style = 0
-district = 1
+district = 2
 
 [node name="Basalt036" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(20260, -1390)
+position = Vector2(26140, -1470)
 metadata/order = 36
-metadata/district = 1
+metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt036"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(120, 600)
+shape = SubResource("VBox7")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt036"]
 script = ExtResource("surface")
 style = 0
-district = 1
+district = 2
 
 [node name="Basalt037" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(20960, -1390)
+position = Vector2(26540, -1530)
 metadata/order = 37
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt037"]
-position = Vector2(280, 600)
-shape = SubResource("VBox9")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt037"]
 script = ExtResource("surface")
@@ -1156,13 +1150,13 @@ style = 0
 district = 2
 
 [node name="Basalt038" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(22920, -1470)
+position = Vector2(26840, -1530)
 metadata/order = 38
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt038"]
-position = Vector2(120, 600)
-shape = SubResource("VBox7")
+position = Vector2(265, 600)
+shape = SubResource("VBox4")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt038"]
 script = ExtResource("surface")
@@ -1170,13 +1164,13 @@ style = 0
 district = 2
 
 [node name="Basalt039" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(23320, -1530)
+position = Vector2(29610, -1530)
 metadata/order = 39
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt039"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(270, 600)
+shape = SubResource("VBox5")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt039"]
 script = ExtResource("surface")
@@ -1184,13 +1178,13 @@ style = 0
 district = 2
 
 [node name="Basalt040" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(23620, -1530)
+position = Vector2(30150, -1530)
 metadata/order = 40
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt040"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(300, 600)
+shape = SubResource("VBox6")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt040"]
 script = ExtResource("surface")
@@ -1198,13 +1192,13 @@ style = 0
 district = 2
 
 [node name="Basalt041" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(24020, -1530)
+position = Vector2(30900, -1460)
 metadata/order = 41
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt041"]
-position = Vector2(450, 600)
-shape = SubResource("VBox5")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt041"]
 script = ExtResource("surface")
@@ -1212,13 +1206,13 @@ style = 0
 district = 2
 
 [node name="Basalt042" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(24920, -1530)
+position = Vector2(31360, -1540)
 metadata/order = 42
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt042"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt042"]
 script = ExtResource("surface")
@@ -1226,13 +1220,13 @@ style = 0
 district = 2
 
 [node name="Basalt043" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(25320, -1530)
+position = Vector2(32980, -1610)
 metadata/order = 43
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt043"]
-position = Vector2(300, 600)
-shape = SubResource("VBox6")
+position = Vector2(120, 600)
+shape = SubResource("VBox7")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt043"]
 script = ExtResource("surface")
@@ -1240,7 +1234,7 @@ style = 0
 district = 2
 
 [node name="Basalt044" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(26070, -1460)
+position = Vector2(33370, -1670)
 metadata/order = 44
 metadata/district = 2
 
@@ -1254,13 +1248,13 @@ style = 0
 district = 2
 
 [node name="Basalt045" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(26530, -1540)
+position = Vector2(33670, -1670)
 metadata/order = 45
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt045"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(310, 600)
+shape = SubResource("VBox1")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt045"]
 script = ExtResource("surface")
@@ -1268,13 +1262,13 @@ style = 0
 district = 2
 
 [node name="Basalt046" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(28150, -1610)
+position = Vector2(34440, -1600)
 metadata/order = 46
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt046"]
-position = Vector2(120, 600)
-shape = SubResource("VBox7")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt046"]
 script = ExtResource("surface")
@@ -1282,13 +1276,13 @@ style = 0
 district = 2
 
 [node name="Basalt047" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(28540, -1670)
+position = Vector2(34900, -1680)
 metadata/order = 47
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt047"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt047"]
 script = ExtResource("surface")
@@ -1296,13 +1290,13 @@ style = 0
 district = 2
 
 [node name="Basalt048" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(28840, -1670)
+position = Vector2(35220, -1680)
 metadata/order = 48
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt048"]
-position = Vector2(310, 600)
-shape = SubResource("VBox1")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt048"]
 script = ExtResource("surface")
@@ -1310,23 +1304,23 @@ style = 0
 district = 2
 
 [node name="Basalt049" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(29610, -1600)
+position = Vector2(35920, -1680)
 metadata/order = 49
-metadata/district = 2
+metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt049"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(280, 600)
+shape = SubResource("VBox9")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt049"]
 script = ExtResource("surface")
 style = 0
-district = 2
+district = 3
 
 [node name="Basalt050" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(30070, -1680)
+position = Vector2(36690, -2130)
 metadata/order = 50
-metadata/district = 2
+metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt050"]
 position = Vector2(160, 600)
@@ -1335,30 +1329,30 @@ shape = SubResource("VBox2")
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt050"]
 script = ExtResource("surface")
 style = 0
-district = 2
+district = 3
 
 [node name="Basalt051" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(30390, -1680)
+position = Vector2(37160, -2200)
 metadata/order = 51
-metadata/district = 2
+metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt051"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt051"]
 script = ExtResource("surface")
 style = 0
-district = 2
+district = 3
 
 [node name="Basalt052" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(31090, -1680)
+position = Vector2(37620, -2130)
 metadata/order = 52
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt052"]
-position = Vector2(280, 600)
-shape = SubResource("VBox9")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt052"]
 script = ExtResource("surface")
@@ -1366,13 +1360,13 @@ style = 0
 district = 3
 
 [node name="Basalt053" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(31860, -2130)
+position = Vector2(38070, -2230)
 metadata/order = 53
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt053"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt053"]
 script = ExtResource("surface")
@@ -1380,13 +1374,13 @@ style = 0
 district = 3
 
 [node name="Basalt054" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(32330, -2200)
+position = Vector2(38580, -2680)
 metadata/order = 54
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt054"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt054"]
 script = ExtResource("surface")
@@ -1394,7 +1388,7 @@ style = 0
 district = 3
 
 [node name="Basalt055" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(32790, -2130)
+position = Vector2(39050, -2740)
 metadata/order = 55
 metadata/district = 3
 
@@ -1408,13 +1402,13 @@ style = 0
 district = 3
 
 [node name="Basalt056" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(33240, -2230)
+position = Vector2(39350, -2740)
 metadata/order = 56
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt056"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(265, 600)
+shape = SubResource("VBox4")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt056"]
 script = ExtResource("surface")
@@ -1422,13 +1416,13 @@ style = 0
 district = 3
 
 [node name="Basalt057" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(33750, -2680)
+position = Vector2(42120, -2740)
 metadata/order = 57
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt057"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(270, 600)
+shape = SubResource("VBox5")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt057"]
 script = ExtResource("surface")
@@ -1436,13 +1430,13 @@ style = 0
 district = 3
 
 [node name="Basalt058" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(34220, -2740)
+position = Vector2(42660, -2740)
 metadata/order = 58
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt058"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(300, 600)
+shape = SubResource("VBox6")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt058"]
 script = ExtResource("surface")
@@ -1450,13 +1444,13 @@ style = 0
 district = 3
 
 [node name="Basalt059" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(34520, -2740)
+position = Vector2(43410, -2660)
 metadata/order = 59
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt059"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt059"]
 script = ExtResource("surface")
@@ -1464,13 +1458,13 @@ style = 0
 district = 3
 
 [node name="Basalt060" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(34920, -2740)
+position = Vector2(43870, -2750)
 metadata/order = 60
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt060"]
-position = Vector2(450, 600)
-shape = SubResource("VBox5")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt060"]
 script = ExtResource("surface")
@@ -1478,13 +1472,13 @@ style = 0
 district = 3
 
 [node name="Basalt061" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(35820, -2740)
+position = Vector2(44400, -3200)
 metadata/order = 61
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt061"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt061"]
 script = ExtResource("surface")
@@ -1492,13 +1486,13 @@ style = 0
 district = 3
 
 [node name="Basalt062" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(36220, -2740)
+position = Vector2(45920, -3140)
 metadata/order = 62
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt062"]
-position = Vector2(300, 600)
-shape = SubResource("VBox6")
+position = Vector2(120, 600)
+shape = SubResource("VBox7")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt062"]
 script = ExtResource("surface")
@@ -1506,7 +1500,7 @@ style = 0
 district = 3
 
 [node name="Basalt063" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(36970, -2660)
+position = Vector2(46310, -3210)
 metadata/order = 63
 metadata/district = 3
 
@@ -1520,13 +1514,13 @@ style = 0
 district = 3
 
 [node name="Basalt064" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(37430, -2750)
+position = Vector2(46610, -3210)
 metadata/order = 64
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt064"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(310, 600)
+shape = SubResource("VBox1")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt064"]
 script = ExtResource("surface")
@@ -1534,13 +1528,13 @@ style = 0
 district = 3
 
 [node name="Basalt065" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(37960, -3200)
+position = Vector2(47380, -3140)
 metadata/order = 65
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt065"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt065"]
 script = ExtResource("surface")
@@ -1548,13 +1542,13 @@ style = 0
 district = 3
 
 [node name="Basalt066" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(39480, -3140)
+position = Vector2(47840, -3220)
 metadata/order = 66
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt066"]
-position = Vector2(120, 600)
-shape = SubResource("VBox7")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt066"]
 script = ExtResource("surface")
@@ -1562,13 +1556,13 @@ style = 0
 district = 3
 
 [node name="Basalt067" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(39870, -3210)
+position = Vector2(48160, -3220)
 metadata/order = 67
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt067"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt067"]
 script = ExtResource("surface")
@@ -1576,37 +1570,37 @@ style = 0
 district = 3
 
 [node name="Basalt068" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(40170, -3210)
+position = Vector2(48860, -3220)
 metadata/order = 68
-metadata/district = 3
+metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt068"]
-position = Vector2(310, 600)
-shape = SubResource("VBox1")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt068"]
 script = ExtResource("surface")
 style = 0
-district = 3
+district = 4
 
 [node name="Basalt069" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(40940, -3140)
+position = Vector2(49700, -3260)
 metadata/order = 69
-metadata/district = 3
+metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt069"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt069"]
 script = ExtResource("surface")
 style = 0
-district = 3
+district = 4
 
 [node name="Basalt070" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(41400, -3220)
+position = Vector2(50170, -3200)
 metadata/order = 70
-metadata/district = 3
+metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt070"]
 position = Vector2(160, 600)
@@ -1615,30 +1609,30 @@ shape = SubResource("VBox2")
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt070"]
 script = ExtResource("surface")
 style = 0
-district = 3
+district = 4
 
 [node name="Basalt071" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(41720, -3220)
+position = Vector2(50490, -3200)
 metadata/order = 71
-metadata/district = 3
+metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt071"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(300, 600)
+shape = SubResource("VBox6")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt071"]
 script = ExtResource("surface")
 style = 0
-district = 3
+district = 4
 
 [node name="Basalt072" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(42420, -3220)
+position = Vector2(51250, -3260)
 metadata/order = 72
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt072"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt072"]
 script = ExtResource("surface")
@@ -1646,13 +1640,13 @@ style = 0
 district = 4
 
 [node name="Basalt073" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(43260, -3260)
+position = Vector2(51570, -3260)
 metadata/order = 73
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt073"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt073"]
 script = ExtResource("surface")
@@ -1660,13 +1654,13 @@ style = 0
 district = 4
 
 [node name="Basalt074" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(43730, -3200)
+position = Vector2(52420, -3190)
 metadata/order = 74
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt074"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt074"]
 script = ExtResource("surface")
@@ -1674,13 +1668,13 @@ style = 0
 district = 4
 
 [node name="Basalt075" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(44050, -3200)
+position = Vector2(52880, -3270)
 metadata/order = 75
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt075"]
-position = Vector2(300, 600)
-shape = SubResource("VBox6")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt075"]
 script = ExtResource("surface")
@@ -1688,13 +1682,13 @@ style = 0
 district = 4
 
 [node name="Basalt076" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(44810, -3260)
+position = Vector2(53200, -3270)
 metadata/order = 76
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt076"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(400, 600)
+shape = SubResource("VBox10")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt076"]
 script = ExtResource("surface")
@@ -1702,13 +1696,13 @@ style = 0
 district = 4
 
 [node name="Basalt077" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(45130, -3260)
+position = Vector2(54150, -3330)
 metadata/order = 77
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt077"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt077"]
 script = ExtResource("surface")
@@ -1716,13 +1710,13 @@ style = 0
 district = 4
 
 [node name="Basalt078" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(45980, -3190)
+position = Vector2(54590, -3250)
 metadata/order = 78
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt078"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt078"]
 script = ExtResource("surface")
@@ -1730,13 +1724,13 @@ style = 0
 district = 4
 
 [node name="Basalt079" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(46440, -3270)
+position = Vector2(54910, -3250)
 metadata/order = 79
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt079"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt079"]
 script = ExtResource("surface")
@@ -1744,13 +1738,13 @@ style = 0
 district = 4
 
 [node name="Basalt080" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(46760, -3270)
+position = Vector2(55760, -3320)
 metadata/order = 80
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt080"]
-position = Vector2(400, 600)
-shape = SubResource("VBox10")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt080"]
 script = ExtResource("surface")
@@ -1758,13 +1752,13 @@ style = 0
 district = 4
 
 [node name="Basalt081" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(47710, -3330)
+position = Vector2(56200, -3250)
 metadata/order = 81
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt081"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt081"]
 script = ExtResource("surface")
@@ -1772,13 +1766,13 @@ style = 0
 district = 4
 
 [node name="Basalt082" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(48150, -3250)
+position = Vector2(56520, -3250)
 metadata/order = 82
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt082"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt082"]
 script = ExtResource("surface")
@@ -1786,69 +1780,69 @@ style = 0
 district = 4
 
 [node name="Basalt083" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(48470, -3250)
+position = Vector2(57220, -3250)
 metadata/order = 83
-metadata/district = 4
+metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt083"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(280, 600)
+shape = SubResource("VBox9")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt083"]
 script = ExtResource("surface")
 style = 0
-district = 4
+district = 5
 
 [node name="Basalt084" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(49320, -3320)
+position = Vector2(57990, -3700)
 metadata/order = 84
-metadata/district = 4
+metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt084"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt084"]
 script = ExtResource("surface")
 style = 0
-district = 4
+district = 5
 
 [node name="Basalt085" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(49760, -3250)
+position = Vector2(59710, -3620)
 metadata/order = 85
-metadata/district = 4
+metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt085"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(120, 600)
+shape = SubResource("VBox7")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt085"]
 script = ExtResource("surface")
 style = 0
-district = 4
+district = 5
 
 [node name="Basalt086" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(50080, -3250)
+position = Vector2(60100, -3680)
 metadata/order = 86
-metadata/district = 4
+metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt086"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt086"]
 script = ExtResource("surface")
 style = 0
-district = 4
+district = 5
 
 [node name="Basalt087" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(50780, -3250)
+position = Vector2(60400, -3680)
 metadata/order = 87
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt087"]
-position = Vector2(280, 600)
-shape = SubResource("VBox9")
+position = Vector2(265, 600)
+shape = SubResource("VBox4")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt087"]
 script = ExtResource("surface")
@@ -1856,13 +1850,13 @@ style = 0
 district = 5
 
 [node name="Basalt088" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(51550, -3700)
+position = Vector2(63170, -3680)
 metadata/order = 88
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt088"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(270, 600)
+shape = SubResource("VBox5")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt088"]
 script = ExtResource("surface")
@@ -1870,13 +1864,13 @@ style = 0
 district = 5
 
 [node name="Basalt089" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(53270, -3620)
+position = Vector2(63710, -3680)
 metadata/order = 89
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt089"]
-position = Vector2(120, 600)
-shape = SubResource("VBox7")
+position = Vector2(300, 600)
+shape = SubResource("VBox6")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt089"]
 script = ExtResource("surface")
@@ -1884,7 +1878,7 @@ style = 0
 district = 5
 
 [node name="Basalt090" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(53660, -3680)
+position = Vector2(64460, -3610)
 metadata/order = 90
 metadata/district = 5
 
@@ -1898,13 +1892,13 @@ style = 0
 district = 5
 
 [node name="Basalt091" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(53960, -3680)
+position = Vector2(64920, -3700)
 metadata/order = 91
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt091"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt091"]
 script = ExtResource("surface")
@@ -1912,13 +1906,13 @@ style = 0
 district = 5
 
 [node name="Basalt092" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(54360, -3680)
+position = Vector2(66540, -3770)
 metadata/order = 92
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt092"]
-position = Vector2(450, 600)
-shape = SubResource("VBox5")
+position = Vector2(120, 600)
+shape = SubResource("VBox7")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt092"]
 script = ExtResource("surface")
@@ -1926,13 +1920,13 @@ style = 0
 district = 5
 
 [node name="Basalt093" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(55260, -3680)
+position = Vector2(66930, -3840)
 metadata/order = 93
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt093"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt093"]
 script = ExtResource("surface")
@@ -1940,13 +1934,13 @@ style = 0
 district = 5
 
 [node name="Basalt094" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(55660, -3680)
+position = Vector2(67230, -3840)
 metadata/order = 94
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt094"]
-position = Vector2(300, 600)
-shape = SubResource("VBox6")
+position = Vector2(310, 600)
+shape = SubResource("VBox1")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt094"]
 script = ExtResource("surface")
@@ -1954,7 +1948,7 @@ style = 0
 district = 5
 
 [node name="Basalt095" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(56410, -3610)
+position = Vector2(68000, -3770)
 metadata/order = 95
 metadata/district = 5
 
@@ -1968,7 +1962,7 @@ style = 0
 district = 5
 
 [node name="Basalt096" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(56870, -3700)
+position = Vector2(68460, -3860)
 metadata/order = 96
 metadata/district = 5
 
@@ -1982,13 +1976,13 @@ style = 0
 district = 5
 
 [node name="Basalt097" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(58490, -3770)
+position = Vector2(68780, -3860)
 metadata/order = 97
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt097"]
-position = Vector2(120, 600)
-shape = SubResource("VBox7")
+position = Vector2(350, 600)
+shape = SubResource("VBox8")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt097"]
 script = ExtResource("surface")
@@ -1996,37 +1990,37 @@ style = 0
 district = 5
 
 [node name="Basalt098" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(58880, -3840)
+position = Vector2(69480, -3860)
 metadata/order = 98
-metadata/district = 5
+metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt098"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(280, 600)
+shape = SubResource("VBox9")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt098"]
 script = ExtResource("surface")
 style = 0
-district = 5
+district = 6
 
 [node name="Basalt099" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(59180, -3840)
+position = Vector2(70190, -3940)
 metadata/order = 99
-metadata/district = 5
+metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt099"]
-position = Vector2(310, 600)
-shape = SubResource("VBox1")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt099"]
 script = ExtResource("surface")
 style = 0
-district = 5
+district = 6
 
 [node name="Basalt100" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(59950, -3770)
+position = Vector2(70650, -3870)
 metadata/order = 100
-metadata/district = 5
+metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt100"]
 position = Vector2(150, 600)
@@ -2035,12 +2029,12 @@ shape = SubResource("VBox3")
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt100"]
 script = ExtResource("surface")
 style = 0
-district = 5
+district = 6
 
 [node name="Basalt101" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(60410, -3860)
+position = Vector2(71160, -4320)
 metadata/order = 101
-metadata/district = 5
+metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt101"]
 position = Vector2(160, 600)
@@ -2049,30 +2043,30 @@ shape = SubResource("VBox2")
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt101"]
 script = ExtResource("surface")
 style = 0
-district = 5
+district = 6
 
 [node name="Basalt102" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(60730, -3860)
+position = Vector2(71630, -4390)
 metadata/order = 102
-metadata/district = 5
+metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt102"]
-position = Vector2(350, 600)
-shape = SubResource("VBox8")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt102"]
 script = ExtResource("surface")
 style = 0
-district = 5
+district = 6
 
 [node name="Basalt103" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(61430, -3860)
+position = Vector2(72070, -4330)
 metadata/order = 103
 metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt103"]
-position = Vector2(280, 600)
-shape = SubResource("VBox9")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt103"]
 script = ExtResource("surface")
@@ -2080,13 +2074,13 @@ style = 0
 district = 6
 
 [node name="Basalt104" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(62140, -3940)
+position = Vector2(72580, -4780)
 metadata/order = 104
 metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt104"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt104"]
 script = ExtResource("surface")
@@ -2094,7 +2088,7 @@ style = 0
 district = 6
 
 [node name="Basalt105" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(62600, -3870)
+position = Vector2(73050, -4860)
 metadata/order = 105
 metadata/district = 6
 
@@ -2108,13 +2102,13 @@ style = 0
 district = 6
 
 [node name="Basalt106" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(63110, -4320)
+position = Vector2(73500, -4790)
 metadata/order = 106
 metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt106"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
+position = Vector2(150, 600)
+shape = SubResource("VBox3")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt106"]
 script = ExtResource("surface")
@@ -2122,13 +2116,13 @@ style = 0
 district = 6
 
 [node name="Basalt107" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(63580, -4390)
+position = Vector2(73960, -4880)
 metadata/order = 107
 metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt107"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
+position = Vector2(160, 600)
+shape = SubResource("VBox2")
 
 [node name="Art" type="Node2D" parent="Map/Terrain/Basalt107"]
 script = ExtResource("surface")
@@ -2136,127 +2130,15 @@ style = 0
 district = 6
 
 [node name="Basalt108" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(63880, -4390)
+position = Vector2(74280, -4880)
 metadata/order = 108
 metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt108"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt108"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt109" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(64280, -4390)
-metadata/order = 109
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt109"]
-position = Vector2(450, 600)
-shape = SubResource("VBox5")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt109"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt110" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(65180, -4390)
-metadata/order = 110
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt110"]
-position = Vector2(200, 600)
-shape = SubResource("VBox4")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt110"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt111" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(65720, -4330)
-metadata/order = 111
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt111"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt111"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt112" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(66230, -4780)
-metadata/order = 112
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt112"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt112"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt113" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(66700, -4860)
-metadata/order = 113
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt113"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt113"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt114" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(67150, -4790)
-metadata/order = 114
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt114"]
-position = Vector2(150, 600)
-shape = SubResource("VBox3")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt114"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt115" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(67610, -4880)
-metadata/order = 115
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt115"]
-position = Vector2(160, 600)
-shape = SubResource("VBox2")
-
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt115"]
-script = ExtResource("surface")
-style = 0
-district = 6
-
-[node name="Basalt116" type="StaticBody2D" parent="Map/Terrain"]
-position = Vector2(67930, -4880)
-metadata/order = 116
-metadata/district = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Terrain/Basalt116"]
 position = Vector2(540, 600)
 shape = SubResource("VBox11")
 
-[node name="Art" type="Node2D" parent="Map/Terrain/Basalt116"]
+[node name="Art" type="Node2D" parent="Map/Terrain/Basalt108"]
 script = ExtResource("surface")
 style = 0
 district = 6
@@ -2327,7 +2209,7 @@ style = 1
 district = 0
 
 [node name="Ledge005" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(5315, -130)
+position = Vector2(6925, -130)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge005"]
 position = Vector2(85, 12)
@@ -2340,7 +2222,7 @@ style = 1
 district = 0
 
 [node name="Ledge006" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(5535, -153)
+position = Vector2(7145, -153)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge006"]
 position = Vector2(85, 12)
@@ -2353,7 +2235,7 @@ style = 1
 district = 0
 
 [node name="Ledge007" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(5755, -165)
+position = Vector2(7365, -165)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge007"]
 position = Vector2(85, 12)
@@ -2366,7 +2248,7 @@ style = 1
 district = 0
 
 [node name="Ledge008" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(5975, -166)
+position = Vector2(7585, -166)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge008"]
 position = Vector2(85, 12)
@@ -2379,7 +2261,7 @@ style = 1
 district = 0
 
 [node name="Ledge009" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(7200, -370)
+position = Vector2(8810, -370)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge009"]
 position = Vector2(85, 12)
@@ -2392,7 +2274,7 @@ style = 1
 district = 0
 
 [node name="Ledge010" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(7510, -430)
+position = Vector2(9120, -430)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge010"]
 position = Vector2(80, 12)
@@ -2405,7 +2287,7 @@ style = 1
 district = 0
 
 [node name="Ledge011" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(9730, -380)
+position = Vector2(11340, -380)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge011"]
 position = Vector2(85, 12)
@@ -2418,7 +2300,7 @@ style = 1
 district = 0
 
 [node name="Ledge012" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(10040, -450)
+position = Vector2(11650, -450)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge012"]
 position = Vector2(80, 12)
@@ -2431,7 +2313,7 @@ style = 1
 district = 0
 
 [node name="Ledge013" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(11510, -820)
+position = Vector2(13120, -820)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge013"]
 position = Vector2(85, 12)
@@ -2444,7 +2326,7 @@ style = 1
 district = 1
 
 [node name="Ledge014" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(11830, -890)
+position = Vector2(13440, -890)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge014"]
 position = Vector2(80, 12)
@@ -2457,7 +2339,7 @@ style = 1
 district = 1
 
 [node name="Ledge015" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(12880, -910)
+position = Vector2(14490, -910)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge015"]
 position = Vector2(85, 12)
@@ -2470,7 +2352,7 @@ style = 1
 district = 1
 
 [node name="Ledge016" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(13210, -980)
+position = Vector2(14820, -980)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge016"]
 position = Vector2(80, 12)
@@ -2483,7 +2365,7 @@ style = 1
 district = 1
 
 [node name="Ledge017" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(12805, -810)
+position = Vector2(14415, -810)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge017"]
 position = Vector2(85, 12)
@@ -2496,7 +2378,7 @@ style = 1
 district = 1
 
 [node name="Ledge018" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(13045, -833)
+position = Vector2(14655, -833)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge018"]
 position = Vector2(85, 12)
@@ -2509,7 +2391,7 @@ style = 1
 district = 1
 
 [node name="Ledge019" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(13285, -845)
+position = Vector2(14895, -845)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge019"]
 position = Vector2(85, 12)
@@ -2522,7 +2404,7 @@ style = 1
 district = 1
 
 [node name="Ledge020" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(13525, -846)
+position = Vector2(15135, -846)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge020"]
 position = Vector2(85, 12)
@@ -2535,7 +2417,7 @@ style = 1
 district = 1
 
 [node name="Ledge021" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(17990, -1060)
+position = Vector2(21210, -1060)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge021"]
 position = Vector2(85, 12)
@@ -2548,7 +2430,7 @@ style = 1
 district = 1
 
 [node name="Ledge022" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(18310, -1140)
+position = Vector2(21530, -1140)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge022"]
 position = Vector2(80, 12)
@@ -2561,7 +2443,7 @@ style = 1
 district = 1
 
 [node name="Ledge023" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(21668, -1458)
+position = Vector2(24888, -1458)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge023"]
 position = Vector2(85, 12)
@@ -2574,7 +2456,7 @@ style = 1
 district = 2
 
 [node name="Ledge024" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(21902, -1483)
+position = Vector2(25122, -1483)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge024"]
 position = Vector2(85, 12)
@@ -2587,7 +2469,7 @@ style = 1
 district = 2
 
 [node name="Ledge025" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(22135, -1500)
+position = Vector2(25355, -1500)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge025"]
 position = Vector2(85, 12)
@@ -2600,7 +2482,7 @@ style = 1
 district = 2
 
 [node name="Ledge026" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(22368, -1509)
+position = Vector2(25588, -1509)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge026"]
 position = Vector2(85, 12)
@@ -2613,7 +2495,7 @@ style = 1
 district = 2
 
 [node name="Ledge027" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(22602, -1512)
+position = Vector2(25822, -1512)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge027"]
 position = Vector2(85, 12)
@@ -2626,7 +2508,7 @@ style = 1
 district = 2
 
 [node name="Ledge028" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(23860, -1710)
+position = Vector2(27080, -1710)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge028"]
 position = Vector2(85, 12)
@@ -2639,7 +2521,7 @@ style = 1
 district = 2
 
 [node name="Ledge029" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(24180, -1780)
+position = Vector2(27400, -1780)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge029"]
 position = Vector2(75, 12)
@@ -2652,7 +2534,7 @@ style = 1
 district = 2
 
 [node name="Ledge030" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(24440, -1710)
+position = Vector2(27660, -1710)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge030"]
 position = Vector2(85, 12)
@@ -2665,7 +2547,7 @@ style = 1
 district = 2
 
 [node name="Ledge031" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(27070, -1710)
+position = Vector2(31900, -1710)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge031"]
 position = Vector2(85, 12)
@@ -2678,7 +2560,7 @@ style = 1
 district = 2
 
 [node name="Ledge032" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(27390, -1780)
+position = Vector2(32220, -1780)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge032"]
 position = Vector2(80, 12)
@@ -2691,7 +2573,7 @@ style = 1
 district = 2
 
 [node name="Ledge033" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(26982, -1607)
+position = Vector2(31812, -1607)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge033"]
 position = Vector2(85, 12)
@@ -2704,7 +2586,7 @@ style = 1
 district = 2
 
 [node name="Ledge034" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(27198, -1629)
+position = Vector2(32028, -1629)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge034"]
 position = Vector2(85, 12)
@@ -2717,7 +2599,7 @@ style = 1
 district = 2
 
 [node name="Ledge035" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(27415, -1645)
+position = Vector2(32245, -1645)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge035"]
 position = Vector2(85, 12)
@@ -2730,7 +2612,7 @@ style = 1
 district = 2
 
 [node name="Ledge036" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(27632, -1653)
+position = Vector2(32462, -1653)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge036"]
 position = Vector2(85, 12)
@@ -2743,7 +2625,7 @@ style = 1
 district = 2
 
 [node name="Ledge037" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(27848, -1653)
+position = Vector2(32678, -1653)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge037"]
 position = Vector2(85, 12)
@@ -2756,7 +2638,7 @@ style = 1
 district = 2
 
 [node name="Ledge038" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(33760, -2380)
+position = Vector2(38590, -2380)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge038"]
 position = Vector2(85, 12)
@@ -2769,7 +2651,7 @@ style = 1
 district = 3
 
 [node name="Ledge039" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(34080, -2450)
+position = Vector2(38910, -2450)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge039"]
 position = Vector2(80, 12)
@@ -2782,7 +2664,7 @@ style = 1
 district = 3
 
 [node name="Ledge040" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(37980, -2920)
+position = Vector2(44420, -2920)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge040"]
 position = Vector2(85, 12)
@@ -2795,7 +2677,7 @@ style = 1
 district = 3
 
 [node name="Ledge041" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(38290, -2990)
+position = Vector2(44730, -2990)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge041"]
 position = Vector2(80, 12)
@@ -2808,7 +2690,7 @@ style = 1
 district = 3
 
 [node name="Ledge042" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(38435, -3246)
+position = Vector2(44875, -3246)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge042"]
 position = Vector2(85, 12)
@@ -2821,7 +2703,7 @@ style = 1
 district = 3
 
 [node name="Ledge043" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(38675, -3245)
+position = Vector2(45115, -3245)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge043"]
 position = Vector2(85, 12)
@@ -2834,7 +2716,7 @@ style = 1
 district = 3
 
 [node name="Ledge044" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(38915, -3233)
+position = Vector2(45355, -3233)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge044"]
 position = Vector2(85, 12)
@@ -2847,7 +2729,7 @@ style = 1
 district = 3
 
 [node name="Ledge045" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(39155, -3210)
+position = Vector2(45595, -3210)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge045"]
 position = Vector2(85, 12)
@@ -2860,7 +2742,7 @@ style = 1
 district = 3
 
 [node name="Ledge046" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(44290, -3370)
+position = Vector2(50730, -3370)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge046"]
 position = Vector2(85, 12)
@@ -2873,7 +2755,7 @@ style = 1
 district = 4
 
 [node name="Ledge047" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(44610, -3450)
+position = Vector2(51050, -3450)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge047"]
 position = Vector2(80, 12)
@@ -2886,7 +2768,7 @@ style = 1
 district = 4
 
 [node name="Ledge048" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(45330, -3420)
+position = Vector2(51770, -3420)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge048"]
 position = Vector2(85, 12)
@@ -2899,7 +2781,7 @@ style = 1
 district = 4
 
 [node name="Ledge049" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(45650, -3500)
+position = Vector2(52090, -3500)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge049"]
 position = Vector2(80, 12)
@@ -2912,7 +2794,7 @@ style = 1
 district = 4
 
 [node name="Ledge050" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(46990, -3440)
+position = Vector2(53430, -3440)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge050"]
 position = Vector2(85, 12)
@@ -2925,7 +2807,7 @@ style = 1
 district = 4
 
 [node name="Ledge051" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(47300, -3510)
+position = Vector2(53740, -3510)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge051"]
 position = Vector2(80, 12)
@@ -2938,7 +2820,7 @@ style = 1
 district = 4
 
 [node name="Ledge052" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(52018, -3742)
+position = Vector2(58458, -3742)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge052"]
 position = Vector2(85, 12)
@@ -2951,7 +2833,7 @@ style = 1
 district = 5
 
 [node name="Ledge053" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(52252, -3739)
+position = Vector2(58692, -3739)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge053"]
 position = Vector2(85, 12)
@@ -2964,7 +2846,7 @@ style = 1
 district = 5
 
 [node name="Ledge054" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(52485, -3730)
+position = Vector2(58925, -3730)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge054"]
 position = Vector2(85, 12)
@@ -2977,7 +2859,7 @@ style = 1
 district = 5
 
 [node name="Ledge055" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(52718, -3713)
+position = Vector2(59158, -3713)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge055"]
 position = Vector2(85, 12)
@@ -2990,7 +2872,7 @@ style = 1
 district = 5
 
 [node name="Ledge056" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(52952, -3688)
+position = Vector2(59392, -3688)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge056"]
 position = Vector2(85, 12)
@@ -3003,7 +2885,7 @@ style = 1
 district = 5
 
 [node name="Ledge057" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(54190, -3840)
+position = Vector2(60630, -3840)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge057"]
 position = Vector2(85, 12)
@@ -3016,7 +2898,7 @@ style = 1
 district = 5
 
 [node name="Ledge058" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(54510, -3900)
+position = Vector2(60950, -3900)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge058"]
 position = Vector2(80, 12)
@@ -3029,7 +2911,7 @@ style = 1
 district = 5
 
 [node name="Ledge059" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(57410, -3870)
+position = Vector2(65460, -3870)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge059"]
 position = Vector2(85, 12)
@@ -3042,7 +2924,7 @@ style = 1
 district = 5
 
 [node name="Ledge060" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(57730, -3940)
+position = Vector2(65780, -3940)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge060"]
 position = Vector2(80, 12)
@@ -3055,7 +2937,7 @@ style = 1
 district = 5
 
 [node name="Ledge061" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(57322, -3767)
+position = Vector2(65372, -3767)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge061"]
 position = Vector2(85, 12)
@@ -3068,7 +2950,7 @@ style = 1
 district = 5
 
 [node name="Ledge062" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(57538, -3789)
+position = Vector2(65588, -3789)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge062"]
 position = Vector2(85, 12)
@@ -3081,7 +2963,7 @@ style = 1
 district = 5
 
 [node name="Ledge063" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(57755, -3805)
+position = Vector2(65805, -3805)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge063"]
 position = Vector2(85, 12)
@@ -3094,7 +2976,7 @@ style = 1
 district = 5
 
 [node name="Ledge064" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(57972, -3813)
+position = Vector2(66022, -3813)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge064"]
 position = Vector2(85, 12)
@@ -3107,7 +2989,7 @@ style = 1
 district = 5
 
 [node name="Ledge065" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(58188, -3813)
+position = Vector2(66238, -3813)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge065"]
 position = Vector2(85, 12)
@@ -3120,7 +3002,7 @@ style = 1
 district = 5
 
 [node name="Ledge066" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(63130, -4040)
+position = Vector2(71180, -4040)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge066"]
 position = Vector2(85, 12)
@@ -3133,7 +3015,7 @@ style = 1
 district = 6
 
 [node name="Ledge067" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(63440, -4100)
+position = Vector2(71490, -4100)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge067"]
 position = Vector2(80, 12)
@@ -3146,7 +3028,7 @@ style = 1
 district = 6
 
 [node name="Ledge068" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(66240, -4500)
+position = Vector2(72590, -4500)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge068"]
 position = Vector2(85, 12)
@@ -3159,7 +3041,7 @@ style = 1
 district = 6
 
 [node name="Ledge069" type="StaticBody2D" parent="Map/Platforms"]
-position = Vector2(66560, -4570)
+position = Vector2(72910, -4570)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Platforms/Ledge069"]
 position = Vector2(80, 12)
@@ -3257,7 +3139,7 @@ style = 2
 district = 0
 
 [node name="Pool005" type="Area2D" parent="Map/Lava"]
-position = Vector2(5180, 38)
+position = Vector2(6790, 38)
 collision_layer = 0
 metadata/order = 5
 collision_mask = 0
@@ -3274,7 +3156,7 @@ style = 2
 district = 0
 
 [node name="Pool006" type="Area2D" parent="Map/Lava"]
-position = Vector2(6520, -22)
+position = Vector2(8130, -22)
 collision_layer = 0
 metadata/order = 6
 collision_mask = 0
@@ -3291,7 +3173,7 @@ style = 2
 district = 0
 
 [node name="Pool007" type="Area2D" parent="Map/Lava"]
-position = Vector2(6970, -32)
+position = Vector2(8580, -32)
 collision_layer = 0
 metadata/order = 7
 collision_mask = 0
@@ -3308,7 +3190,7 @@ style = 2
 district = 0
 
 [node name="Pool008" type="Area2D" parent="Map/Lava"]
-position = Vector2(7410, -32)
+position = Vector2(9020, -32)
 collision_layer = 0
 metadata/order = 8
 collision_mask = 0
@@ -3325,7 +3207,7 @@ style = 2
 district = 0
 
 [node name="Pool009" type="Area2D" parent="Map/Lava"]
-position = Vector2(8590, -122)
+position = Vector2(10200, -122)
 collision_layer = 0
 metadata/order = 9
 collision_mask = 0
@@ -3342,7 +3224,7 @@ style = 2
 district = 0
 
 [node name="Pool010" type="Area2D" parent="Map/Lava"]
-position = Vector2(9040, -112)
+position = Vector2(10650, -112)
 collision_layer = 0
 metadata/order = 10
 collision_mask = 0
@@ -3359,7 +3241,7 @@ style = 2
 district = 0
 
 [node name="Pool011" type="Area2D" parent="Map/Lava"]
-position = Vector2(10760, -100)
+position = Vector2(12370, -100)
 collision_layer = 0
 metadata/order = 11
 collision_mask = 0
@@ -3376,7 +3258,7 @@ style = 2
 district = 1
 
 [node name="Pool012" type="Area2D" parent="Map/Lava"]
-position = Vector2(11290, -562)
+position = Vector2(12900, -562)
 collision_layer = 0
 metadata/order = 12
 collision_mask = 0
@@ -3393,7 +3275,7 @@ style = 2
 district = 1
 
 [node name="Pool013" type="Area2D" parent="Map/Lava"]
-position = Vector2(11740, -552)
+position = Vector2(13350, -552)
 collision_layer = 0
 metadata/order = 13
 collision_mask = 0
@@ -3410,7 +3292,7 @@ style = 2
 district = 1
 
 [node name="Pool014" type="Area2D" parent="Map/Lava"]
-position = Vector2(12200, -552)
+position = Vector2(13810, -552)
 collision_layer = 0
 metadata/order = 14
 collision_mask = 0
@@ -3427,7 +3309,7 @@ style = 2
 district = 1
 
 [node name="Pool015" type="Area2D" parent="Map/Lava"]
-position = Vector2(12650, -642)
+position = Vector2(14260, -642)
 collision_layer = 0
 metadata/order = 15
 collision_mask = 0
@@ -3444,7 +3326,7 @@ style = 2
 district = 1
 
 [node name="Pool016" type="Area2D" parent="Map/Lava"]
-position = Vector2(14090, -702)
+position = Vector2(15700, -702)
 collision_layer = 0
 metadata/order = 16
 collision_mask = 0
@@ -3461,7 +3343,7 @@ style = 2
 district = 1
 
 [node name="Pool017" type="Area2D" parent="Map/Lava"]
-position = Vector2(16840, -692)
+position = Vector2(20060, -692)
 collision_layer = 0
 metadata/order = 17
 collision_mask = 0
@@ -3478,7 +3360,7 @@ style = 2
 district = 1
 
 [node name="Pool018" type="Area2D" parent="Map/Lava"]
-position = Vector2(17290, -692)
+position = Vector2(20510, -692)
 collision_layer = 0
 metadata/order = 18
 collision_mask = 0
@@ -3495,7 +3377,7 @@ style = 2
 district = 1
 
 [node name="Pool019" type="Area2D" parent="Map/Lava"]
-position = Vector2(17770, -780)
+position = Vector2(20990, -780)
 collision_layer = 0
 metadata/order = 19
 collision_mask = 0
@@ -3512,7 +3394,7 @@ style = 2
 district = 1
 
 [node name="Pool020" type="Area2D" parent="Map/Lava"]
-position = Vector2(18300, -1242)
+position = Vector2(21520, -1242)
 collision_layer = 0
 metadata/order = 20
 collision_mask = 0
@@ -3529,7 +3411,7 @@ style = 2
 district = 1
 
 [node name="Pool021" type="Area2D" parent="Map/Lava"]
-position = Vector2(19350, -1302)
+position = Vector2(22570, -1302)
 collision_layer = 0
 metadata/order = 21
 collision_mask = 0
@@ -3546,7 +3428,7 @@ style = 2
 district = 1
 
 [node name="Pool022" type="Area2D" parent="Map/Lava"]
-position = Vector2(19800, -1292)
+position = Vector2(23020, -1292)
 collision_layer = 0
 metadata/order = 22
 collision_mask = 0
@@ -3563,7 +3445,7 @@ style = 2
 district = 1
 
 [node name="Pool023" type="Area2D" parent="Map/Lava"]
-position = Vector2(21520, -1292)
+position = Vector2(24740, -1292)
 collision_layer = 0
 metadata/order = 23
 collision_mask = 0
@@ -3580,7 +3462,7 @@ style = 2
 district = 2
 
 [node name="Pool024" type="Area2D" parent="Map/Lava"]
-position = Vector2(23160, -1372)
+position = Vector2(26380, -1372)
 collision_layer = 0
 metadata/order = 24
 collision_mask = 0
@@ -3597,7 +3479,7 @@ style = 2
 district = 2
 
 [node name="Pool025" type="Area2D" parent="Map/Lava"]
-position = Vector2(25920, -1362)
+position = Vector2(30750, -1362)
 collision_layer = 0
 metadata/order = 25
 collision_mask = 0
@@ -3614,7 +3496,7 @@ style = 2
 district = 2
 
 [node name="Pool026" type="Area2D" parent="Map/Lava"]
-position = Vector2(26370, -1362)
+position = Vector2(31200, -1362)
 collision_layer = 0
 metadata/order = 26
 collision_mask = 0
@@ -3631,7 +3513,7 @@ style = 2
 district = 2
 
 [node name="Pool027" type="Area2D" parent="Map/Lava"]
-position = Vector2(26850, -1442)
+position = Vector2(31680, -1442)
 collision_layer = 0
 metadata/order = 27
 collision_mask = 0
@@ -3648,7 +3530,7 @@ style = 2
 district = 2
 
 [node name="Pool028" type="Area2D" parent="Map/Lava"]
-position = Vector2(28390, -1512)
+position = Vector2(33220, -1512)
 collision_layer = 0
 metadata/order = 28
 collision_mask = 0
@@ -3665,7 +3547,7 @@ style = 2
 district = 2
 
 [node name="Pool029" type="Area2D" parent="Map/Lava"]
-position = Vector2(29460, -1502)
+position = Vector2(34290, -1502)
 collision_layer = 0
 metadata/order = 29
 collision_mask = 0
@@ -3682,7 +3564,7 @@ style = 2
 district = 2
 
 [node name="Pool030" type="Area2D" parent="Map/Lava"]
-position = Vector2(29910, -1502)
+position = Vector2(34740, -1502)
 collision_layer = 0
 metadata/order = 30
 collision_mask = 0
@@ -3699,7 +3581,7 @@ style = 2
 district = 2
 
 [node name="Pool031" type="Area2D" parent="Map/Lava"]
-position = Vector2(31650, -1570)
+position = Vector2(36480, -1570)
 collision_layer = 0
 metadata/order = 31
 collision_mask = 0
@@ -3716,7 +3598,7 @@ style = 2
 district = 3
 
 [node name="Pool032" type="Area2D" parent="Map/Lava"]
-position = Vector2(32180, -2032)
+position = Vector2(37010, -2032)
 collision_layer = 0
 metadata/order = 32
 collision_mask = 0
@@ -3733,7 +3615,7 @@ style = 2
 district = 3
 
 [node name="Pool033" type="Area2D" parent="Map/Lava"]
-position = Vector2(32630, -2032)
+position = Vector2(37460, -2032)
 collision_layer = 0
 metadata/order = 33
 collision_mask = 0
@@ -3750,7 +3632,7 @@ style = 2
 district = 3
 
 [node name="Pool034" type="Area2D" parent="Map/Lava"]
-position = Vector2(33090, -2032)
+position = Vector2(37920, -2032)
 collision_layer = 0
 metadata/order = 34
 collision_mask = 0
@@ -3767,7 +3649,7 @@ style = 2
 district = 3
 
 [node name="Pool035" type="Area2D" parent="Map/Lava"]
-position = Vector2(33540, -2120)
+position = Vector2(38370, -2120)
 collision_layer = 0
 metadata/order = 35
 collision_mask = 0
@@ -3784,7 +3666,7 @@ style = 2
 district = 3
 
 [node name="Pool036" type="Area2D" parent="Map/Lava"]
-position = Vector2(34070, -2582)
+position = Vector2(38900, -2582)
 collision_layer = 0
 metadata/order = 36
 collision_mask = 0
@@ -3801,7 +3683,7 @@ style = 2
 district = 3
 
 [node name="Pool037" type="Area2D" parent="Map/Lava"]
-position = Vector2(36820, -2562)
+position = Vector2(43260, -2562)
 collision_layer = 0
 metadata/order = 37
 collision_mask = 0
@@ -3818,7 +3700,7 @@ style = 2
 district = 3
 
 [node name="Pool038" type="Area2D" parent="Map/Lava"]
-position = Vector2(37270, -2562)
+position = Vector2(43710, -2562)
 collision_layer = 0
 metadata/order = 38
 collision_mask = 0
@@ -3835,7 +3717,7 @@ style = 2
 district = 3
 
 [node name="Pool039" type="Area2D" parent="Map/Lava"]
-position = Vector2(37750, -2640)
+position = Vector2(44190, -2640)
 collision_layer = 0
 metadata/order = 39
 collision_mask = 0
@@ -3852,7 +3734,7 @@ style = 2
 district = 3
 
 [node name="Pool040" type="Area2D" parent="Map/Lava"]
-position = Vector2(38280, -3102)
+position = Vector2(44720, -3102)
 collision_layer = 0
 metadata/order = 40
 collision_mask = 0
@@ -3869,7 +3751,7 @@ style = 2
 district = 3
 
 [node name="Pool041" type="Area2D" parent="Map/Lava"]
-position = Vector2(39720, -3042)
+position = Vector2(46160, -3042)
 collision_layer = 0
 metadata/order = 41
 collision_mask = 0
@@ -3886,7 +3768,7 @@ style = 2
 district = 3
 
 [node name="Pool042" type="Area2D" parent="Map/Lava"]
-position = Vector2(40790, -3042)
+position = Vector2(47230, -3042)
 collision_layer = 0
 metadata/order = 42
 collision_mask = 0
@@ -3903,7 +3785,7 @@ style = 2
 district = 3
 
 [node name="Pool043" type="Area2D" parent="Map/Lava"]
-position = Vector2(41240, -3042)
+position = Vector2(47680, -3042)
 collision_layer = 0
 metadata/order = 43
 collision_mask = 0
@@ -3920,7 +3802,7 @@ style = 2
 district = 3
 
 [node name="Pool044" type="Area2D" parent="Map/Lava"]
-position = Vector2(43120, -3122)
+position = Vector2(49560, -3122)
 collision_layer = 0
 metadata/order = 44
 collision_mask = 0
@@ -3937,7 +3819,7 @@ style = 2
 district = 4
 
 [node name="Pool045" type="Area2D" parent="Map/Lava"]
-position = Vector2(43580, -3102)
+position = Vector2(50020, -3102)
 collision_layer = 0
 metadata/order = 45
 collision_mask = 0
@@ -3954,7 +3836,7 @@ style = 2
 district = 4
 
 [node name="Pool046" type="Area2D" parent="Map/Lava"]
-position = Vector2(44650, -3102)
+position = Vector2(51090, -3102)
 collision_layer = 0
 metadata/order = 46
 collision_mask = 0
@@ -3971,7 +3853,7 @@ style = 2
 district = 4
 
 [node name="Pool047" type="Area2D" parent="Map/Lava"]
-position = Vector2(45830, -3092)
+position = Vector2(52270, -3092)
 collision_layer = 0
 metadata/order = 47
 collision_mask = 0
@@ -3988,7 +3870,7 @@ style = 2
 district = 4
 
 [node name="Pool048" type="Area2D" parent="Map/Lava"]
-position = Vector2(46280, -3092)
+position = Vector2(52720, -3092)
 collision_layer = 0
 metadata/order = 48
 collision_mask = 0
@@ -4005,7 +3887,7 @@ style = 2
 district = 4
 
 [node name="Pool049" type="Area2D" parent="Map/Lava"]
-position = Vector2(47560, -3172)
+position = Vector2(54000, -3172)
 collision_layer = 0
 metadata/order = 49
 collision_mask = 0
@@ -4022,7 +3904,7 @@ style = 2
 district = 4
 
 [node name="Pool050" type="Area2D" parent="Map/Lava"]
-position = Vector2(48010, -3152)
+position = Vector2(54450, -3152)
 collision_layer = 0
 metadata/order = 50
 collision_mask = 0
@@ -4039,7 +3921,7 @@ style = 2
 district = 4
 
 [node name="Pool051" type="Area2D" parent="Map/Lava"]
-position = Vector2(49170, -3152)
+position = Vector2(55610, -3152)
 collision_layer = 0
 metadata/order = 51
 collision_mask = 0
@@ -4056,7 +3938,7 @@ style = 2
 district = 4
 
 [node name="Pool052" type="Area2D" parent="Map/Lava"]
-position = Vector2(49620, -3152)
+position = Vector2(56060, -3152)
 collision_layer = 0
 metadata/order = 52
 collision_mask = 0
@@ -4073,7 +3955,7 @@ style = 2
 district = 4
 
 [node name="Pool053" type="Area2D" parent="Map/Lava"]
-position = Vector2(51340, -3140)
+position = Vector2(57780, -3140)
 collision_layer = 0
 metadata/order = 53
 collision_mask = 0
@@ -4090,7 +3972,7 @@ style = 2
 district = 5
 
 [node name="Pool054" type="Area2D" parent="Map/Lava"]
-position = Vector2(51870, -3602)
+position = Vector2(58310, -3602)
 collision_layer = 0
 metadata/order = 54
 collision_mask = 0
@@ -4107,7 +3989,7 @@ style = 2
 district = 5
 
 [node name="Pool055" type="Area2D" parent="Map/Lava"]
-position = Vector2(53510, -3522)
+position = Vector2(59950, -3522)
 collision_layer = 0
 metadata/order = 55
 collision_mask = 0
@@ -4124,7 +4006,7 @@ style = 2
 district = 5
 
 [node name="Pool056" type="Area2D" parent="Map/Lava"]
-position = Vector2(56260, -3512)
+position = Vector2(64310, -3512)
 collision_layer = 0
 metadata/order = 56
 collision_mask = 0
@@ -4141,7 +4023,7 @@ style = 2
 district = 5
 
 [node name="Pool057" type="Area2D" parent="Map/Lava"]
-position = Vector2(56710, -3512)
+position = Vector2(64760, -3512)
 collision_layer = 0
 metadata/order = 57
 collision_mask = 0
@@ -4158,7 +4040,7 @@ style = 2
 district = 5
 
 [node name="Pool058" type="Area2D" parent="Map/Lava"]
-position = Vector2(57190, -3602)
+position = Vector2(65240, -3602)
 collision_layer = 0
 metadata/order = 58
 collision_mask = 0
@@ -4175,7 +4057,7 @@ style = 2
 district = 5
 
 [node name="Pool059" type="Area2D" parent="Map/Lava"]
-position = Vector2(58730, -3672)
+position = Vector2(66780, -3672)
 collision_layer = 0
 metadata/order = 59
 collision_mask = 0
@@ -4192,7 +4074,7 @@ style = 2
 district = 5
 
 [node name="Pool060" type="Area2D" parent="Map/Lava"]
-position = Vector2(59800, -3672)
+position = Vector2(67850, -3672)
 collision_layer = 0
 metadata/order = 60
 collision_mask = 0
@@ -4209,7 +4091,7 @@ style = 2
 district = 5
 
 [node name="Pool061" type="Area2D" parent="Map/Lava"]
-position = Vector2(60250, -3672)
+position = Vector2(68300, -3672)
 collision_layer = 0
 metadata/order = 61
 collision_mask = 0
@@ -4226,7 +4108,7 @@ style = 2
 district = 5
 
 [node name="Pool062" type="Area2D" parent="Map/Lava"]
-position = Vector2(61990, -3762)
+position = Vector2(70040, -3762)
 collision_layer = 0
 metadata/order = 62
 collision_mask = 0
@@ -4243,7 +4125,7 @@ style = 2
 district = 6
 
 [node name="Pool063" type="Area2D" parent="Map/Lava"]
-position = Vector2(62440, -3772)
+position = Vector2(70490, -3772)
 collision_layer = 0
 metadata/order = 63
 collision_mask = 0
@@ -4260,7 +4142,7 @@ style = 2
 district = 6
 
 [node name="Pool064" type="Area2D" parent="Map/Lava"]
-position = Vector2(62900, -3760)
+position = Vector2(70950, -3760)
 collision_layer = 0
 metadata/order = 64
 collision_mask = 0
@@ -4277,7 +4159,7 @@ style = 2
 district = 6
 
 [node name="Pool065" type="Area2D" parent="Map/Lava"]
-position = Vector2(63430, -4222)
+position = Vector2(71480, -4222)
 collision_layer = 0
 metadata/order = 65
 collision_mask = 0
@@ -4294,7 +4176,7 @@ style = 2
 district = 6
 
 [node name="Pool066" type="Area2D" parent="Map/Lava"]
-position = Vector2(65580, -4232)
+position = Vector2(71930, -4232)
 collision_layer = 0
 metadata/order = 66
 collision_mask = 0
@@ -4311,7 +4193,7 @@ style = 2
 district = 6
 
 [node name="Pool067" type="Area2D" parent="Map/Lava"]
-position = Vector2(66020, -4220)
+position = Vector2(72370, -4220)
 collision_layer = 0
 metadata/order = 67
 collision_mask = 0
@@ -4328,7 +4210,7 @@ style = 2
 district = 6
 
 [node name="Pool068" type="Area2D" parent="Map/Lava"]
-position = Vector2(66550, -4682)
+position = Vector2(72900, -4682)
 collision_layer = 0
 metadata/order = 68
 collision_mask = 0
@@ -4345,7 +4227,7 @@ style = 2
 district = 6
 
 [node name="Pool069" type="Area2D" parent="Map/Lava"]
-position = Vector2(67000, -4692)
+position = Vector2(73350, -4692)
 collision_layer = 0
 metadata/order = 69
 collision_mask = 0
@@ -4362,7 +4244,7 @@ style = 2
 district = 6
 
 [node name="Pool070" type="Area2D" parent="Map/Lava"]
-position = Vector2(67450, -4692)
+position = Vector2(73800, -4692)
 collision_layer = 0
 metadata/order = 70
 collision_mask = 0
@@ -4387,7 +4269,7 @@ style = 4
 district = 0
 
 [node name="Checkpoints01" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(3150, -60)
+position = Vector2(3280, -60)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints01"]
 script = ExtResource("surface")
@@ -4395,7 +4277,7 @@ style = 4
 district = 0
 
 [node name="Checkpoints02" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(4390, -60)
+position = Vector2(6000, -60)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints02"]
 script = ExtResource("surface")
@@ -4403,7 +4285,7 @@ style = 4
 district = 0
 
 [node name="Checkpoints03" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(10340, -210)
+position = Vector2(11950, -210)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints03"]
 script = ExtResource("surface")
@@ -4411,7 +4293,7 @@ style = 4
 district = 1
 
 [node name="Checkpoints04" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(10660, -210)
+position = Vector2(12270, -210)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints04"]
 script = ExtResource("surface")
@@ -4419,7 +4301,7 @@ style = 4
 district = 1
 
 [node name="Checkpoints05" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(14810, -870)
+position = Vector2(16550, -870)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints05"]
 script = ExtResource("surface")
@@ -4427,7 +4309,7 @@ style = 4
 district = 1
 
 [node name="Checkpoints06" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(16050, -870)
+position = Vector2(19270, -870)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints06"]
 script = ExtResource("surface")
@@ -4435,7 +4317,7 @@ style = 4
 district = 1
 
 [node name="Checkpoints07" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(17670, -890)
+position = Vector2(20890, -890)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints07"]
 script = ExtResource("surface")
@@ -4443,7 +4325,7 @@ style = 4
 district = 1
 
 [node name="Checkpoints08" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(21100, -1390)
+position = Vector2(24320, -1390)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints08"]
 script = ExtResource("surface")
@@ -4451,7 +4333,7 @@ style = 4
 district = 2
 
 [node name="Checkpoints09" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(23890, -1530)
+position = Vector2(27240, -1530)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints09"]
 script = ExtResource("surface")
@@ -4459,7 +4341,7 @@ style = 4
 district = 2
 
 [node name="Checkpoints10" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(25130, -1530)
+position = Vector2(29960, -1530)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints10"]
 script = ExtResource("surface")
@@ -4467,7 +4349,7 @@ style = 4
 district = 2
 
 [node name="Checkpoints11" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(31230, -1680)
+position = Vector2(36060, -1680)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints11"]
 script = ExtResource("surface")
@@ -4475,7 +4357,7 @@ style = 4
 district = 3
 
 [node name="Checkpoints12" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(31550, -1680)
+position = Vector2(36380, -1680)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints12"]
 script = ExtResource("surface")
@@ -4483,7 +4365,7 @@ style = 4
 district = 3
 
 [node name="Checkpoints13" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(33440, -2230)
+position = Vector2(38270, -2230)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints13"]
 script = ExtResource("surface")
@@ -4491,7 +4373,7 @@ style = 4
 district = 3
 
 [node name="Checkpoints14" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(34790, -2740)
+position = Vector2(39750, -2740)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints14"]
 script = ExtResource("surface")
@@ -4499,7 +4381,7 @@ style = 4
 district = 3
 
 [node name="Checkpoints15" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(36030, -2740)
+position = Vector2(42470, -2740)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints15"]
 script = ExtResource("surface")
@@ -4507,7 +4389,7 @@ style = 4
 district = 3
 
 [node name="Checkpoints16" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(37650, -2750)
+position = Vector2(44090, -2750)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints16"]
 script = ExtResource("surface")
@@ -4515,7 +4397,7 @@ style = 4
 district = 3
 
 [node name="Checkpoints17" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(42560, -3220)
+position = Vector2(49000, -3220)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints17"]
 script = ExtResource("surface")
@@ -4523,7 +4405,7 @@ style = 4
 district = 4
 
 [node name="Checkpoints18" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(50920, -3250)
+position = Vector2(57360, -3250)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints18"]
 script = ExtResource("surface")
@@ -4531,7 +4413,7 @@ style = 4
 district = 5
 
 [node name="Checkpoints19" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(51240, -3250)
+position = Vector2(57680, -3250)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints19"]
 script = ExtResource("surface")
@@ -4539,7 +4421,7 @@ style = 4
 district = 5
 
 [node name="Checkpoints20" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(54230, -3680)
+position = Vector2(60800, -3680)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints20"]
 script = ExtResource("surface")
@@ -4547,7 +4429,7 @@ style = 4
 district = 5
 
 [node name="Checkpoints21" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(55470, -3680)
+position = Vector2(63520, -3680)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints21"]
 script = ExtResource("surface")
@@ -4555,7 +4437,7 @@ style = 4
 district = 5
 
 [node name="Checkpoints22" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(61570, -3860)
+position = Vector2(69620, -3860)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints22"]
 script = ExtResource("surface")
@@ -4563,7 +4445,7 @@ style = 4
 district = 6
 
 [node name="Checkpoints23" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(62800, -3870)
+position = Vector2(70850, -3870)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints23"]
 script = ExtResource("surface")
@@ -4571,25 +4453,9 @@ style = 4
 district = 6
 
 [node name="Checkpoints24" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(64150, -4390)
+position = Vector2(72270, -4330)
 
 [node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints24"]
-script = ExtResource("surface")
-style = 4
-district = 6
-
-[node name="Checkpoints25" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(65390, -4390)
-
-[node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints25"]
-script = ExtResource("surface")
-style = 4
-district = 6
-
-[node name="Checkpoints26" type="Marker2D" parent="Map/Checkpoints"]
-position = Vector2(65920, -4330)
-
-[node name="Art" type="Node2D" parent="Map/Checkpoints/Checkpoints26"]
 script = ExtResource("surface")
 style = 4
 district = 6
@@ -4603,7 +4469,7 @@ style = 5
 district = 0
 
 [node name="Overlooks01" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(6825, -200)
+position = Vector2(8435, -200)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks01"]
 script = ExtResource("surface")
@@ -4611,7 +4477,7 @@ style = 5
 district = 0
 
 [node name="Overlooks02" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(12505, -740)
+position = Vector2(14115, -740)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks02"]
 script = ExtResource("surface")
@@ -4619,7 +4485,7 @@ style = 5
 district = 1
 
 [node name="Overlooks03" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(17625, -890)
+position = Vector2(20845, -890)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks03"]
 script = ExtResource("surface")
@@ -4627,7 +4493,7 @@ style = 5
 district = 1
 
 [node name="Overlooks04" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(23475, -1530)
+position = Vector2(26695, -1530)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks04"]
 script = ExtResource("surface")
@@ -4635,7 +4501,7 @@ style = 5
 district = 2
 
 [node name="Overlooks05" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(26705, -1540)
+position = Vector2(31535, -1540)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks05"]
 script = ExtResource("surface")
@@ -4643,7 +4509,7 @@ style = 5
 district = 2
 
 [node name="Overlooks06" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(33395, -2230)
+position = Vector2(38225, -2230)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks06"]
 script = ExtResource("surface")
@@ -4651,7 +4517,7 @@ style = 5
 district = 3
 
 [node name="Overlooks07" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(37605, -2750)
+position = Vector2(44045, -2750)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks07"]
 script = ExtResource("surface")
@@ -4659,7 +4525,7 @@ style = 5
 district = 3
 
 [node name="Overlooks08" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(43905, -3200)
+position = Vector2(50345, -3200)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks08"]
 script = ExtResource("surface")
@@ -4667,7 +4533,7 @@ style = 5
 district = 4
 
 [node name="Overlooks09" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(46615, -3270)
+position = Vector2(53055, -3270)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks09"]
 script = ExtResource("surface")
@@ -4675,7 +4541,7 @@ style = 5
 district = 4
 
 [node name="Overlooks10" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(53815, -3680)
+position = Vector2(60255, -3680)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks10"]
 script = ExtResource("surface")
@@ -4683,7 +4549,7 @@ style = 5
 district = 5
 
 [node name="Overlooks11" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(57045, -3700)
+position = Vector2(65095, -3700)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks11"]
 script = ExtResource("surface")
@@ -4691,7 +4557,7 @@ style = 5
 district = 5
 
 [node name="Overlooks12" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(62755, -3870)
+position = Vector2(70805, -3870)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks12"]
 script = ExtResource("surface")
@@ -4699,7 +4565,7 @@ style = 5
 district = 6
 
 [node name="Overlooks13" type="Marker2D" parent="Map/Overlooks"]
-position = Vector2(65875, -4330)
+position = Vector2(72225, -4330)
 
 [node name="Art" type="Node2D" parent="Map/Overlooks/Overlooks13"]
 script = ExtResource("surface")
@@ -4721,7 +4587,7 @@ style = 6
 district = 0
 
 [node name="Archive1" type="StaticBody2D" parent="Map/Archives"]
-position = Vector2(14250, -1114)
+position = Vector2(15860, -1114)
 metadata/district = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Archives/Archive1"]
@@ -4735,7 +4601,7 @@ style = 6
 district = 1
 
 [node name="Archive2" type="StaticBody2D" parent="Map/Archives"]
-position = Vector2(23330, -1774)
+position = Vector2(26550, -1774)
 metadata/district = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Archives/Archive2"]
@@ -4749,7 +4615,7 @@ style = 6
 district = 2
 
 [node name="Archive3" type="StaticBody2D" parent="Map/Archives"]
-position = Vector2(34230, -2984)
+position = Vector2(39060, -2984)
 metadata/district = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Archives/Archive3"]
@@ -4763,7 +4629,7 @@ style = 6
 district = 3
 
 [node name="Archive4" type="StaticBody2D" parent="Map/Archives"]
-position = Vector2(43760, -3444)
+position = Vector2(50200, -3444)
 metadata/district = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Archives/Archive4"]
@@ -4777,7 +4643,7 @@ style = 6
 district = 4
 
 [node name="Archive5" type="StaticBody2D" parent="Map/Archives"]
-position = Vector2(53670, -3924)
+position = Vector2(60110, -3924)
 metadata/district = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Archives/Archive5"]
@@ -4791,7 +4657,7 @@ style = 6
 district = 5
 
 [node name="Archive6" type="StaticBody2D" parent="Map/Archives"]
-position = Vector2(62610, -4114)
+position = Vector2(70660, -4114)
 metadata/district = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Archives/Archive6"]
@@ -4805,7 +4671,7 @@ style = 6
 district = 6
 
 [node name="Glass0" type="StaticBody2D" parent="Map/Glass"]
-position = Vector2(21415, -1850)
+position = Vector2(24635, -1850)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Glass/Glass0"]
 position = Vector2(17, 230)
@@ -4817,7 +4683,7 @@ style = 3
 district = 2
 
 [node name="Glass1" type="StaticBody2D" parent="Map/Glass"]
-position = Vector2(26265, -1920)
+position = Vector2(31095, -1920)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Glass/Glass1"]
 position = Vector2(17, 230)
@@ -4829,7 +4695,7 @@ style = 3
 district = 2
 
 [node name="Lift0" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(10760, -210)
+position = Vector2(12370, -210)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift0"]
 position = Vector2(105, 14)
@@ -4841,7 +4707,7 @@ style = 1
 district = 1
 
 [node name="Lift1" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(17770, -890)
+position = Vector2(20990, -890)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift1"]
 position = Vector2(105, 14)
@@ -4853,7 +4719,7 @@ style = 1
 district = 1
 
 [node name="Lift2" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(31650, -1680)
+position = Vector2(36480, -1680)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift2"]
 position = Vector2(105, 14)
@@ -4865,7 +4731,7 @@ style = 1
 district = 3
 
 [node name="Lift3" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(33540, -2230)
+position = Vector2(38370, -2230)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift3"]
 position = Vector2(105, 14)
@@ -4877,7 +4743,7 @@ style = 1
 district = 3
 
 [node name="Lift4" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(37750, -2750)
+position = Vector2(44190, -2750)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift4"]
 position = Vector2(105, 14)
@@ -4889,7 +4755,7 @@ style = 1
 district = 3
 
 [node name="Lift5" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(51340, -3250)
+position = Vector2(57780, -3250)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift5"]
 position = Vector2(105, 14)
@@ -4901,7 +4767,7 @@ style = 1
 district = 5
 
 [node name="Lift6" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(62900, -3870)
+position = Vector2(70950, -3870)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift6"]
 position = Vector2(105, 14)
@@ -4913,7 +4779,7 @@ style = 1
 district = 6
 
 [node name="Lift7" type="AnimatableBody2D" parent="Map/Lifts"]
-position = Vector2(66020, -4330)
+position = Vector2(72370, -4330)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Lifts/Lift7"]
 position = Vector2(105, 14)
@@ -4925,7 +4791,7 @@ style = 1
 district = 6
 
 [node name="Gallery4_Step0" type="StaticBody2D" parent="Map/GalleryPlatforms"]
-position = Vector2(42530, -3300)
+position = Vector2(48970, -3300)
 metadata/gallery = 4
 metadata/step = 0
 
@@ -4940,7 +4806,7 @@ style = 1
 district = 4
 
 [node name="Gallery4_Step1" type="StaticBody2D" parent="Map/GalleryPlatforms"]
-position = Vector2(42840, -3415)
+position = Vector2(49280, -3415)
 metadata/gallery = 4
 metadata/step = 1
 
@@ -4955,7 +4821,7 @@ style = 1
 district = 4
 
 [node name="Gallery4_Step2" type="StaticBody2D" parent="Map/GalleryPlatforms"]
-position = Vector2(43150, -3530)
+position = Vector2(49590, -3530)
 metadata/gallery = 4
 metadata/step = 2
 
@@ -4970,7 +4836,7 @@ style = 1
 district = 4
 
 [node name="Gallery4_Step3" type="StaticBody2D" parent="Map/GalleryPlatforms"]
-position = Vector2(43460, -3445)
+position = Vector2(49900, -3445)
 metadata/gallery = 4
 metadata/step = 3
 
@@ -4985,7 +4851,7 @@ style = 1
 district = 4
 
 [node name="Gallery4_Step4" type="StaticBody2D" parent="Map/GalleryPlatforms"]
-position = Vector2(43770, -3530)
+position = Vector2(50210, -3530)
 metadata/gallery = 4
 metadata/step = 4
 
@@ -5000,7 +4866,7 @@ style = 1
 district = 4
 
 [node name="Gallery4_Step5" type="StaticBody2D" parent="Map/GalleryPlatforms"]
-position = Vector2(44080, -3616)
+position = Vector2(50520, -3616)
 metadata/gallery = 4
 metadata/step = 5
 
@@ -5015,7 +4881,7 @@ style = 1
 district = 4
 
 [node name="Nest0" type="Marker2D" parent="Map/GalleryNests"]
-position = Vector2(42960, -3415)
+position = Vector2(49400, -3415)
 metadata/gallery = 4
 
 [node name="Art" type="Node2D" parent="Map/GalleryNests/Nest0"]
@@ -5024,7 +4890,7 @@ style = 7
 district = 4
 
 [node name="Nest1" type="Marker2D" parent="Map/GalleryNests"]
-position = Vector2(43580, -3445)
+position = Vector2(50020, -3445)
 metadata/gallery = 4
 
 [node name="Art" type="Node2D" parent="Map/GalleryNests/Nest1"]
@@ -5033,7 +4899,7 @@ style = 7
 district = 4
 
 [node name="Nest2" type="Marker2D" parent="Map/GalleryNests"]
-position = Vector2(44200, -3616)
+position = Vector2(50640, -3616)
 metadata/gallery = 4
 
 [node name="Art" type="Node2D" parent="Map/GalleryNests/Nest2"]
@@ -5045,25 +4911,25 @@ district = 4
 position = Vector2(0, 0)
 
 [node name="Region1" type="Marker2D" parent="Map/Regions"]
-position = Vector2(10200, 0)
+position = Vector2(11810, 0)
 
 [node name="Region2" type="Marker2D" parent="Map/Regions"]
-position = Vector2(20960, 0)
+position = Vector2(24180, 0)
 
 [node name="Region3" type="Marker2D" parent="Map/Regions"]
-position = Vector2(31090, 0)
+position = Vector2(35920, 0)
 
 [node name="Region4" type="Marker2D" parent="Map/Regions"]
-position = Vector2(42420, 0)
+position = Vector2(48860, 0)
 
 [node name="Region5" type="Marker2D" parent="Map/Regions"]
-position = Vector2(50780, 0)
+position = Vector2(57220, 0)
 
 [node name="Region6" type="Marker2D" parent="Map/Regions"]
-position = Vector2(61430, 0)
+position = Vector2(69480, 0)
 
 [node name="End" type="Marker2D" parent="Map"]
-position = Vector2(69010, -4880)
+position = Vector2(75360, -4880)
 
 [node name="Boundary0" type="StaticBody2D" parent="Map/Boundaries"]
 position = Vector2(-50, -1200)
@@ -5078,7 +4944,7 @@ style = 8
 district = 0
 
 [node name="Boundary1" type="StaticBody2D" parent="Map/Boundaries"]
-position = Vector2(68970, -6080)
+position = Vector2(75320, -6080)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Boundaries/Boundary1"]
 position = Vector2(20, 700)
@@ -5128,539 +4994,539 @@ position = Vector2(3520, -342)
 [node name="Amber_2632_-342" instance=ExtResource("coin") parent="."]
 position = Vector2(2632, -342)
 
-[node name="Amber_5120_-102" instance=ExtResource("coin") parent="."]
-position = Vector2(5120, -102)
+[node name="Amber_6730_-102" instance=ExtResource("coin") parent="."]
+position = Vector2(6730, -102)
 
-[node name="Amber_5060_-102" instance=ExtResource("coin") parent="."]
-position = Vector2(5060, -102)
+[node name="Amber_6670_-102" instance=ExtResource("coin") parent="."]
+position = Vector2(6670, -102)
 
-[node name="Amber_5000_-102" instance=ExtResource("coin") parent="."]
-position = Vector2(5000, -102)
+[node name="Amber_6610_-102" instance=ExtResource("coin") parent="."]
+position = Vector2(6610, -102)
 
-[node name="Amber_4940_-102" instance=ExtResource("coin") parent="."]
-position = Vector2(4940, -102)
+[node name="Amber_6550_-102" instance=ExtResource("coin") parent="."]
+position = Vector2(6550, -102)
 
-[node name="Amber_5400_-172" instance=ExtResource("coin") parent="."]
-position = Vector2(5400, -172)
+[node name="Amber_7010_-172" instance=ExtResource("coin") parent="."]
+position = Vector2(7010, -172)
 
-[node name="Amber_5620_-195" instance=ExtResource("coin") parent="."]
-position = Vector2(5620, -195)
+[node name="Amber_7230_-195" instance=ExtResource("coin") parent="."]
+position = Vector2(7230, -195)
 
-[node name="Amber_5840_-207" instance=ExtResource("coin") parent="."]
-position = Vector2(5840, -207)
+[node name="Amber_7450_-207" instance=ExtResource("coin") parent="."]
+position = Vector2(7450, -207)
 
-[node name="Amber_6060_-208" instance=ExtResource("coin") parent="."]
-position = Vector2(6060, -208)
+[node name="Amber_7670_-208" instance=ExtResource("coin") parent="."]
+position = Vector2(7670, -208)
 
-[node name="Amber_7285_-412" instance=ExtResource("coin") parent="."]
-position = Vector2(7285, -412)
+[node name="Amber_8895_-412" instance=ExtResource("coin") parent="."]
+position = Vector2(8895, -412)
 
-[node name="Amber_7590_-472" instance=ExtResource("coin") parent="."]
-position = Vector2(7590, -472)
+[node name="Amber_9200_-472" instance=ExtResource("coin") parent="."]
+position = Vector2(9200, -472)
 
-[node name="Amber_8530_-262" instance=ExtResource("coin") parent="."]
-position = Vector2(8530, -262)
+[node name="Amber_10140_-262" instance=ExtResource("coin") parent="."]
+position = Vector2(10140, -262)
 
-[node name="Amber_8470_-262" instance=ExtResource("coin") parent="."]
-position = Vector2(8470, -262)
+[node name="Amber_10080_-262" instance=ExtResource("coin") parent="."]
+position = Vector2(10080, -262)
 
-[node name="Amber_8410_-262" instance=ExtResource("coin") parent="."]
-position = Vector2(8410, -262)
+[node name="Amber_10020_-262" instance=ExtResource("coin") parent="."]
+position = Vector2(10020, -262)
 
-[node name="Amber_8350_-262" instance=ExtResource("coin") parent="."]
-position = Vector2(8350, -262)
+[node name="Amber_9960_-262" instance=ExtResource("coin") parent="."]
+position = Vector2(9960, -262)
 
-[node name="Amber_9815_-422" instance=ExtResource("coin") parent="."]
-position = Vector2(9815, -422)
+[node name="Amber_11425_-422" instance=ExtResource("coin") parent="."]
+position = Vector2(11425, -422)
 
-[node name="Amber_10120_-492" instance=ExtResource("coin") parent="."]
-position = Vector2(10120, -492)
+[node name="Amber_11730_-492" instance=ExtResource("coin") parent="."]
+position = Vector2(11730, -492)
 
-[node name="Amber_10140_-252" instance=ExtResource("coin") parent="."]
-position = Vector2(10140, -252)
+[node name="Amber_11750_-252" instance=ExtResource("coin") parent="."]
+position = Vector2(11750, -252)
 
-[node name="Amber_10080_-252" instance=ExtResource("coin") parent="."]
-position = Vector2(10080, -252)
+[node name="Amber_11690_-252" instance=ExtResource("coin") parent="."]
+position = Vector2(11690, -252)
 
-[node name="Amber_10020_-252" instance=ExtResource("coin") parent="."]
-position = Vector2(10020, -252)
+[node name="Amber_11630_-252" instance=ExtResource("coin") parent="."]
+position = Vector2(11630, -252)
 
-[node name="Amber_9960_-252" instance=ExtResource("coin") parent="."]
-position = Vector2(9960, -252)
+[node name="Amber_11570_-252" instance=ExtResource("coin") parent="."]
+position = Vector2(11570, -252)
 
-[node name="Amber_10700_-252" instance=ExtResource("coin") parent="."]
-position = Vector2(10700, -252)
+[node name="Amber_12310_-252" instance=ExtResource("coin") parent="."]
+position = Vector2(12310, -252)
 
-[node name="Amber_10640_-252" instance=ExtResource("coin") parent="."]
-position = Vector2(10640, -252)
+[node name="Amber_12250_-252" instance=ExtResource("coin") parent="."]
+position = Vector2(12250, -252)
 
-[node name="Amber_10580_-252" instance=ExtResource("coin") parent="."]
-position = Vector2(10580, -252)
+[node name="Amber_12190_-252" instance=ExtResource("coin") parent="."]
+position = Vector2(12190, -252)
 
-[node name="Amber_11595_-862" instance=ExtResource("coin") parent="."]
-position = Vector2(11595, -862)
+[node name="Amber_13205_-862" instance=ExtResource("coin") parent="."]
+position = Vector2(13205, -862)
 
-[node name="Amber_11910_-932" instance=ExtResource("coin") parent="."]
-position = Vector2(11910, -932)
+[node name="Amber_13520_-932" instance=ExtResource("coin") parent="."]
+position = Vector2(13520, -932)
 
-[node name="Amber_12965_-952" instance=ExtResource("coin") parent="."]
-position = Vector2(12965, -952)
+[node name="Amber_14575_-952" instance=ExtResource("coin") parent="."]
+position = Vector2(14575, -952)
 
-[node name="Amber_13290_-1022" instance=ExtResource("coin") parent="."]
-position = Vector2(13290, -1022)
+[node name="Amber_14900_-1022" instance=ExtResource("coin") parent="."]
+position = Vector2(14900, -1022)
 
-[node name="Amber_12890_-852" instance=ExtResource("coin") parent="."]
-position = Vector2(12890, -852)
+[node name="Amber_14500_-852" instance=ExtResource("coin") parent="."]
+position = Vector2(14500, -852)
 
-[node name="Amber_13130_-875" instance=ExtResource("coin") parent="."]
-position = Vector2(13130, -875)
+[node name="Amber_14740_-875" instance=ExtResource("coin") parent="."]
+position = Vector2(14740, -875)
 
-[node name="Amber_13370_-887" instance=ExtResource("coin") parent="."]
-position = Vector2(13370, -887)
+[node name="Amber_14980_-887" instance=ExtResource("coin") parent="."]
+position = Vector2(14980, -887)
 
-[node name="Amber_13610_-888" instance=ExtResource("coin") parent="."]
-position = Vector2(13610, -888)
+[node name="Amber_15220_-888" instance=ExtResource("coin") parent="."]
+position = Vector2(15220, -888)
 
-[node name="Amber_14292_-1152" instance=ExtResource("coin") parent="."]
-position = Vector2(14292, -1152)
+[node name="Amber_15902_-1152" instance=ExtResource("coin") parent="."]
+position = Vector2(15902, -1152)
 
-[node name="Amber_16780_-912" instance=ExtResource("coin") parent="."]
-position = Vector2(16780, -912)
+[node name="Amber_20000_-912" instance=ExtResource("coin") parent="."]
+position = Vector2(20000, -912)
 
-[node name="Amber_16720_-912" instance=ExtResource("coin") parent="."]
-position = Vector2(16720, -912)
+[node name="Amber_19940_-912" instance=ExtResource("coin") parent="."]
+position = Vector2(19940, -912)
 
-[node name="Amber_16660_-912" instance=ExtResource("coin") parent="."]
-position = Vector2(16660, -912)
+[node name="Amber_19880_-912" instance=ExtResource("coin") parent="."]
+position = Vector2(19880, -912)
 
-[node name="Amber_16600_-912" instance=ExtResource("coin") parent="."]
-position = Vector2(16600, -912)
+[node name="Amber_19820_-912" instance=ExtResource("coin") parent="."]
+position = Vector2(19820, -912)
 
-[node name="Amber_18075_-1102" instance=ExtResource("coin") parent="."]
-position = Vector2(18075, -1102)
+[node name="Amber_21295_-1102" instance=ExtResource("coin") parent="."]
+position = Vector2(21295, -1102)
 
-[node name="Amber_18390_-1182" instance=ExtResource("coin") parent="."]
-position = Vector2(18390, -1182)
+[node name="Amber_21610_-1182" instance=ExtResource("coin") parent="."]
+position = Vector2(21610, -1182)
 
-[node name="Amber_19290_-1442" instance=ExtResource("coin") parent="."]
-position = Vector2(19290, -1442)
+[node name="Amber_22510_-1442" instance=ExtResource("coin") parent="."]
+position = Vector2(22510, -1442)
 
-[node name="Amber_19230_-1442" instance=ExtResource("coin") parent="."]
-position = Vector2(19230, -1442)
+[node name="Amber_22450_-1442" instance=ExtResource("coin") parent="."]
+position = Vector2(22450, -1442)
 
-[node name="Amber_19170_-1442" instance=ExtResource("coin") parent="."]
-position = Vector2(19170, -1442)
+[node name="Amber_22390_-1442" instance=ExtResource("coin") parent="."]
+position = Vector2(22390, -1442)
 
-[node name="Amber_19110_-1442" instance=ExtResource("coin") parent="."]
-position = Vector2(19110, -1442)
+[node name="Amber_22330_-1442" instance=ExtResource("coin") parent="."]
+position = Vector2(22330, -1442)
 
-[node name="Amber_20900_-1432" instance=ExtResource("coin") parent="."]
-position = Vector2(20900, -1432)
+[node name="Amber_24120_-1432" instance=ExtResource("coin") parent="."]
+position = Vector2(24120, -1432)
 
-[node name="Amber_20840_-1432" instance=ExtResource("coin") parent="."]
-position = Vector2(20840, -1432)
+[node name="Amber_24060_-1432" instance=ExtResource("coin") parent="."]
+position = Vector2(24060, -1432)
 
-[node name="Amber_20780_-1432" instance=ExtResource("coin") parent="."]
-position = Vector2(20780, -1432)
+[node name="Amber_24000_-1432" instance=ExtResource("coin") parent="."]
+position = Vector2(24000, -1432)
 
-[node name="Amber_20720_-1432" instance=ExtResource("coin") parent="."]
-position = Vector2(20720, -1432)
+[node name="Amber_23940_-1432" instance=ExtResource("coin") parent="."]
+position = Vector2(23940, -1432)
 
-[node name="Amber_21460_-1432" instance=ExtResource("coin") parent="."]
-position = Vector2(21460, -1432)
+[node name="Amber_24680_-1432" instance=ExtResource("coin") parent="."]
+position = Vector2(24680, -1432)
 
-[node name="Amber_21400_-1432" instance=ExtResource("coin") parent="."]
-position = Vector2(21400, -1432)
+[node name="Amber_24620_-1432" instance=ExtResource("coin") parent="."]
+position = Vector2(24620, -1432)
 
-[node name="Amber_21340_-1432" instance=ExtResource("coin") parent="."]
-position = Vector2(21340, -1432)
+[node name="Amber_24560_-1432" instance=ExtResource("coin") parent="."]
+position = Vector2(24560, -1432)
 
-[node name="Amber_21753_-1500" instance=ExtResource("coin") parent="."]
-position = Vector2(21753, -1500)
+[node name="Amber_24973_-1500" instance=ExtResource("coin") parent="."]
+position = Vector2(24973, -1500)
 
-[node name="Amber_21987_-1525" instance=ExtResource("coin") parent="."]
-position = Vector2(21987, -1525)
+[node name="Amber_25207_-1525" instance=ExtResource("coin") parent="."]
+position = Vector2(25207, -1525)
 
-[node name="Amber_22220_-1542" instance=ExtResource("coin") parent="."]
-position = Vector2(22220, -1542)
+[node name="Amber_25440_-1542" instance=ExtResource("coin") parent="."]
+position = Vector2(25440, -1542)
 
-[node name="Amber_22453_-1551" instance=ExtResource("coin") parent="."]
-position = Vector2(22453, -1551)
+[node name="Amber_25673_-1551" instance=ExtResource("coin") parent="."]
+position = Vector2(25673, -1551)
 
-[node name="Amber_22687_-1554" instance=ExtResource("coin") parent="."]
-position = Vector2(22687, -1554)
+[node name="Amber_25907_-1554" instance=ExtResource("coin") parent="."]
+position = Vector2(25907, -1554)
 
-[node name="Amber_23945_-1752" instance=ExtResource("coin") parent="."]
-position = Vector2(23945, -1752)
+[node name="Amber_27165_-1752" instance=ExtResource("coin") parent="."]
+position = Vector2(27165, -1752)
 
-[node name="Amber_24255_-1822" instance=ExtResource("coin") parent="."]
-position = Vector2(24255, -1822)
+[node name="Amber_27475_-1822" instance=ExtResource("coin") parent="."]
+position = Vector2(27475, -1822)
 
-[node name="Amber_24525_-1752" instance=ExtResource("coin") parent="."]
-position = Vector2(24525, -1752)
+[node name="Amber_27745_-1752" instance=ExtResource("coin") parent="."]
+position = Vector2(27745, -1752)
 
-[node name="Amber_23372_-1812" instance=ExtResource("coin") parent="."]
-position = Vector2(23372, -1812)
+[node name="Amber_26592_-1812" instance=ExtResource("coin") parent="."]
+position = Vector2(26592, -1812)
 
-[node name="Amber_25860_-1572" instance=ExtResource("coin") parent="."]
-position = Vector2(25860, -1572)
+[node name="Amber_30690_-1572" instance=ExtResource("coin") parent="."]
+position = Vector2(30690, -1572)
 
-[node name="Amber_25800_-1572" instance=ExtResource("coin") parent="."]
-position = Vector2(25800, -1572)
+[node name="Amber_30630_-1572" instance=ExtResource("coin") parent="."]
+position = Vector2(30630, -1572)
 
-[node name="Amber_25740_-1572" instance=ExtResource("coin") parent="."]
-position = Vector2(25740, -1572)
+[node name="Amber_30570_-1572" instance=ExtResource("coin") parent="."]
+position = Vector2(30570, -1572)
 
-[node name="Amber_25680_-1572" instance=ExtResource("coin") parent="."]
-position = Vector2(25680, -1572)
+[node name="Amber_30510_-1572" instance=ExtResource("coin") parent="."]
+position = Vector2(30510, -1572)
 
-[node name="Amber_27155_-1752" instance=ExtResource("coin") parent="."]
-position = Vector2(27155, -1752)
+[node name="Amber_31985_-1752" instance=ExtResource("coin") parent="."]
+position = Vector2(31985, -1752)
 
-[node name="Amber_27470_-1822" instance=ExtResource("coin") parent="."]
-position = Vector2(27470, -1822)
+[node name="Amber_32300_-1822" instance=ExtResource("coin") parent="."]
+position = Vector2(32300, -1822)
 
-[node name="Amber_27067_-1649" instance=ExtResource("coin") parent="."]
-position = Vector2(27067, -1649)
+[node name="Amber_31897_-1649" instance=ExtResource("coin") parent="."]
+position = Vector2(31897, -1649)
 
-[node name="Amber_27283_-1671" instance=ExtResource("coin") parent="."]
-position = Vector2(27283, -1671)
+[node name="Amber_32113_-1671" instance=ExtResource("coin") parent="."]
+position = Vector2(32113, -1671)
 
-[node name="Amber_27500_-1687" instance=ExtResource("coin") parent="."]
-position = Vector2(27500, -1687)
+[node name="Amber_32330_-1687" instance=ExtResource("coin") parent="."]
+position = Vector2(32330, -1687)
 
-[node name="Amber_27717_-1695" instance=ExtResource("coin") parent="."]
-position = Vector2(27717, -1695)
+[node name="Amber_32547_-1695" instance=ExtResource("coin") parent="."]
+position = Vector2(32547, -1695)
 
-[node name="Amber_27933_-1695" instance=ExtResource("coin") parent="."]
-position = Vector2(27933, -1695)
+[node name="Amber_32763_-1695" instance=ExtResource("coin") parent="."]
+position = Vector2(32763, -1695)
 
-[node name="Amber_29400_-1712" instance=ExtResource("coin") parent="."]
-position = Vector2(29400, -1712)
+[node name="Amber_34230_-1712" instance=ExtResource("coin") parent="."]
+position = Vector2(34230, -1712)
 
-[node name="Amber_29340_-1712" instance=ExtResource("coin") parent="."]
-position = Vector2(29340, -1712)
+[node name="Amber_34170_-1712" instance=ExtResource("coin") parent="."]
+position = Vector2(34170, -1712)
 
-[node name="Amber_29280_-1712" instance=ExtResource("coin") parent="."]
-position = Vector2(29280, -1712)
+[node name="Amber_34110_-1712" instance=ExtResource("coin") parent="."]
+position = Vector2(34110, -1712)
 
-[node name="Amber_29220_-1712" instance=ExtResource("coin") parent="."]
-position = Vector2(29220, -1712)
+[node name="Amber_34050_-1712" instance=ExtResource("coin") parent="."]
+position = Vector2(34050, -1712)
 
-[node name="Amber_31030_-1722" instance=ExtResource("coin") parent="."]
-position = Vector2(31030, -1722)
+[node name="Amber_35860_-1722" instance=ExtResource("coin") parent="."]
+position = Vector2(35860, -1722)
 
-[node name="Amber_30970_-1722" instance=ExtResource("coin") parent="."]
-position = Vector2(30970, -1722)
+[node name="Amber_35800_-1722" instance=ExtResource("coin") parent="."]
+position = Vector2(35800, -1722)
 
-[node name="Amber_30910_-1722" instance=ExtResource("coin") parent="."]
-position = Vector2(30910, -1722)
+[node name="Amber_35740_-1722" instance=ExtResource("coin") parent="."]
+position = Vector2(35740, -1722)
 
-[node name="Amber_30850_-1722" instance=ExtResource("coin") parent="."]
-position = Vector2(30850, -1722)
+[node name="Amber_35680_-1722" instance=ExtResource("coin") parent="."]
+position = Vector2(35680, -1722)
 
-[node name="Amber_31590_-1722" instance=ExtResource("coin") parent="."]
-position = Vector2(31590, -1722)
+[node name="Amber_36420_-1722" instance=ExtResource("coin") parent="."]
+position = Vector2(36420, -1722)
 
-[node name="Amber_31530_-1722" instance=ExtResource("coin") parent="."]
-position = Vector2(31530, -1722)
+[node name="Amber_36360_-1722" instance=ExtResource("coin") parent="."]
+position = Vector2(36360, -1722)
 
-[node name="Amber_31470_-1722" instance=ExtResource("coin") parent="."]
-position = Vector2(31470, -1722)
+[node name="Amber_36300_-1722" instance=ExtResource("coin") parent="."]
+position = Vector2(36300, -1722)
 
-[node name="Amber_33845_-2422" instance=ExtResource("coin") parent="."]
-position = Vector2(33845, -2422)
+[node name="Amber_38675_-2422" instance=ExtResource("coin") parent="."]
+position = Vector2(38675, -2422)
 
-[node name="Amber_34160_-2492" instance=ExtResource("coin") parent="."]
-position = Vector2(34160, -2492)
+[node name="Amber_38990_-2492" instance=ExtResource("coin") parent="."]
+position = Vector2(38990, -2492)
 
-[node name="Amber_34272_-3022" instance=ExtResource("coin") parent="."]
-position = Vector2(34272, -3022)
+[node name="Amber_39102_-3022" instance=ExtResource("coin") parent="."]
+position = Vector2(39102, -3022)
 
-[node name="Amber_36760_-2782" instance=ExtResource("coin") parent="."]
-position = Vector2(36760, -2782)
+[node name="Amber_43200_-2782" instance=ExtResource("coin") parent="."]
+position = Vector2(43200, -2782)
 
-[node name="Amber_36700_-2782" instance=ExtResource("coin") parent="."]
-position = Vector2(36700, -2782)
+[node name="Amber_43140_-2782" instance=ExtResource("coin") parent="."]
+position = Vector2(43140, -2782)
 
-[node name="Amber_36640_-2782" instance=ExtResource("coin") parent="."]
-position = Vector2(36640, -2782)
+[node name="Amber_43080_-2782" instance=ExtResource("coin") parent="."]
+position = Vector2(43080, -2782)
 
-[node name="Amber_36580_-2782" instance=ExtResource("coin") parent="."]
-position = Vector2(36580, -2782)
+[node name="Amber_43020_-2782" instance=ExtResource("coin") parent="."]
+position = Vector2(43020, -2782)
 
-[node name="Amber_38065_-2962" instance=ExtResource("coin") parent="."]
-position = Vector2(38065, -2962)
+[node name="Amber_44505_-2962" instance=ExtResource("coin") parent="."]
+position = Vector2(44505, -2962)
 
-[node name="Amber_38370_-3032" instance=ExtResource("coin") parent="."]
-position = Vector2(38370, -3032)
+[node name="Amber_44810_-3032" instance=ExtResource("coin") parent="."]
+position = Vector2(44810, -3032)
 
-[node name="Amber_38520_-3288" instance=ExtResource("coin") parent="."]
-position = Vector2(38520, -3288)
+[node name="Amber_44960_-3288" instance=ExtResource("coin") parent="."]
+position = Vector2(44960, -3288)
 
-[node name="Amber_38760_-3287" instance=ExtResource("coin") parent="."]
-position = Vector2(38760, -3287)
+[node name="Amber_45200_-3287" instance=ExtResource("coin") parent="."]
+position = Vector2(45200, -3287)
 
-[node name="Amber_39000_-3275" instance=ExtResource("coin") parent="."]
-position = Vector2(39000, -3275)
+[node name="Amber_45440_-3275" instance=ExtResource("coin") parent="."]
+position = Vector2(45440, -3275)
 
-[node name="Amber_39240_-3252" instance=ExtResource("coin") parent="."]
-position = Vector2(39240, -3252)
+[node name="Amber_45680_-3252" instance=ExtResource("coin") parent="."]
+position = Vector2(45680, -3252)
 
-[node name="Amber_40730_-3252" instance=ExtResource("coin") parent="."]
-position = Vector2(40730, -3252)
+[node name="Amber_47170_-3252" instance=ExtResource("coin") parent="."]
+position = Vector2(47170, -3252)
 
-[node name="Amber_40670_-3252" instance=ExtResource("coin") parent="."]
-position = Vector2(40670, -3252)
+[node name="Amber_47110_-3252" instance=ExtResource("coin") parent="."]
+position = Vector2(47110, -3252)
 
-[node name="Amber_40610_-3252" instance=ExtResource("coin") parent="."]
-position = Vector2(40610, -3252)
+[node name="Amber_47050_-3252" instance=ExtResource("coin") parent="."]
+position = Vector2(47050, -3252)
 
-[node name="Amber_40550_-3252" instance=ExtResource("coin") parent="."]
-position = Vector2(40550, -3252)
+[node name="Amber_46990_-3252" instance=ExtResource("coin") parent="."]
+position = Vector2(46990, -3252)
 
-[node name="Amber_42360_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(42360, -3262)
+[node name="Amber_48800_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(48800, -3262)
 
-[node name="Amber_42300_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(42300, -3262)
+[node name="Amber_48740_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(48740, -3262)
 
-[node name="Amber_42240_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(42240, -3262)
+[node name="Amber_48680_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(48680, -3262)
 
-[node name="Amber_42180_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(42180, -3262)
+[node name="Amber_48620_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(48620, -3262)
 
-[node name="Amber_43060_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(43060, -3262)
+[node name="Amber_49500_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(49500, -3262)
 
-[node name="Amber_43000_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(43000, -3262)
+[node name="Amber_49440_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(49440, -3262)
 
-[node name="Amber_42940_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(42940, -3262)
+[node name="Amber_49380_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(49380, -3262)
 
-[node name="Amber_42880_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(42880, -3262)
+[node name="Amber_49320_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(49320, -3262)
 
-[node name="Amber_42820_-3262" instance=ExtResource("coin") parent="."]
-position = Vector2(42820, -3262)
+[node name="Amber_49260_-3262" instance=ExtResource("coin") parent="."]
+position = Vector2(49260, -3262)
 
-[node name="Amber_44375_-3412" instance=ExtResource("coin") parent="."]
-position = Vector2(44375, -3412)
+[node name="Amber_50815_-3412" instance=ExtResource("coin") parent="."]
+position = Vector2(50815, -3412)
 
-[node name="Amber_44690_-3492" instance=ExtResource("coin") parent="."]
-position = Vector2(44690, -3492)
+[node name="Amber_51130_-3492" instance=ExtResource("coin") parent="."]
+position = Vector2(51130, -3492)
 
-[node name="Amber_43802_-3482" instance=ExtResource("coin") parent="."]
-position = Vector2(43802, -3482)
+[node name="Amber_50242_-3482" instance=ExtResource("coin") parent="."]
+position = Vector2(50242, -3482)
 
-[node name="Amber_44590_-3242" instance=ExtResource("coin") parent="."]
-position = Vector2(44590, -3242)
+[node name="Amber_51030_-3242" instance=ExtResource("coin") parent="."]
+position = Vector2(51030, -3242)
 
-[node name="Amber_44530_-3242" instance=ExtResource("coin") parent="."]
-position = Vector2(44530, -3242)
+[node name="Amber_50970_-3242" instance=ExtResource("coin") parent="."]
+position = Vector2(50970, -3242)
 
-[node name="Amber_44470_-3242" instance=ExtResource("coin") parent="."]
-position = Vector2(44470, -3242)
+[node name="Amber_50910_-3242" instance=ExtResource("coin") parent="."]
+position = Vector2(50910, -3242)
 
-[node name="Amber_44410_-3242" instance=ExtResource("coin") parent="."]
-position = Vector2(44410, -3242)
+[node name="Amber_50850_-3242" instance=ExtResource("coin") parent="."]
+position = Vector2(50850, -3242)
 
-[node name="Amber_45415_-3462" instance=ExtResource("coin") parent="."]
-position = Vector2(45415, -3462)
+[node name="Amber_51855_-3462" instance=ExtResource("coin") parent="."]
+position = Vector2(51855, -3462)
 
-[node name="Amber_45730_-3542" instance=ExtResource("coin") parent="."]
-position = Vector2(45730, -3542)
+[node name="Amber_52170_-3542" instance=ExtResource("coin") parent="."]
+position = Vector2(52170, -3542)
 
-[node name="Amber_45770_-3302" instance=ExtResource("coin") parent="."]
-position = Vector2(45770, -3302)
+[node name="Amber_52210_-3302" instance=ExtResource("coin") parent="."]
+position = Vector2(52210, -3302)
 
-[node name="Amber_45710_-3302" instance=ExtResource("coin") parent="."]
-position = Vector2(45710, -3302)
+[node name="Amber_52150_-3302" instance=ExtResource("coin") parent="."]
+position = Vector2(52150, -3302)
 
-[node name="Amber_45650_-3302" instance=ExtResource("coin") parent="."]
-position = Vector2(45650, -3302)
+[node name="Amber_52090_-3302" instance=ExtResource("coin") parent="."]
+position = Vector2(52090, -3302)
 
-[node name="Amber_45590_-3302" instance=ExtResource("coin") parent="."]
-position = Vector2(45590, -3302)
+[node name="Amber_52030_-3302" instance=ExtResource("coin") parent="."]
+position = Vector2(52030, -3302)
 
-[node name="Amber_47075_-3482" instance=ExtResource("coin") parent="."]
-position = Vector2(47075, -3482)
+[node name="Amber_53515_-3482" instance=ExtResource("coin") parent="."]
+position = Vector2(53515, -3482)
 
-[node name="Amber_47380_-3552" instance=ExtResource("coin") parent="."]
-position = Vector2(47380, -3552)
+[node name="Amber_53820_-3552" instance=ExtResource("coin") parent="."]
+position = Vector2(53820, -3552)
 
-[node name="Amber_47500_-3312" instance=ExtResource("coin") parent="."]
-position = Vector2(47500, -3312)
+[node name="Amber_53940_-3312" instance=ExtResource("coin") parent="."]
+position = Vector2(53940, -3312)
 
-[node name="Amber_47440_-3312" instance=ExtResource("coin") parent="."]
-position = Vector2(47440, -3312)
+[node name="Amber_53880_-3312" instance=ExtResource("coin") parent="."]
+position = Vector2(53880, -3312)
 
-[node name="Amber_47380_-3312" instance=ExtResource("coin") parent="."]
-position = Vector2(47380, -3312)
+[node name="Amber_53820_-3312" instance=ExtResource("coin") parent="."]
+position = Vector2(53820, -3312)
 
-[node name="Amber_47320_-3312" instance=ExtResource("coin") parent="."]
-position = Vector2(47320, -3312)
+[node name="Amber_53760_-3312" instance=ExtResource("coin") parent="."]
+position = Vector2(53760, -3312)
 
-[node name="Amber_47260_-3312" instance=ExtResource("coin") parent="."]
-position = Vector2(47260, -3312)
+[node name="Amber_53700_-3312" instance=ExtResource("coin") parent="."]
+position = Vector2(53700, -3312)
 
-[node name="Amber_49110_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(49110, -3292)
+[node name="Amber_55550_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(55550, -3292)
 
-[node name="Amber_49050_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(49050, -3292)
+[node name="Amber_55490_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(55490, -3292)
 
-[node name="Amber_48990_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(48990, -3292)
+[node name="Amber_55430_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(55430, -3292)
 
-[node name="Amber_48930_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(48930, -3292)
+[node name="Amber_55370_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(55370, -3292)
 
-[node name="Amber_50720_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(50720, -3292)
+[node name="Amber_57160_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(57160, -3292)
 
-[node name="Amber_50660_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(50660, -3292)
+[node name="Amber_57100_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(57100, -3292)
 
-[node name="Amber_50600_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(50600, -3292)
+[node name="Amber_57040_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(57040, -3292)
 
-[node name="Amber_50540_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(50540, -3292)
+[node name="Amber_56980_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(56980, -3292)
 
-[node name="Amber_51280_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(51280, -3292)
+[node name="Amber_57720_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(57720, -3292)
 
-[node name="Amber_51220_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(51220, -3292)
+[node name="Amber_57660_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(57660, -3292)
 
-[node name="Amber_51160_-3292" instance=ExtResource("coin") parent="."]
-position = Vector2(51160, -3292)
+[node name="Amber_57600_-3292" instance=ExtResource("coin") parent="."]
+position = Vector2(57600, -3292)
 
-[node name="Amber_52103_-3784" instance=ExtResource("coin") parent="."]
-position = Vector2(52103, -3784)
+[node name="Amber_58543_-3784" instance=ExtResource("coin") parent="."]
+position = Vector2(58543, -3784)
 
-[node name="Amber_52337_-3781" instance=ExtResource("coin") parent="."]
-position = Vector2(52337, -3781)
+[node name="Amber_58777_-3781" instance=ExtResource("coin") parent="."]
+position = Vector2(58777, -3781)
 
-[node name="Amber_52570_-3772" instance=ExtResource("coin") parent="."]
-position = Vector2(52570, -3772)
+[node name="Amber_59010_-3772" instance=ExtResource("coin") parent="."]
+position = Vector2(59010, -3772)
 
-[node name="Amber_52803_-3755" instance=ExtResource("coin") parent="."]
-position = Vector2(52803, -3755)
+[node name="Amber_59243_-3755" instance=ExtResource("coin") parent="."]
+position = Vector2(59243, -3755)
 
-[node name="Amber_53037_-3730" instance=ExtResource("coin") parent="."]
-position = Vector2(53037, -3730)
+[node name="Amber_59477_-3730" instance=ExtResource("coin") parent="."]
+position = Vector2(59477, -3730)
 
-[node name="Amber_54275_-3882" instance=ExtResource("coin") parent="."]
-position = Vector2(54275, -3882)
+[node name="Amber_60715_-3882" instance=ExtResource("coin") parent="."]
+position = Vector2(60715, -3882)
 
-[node name="Amber_54590_-3942" instance=ExtResource("coin") parent="."]
-position = Vector2(54590, -3942)
+[node name="Amber_61030_-3942" instance=ExtResource("coin") parent="."]
+position = Vector2(61030, -3942)
 
-[node name="Amber_53712_-3962" instance=ExtResource("coin") parent="."]
-position = Vector2(53712, -3962)
+[node name="Amber_60152_-3962" instance=ExtResource("coin") parent="."]
+position = Vector2(60152, -3962)
 
-[node name="Amber_56200_-3722" instance=ExtResource("coin") parent="."]
-position = Vector2(56200, -3722)
+[node name="Amber_64250_-3722" instance=ExtResource("coin") parent="."]
+position = Vector2(64250, -3722)
 
-[node name="Amber_56140_-3722" instance=ExtResource("coin") parent="."]
-position = Vector2(56140, -3722)
+[node name="Amber_64190_-3722" instance=ExtResource("coin") parent="."]
+position = Vector2(64190, -3722)
 
-[node name="Amber_56080_-3722" instance=ExtResource("coin") parent="."]
-position = Vector2(56080, -3722)
+[node name="Amber_64130_-3722" instance=ExtResource("coin") parent="."]
+position = Vector2(64130, -3722)
 
-[node name="Amber_56020_-3722" instance=ExtResource("coin") parent="."]
-position = Vector2(56020, -3722)
+[node name="Amber_64070_-3722" instance=ExtResource("coin") parent="."]
+position = Vector2(64070, -3722)
 
-[node name="Amber_57495_-3912" instance=ExtResource("coin") parent="."]
-position = Vector2(57495, -3912)
+[node name="Amber_65545_-3912" instance=ExtResource("coin") parent="."]
+position = Vector2(65545, -3912)
 
-[node name="Amber_57810_-3982" instance=ExtResource("coin") parent="."]
-position = Vector2(57810, -3982)
+[node name="Amber_65860_-3982" instance=ExtResource("coin") parent="."]
+position = Vector2(65860, -3982)
 
-[node name="Amber_57407_-3809" instance=ExtResource("coin") parent="."]
-position = Vector2(57407, -3809)
+[node name="Amber_65457_-3809" instance=ExtResource("coin") parent="."]
+position = Vector2(65457, -3809)
 
-[node name="Amber_57623_-3831" instance=ExtResource("coin") parent="."]
-position = Vector2(57623, -3831)
+[node name="Amber_65673_-3831" instance=ExtResource("coin") parent="."]
+position = Vector2(65673, -3831)
 
-[node name="Amber_57840_-3847" instance=ExtResource("coin") parent="."]
-position = Vector2(57840, -3847)
+[node name="Amber_65890_-3847" instance=ExtResource("coin") parent="."]
+position = Vector2(65890, -3847)
 
-[node name="Amber_58057_-3855" instance=ExtResource("coin") parent="."]
-position = Vector2(58057, -3855)
+[node name="Amber_66107_-3855" instance=ExtResource("coin") parent="."]
+position = Vector2(66107, -3855)
 
-[node name="Amber_58273_-3855" instance=ExtResource("coin") parent="."]
-position = Vector2(58273, -3855)
+[node name="Amber_66323_-3855" instance=ExtResource("coin") parent="."]
+position = Vector2(66323, -3855)
 
-[node name="Amber_59740_-3882" instance=ExtResource("coin") parent="."]
-position = Vector2(59740, -3882)
+[node name="Amber_67790_-3882" instance=ExtResource("coin") parent="."]
+position = Vector2(67790, -3882)
 
-[node name="Amber_59680_-3882" instance=ExtResource("coin") parent="."]
-position = Vector2(59680, -3882)
+[node name="Amber_67730_-3882" instance=ExtResource("coin") parent="."]
+position = Vector2(67730, -3882)
 
-[node name="Amber_59620_-3882" instance=ExtResource("coin") parent="."]
-position = Vector2(59620, -3882)
+[node name="Amber_67670_-3882" instance=ExtResource("coin") parent="."]
+position = Vector2(67670, -3882)
 
-[node name="Amber_59560_-3882" instance=ExtResource("coin") parent="."]
-position = Vector2(59560, -3882)
+[node name="Amber_67610_-3882" instance=ExtResource("coin") parent="."]
+position = Vector2(67610, -3882)
 
-[node name="Amber_61370_-3902" instance=ExtResource("coin") parent="."]
-position = Vector2(61370, -3902)
+[node name="Amber_69420_-3902" instance=ExtResource("coin") parent="."]
+position = Vector2(69420, -3902)
 
-[node name="Amber_61310_-3902" instance=ExtResource("coin") parent="."]
-position = Vector2(61310, -3902)
+[node name="Amber_69360_-3902" instance=ExtResource("coin") parent="."]
+position = Vector2(69360, -3902)
 
-[node name="Amber_61250_-3902" instance=ExtResource("coin") parent="."]
-position = Vector2(61250, -3902)
+[node name="Amber_69300_-3902" instance=ExtResource("coin") parent="."]
+position = Vector2(69300, -3902)
 
-[node name="Amber_61190_-3902" instance=ExtResource("coin") parent="."]
-position = Vector2(61190, -3902)
+[node name="Amber_69240_-3902" instance=ExtResource("coin") parent="."]
+position = Vector2(69240, -3902)
 
-[node name="Amber_61930_-3902" instance=ExtResource("coin") parent="."]
-position = Vector2(61930, -3902)
+[node name="Amber_69980_-3902" instance=ExtResource("coin") parent="."]
+position = Vector2(69980, -3902)
 
-[node name="Amber_61870_-3902" instance=ExtResource("coin") parent="."]
-position = Vector2(61870, -3902)
+[node name="Amber_69920_-3902" instance=ExtResource("coin") parent="."]
+position = Vector2(69920, -3902)
 
-[node name="Amber_61810_-3902" instance=ExtResource("coin") parent="."]
-position = Vector2(61810, -3902)
+[node name="Amber_69860_-3902" instance=ExtResource("coin") parent="."]
+position = Vector2(69860, -3902)
 
-[node name="Amber_63215_-4082" instance=ExtResource("coin") parent="."]
-position = Vector2(63215, -4082)
+[node name="Amber_71265_-4082" instance=ExtResource("coin") parent="."]
+position = Vector2(71265, -4082)
 
-[node name="Amber_63520_-4142" instance=ExtResource("coin") parent="."]
-position = Vector2(63520, -4142)
+[node name="Amber_71570_-4142" instance=ExtResource("coin") parent="."]
+position = Vector2(71570, -4142)
 
-[node name="Amber_62652_-4152" instance=ExtResource("coin") parent="."]
-position = Vector2(62652, -4152)
+[node name="Amber_70702_-4152" instance=ExtResource("coin") parent="."]
+position = Vector2(70702, -4152)
 
-[node name="Amber_66325_-4542" instance=ExtResource("coin") parent="."]
-position = Vector2(66325, -4542)
+[node name="Amber_72675_-4542" instance=ExtResource("coin") parent="."]
+position = Vector2(72675, -4542)
 
-[node name="Amber_66640_-4612" instance=ExtResource("coin") parent="."]
-position = Vector2(66640, -4612)
+[node name="Amber_72990_-4612" instance=ExtResource("coin") parent="."]
+position = Vector2(72990, -4612)
 
-[node name="Amber_68950_-4922" instance=ExtResource("coin") parent="."]
-position = Vector2(68950, -4922)
+[node name="Amber_75300_-4922" instance=ExtResource("coin") parent="."]
+position = Vector2(75300, -4922)
 
-[node name="Amber_68890_-4922" instance=ExtResource("coin") parent="."]
-position = Vector2(68890, -4922)
+[node name="Amber_75240_-4922" instance=ExtResource("coin") parent="."]
+position = Vector2(75240, -4922)
 
-[node name="Amber_68830_-4922" instance=ExtResource("coin") parent="."]
-position = Vector2(68830, -4922)
+[node name="Amber_75180_-4922" instance=ExtResource("coin") parent="."]
+position = Vector2(75180, -4922)
 
-[node name="Amber_68770_-4922" instance=ExtResource("coin") parent="."]
-position = Vector2(68770, -4922)
+[node name="Amber_75120_-4922" instance=ExtResource("coin") parent="."]
+position = Vector2(75120, -4922)
 
-[node name="Amber_68710_-4922" instance=ExtResource("coin") parent="."]
-position = Vector2(68710, -4922)
+[node name="Amber_75060_-4922" instance=ExtResource("coin") parent="."]
+position = Vector2(75060, -4922)
 
 [node name="FieldRecord0" type="Node2D" parent="Map/Records"]
-position = Vector2(2940, -60)
+position = Vector2(3070, -60)
 script = ExtResource("lore")
 texture = ExtResource("comms")
 alien = false
@@ -5668,7 +5534,13 @@ tech = true
 reach = 96.0
 archive_id = "v_manifest"
 title = "ASTRA-4  /  RELIEF FLIGHT 06"
-text = "Seats fitted, six. Persons aboard, one.\n\nOne ember in the brazier and three lamps round the door. Take an ember and light them in the order cut into the wall: west, then east, then the middle. A lamp lit out of turn puts them all out.\n\nI asked for a tug. Dispatch sent the school bus. The kids left paper stars stuck to the windows.\n\nSenn, night pilot."
+text = "Seats fitted, six. Persons aboard, one.
+
+The bus hangs on two springs. Your weight on a brass treadle lifts the shutter in the roof above it, and nothing else will. Fly the little drone up through the open flue, take the cold seed above the roof and bring it down to a cabin. The seeds are crossed: the east seed thaws the west row, and the west seed the east.
+
+I asked for a tug. Dispatch sent the school bus. The kids left paper stars stuck to the windows.
+
+Senn, night pilot."
 prompt_text = "F - PLAY RECORDER"
 
 [node name="RecordArt" type="Sprite2D" parent="Map/Records/FieldRecord0" groups=["vulcan_editor_preview"]]
@@ -5677,7 +5549,7 @@ scale = Vector2(2, 2)
 offset = Vector2(0, -27)
 
 [node name="FieldRecord1" type="Node2D" parent="Map/Records"]
-position = Vector2(14600, -870)
+position = Vector2(16340, -870)
 script = ExtResource("lore")
 texture = ExtResource("slate")
 alien = true
@@ -5685,7 +5557,9 @@ tech = false
 reach = 96.0
 archive_id = "v_nursery"
 title = "UNDER THE NURSERY WINDOW"
-text = "One cup of cold water for every pair of wings. A stroke of a valve moves two cups along its pipe, no more than the source holds or the target takes. Set the three tanks to two, one and three.\n\nWe counted them every morning. They never sat still."
+text = "One cup of cold water for every pair of wings. A stroke of the plunger moves two cups along the hose the drone is clamped to, no more and no less, and no tank takes more than its cap. When the middle tank reaches its third mark the shutters lift. Look through the glass from above before you divide the water: two at the west pipe, one at the middle, three at the east.
+
+We counted them every morning. They never sat still."
 prompt_text = "F - READ THE SLATE"
 
 [node name="RecordArt" type="Sprite2D" parent="Map/Records/FieldRecord1" groups=["vulcan_editor_preview"]]
@@ -5694,7 +5568,7 @@ scale = Vector2(2, 2)
 offset = Vector2(0, -27)
 
 [node name="FieldRecord2" type="Node2D" parent="Map/Records"]
-position = Vector2(23680, -1530)
+position = Vector2(27030, -1530)
 script = ExtResource("lore")
 texture = ExtResource("slate")
 alien = true
@@ -5702,7 +5576,9 @@ tech = false
 reach = 96.0
 archive_id = "v_choir"
 title = "GLASSWORKER'S BENCH"
-text = "Each bell carries a mark. Ring a bell and its mark joins the sum; two marks that meet cancel out. Ring the bells so the sum left over is the mark cut into the wall.\n\nLeave the last window for the one who has no wings."
+text = "Touch a bell and its light stays on your wings. Strike the glass below. Where two lights meet they cancel. From behind the glass everything is reversed.
+
+Each step has its own bell: the first bell for the first answer, the second for the second, the third for the third. The wings you counted at the foundry are the wings that answer here. Leave the last window for the one who has no wings."
 prompt_text = "F - READ THE SLATE"
 
 [node name="RecordArt" type="Sprite2D" parent="Map/Records/FieldRecord2" groups=["vulcan_editor_preview"]]
@@ -5711,7 +5587,7 @@ scale = Vector2(2, 2)
 offset = Vector2(0, -27)
 
 [node name="FieldRecord3" type="Node2D" parent="Map/Records"]
-position = Vector2(34580, -2740)
+position = Vector2(39540, -2740)
 script = ExtResource("lore")
 texture = ExtResource("comms")
 alien = false
@@ -5719,7 +5595,13 @@ tech = true
 reach = 96.0
 archive_id = "v_lamp"
 title = "ASTRA-4  /  SENN'S POCKET RECORDER"
-text = "The lamp throws a ray along the kiln wall. Each mirror turns it a quarter turn. Turn the three mirrors so the ray lands in the gold bowl at the bottom of the wall.\n\nRescue spotted my flashers. I'm going up on the winch.\n\nThere's a little thing on my sleeve. Every time my lamp blinks, she blinks back. I've put her on the sill with the others.\n\nSomeone please come back for the lamp."
+text = "The glass over the foundry is a heliograph. The lamp throws a ray; a mirror turns it, a lens takes it. Set the two mirrors and the lens so the ray lands in the gold receiver and the film behind it takes a frame. The upper plate first, then the lower.
+
+Rescue spotted my flashers. I'm going up on the winch.
+
+There's a little thing on my sleeve. Every time my lamp blinks, she blinks back. I've put her on the sill with the others.
+
+Someone please come back for the lamp."
 prompt_text = "F - PLAY RECORDER"
 
 [node name="RecordArt" type="Sprite2D" parent="Map/Records/FieldRecord3" groups=["vulcan_editor_preview"]]
@@ -5728,7 +5610,7 @@ scale = Vector2(2, 2)
 offset = Vector2(0, -27)
 
 [node name="FieldRecord4" type="Node2D" parent="Map/Records"]
-position = Vector2(54020, -3680)
+position = Vector2(60590, -3680)
 script = ExtResource("lore")
 texture = ExtResource("slate")
 alien = true
@@ -5736,7 +5618,11 @@ tech = false
 reach = 96.0
 archive_id = "v_route"
 title = "A CARVING BESIDE THE FLUE"
-text = "Three vents in the wall and three valves under them. Turning a valve opens its own vent and the one beside it. Light all three.\n\nOur young fly yesterday's path. We flew it for them in the light, then put out the lamps.\n\nTwo at the rafters. One beneath the lip. Three at the far end. Never take them through the fire."
+text = "Our young fly yesterday's path. We flew it for them in the light, then put out the lamps.
+
+Two at the rafters. One beneath the lip. Three at the far end. Never take them through the fire.
+
+The engine at the crown is the same glass turned to the sun: the source can be lifted or lowered, the lens will not turn until a cold seed has charged it, and the veil opens only under your weight."
 prompt_text = "F - READ THE SLATE"
 
 [node name="RecordArt" type="Sprite2D" parent="Map/Records/FieldRecord4" groups=["vulcan_editor_preview"]]
@@ -5744,44 +5630,683 @@ texture = ExtResource("slate")
 scale = Vector2(2, 2)
 offset = Vector2(0, -27)
 
-[node name="FieldRecord5" type="Node2D" parent="Map/Records"]
-position = Vector2(63940, -4390)
-script = ExtResource("lore")
-texture = ExtResource("slate")
-alien = true
-tech = false
-reach = 96.0
-archive_id = "v_flue"
-title = "THE FLUE RUN"
-text = "Q launches the remote from its dock. Steer it with the movement keys; F lifts an ember out of the hopper or sets it in a kiln mouth. The wall between them has one flue in it, and two steam jets sweep the room in turn. Carry three embers through to the three mouths.\n\nSomeone still has to fly the little one up to the lamp."
-prompt_text = "F - READ THE SLATE"
+[node name="Engine0" type="Node2D" parent="."]
+position = Vector2(3410, -60)
+script = ExtResource("works")
+kind = 0
 
-[node name="RecordArt" type="Sprite2D" parent="Map/Records/FieldRecord5" groups=["vulcan_editor_preview"]]
-texture = ExtResource("slate")
-scale = Vector2(2, 2)
-offset = Vector2(0, -27)
+[node name="MachineryPreview" type="Sprite2D" parent="Engine0" groups=["vulcan_editor_preview"]]
+texture = ExtResource("machine0")
+centered = false
+position = Vector2(-65.3, -826)
+scale = Vector2(1.058, 1.058)
 
-[node name="Room0" type="Node2D" parent="."]
-position = Vector2(3280, -60)
-script = ExtResource("room0")
+[node name="Terrain" type="Node2D" parent="Engine0"]
 
-[node name="Room1" type="Node2D" parent="."]
-position = Vector2(14940, -870)
-script = ExtResource("room1")
+[node name="Lava" type="Node2D" parent="Engine0"]
 
-[node name="Room2" type="Node2D" parent="."]
-position = Vector2(24020, -1530)
-script = ExtResource("room2")
+[node name="Span0" type="StaticBody2D" parent="Engine0"]
+position = Vector2(557, -88)
+collision_layer = 0
 
-[node name="Room3" type="Node2D" parent="."]
-position = Vector2(34920, -2740)
-script = ExtResource("room3")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/Span0"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
 
-[node name="Room4" type="Node2D" parent="."]
-position = Vector2(54360, -3680)
-script = ExtResource("room4")
+[node name="Span1" type="StaticBody2D" parent="Engine0"]
+position = Vector2(1457, -88)
+collision_layer = 0
 
-[node name="Room5" type="Node2D" parent="."]
-position = Vector2(64280, -4390)
-script = ExtResource("room5")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/Span1"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="ExitGate" type="StaticBody2D" parent="Engine0"]
+position = Vector2(2050, -1400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/ExitGate"]
+position = Vector2(28, 715)
+shape = SubResource("Box2")
+
+[node name="Controls" type="Node2D" parent="Engine0"]
+
+[node name="Ground0" type="Marker2D" parent="Engine0/Controls"]
+position = Vector2(240, 0)
+
+[node name="Ground1" type="Marker2D" parent="Engine0/Controls"]
+position = Vector2(1120, 0)
+
+[node name="Socket0" type="Marker2D" parent="Engine0/Controls"]
+position = Vector2(560, -520)
+
+[node name="Socket1" type="Marker2D" parent="Engine0/Controls"]
+position = Vector2(1510, -520)
+
+[node name="Socket2" type="Marker2D" parent="Engine0/Controls"]
+position = Vector2(670, -157)
+
+[node name="Socket3" type="Marker2D" parent="Engine0/Controls"]
+position = Vector2(1570, -157)
+
+[node name="Basalt006" type="StaticBody2D" parent="Engine0/Terrain"]
+position = Vector2(0, 0)
+metadata/order = 6
+metadata/district = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/Terrain/Basalt006"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine0/Terrain/Basalt006"]
+script = ExtResource("surface")
+style = 0
+district = 0
+
+[node name="Basalt007" type="StaticBody2D" parent="Engine0/Terrain"]
+position = Vector2(920, 0)
+metadata/order = 7
+metadata/district = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/Terrain/Basalt007"]
+position = Vector2(200, 750)
+shape = SubResource("Box10")
+
+[node name="Art" type="Node2D" parent="Engine0/Terrain/Basalt007"]
+script = ExtResource("surface")
+style = 0
+district = 0
+
+[node name="Basalt008" type="StaticBody2D" parent="Engine0/Terrain"]
+position = Vector2(1820, 0)
+metadata/order = 8
+metadata/district = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/Terrain/Basalt008"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine0/Terrain/Basalt008"]
+script = ExtResource("surface")
+style = 0
+district = 0
+
+[node name="Pool004" type="Area2D" parent="Engine0/Lava"]
+position = Vector2(420, 116)
+collision_layer = 0
+metadata/order = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/Lava/Pool004"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine0/Lava/Pool004"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Pool005" type="Area2D" parent="Engine0/Lava"]
+position = Vector2(1320, 116)
+collision_layer = 0
+metadata/order = 5
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine0/Lava/Pool005"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine0/Lava/Pool005"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Engine1" type="Node2D" parent="."]
+position = Vector2(16680, -870)
+script = ExtResource("works")
+kind = 1
+
+[node name="MachineryPreview" type="Sprite2D" parent="Engine1" groups=["vulcan_editor_preview"]]
+texture = ExtResource("machine1")
+centered = false
+position = Vector2(-65.3, -826)
+scale = Vector2(1.058, 1.058)
+
+[node name="Terrain" type="Node2D" parent="Engine1"]
+
+[node name="Lava" type="Node2D" parent="Engine1"]
+
+[node name="Span0" type="StaticBody2D" parent="Engine1"]
+position = Vector2(557, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/Span0"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="Span1" type="StaticBody2D" parent="Engine1"]
+position = Vector2(1457, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/Span1"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="ExitGate" type="StaticBody2D" parent="Engine1"]
+position = Vector2(2050, -1400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/ExitGate"]
+position = Vector2(28, 715)
+shape = SubResource("Box2")
+
+[node name="Controls" type="Node2D" parent="Engine1"]
+
+[node name="Ground0" type="Marker2D" parent="Engine1/Controls"]
+position = Vector2(170, 0)
+
+[node name="Ground1" type="Marker2D" parent="Engine1/Controls"]
+position = Vector2(340, 0)
+
+[node name="Ground2" type="Marker2D" parent="Engine1/Controls"]
+position = Vector2(1020, 0)
+
+[node name="Ground3" type="Marker2D" parent="Engine1/Controls"]
+position = Vector2(1210, 0)
+
+[node name="Socket0" type="Marker2D" parent="Engine1/Controls"]
+position = Vector2(480, -425)
+
+[node name="Socket1" type="Marker2D" parent="Engine1/Controls"]
+position = Vector2(1090, -495)
+
+[node name="Socket2" type="Marker2D" parent="Engine1/Controls"]
+position = Vector2(1700, -425)
+
+[node name="Basalt035" type="StaticBody2D" parent="Engine1/Terrain"]
+position = Vector2(0, 0)
+metadata/order = 35
+metadata/district = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/Terrain/Basalt035"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine1/Terrain/Basalt035"]
+script = ExtResource("surface")
+style = 0
+district = 2
+
+[node name="Basalt036" type="StaticBody2D" parent="Engine1/Terrain"]
+position = Vector2(920, 0)
+metadata/order = 36
+metadata/district = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/Terrain/Basalt036"]
+position = Vector2(200, 750)
+shape = SubResource("Box10")
+
+[node name="Art" type="Node2D" parent="Engine1/Terrain/Basalt036"]
+script = ExtResource("surface")
+style = 0
+district = 2
+
+[node name="Basalt037" type="StaticBody2D" parent="Engine1/Terrain"]
+position = Vector2(1820, 0)
+metadata/order = 37
+metadata/district = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/Terrain/Basalt037"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine1/Terrain/Basalt037"]
+script = ExtResource("surface")
+style = 0
+district = 2
+
+[node name="Pool028" type="Area2D" parent="Engine1/Lava"]
+position = Vector2(420, 116)
+collision_layer = 0
+metadata/order = 28
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/Lava/Pool028"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine1/Lava/Pool028"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Pool029" type="Area2D" parent="Engine1/Lava"]
+position = Vector2(1320, 116)
+collision_layer = 0
+metadata/order = 29
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine1/Lava/Pool029"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine1/Lava/Pool029"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Engine2" type="Node2D" parent="."]
+position = Vector2(27370, -1530)
+script = ExtResource("works")
+kind = 2
+
+[node name="MachineryPreview" type="Sprite2D" parent="Engine2" groups=["vulcan_editor_preview"]]
+texture = ExtResource("machine2")
+centered = false
+position = Vector2(-65.3, -826)
+scale = Vector2(1.058, 1.058)
+
+[node name="Terrain" type="Node2D" parent="Engine2"]
+
+[node name="Lava" type="Node2D" parent="Engine2"]
+
+[node name="Span0" type="StaticBody2D" parent="Engine2"]
+position = Vector2(557, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/Span0"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="Span1" type="StaticBody2D" parent="Engine2"]
+position = Vector2(1457, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/Span1"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="ExitGate" type="StaticBody2D" parent="Engine2"]
+position = Vector2(2050, -1400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/ExitGate"]
+position = Vector2(28, 715)
+shape = SubResource("Box2")
+
+[node name="Controls" type="Node2D" parent="Engine2"]
+
+[node name="Ground0" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(75, 0)
+
+[node name="Ground1" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(220, 0)
+
+[node name="Ground2" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(365, 0)
+
+[node name="Ground3" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(985, 0)
+
+[node name="Ground4" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(1120, 0)
+
+[node name="Ground5" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(1255, 0)
+
+[node name="Socket0" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(330, -462)
+
+[node name="Socket1" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(1120, -490)
+
+[node name="Socket2" type="Marker2D" parent="Engine2/Controls"]
+position = Vector2(1760, -460)
+
+[node name="Basalt056" type="StaticBody2D" parent="Engine2/Terrain"]
+position = Vector2(0, 0)
+metadata/order = 56
+metadata/district = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/Terrain/Basalt056"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine2/Terrain/Basalt056"]
+script = ExtResource("surface")
+style = 0
+district = 3
+
+[node name="Basalt057" type="StaticBody2D" parent="Engine2/Terrain"]
+position = Vector2(920, 0)
+metadata/order = 57
+metadata/district = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/Terrain/Basalt057"]
+position = Vector2(200, 750)
+shape = SubResource("Box10")
+
+[node name="Art" type="Node2D" parent="Engine2/Terrain/Basalt057"]
+script = ExtResource("surface")
+style = 0
+district = 3
+
+[node name="Basalt058" type="StaticBody2D" parent="Engine2/Terrain"]
+position = Vector2(1820, 0)
+metadata/order = 58
+metadata/district = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/Terrain/Basalt058"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine2/Terrain/Basalt058"]
+script = ExtResource("surface")
+style = 0
+district = 3
+
+[node name="Pool045" type="Area2D" parent="Engine2/Lava"]
+position = Vector2(420, 116)
+collision_layer = 0
+metadata/order = 45
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/Lava/Pool045"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine2/Lava/Pool045"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Pool046" type="Area2D" parent="Engine2/Lava"]
+position = Vector2(1320, 116)
+collision_layer = 0
+metadata/order = 46
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine2/Lava/Pool046"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine2/Lava/Pool046"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Engine3" type="Node2D" parent="."]
+position = Vector2(39880, -2740)
+script = ExtResource("works")
+kind = 3
+
+[node name="MachineryPreview" type="Sprite2D" parent="Engine3" groups=["vulcan_editor_preview"]]
+texture = ExtResource("machine3")
+centered = false
+position = Vector2(-65.3, -826)
+scale = Vector2(1.058, 1.058)
+
+[node name="Terrain" type="Node2D" parent="Engine3"]
+
+[node name="Lava" type="Node2D" parent="Engine3"]
+
+[node name="Span0" type="StaticBody2D" parent="Engine3"]
+position = Vector2(557, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/Span0"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="Span1" type="StaticBody2D" parent="Engine3"]
+position = Vector2(1457, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/Span1"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="ExitGate" type="StaticBody2D" parent="Engine3"]
+position = Vector2(2050, -1400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/ExitGate"]
+position = Vector2(28, 715)
+shape = SubResource("Box2")
+
+[node name="Controls" type="Node2D" parent="Engine3"]
+
+[node name="Ground0" type="Marker2D" parent="Engine3/Controls"]
+position = Vector2(170, 0)
+
+[node name="Ground1" type="Marker2D" parent="Engine3/Controls"]
+position = Vector2(340, 0)
+
+[node name="Ground2" type="Marker2D" parent="Engine3/Controls"]
+position = Vector2(1020, 0)
+
+[node name="Ground3" type="Marker2D" parent="Engine3/Controls"]
+position = Vector2(1210, 0)
+
+[node name="Basalt082" type="StaticBody2D" parent="Engine3/Terrain"]
+position = Vector2(0, 0)
+metadata/order = 82
+metadata/district = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/Terrain/Basalt082"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine3/Terrain/Basalt082"]
+script = ExtResource("surface")
+style = 0
+district = 4
+
+[node name="Basalt083" type="StaticBody2D" parent="Engine3/Terrain"]
+position = Vector2(920, 0)
+metadata/order = 83
+metadata/district = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/Terrain/Basalt083"]
+position = Vector2(200, 750)
+shape = SubResource("Box10")
+
+[node name="Art" type="Node2D" parent="Engine3/Terrain/Basalt083"]
+script = ExtResource("surface")
+style = 0
+district = 4
+
+[node name="Basalt084" type="StaticBody2D" parent="Engine3/Terrain"]
+position = Vector2(1820, 0)
+metadata/order = 84
+metadata/district = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/Terrain/Basalt084"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine3/Terrain/Basalt084"]
+script = ExtResource("surface")
+style = 0
+district = 4
+
+[node name="Pool067" type="Area2D" parent="Engine3/Lava"]
+position = Vector2(420, 116)
+collision_layer = 0
+metadata/order = 67
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/Lava/Pool067"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine3/Lava/Pool067"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Pool068" type="Area2D" parent="Engine3/Lava"]
+position = Vector2(1320, 116)
+collision_layer = 0
+metadata/order = 68
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine3/Lava/Pool068"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine3/Lava/Pool068"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Engine4" type="Node2D" parent="."]
+position = Vector2(60930, -3680)
+script = ExtResource("works")
+kind = 4
+
+[node name="MachineryPreview" type="Sprite2D" parent="Engine4" groups=["vulcan_editor_preview"]]
+texture = ExtResource("machine4")
+centered = false
+position = Vector2(-65.3, -826)
+scale = Vector2(1.058, 1.058)
+
+[node name="Terrain" type="Node2D" parent="Engine4"]
+
+[node name="Lava" type="Node2D" parent="Engine4"]
+
+[node name="Span0" type="StaticBody2D" parent="Engine4"]
+position = Vector2(557, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/Span0"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="Span1" type="StaticBody2D" parent="Engine4"]
+position = Vector2(1457, -88)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/Span1"]
+position = Vector2(113, 13)
+shape = SubResource("Box1")
+one_way_collision = true
+
+[node name="ExitGate" type="StaticBody2D" parent="Engine4"]
+position = Vector2(2050, -1400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/ExitGate"]
+position = Vector2(28, 715)
+shape = SubResource("Box2")
+
+[node name="Controls" type="Node2D" parent="Engine4"]
+
+[node name="Ground0" type="Marker2D" parent="Engine4/Controls"]
+position = Vector2(170, 0)
+
+[node name="Ground1" type="Marker2D" parent="Engine4/Controls"]
+position = Vector2(340, 0)
+
+[node name="Ground2" type="Marker2D" parent="Engine4/Controls"]
+position = Vector2(1020, 0)
+
+[node name="Ground3" type="Marker2D" parent="Engine4/Controls"]
+position = Vector2(1210, 0)
+
+[node name="Basalt114" type="StaticBody2D" parent="Engine4/Terrain"]
+position = Vector2(0, 0)
+metadata/order = 114
+metadata/district = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/Terrain/Basalt114"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine4/Terrain/Basalt114"]
+script = ExtResource("surface")
+style = 0
+district = 5
+
+[node name="Basalt115" type="StaticBody2D" parent="Engine4/Terrain"]
+position = Vector2(920, 0)
+metadata/order = 115
+metadata/district = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/Terrain/Basalt115"]
+position = Vector2(200, 750)
+shape = SubResource("Box10")
+
+[node name="Art" type="Node2D" parent="Engine4/Terrain/Basalt115"]
+script = ExtResource("surface")
+style = 0
+district = 5
+
+[node name="Basalt116" type="StaticBody2D" parent="Engine4/Terrain"]
+position = Vector2(1820, 0)
+metadata/order = 116
+metadata/district = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/Terrain/Basalt116"]
+position = Vector2(210, 750)
+shape = SubResource("Box9")
+
+[node name="Art" type="Node2D" parent="Engine4/Terrain/Basalt116"]
+script = ExtResource("surface")
+style = 0
+district = 5
+
+[node name="Pool095" type="Area2D" parent="Engine4/Lava"]
+position = Vector2(420, 116)
+collision_layer = 0
+metadata/order = 95
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/Lava/Pool095"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine4/Lava/Pool095"]
+script = ExtResource("surface")
+style = 2
+district = 0
+
+[node name="Pool096" type="Area2D" parent="Engine4/Lava"]
+position = Vector2(1320, 116)
+collision_layer = 0
+metadata/order = 96
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Engine4/Lava/Pool096"]
+position = Vector2(250, 800)
+shape = SubResource("Box80")
+
+[node name="Art" type="Node2D" parent="Engine4/Lava/Pool096"]
+script = ExtResource("surface")
+style = 2
+district = 0
 

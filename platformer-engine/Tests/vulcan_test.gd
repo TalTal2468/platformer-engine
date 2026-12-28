@@ -22,12 +22,14 @@ func run():
 	var authored=load("res://vulcan.tscn").instantiate()
 	var shelves=authored.get_node("Map/Terrain").get_child_count()
 	var pools=authored.get_node("Map/Lava").get_child_count()
-	check(authored.get_node("Map/Checkpoints").get_child_count()==27,"27 saved checkpoints before _ready")
-	check(authored.get_node("Map/Records").get_child_count()==6,"6 saved lore terminals")
-	for i in 6:
-		var room=authored.get_node("Room%d"%i)
-		check(room.get_script()!=null and room.get_script().resource_path.begins_with("res://Vulcan/rooms/"),"saved room %d script"%i)
-	check(shelves==117 and pools==71,"all saved terrain and lava before _ready")
+	check(authored.get_node("Map/Checkpoints").get_child_count()==25,"25 saved checkpoints before _ready")
+	check(authored.get_node("Map/Records").get_child_count()==5,"5 saved lore terminals")
+	for i in 5:
+		var chamber=authored.get_node("Engine%d"%i)
+		shelves+=chamber.get_node("Terrain").get_child_count()
+		pools+=chamber.get_node("Lava").get_child_count()
+		check(chamber.get_node("ExitGate/CollisionShape2D").shape!=null and chamber.get_node("MachineryPreview").texture!=null,"saved chamber %d collision and art"%i)
+	check(shelves==124 and pools==81,"all saved terrain and lava before _ready")
 	var coin_count=0
 	for child in authored.get_children():
 		if child.scene_file_path=="res://coin.tscn":coin_count+=1
@@ -74,11 +76,11 @@ func run():
 	p.position=w.pools[4].position+Vector2(50,25)
 	await frames(130)
 	check(p.position.distance_to(spawn)<10 and not p.is_dead,"lava respawn")
-	check(w.x>=60000 and w.x<=75000 and w.zones.size()==7,"route scale")
+	check(w.x>=70000 and w.x<=80000 and w.zones.size()==7,"route scale")
 	check(w.ledges.size()>=60 and w.sights.size()==14,"upper decks and two slates a district")
 	check(w.lifts.size()==8 and w.glass.size()==2,"eight steam lifts and two glass walls")
 	for i in w.locks.size():
-		check(w.story.terminals[i].position.distance_to(w.locks[i].position)<500,"a record beside "+w.locks[i].title())
+		check(w.story.terminals[i].position.distance_to(w.locks[i].position)<500,"a record beside "+w.locks[i].TITLES[i])
 	var slabs=w.shelves.map(func(s):return s[0])
 	slabs.sort_custom(func(a,b):return a.position.x<b.position.x)
 	var reachable=true
@@ -111,98 +113,124 @@ func run():
 						todo.append(nxt)
 		if not across: reachable=false
 	check(reachable,"every gap, plate and rise is one the cadet can jump")
-	check(w.locks.size()==6,"six hand-built rooms")
+	check(w.locks.size()==5,"five live works")
 	for m in w.locks:
-		check(not m.solved and m.title()!="","closed "+m.title())
-	var room_eye=load("res://Field/puzzle_eye.gd").new()
-	room_eye.survey(w)
+		check(m.barrier.collision_layer!=0 and not m.solved,"closed "+m.TITLES[m.kind])
+		check(m.decks.all(func(d):return d.collision_layer==0),"no phantom spans")
+	var spring=w.locks[0]
+	w.travel(spring.position+Vector2(340,0))
+	await frames(20)
+	spring.change_focus()
+	check(spring.flying and not p.can_move,"cadet anchors drone")
+	for i in 60:spring.fly(Vector2.UP,1.0/60)
+	check(spring.drone.y>=-320,"sealed roof")
+	spring.disengage()
+	check(p.can_move and not spring.parked and p.camera.is_current(),"release and recall")
+	w.travel(spring.position+Vector2(240,0))
+	await frames(16)
+	spring.change_focus()
+	for i in 60:spring.fly(Vector2.UP,1.0/60)
+	check(spring.drone.y< -320,"weight opens flue")
+	spring.release()
+	check(spring.parked and p.can_move,"drone holds position")
+	spring.disengage()
+	check(spring.sockets()==[spring.MOTES[1],spring.MOLDS[0]],"seeds are crossed")
+	spring.drone=spring.MOTES[0]
+	spring.remote_action()
+	check(spring.cargo<0,"the near seed is not this cabin's")
+	spring.drone=spring.MOTES[1]
+	spring.remote_action()
+	check(spring.cargo==0,"the far seed is")
+	spring.disengage()
+	var tide=w.locks[1]
+	tide.ground_action(0)
+	check(tide.liquid==[6,0,0],"disconnected piston has no effect")
+	var states=[[6,0,0]]
+	var cursor=0
+	while cursor<states.size():
+		var state=states[cursor]
+		for i in 6:
+			var next=tide.transfer(state,i>>1,i%2==1)
+			if next not in states:states.append(next)
+			if next[0]+next[1]+next[2]!=6:check(false,"lost water")
+		cursor+=1
+	check(states.size()==19,"all flow states conserve six units")
+	for phase in 2:
+		tide.phase=phase
+		for state in states:
+			tide.liquid=state
+			var path=tide.flow_path()
+			var result=state
+			for i in path:result=tide.transfer(result,i>>1,i%2==1)
+			check(result[1]==3 if phase==0 else result==[2,1,3],"recover %s in phase %d"%[state,phase])
+	tide.phase=0
+	tide.liquid=[6,0,0]
+	var choir=w.locks[2]
+	choir.ground_action(0)
+	check(choir.chord==0,"empty key rejected")
+	choir.tone=2
+	choir.ground_action(1)
+	check(choir.chord==0 and choir.tone==2,"mistakes retain imprint")
+	choir.tone=0
+	choir.ground_action(1)
+	choir.ground_action(2)
+	check(choir.chord==1 and choir.tone==-1,"one imprint per strike")
+	for index in [3,4]:
+		var optics=w.locks[index]
+		var solutions=[0,0]
+		for a in 2:
+			for b in 2:
+				optics.hinges=[a,b]
+				for socket in range(-1,3):
+					optics.dock=socket
+					for turn in [1,2]:
+						optics.tilt=turn
+						optics.trace()
+						if optics.light_exit in [0,2]:
+							solutions[optics.light_exit>>1]+=1
+							if socket<0:check(false,"cannot bypass drone")
+		check(solutions==[1,1],"unique optical paths "+str(index))
+		optics.disengage()
+		optics.ground_action(1)
+		check(optics.phase==0,"empty lock rejected")
+	var sun=w.locks[4]
+	sun.drone=sun.cell(2)
+	sun.remote_action()
+	check(sun.dock==-1,"a bare drone cannot reflect the eclipse")
+	var eye=load("res://Field/puzzle_eye.gd").new()
+	eye.survey(w)
 	for m in w.locks:
-		var room_reader=room_eye.READERS.get(m.get_script().get_global_name(),"")
-		check(room_reader!="","ojos knows "+m.title())
-		var room_read=room_eye.read([m,room_reader])
-		check(room_read.get("title","")==m.title() and room_read.get("goal","")!="" and room_read.get("steps",[]).size()>0 and room_read.get("of",0)>0,"ojos reads "+m.title())
-	# THE EMBER LAMPS: an ember from the brazier, then the lamps in the carved order
-	var lamps=w.locks[0]
-	w.travel(lamps.position+Vector2(560,-25))
-	await frames(10)
-	await interact()
-	check(lamps.carrying,"ember taken from the brazier")
-	w.travel(lamps.position+Vector2(710,-25))
-	await frames(10)
-	await interact()
-	check(lamps.next==0 and not lamps.carrying,"a lamp out of turn puts them all out")
-	for spot in [Vector2(560,-25),Vector2(150,-25),Vector2(560,-25),Vector2(710,-25),Vector2(560,-25),Vector2(430,-25)]:
-		w.travel(lamps.position+spot)
-		await frames(10)
-		await interact()
-	check(lamps.solved and lamps.next==3,"the ember lamps burn in the carved order")
-	# THE CINDER CISTERNS: a stroke moves two cups along the pipe, never past a cap
-	var cisterns=w.locks[1]
-	for spot in [Vector2(305,-25),Vector2(305,-25)]:
-		w.travel(cisterns.position+spot)
-		await frames(10)
-		await interact()
-	check(roundi(cisterns.liquid[0])==2 and roundi(cisterns.liquid[1])==4,"two strokes lift the west tank to four")
-	for spot in [Vector2(555,-25),Vector2(555,-25)]:
-		w.travel(cisterns.position+spot)
-		await frames(10)
-		await interact()
-	check(cisterns.solved and roundi(cisterns.liquid[0])==2 and roundi(cisterns.liquid[1])==1 and roundi(cisterns.liquid[2])==3,"the cisterns hold two, one, three")
-	# THE BELL FOUNDRY: ringed marks add, two that meet cancel
-	var bells=w.locks[2]
-	w.travel(bells.position+Vector2(170,-25))
-	await frames(10)
-	await interact()
-	check(bells.sum()==1,"one bell leaves its own mark")
-	w.travel(bells.position+Vector2(670,-25))
-	await frames(10)
-	await interact()
-	check(bells.solved and bells.sum()==9,"the west and the east bell leave the wall's mark")
-	# THE KILN MIRRORS: the lamp's ray turns a quarter at each mirror
-	var kilns=w.locks[3]
-	w.travel(kilns.position+Vector2(340,-25))
-	await frames(10)
-	await interact()
-	check(kilns.tilt==[0,1,0],"the lower mirror turns")
-	for spot in [Vector2(440,-25),Vector2(800,-25)]:
-		w.travel(kilns.position+spot)
-		await frames(10)
-		await interact()
-	check(kilns.solved and kilns.tilt==[0,0,1],"the ray lands in the gold bowl")
-	# THE VENT VALVES: a valve turns its own vent and the one beside it
-	var vents=w.locks[4]
-	w.travel(vents.position+Vector2(290,-25))
-	await frames(10)
-	await interact()
-	check(vents.hot==[true,false,false],"the west valve opens the west vent")
-	w.travel(vents.position+Vector2(550,-25))
-	await frames(10)
-	await interact()
-	check(vents.solved and vents.hot==[true,true,true],"all three vents are hot")
-	# THE FLUE RUN: the drone's room - Q launches it, F takes an ember and fills a kiln mouth
-	var flue=w.locks[5]
-	w.travel(flue.position+Vector2(110,-25))
-	await frames(30)
-	check(w.prompt.begins_with("Q"),"the dock offers the launch")
-	var key=InputEventKey.new()
-	key.physical_keycode=KEY_Q
-	key.keycode=KEY_Q
-	key.pressed=true
-	Input.parse_input_event(key)
-	await frames(3)
-	key=key.duplicate()
-	key.pressed=false
-	Input.parse_input_event(key)
-	await frames(4)
-	check(flue.flying and not p.can_move,"Q launches the remote and anchors the cadet")
-	for i in 3:
-		flue.drone=flue.HOPPER
-		await frames(4)
-		await interact()
-		check(flue.cargo,"ember lifted out of the hopper")
-		flue.drone=flue.MOUTHS[i]
-		await frames(4)
-		await interact()
-	check(flue.solved and flue.filled==[true,true,true],"the flue run feeds the three mouths")
-	check(w.locks.all(func(m):return m.solved),"all six rooms are open")
+		var before=[m.hinges.duplicate(),m.dock,m.tilt,m.light_exit,m.beam.duplicate()]
+		var read=eye.read([m,"works"])
+		check(read.get("title","")==m.TITLES[m.kind] and read.get("goal","")!="" and read.get("pieces",[]).size()>0,"ojos reads "+m.TITLES[m.kind])
+		check(read.get("steps",[]).size()>0 and read.get("of",0)>0,"ojos gives the next step "+m.TITLES[m.kind])
+		check(m.hinges==before[0] and m.dock==before[1] and m.tilt==before[2] and m.light_exit==before[3],"the reader moves nothing "+m.TITLES[m.kind])
+	tide.phase=1
+	tide.inspected=[false,false,false]
+	var nest_read=eye.read([tide,"works"])
+	check(nest_read.get("steps",[]).size()==3 and nest_read.steps[0][0]==tide.position+tide.VALVES[0]+Vector2(0,-61),"the foundry asks for the nest count first")
+	tide.phase=0
+	choir.chord=3
+	choir.tone=-1
+	var last=eye.read([choir,"works"])
+	check(last.get("steps",[]).size()==1 and last.steps[0][0]==choir.position+choir.INSTRUMENTS[3],"ojos answers the last call")
+	choir.chord=0
+	w.locks[4].phase=1
+	var flight=eye.read([w.locks[4],"works"])
+	check(flight.get("title","")=="THE LAST FLIGHT" and flight.get("steps",[]).size()>0,"ojos reads the last flight")
+	w.locks[4].phase=0
+	var field=root.get_node("Field")
+	var up=root.get_node("Upgrades")
+	for id in field.DRONES:
+		up.levels[id]=3
+		field.equip(id)
+		spring.refresh()
+		check(spring.profile.speed>1 and spring.profile.capture>34,"flight upgrade "+id)
+	field.equip("patch",1)
+	field.equip("mason")
+	spring.refresh()
+	check(spring.shield==3 and spring.profile.gate==48,"shield plus wide aperture")
+	spring.drone=spring.blades[0]
+	spring.fly(Vector2.ZERO,1.0/60)
+	check(spring.shield==2,"impact absorbed")
 	quit(1 if failed else 0)

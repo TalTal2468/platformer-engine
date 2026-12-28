@@ -71,8 +71,8 @@ func load_layout():
 		if m.has_method("bind_room"):
 			locks.append(m)
 			m.bind_room(self)
-			if m.has_node("Terrain"): terrain.append_array(m.get_node("Terrain").get_children())
-			if m.has_node("Lava"): lava.append_array(m.get_node("Lava").get_children())
+			terrain.append_array(m.get_node("Terrain").get_children())
+			lava.append_array(m.get_node("Lava").get_children())
 	locks.sort_custom(func(a,b):return a.kind<b.kind)
 	terrain.sort_custom(order_nodes)
 	lava.sort_custom(order_nodes)
@@ -274,7 +274,7 @@ func _draw():
 	for r in pools:
 		if r.end.x<left or r.position.x>right:continue
 		geology.flow(self,r)
-	for k in (6 if locks.back().solved and not complete else 0):
+	for k in (6 if locks[4].solved and not complete else 0):
 		var moth = Vector2(left+fposmod(381*k+elapsed*49,size.x+160),cam.y-120+sin(elapsed*2+k)*32+55*(k%3))
 		var flap = roundi(6*sin(elapsed*17+k))
 		box(moth.x-6,moth.y+flap,7,5,"f7b059")
@@ -290,7 +290,7 @@ func _draw():
 func draw_hud():
 	var size = get_viewport_rect().size
 	for m in locks:
-		if m.flying or (not m.solved and abs(p.position.x-m.position.x-460)<720 and abs(p.position.y-m.position.y)<600):
+		if m.flying or (not m.solved and abs(p.position.x-m.position.x-990)<1160 and abs(p.position.y-m.position.y)<600):
 			m.illustration.hud(m,hud,size)
 	var msg = prompt if prompt!="" else (notice if life>0 else "")
 	if msg=="":return
@@ -395,12 +395,12 @@ var rescued:=0.0
 func _unhandled_key_input(event):
 	if not (event is InputEventKey) or not event.pressed or event.echo or event.ctrl_pressed or get_tree().paused:return
 	for m in locks:
-		if m.flying and m.has_method("disengage") and event.physical_keycode==KEY_ESCAPE:
+		if m.flying and event.physical_keycode==KEY_ESCAPE:
 			m.disengage()
 			get_viewport().set_input_as_handled()
 			return
 		var dx=p.position.x-m.position.x
-		if m.has_method("change_focus") and event.physical_keycode==KEY_Q and (not m.solved or m.flying) and dx>=-170 and dx<2050 and abs(p.position.y-m.position.y)<500:
+		if event.physical_keycode==KEY_Q and not m.solved and dx>=-170 and dx<2050 and abs(p.position.y-m.position.y)<500:
 			m.change_focus()
 			get_viewport().set_input_as_handled()
 			return
