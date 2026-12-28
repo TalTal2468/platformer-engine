@@ -26,12 +26,28 @@ const CARD := {
 		"power": "BUILD", "act": "On land a platform. Underwater a dome that hides you.", "cost": 40.0, "reach": [96, 112, 136], "time": [3.5, 4.5, 6.0]},
 	"lumen": {"title": "LUMEN", "role": "LIGHT", "color": Color8(255, 232, 150), "job": "Lights up dark places.",
 		"power": "FLARE", "act": "A flare that keeps hunters off and keeps you warm.", "cost": 35.0, "reach": [200, 250, 310], "time": [7.0, 9.0, 12.0]},
-	"patch": {"title": "PATCH", "role": "MEDIC", "color": Color8(238, 92, 92), "job": "Your warmth and air last longer.",
+	"patch": {"title": "PATCH", "role": "MEDIC", "color": Color8(238, 92, 92), "job": "Extends suit reserve. Emergency rescue.",
 		"power": "TOP UP", "act": "Refills your warmth or air, and seals leaks.", "cost": 60.0, "reach": [25, 35, 50], "saves": [0.1, 0.15, 0.2]},
 	"magpie": {"title": "MAGPIE", "role": "COLLECTOR", "color": Color8(176, 166, 240), "job": "Pulls in coins that are close.",
 		"power": "FETCH", "act": "Brings you the nearest coins, from behind walls too.", "cost": 30.0, "reach": [480, 700, 950], "pull": [70, 100, 140], "count": [4, 7, 12]},
 }
-const PUSH := 1.3                      # Mason on a crate
+## Flight effects are equipment properties, not planet properties. All missions read
+## the same profile. Both fitted models contribute their specialist perk.
+const FLIGHT_EFFECTS := {
+	"ojos":"ROUTE GUIDANCE", "finch":"EXTRA SALVAGE", "iris":"SLOW ROTORS",
+	"mason":"WIDE GATES", "lumen":"LONGER BRAKE", "patch":"IMPACT SHIELD",
+	"magpie":"LONG REACH",
+}
+const FLIGHT_STATS := {
+	"gate": ["mason", [0,16,32,48]],
+	"rotor_speed": ["iris", [1.0,.82,.63,.46]],
+	"brake": ["lumen", [1.4,2.1,3.0,4.1]],
+	"cooldown": ["lumen", [5.0,4.8,4.7,4.6]],
+	"shield": ["patch", [0,1,2,3]],
+	"capture_bonus": ["magpie", [0,8,16,24]],
+	"salvage": ["finch", [0,3,6,9]],
+}
+
 const REGEN := 4.5                      # power a second
 const SHIELD_WAIT := [150.0, 80.0]       # seconds until the shield is back, per level
 
@@ -40,16 +56,38 @@ var support := ""                       # and the one that helps
 var power := 100.0
 var shield_left := 0.0                  # until the shield is ready again
 var safe_left := 0.0                    # just saved: nothing can hurt the cadet yet
+var patch_left := 0.0                    # automatic field rescue recharge
 var domed := 0.0                        # in Mason's dome
 
 func _process(delta: float) -> void:
 	power = minf(power + REGEN * refill() * delta, max_power())
 	shield_left = maxf(shield_left - delta, 0.0)
+	patch_left = maxf(patch_left - delta, 0.0)
 	safe_left = maxf(safe_left - delta, 0.0)
 	domed = maxf(domed - delta, 0.0)
 
 func owned(id: String) -> bool: return id in DRONES and Upgrades.get_level(id) > 0
 func equipped(id: String) -> bool: return id != "" and (active == id or support == id)
+
+func equipped_rank(id:String) -> int:
+	return clampi(Upgrades.get_level(id),0,3) if equipped(id) else 0
+
+func flight_stat(key:String) -> float:
+	var definition: Array = FLIGHT_STATS[key]
+	return float(definition[1][equipped_rank(definition[0])])
+
+func flight_profile() -> Dictionary:
+	var mark := maxi(equipped_rank(active),equipped_rank(support))
+	var profile := {}
+	for key in FLIGHT_STATS: profile[key] = flight_stat(key)
+	# Every upgrade also improves basic flight handling, even the salvage model.
+	profile["speed"] = [1.0,1.04,1.08,1.12][mark]
+	profile["accel"] = [1450.0,1800.0,2200.0,2700.0][mark]
+	profile["hull"] = [16.0,14.0,12.0,10.0][mark]
+	profile["strike_radius"] = [22.0,21.0,20.0,19.0][mark]
+	profile["recovery"] = [1.3,1.5,1.8,2.1][mark]
+	profile["capture"] = [34.0,38.0,42.0,46.0][mark]+profile["capture_bonus"]
+	return profile
 
 ## Put a drone in a slot (0 main, 1 support); "" empties it. A drone that is in the other slot changes places with this one.
 func equip(id: String, slot := 0) -> bool:
@@ -91,7 +129,23 @@ func stat(id: String, what := "reach", rank := -1) -> float:
 	return v * (1.0 + 0.08 * Upgrades.get_level("builders_range")) if what == "reach" and id != "patch" else v
 
 ## What X costs with this drone, at its mark.
-func cost(id: String) -> float: return stat(id, "costs") if CARD[id].has("costs") else float(CARD[id].cost)
+# Training lasts the same expedition as bought ranks. A support unit trains too.
+var training := {}
+
+func bond(id:String) -> int:
+	return int(training.get(id,0))
+
+func train(id:String,points:int) -> void:
+	if not owned(id):return
+	var before=bond(id)
+	training[id]=mini(12,before+points)
+	for n in [4,8,12]:
+		if before<n and bond(id)>=n:
+			notice.emit("%s   /   POWER COST DOWN %d%%"%[id.to_upper(),n*2])
+
+func cost(id: String) -> float:
+	var base=stat(id,"costs") if CARD[id].has("costs") else float(CARD[id].cost)*[1.0,.9,.8][clampi(Upgrades.get_level(id),1,3)-1]
+	return base*(1.0-0.08*floori(bond(id)/4.0))
 
 func drone_stat(id: String, rank: int) -> int: return int(stat(id, "reach", rank))
 
@@ -127,7 +181,7 @@ func has_shield() -> bool: return Upgrades.get_level("shield") > 0
 ## (so a fall is survived too); in the water it leaves them where they are, with some air.
 func shield_saves(player: Player) -> bool:
 	if safe_left > 0.0: return true
-	if not has_shield() or shield_left > 0.0: return false
+	if not has_shield() or shield_left > 0.0: return patch_rescue(player)
 	shield_left = SHIELD_WAIT[clampi(Upgrades.get_level("shield"), 1, 2) - 1]
 	safe_left = 2.5
 	if not player.in_water:
@@ -139,12 +193,32 @@ func shield_saves(player: Player) -> bool:
 	notice.emit("SHIELD USED   /   BACK IN %d SECONDS" % int(shield_left))
 	return true
 
-func push() -> float: return PUSH if equipped("mason") else 1.0
+## Patch can rescue the cadet on any expedition. In water, replenish the
+## reserve in place. Land hazards use the last safe ground or the beacon.
+func patch_rescue(player:Player, checkpoint:=false) -> bool:
+	var rank := equipped_rank("patch")
+	if rank==0 or patch_left>0.0 or not player.can_die: return false
+	if not spend([25.0,20.0,15.0][rank-1]):return false
+	patch_left=[36.0,30.0,24.0][rank-1]
+	safe_left=2.5
+	if not (player.in_water and not checkpoint and suit_refill([.28,.40,.55][rank-1])):
+		var at := player.get_node("PlayerSpawnPoint") as Marker2D
+		player.global_position=at.global_position if checkpoint or player.last_safe_position==Vector2.ZERO else player.last_safe_position
+		suit_refill(.35)
+	player.velocity=Vector2.ZERO
+	train("patch",1)
+	Sfx.play(player,preload("res://Assets/Sounds/drone_shield.wav"),-9.0)
+	notice.emit("PATCH   /   EMERGENCY RECOVERY")
+	return true
+
+func push() -> float: return [1.0,1.3,1.45,1.6][equipped_rank("mason")]
 
 func reset() -> void:
+	training.clear()
 	support = ""
 	deploy("")
 	power = 100.0
 	shield_left = 0.0
+	patch_left = 0.0
 	safe_left = 0.0
 	domed = 0.0

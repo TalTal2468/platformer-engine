@@ -135,7 +135,7 @@ func update_drone(delta: float) -> void:
 		scan_wait = 0.22
 		var stat := Field.drone_stat(model, Upgrades.get_level(model))
 		target_item = scan(stat)
-		if model == "iris": nearest = closest(320.0)
+		if model == "iris": nearest = closest([320.0,450.0,600.0][clampi(Upgrades.get_level("iris"),1,3)-1])
 		if model == "ojos": watch()
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -178,7 +178,7 @@ func closest(radius: float) -> Array:
 
 ## Ojos keeps an eye on the puzzle near the cadet, and on the one he is explaining: it changes as they work on it.
 func watch() -> void:
-	puzzle = eye.nearest(player.global_position + PuzzleEye.FEET, 420.0)
+	puzzle = eye.nearest(player.global_position + PuzzleEye.FEET, [420.0,550.0,700.0][clampi(Upgrades.get_level("ojos"),1,3)-1])
 	if hinted.is_empty(): return
 	var now := eye.read(hinted[0]) if hint_left > 0.0 else {}
 	if now.is_empty(): hinted = []
@@ -196,12 +196,17 @@ func use_power() -> bool:
 		return false
 	if not call("do_" + model): return false
 	Field.spend(Field.cost(model))
+	Field.train(model,1)
 	spin = 1.0
 	return true
 
 func reach() -> float: return Field.stat(model)
 
 func do_ojos() -> bool:
+	var level=get_tree().current_scene
+	if level and level.has_method("drone_hint") and level.drone_hint(Upgrades.get_level("ojos")):
+		Sfx.play(self, preload("res://Assets/Sounds/drone_scan.wav"), -13.0)
+		return true
 	var found := eye.nearest(player.global_position + PuzzleEye.FEET, reach())
 	if found.is_empty():
 		Field.notice.emit("OJOS SEES NO PUZZLE AROUND HERE")

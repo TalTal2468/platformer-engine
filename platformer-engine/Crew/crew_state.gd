@@ -6,7 +6,13 @@ const EVIDENCE := [
 	["forest", "The first forest", "Look around the falls.", "sanctum_tablet_1.png"],
 	["star", "The marked star", "Look around the falls.", "sanctum_tablet_2.png"],
 	["keepers", "The keepers", "Explore the old ruins beyond the forest.", "vault_tablet.png"],
-	["astra", "ASTRA-4 transmission", "Search the expedition wreckage.", "wreck_comms.png"]
+	["astra", "ASTRA-4 transmission", "Search the expedition wreckage.", "wreck_comms.png"],
+	["v_manifest","Relief flight 06","Read the manifest by the spring.","wreck_comms.png"],
+	["v_nursery","Nursery window","Find the slate at the foundry.","../Planet2/lore_slate.png"],
+	["v_choir","Glassworker","Visit the choir.","../Planet2/lore_slate.png"],
+	["v_lamp","Senn's recorder","Check the heliograph wreck.","wreck_comms.png"],
+	["v_route","Migration","Read the flue carving.","../Planet2/lore_slate.png"],
+	["v_six","Six returns","Trace the signal on Vulcan.","secret_pod.png"]
 ]
 const PALETTES := [Color("e49c59"), Color("68b7bb"), Color("b0b9d3")]
 const FITTINGS := {"garden": 8, "nook": 6}

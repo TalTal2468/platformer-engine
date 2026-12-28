@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://yaljjreewn41"]
 
+[ext_resource type="Script" path="res://Field/relay_terminal.gd" id="field_relay"]
 [ext_resource type="Script" path="res://Crew/footprints.gd" id="crew_tracks"]
 [ext_resource type="Shader" path="res://Decor/planet1/sky_gradient.gdshader" id="1_dq8ai"]
 [ext_resource type="Texture2D" path="res://Assets/Planet1/clouds.png" id="2_eqtux"]
@@ -23197,6 +23198,12 @@ position = Vector2(48660, -482)
 
 [node name="RpgHud" parent="." unique_id=2146000002 instance=ExtResource("901_hud")]
 align_right = true
+
+[node name="DroneRelay" type="Node2D" parent="Gameplay"]
+position = Vector2(880, 0)
+z_index = 2
+script = ExtResource("field_relay")
+planet = 0
 
 [node name="FieldKit" type="CanvasLayer" parent="."]
 script = ExtResource("field_kit")

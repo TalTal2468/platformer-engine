@@ -101,12 +101,14 @@ func rebuild() -> void:
 			line("MIRA  /  FLIGHT ENGINEER" if mode == "mira" else "IVO  /  FIELD ANALYST",PixelUI.TEAL,30)
 			var aboard := get_tree().current_scene.scene_file_path.ends_with("crew_deck.tscn")
 			if mode == "mira":
-				if first: line("Cadet! I'm Mira. I maintain ARRO's expedition ships. Drop by the crew deck whenever you're between worlds.")
+				if Crew.archive.has("v_six"): line("Senn still flies the relief run. I sent her the drone footage. She asked if the little one still rides on your sleeve.")
+				elif first: line("Cadet! I'm Mira. I maintain ARRO's expedition ships. Drop by the crew deck whenever you're between worlds.")
 				elif GameState.planets_done.has("arcadia"): line("You made it off Arcadia. I'll keep the ship ready while you find out what's next. The drone dock is yours to use.")
 				elif aboard: line("The outfitting terminal controls the crew deck trim and furnishings. No need to spend your upgrade money if you'd rather leave it as it is.")
 				else: line("The drone bay is just down the walkway. Take a scout if you're exploring unfamiliar ground.")
 			else:
-				if first: line("I'm Ivo. We keep a record of unusual discoveries aboard the ship. Read the old writings out in the field and the archive will retain a copy.")
+				if Crew.archive.has("v_six"): line("I put the six flashes beside the rescue signal. The brood copied even the pause where Senn changed batteries. You can read the flight report here.")
+				elif first: line("I'm Ivo. We keep a record of unusual discoveries aboard the ship. Read the old writings out in the field and the archive will retain a copy.")
 				elif Crew.archive.size() > 0: line(Crew.theory())
 				else: line("If a carving or terminal survived out there, read it. Even a fragment can tell us something about the builders.")
 			if mode == "ivo": action("OPEN ARCHIVE",func(): mode="archive"; rebuild())
@@ -115,7 +117,7 @@ func rebuild() -> void:
 			for row in Crew.EVIDENCE:
 				if row[0] == id:
 					line(row[1],PixelUI.TEAL,30)
-					var image := PixelUI.icon("res://Assets/Planet1/"+row[3],Vector2(100,80))
+					var image := PixelUI.icon(("res://Assets/Planet1/"+row[3]).simplify_path(),Vector2(100,80))
 					image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 					box.add_child(image)
 					line(Crew.archive.get(id,""))
