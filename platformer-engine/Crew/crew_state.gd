@@ -15,6 +15,12 @@ const EVIDENCE := [
 	["her", "THE LAST OF THEM", "FAR DOWN THE DROP", Rect2(155, 70, 28, 28), "tritus"],
 	["stayed", "THE ONE WHO STAYED", "PAST THE LAST LOCK", Rect2(237, 70, 28, 28), "tritus"],
 	["throat", "THE VOICELESS", "UNDER THE THROAT", Rect2(210, 70, 28, 28), "tritus"],
+	["v_manifest", "RELIEF FLIGHT 06", "BY THE SPRING", "res://Assets/Planet1/wreck_comms.png", "vulcan"],
+	["v_nursery", "NURSERY WINDOW", "AT THE FOUNDRY", "res://Assets/Planet2/lore_slate.png", "vulcan"],
+	["v_choir", "THE GLASSWORKER", "AT THE CHOIR", "res://Assets/Planet2/lore_slate.png", "vulcan"],
+	["v_lamp", "SENN'S RECORDER", "IN THE WRECK", "res://Assets/Planet1/wreck_comms.png", "vulcan"],
+	["v_route", "THE MIGRATION", "BESIDE THE FLUE", "res://Assets/Planet2/lore_slate.png", "vulcan"],
+	["v_six", "SIX RETURNS", "FOLLOW THE SIGNAL", "res://Assets/Planet1/secret_pod.png", "vulcan"],
 ]
 const PALETTES := [Color("e07a3e"), Color("46b8c8"), Color("a4aed0")]
 # What they cost, in style coins (GameState.style_coins, from quests).
@@ -82,6 +88,10 @@ func picture(row: Array) -> Texture2D:
 
 ## What Ivo makes of it so far.
 func theory(planet := "arcadia") -> String:
+	if planet == "vulcan":
+		if archive.has("v_six"): return "Six flashes, and never a crew. The brood had learned Senn's lamp by heart."
+		if found(planet) > 0: return "Six returns, one pilot. So who is answering us?"
+		return "Nothing from VULCAN yet. Follow the signal."
 	if planet == "tritus":
 		if archive.has("her") and archive.has("eggs") and archive.has("throat"): return "They made a sea for the last of her kind, then took her eggs. She only wants them back. The thing that guards the road out, they made themselves."
 		if archive.has("her") or archive.has("eggs"): return "The whole sea was a gift for one animal. So why did they shut every door against her?"

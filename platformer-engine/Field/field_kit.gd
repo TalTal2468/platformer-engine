@@ -17,6 +17,9 @@ var pointed := -1            # the row under the mouse: it says what X does
 var clock := 0.0
 
 func _ready() -> void:
+	screen.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	strip.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	message.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 39
 	add_child(strip)
@@ -129,7 +132,11 @@ func draw_page(page: Control) -> void:
 		if rank: line(page,602,y,"MK %d" % rank,PixelUI.TEAL)
 		elif Upgrades.get_def(id).has("badge"): line(page,602,y,"BUY HIM FIRST",PixelUI.GOLD)
 		line(page,366,y+22,card.job,PixelUI.TEXT_DIM)
-	line(page,24,506,result if result else ("X  %s:  %s" % [Field.CARD[Field.DRONES[pointed]].power, Field.CARD[Field.DRONES[pointed]].act] if pointed >= 0 else "MAIN uses its power on X.  SUPPORT helps by itself.  V swaps them."),PixelUI.GOLD)
+	if pointed>=0 and pointed<Field.DRONES.size():
+		var id=Field.DRONES[pointed]
+		line(page,24,500,"FLIGHT  /  "+Field.FLIGHT_EFFECTS[id]+"     X  /  "+Field.CARD[id].power+"     COST  "+str(ceili(Field.cost(id))),PixelUI.GOLD)
+		page.draw_string(PixelUI.font(),Vector2(24,519),Field.CARD[id].act,0,-1,10,PixelUI.TEXT)
+	else:line(page,24,506,result if result else "MAIN uses X. SUPPORT assists. Both improve manual flight. V swaps them.",PixelUI.GOLD)
 	line(page,24,536,"J / ESC  CLOSE",PixelUI.TEAL)
 	line(page,280,536,"1-7  MAIN     SHIFT + 1-7  SUPPORT     TAB  CATALOG",PixelUI.TEXT_DIM)
 
@@ -148,6 +155,9 @@ func draw_slot(page: Control, box: Rect2, slot: int) -> void:
 	var card: Dictionary = Field.CARD[id]
 	DroneArt.paint(page,mid + Vector2(0,2.0*roundf(sin(clock*2.4+slot))),id,Upgrades.get_level(id),clock,3.0)
 	line(page,int(box.position.x)+14,int(box.position.y)+116,"%s  /  %s" % [card.title, card.power if slot == 0 else card.role],card.color)
+
+	var points=Field.bond(id)
+	page.draw_string(PixelUI.font(),box.position+Vector2(14,133),"BOND %d/12   COST -%d%%"%[points,8*floori(points/4.0)],0,-1,10,PixelUI.TEAL)
 
 func refresh() -> void:
 	for i in buttons.size():

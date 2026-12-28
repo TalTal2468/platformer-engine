@@ -14,11 +14,11 @@ const PLANETS := [
 	{"id": "tritus", "name": "TRITUS", "kind": "THE OCEAN PLANET", "about": "One endless ocean, and almost no land.",
 		"scene": "res://tritus.tscn", "needs": "arcadia", "soon": "", "map": "res://Ship/tritus_map.png", "clouds": true,
 		"air": Color(0.45, 0.8, 1.0), "size": 0.09, "big": 0.19, "orbit": 0.53, "angle": 28.0},
-	{"id": "world_3", "name": "UNCHARTED", "kind": "RINGED GIANT", "about": "Too far out for our scanners.",
-		"scene": "", "needs": "tritus", "soon": "NO LANDING SITE YET", "map": "res://Ship/ringed_map.png", "clouds": false,
+	{"id": "world_4", "name": "UNCHARTED", "kind": "RINGED GIANT", "about": "Too far out for our scanners.",
+		"scene": "", "needs": "vulcan", "soon": "NO LANDING SITE YET", "map": "res://Ship/ringed_map.png", "clouds": false,
 		"air": Color(0.95, 0.85, 0.65), "size": 0.135, "big": 0.2, "orbit": 0.76, "angle": 300.0, "ring": true},
-	{"id": "world_4", "name": "UNCHARTED", "kind": "BURNING WORLD", "about": "Too close to the star. The heat blinds us.",
-		"scene": "", "needs": "world_3", "soon": "NO LANDING SITE YET", "map": "res://Ship/ember_map.png", "clouds": false,
+	{"id": "vulcan", "name": "VULCAN", "kind": "THE LAVA PLANET", "about": "An ASTRA-4 distress signal moves through the glass city. Six returns. One pilot.",
+		"scene": "res://vulcan.tscn", "needs": "tritus", "soon": "", "map": "res://Ship/ember_map.png", "clouds": false,
 		"air": Color(1.0, 0.55, 0.35), "size": 0.045, "big": 0.13, "orbit": 0.24, "angle": -30.0},
 ]
 

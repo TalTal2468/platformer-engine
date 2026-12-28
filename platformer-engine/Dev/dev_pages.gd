@@ -13,7 +13,7 @@ extends RefCounted
 ## A new dev control is one more line in one of these pages. It can be searched for and pinned at once.
 
 const PAGES := [["quick", "QUICK"], ["travel", "TRAVEL"], ["cadet", "CADET"], ["gear", "GEAR"], ["suits", "SUITS"], ["quests", "QUESTS"], ["world", "WORLD"], ["merchant", "MERCHANT"], ["view", "VIEW"], ["saves", "SAVES"]]
-const PLACES := [["TUTORIAL", "res://level_1.tscn"], ["STAR MAP", "res://Ship/ship.tscn"], ["YOUR SHIP", "res://Ship/crew_deck.tscn"], ["ARCADIA", "res://planet_1.tscn"], ["TRITUS", "res://tritus.tscn"], ["PLAYGROUND", "res://main_world.tscn"], ["TITLE", "res://welcome_screen.tscn"]]
+const PLACES := [["TUTORIAL", "res://level_1.tscn"], ["STAR MAP", "res://Ship/ship.tscn"], ["YOUR SHIP", "res://Ship/crew_deck.tscn"], ["ARCADIA", "res://planet_1.tscn"], ["TRITUS", "res://tritus.tscn"], ["VULCAN", "res://vulcan.tscn"], ["PLAYGROUND", "res://main_world.tscn"], ["TITLE", "res://welcome_screen.tscn"]]
 const KINDS := {"PEOPLE AND SHOPS": ["VendorStation", "TraderStop", "TrainStation", "Explorer"],
 	"SECRETS": ["SeaSecret", "SecretRoom", "SunkenVault", "RootChamber", "Sanctum", "OrreryRoom", "LifePond", "DeepWorks", "BuilderStones"],
 	"DOORS AND ROOMS": ["RoomDoor", "SeaDoor", "TrailDoor", "MinersLift"],
@@ -344,7 +344,7 @@ func forget() -> String:
 # ================================================================ QUESTS
 func page_quests() -> Array:
 	var out := [head("THE STORY")]
-	for p: Array in [["arcadia", "ARCADIA"], ["tritus", "TRITUS"]]:
+	for p: Array in [["arcadia", "ARCADIA"], ["tritus", "TRITUS"], ["vulcan", "VULCAN"]]:
 		out.append(flip("reached:" + p[0], "LANDED ON " + p[1], func() -> bool: return GameState.planets_reached.has(p[0]), func(v: bool) -> void: story(GameState.planets_reached, p[0], v), {"free": false}))
 		out.append(flip("done:" + p[0], p[1] + " FINISHED", func() -> bool: return GameState.planets_done.has(p[0]), func(v: bool) -> void: story(GameState.planets_done, p[0], v), {"free": false}))
 	out.append_array([key("records", "FILL THE ARCHIVE", func() -> String:
@@ -384,7 +384,7 @@ func story(set_of: Dictionary, id: String, yes: bool) -> void:
 	if yes: set_of[id] = true
 	else: set_of.erase(id)
 	if yes and set_of == GameState.planets_done: GameState.planets_reached[id] = true
-	if not yes and Quests.done(id): make_new(id)
+	if not yes and Quests.LIST.has(id) and Quests.done(id): make_new(id)
 	GameState.save_planets()
 	Quests.changed.emit()
 

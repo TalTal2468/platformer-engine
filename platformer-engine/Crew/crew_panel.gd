@@ -102,7 +102,7 @@ func rebuild() -> void:
 	page.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(minf(860 if mode == "archive" else 740, screen.x - 32), 0)
+	panel.custom_minimum_size = Vector2(minf((860 if shelves().size() < 3 else 1080) if mode == "archive" else 740, screen.x - 32), 0)
 	var frame := PixelUI.box(Color(0.04, 0.05, 0.09, 0.97), PixelUI.BORDER, 2, 22)
 	frame.border_width_left = 5
 	panel.add_theme_stylebox_override("panel", frame)
@@ -112,6 +112,7 @@ func rebuild() -> void:
 	panel.add_child(outer)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE      # (a bar that comes and goes would wrap the words anew for ever)
 	outer.add_child(scroll)
 	box = VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -125,16 +126,20 @@ func rebuild() -> void:
 		_: entry_page(mode.trim_prefix("entry:"))
 	action("ESC  -  BACK" if back_to() != "" else "ESC  -  CLOSE", show_page.bind(back_to()) if back_to() != "" else close, false, outer)
 
+## The planets in the archive: VULCAN once the cadet has been there.
+func shelves() -> Array: return ["arcadia", "tritus"] + (["vulcan"] if GameState.planets_reached.has("vulcan") or Crew.found("vulcan") > 0 else [])
+
 func archive_page() -> void:
 	line("EXPEDITION ARCHIVE", PixelUI.TEAL, 30)
 	var pair := HBoxContainer.new()
 	pair.add_theme_constant_override("separation", 20)
 	box.add_child(pair)
-	for planet: String in ["arcadia", "tritus"]:
+	var planets := shelves()
+	for planet: String in planets:
 		var side := VBoxContainer.new()
 		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		side.size_flags_stretch_ratio = 1.0
-		side.custom_minimum_size.x = 380
+		side.custom_minimum_size.x = 380 if planets.size() < 3 else 290
 		side.add_theme_constant_override("separation", 6)
 		pair.add_child(side)
 		var rows := Crew.on_planet(planet)
@@ -253,6 +258,7 @@ func radio_page() -> void:
 	talk.add_choice("HANG UP", close)
 
 func mira_says(first: bool) -> String:
+	if Crew.archive.has("v_six") and Crew.meet("six_mira"): return "Senn still flies the relief run. I sent her the drone footage. She asked if the little one still rides on your sleeve."
 	if first: return "Cadet! I'm Mira. I keep ARRO's ships flying, yours included. Come and see me on the crew deck: press C on the star map."
 	if Upgrades.get_level("ojos") == 0: return "You're flying without Ojos? He's the cheap one at the Drone Hangar in Retrania. He looks at a puzzle and tells you what it wants. The rest is up to you. Buy him first."
 	if GameState.planets_done.has("tritus"): return "I found tooth marks in the hull. In the hull! Whatever you met on the way off TRITUS, please don't bring it home."
@@ -261,6 +267,7 @@ func mira_says(first: bool) -> String:
 	return "ARCADIA's storms are hard on wiring. If your pack starts to spark, bring it here. That's a spare open on my bench."
 
 func ivo_says(first: bool) -> String:
+	if Crew.archive.has("v_six") and Crew.meet("six_ivo"): return "I put the six flashes beside the rescue signal. The brood copied even the pause where Senn changed batteries. The report is in the archive."
 	if first: return "I'm Ivo. I look after what our expeditions find. Read the old writings out in the field, and the archive aboard your ship keeps a copy."
 	if Crew.archive.has("pod") and Crew.meet("pod_told"): return "Drop Pod 07. Cadet 07. That's the number on your suit. ARRO's list says there has only ever been one of you. I'd keep this one between us."
 	if Crew.found("tritus") > 0: return Crew.theory("tritus")

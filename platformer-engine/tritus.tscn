@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://Field/relay_terminal.gd" id="field_relay"]
 [ext_resource type="Script" path="res://Decor/planet2/sea_floor.gd" id="1"]
 [ext_resource type="Script" path="res://Decor/planet2/sea_rock.gd" id="2"]
 [ext_resource type="Texture2D" path="res://Assets/Planet1/secret_flag.png" id="3"]
@@ -1410,6 +1411,12 @@ position = Vector2(9760, 5820)
 [node name="RpgHud" parent="." instance=ExtResource("62")]
 align_right = true
 show_wood = false
+
+[node name="DroneRelay" type="Node2D" parent="Gameplay"]
+position = Vector2(1360, 417)
+z_index = 2
+script = ExtResource("field_relay")
+planet = 1
 
 [node name="FieldKit" type="CanvasLayer" parent="."]
 script = ExtResource("63")

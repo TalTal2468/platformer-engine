@@ -145,9 +145,9 @@ func set_safe(yes: bool) -> void:
 	if w != null and w.god != yes:
 		w.god = yes
 		w.show_hint()
-	if player != null: player.can_die = not yes
+	if player != null: player.can_die = not yes and base.get("can_die", true)      # (aboard the ship nobody can die anyway)
 
-func is_safe() -> bool: return player != null and not player.can_die if player != null else safe
+func is_safe() -> bool: return safe
 
 func set_fly(yes: bool) -> void:
 	fly = yes
@@ -161,7 +161,7 @@ func set_fly(yes: bool) -> void:
 func apply() -> void:
 	if player == null: return
 	if base.is_empty():
-		base = {"jumps": player.base_max_jumps, "dash": player.base_triple_dash, "sea": player.base_aquatic}
+		base = {"can_die": player.can_die, "jumps": player.base_max_jumps, "dash": player.base_triple_dash, "sea": player.base_aquatic}
 		for k in ["base_speed", "base_acceleration", "base_max_speedX", "base_jump_force", "gravity", "base_max_speedY"]: base[k] = player.get(k)
 		if safe: player.can_die = false
 	for k in ["base_speed", "base_acceleration", "base_max_speedX"]: player.set(k, base[k] * speed)
