@@ -129,6 +129,19 @@ static func draw_clouds(c: CanvasItem, view: Rect2, y: float, p: float, slide: f
 	AndesSky.row(c, CLOUDS, view, y, p, slide * 0.02 + t * 4.0 + 5000.0, Color(tone, a))
 	if strong >= 1.0: AndesSky.row(c, CLOUDS, view, y - 130.0, p, slide * 0.012 + t * 2.5 + 900.0, Color(tone, a * 0.8))
 
+## What the camera shows, in `n`'s own terms, for a backdrop that goes along with it. The view always starts on a whole art pixel
+## and `n` itself is moved by what is left over: so everything snapped to pixels keeps still on the screen, and doesn't tremble
+## against the view as it slides. Call it from _process, with process_priority 100 (after the camera). home: where `n` belongs.
+static func pin(n: Node2D, home := Vector2.ZERO, p := 2.0, upright := true) -> Rect2:
+	n.position = home
+	var inv := n.get_global_transform_with_canvas().affine_inverse()
+	var view := Rect2(inv * Vector2.ZERO, Vector2.ZERO).expand(inv * n.get_viewport_rect().size)
+	var at := (view.position / p).floor() * p
+	if not upright: at.y = view.position.y                    # (up and down it belongs to the world)
+	n.position = home + view.position - at
+	view.position = at
+	return view
+
 ## A rect behind n for the sky's bands; fit() lays it over the view, the bands from top to foot (all in n's own terms).
 static func sky_rect(n: Node) -> ColorRect:
 	var r := ColorRect.new()

@@ -2,7 +2,10 @@ extends Node2D
 ## The worn suit at work: sits on the cadet (Player adds it), dresses them, and does what C does. Draws in the world.
 const HOOK_REACH := 330.0
 const HOOK_PULL := 760.0
-const GLIDE_TIME := 1.6
+## Iron rings (HookRing): from how far, and how fast one leaves them, across and up.
+const RING_REACH := 400.0
+const FLING := Vector2(480, 620)
+const GLIDE_TIME := 1.2
 const GLIDE_FALL := 150.0
 const ECHO_TIME := 12.0
 const ECHO_FAR := 900.0
@@ -19,6 +22,12 @@ var way := Vector2.ZERO
 var pulling := 0.0
 var hooked := Vector2.ZERO           # where the hook sits
 var aim := Vector2.INF               # where it would
+var ring: HookRing = null            # the one C would catch
+var catching: HookRing = null        # on the way to it
+var hung: HookRing = null            # hanging on it
+var last_ring: HookRing = null
+var flying := 0.0
+var ring_wait := 0.0
 var air := GLIDE_TIME
 var gliding := false
 var towing: Pushable = null
@@ -45,7 +54,11 @@ func _ready() -> void:
 	Suits.changed.connect(dress)
 	dress()
 
+var had := ""                        # the skin before this one
 func dress() -> void:
+	var now := Suits.shown(Suits.worn)
+	if now == "starbound" and had != "" and had != now: SkinArt.boot = 0.0
+	had = now
 	SuitArt.dress(player.anim, Suits.shown(Suits.worn), Suits.look)
 	let_go()
 	ghost = Vector2.INF
@@ -67,6 +80,10 @@ func colours() -> Array: return SuitArt.palette(Suits.shown(Suits.worn), Suits.l
 ## A skin's wings: along the back while the cadet stands, half open at a run, wide in the air. A suit's own only open to glide.
 func unfold(delta: float) -> void:
 	flash -= delta
+	if SkinArt.boot < 1.0:                                   # it starts up like a machine
+		SkinArt.boot = minf(SkinArt.boot + delta / 1.7, 1.0)
+		if SkinArt.boot > 0.25: flash = maxf(flash, 0.1)
+	SkinArt.flare = 1.0 if player.is_dashing or bursting > 0.0 else maxf(SkinArt.flare - delta * 2.5, 0.0)
 	if not SkinArt.has(Suits.shown(Suits.worn)):
 		spread = 1.0 if gliding else 0.0
 		return
@@ -80,6 +97,8 @@ func unfold(delta: float) -> void:
 func let_go() -> void:
 	bursting = 0.0
 	pulling = 0.0
+	catching = null
+	hung = null
 	tow = 0.0
 	towing = null
 
@@ -107,6 +126,8 @@ func _physics_process(delta: float) -> void:
 	cell -= delta
 	swap_wait -= delta
 	ghost_left -= delta
+	ring_wait -= delta
+	ring = null
 	if ghost != Vector2.INF and (ghost_left <= 0.0 or ghost.distance_to(player.global_position) > ECHO_FAR or player.is_dead): ghost = Vector2.INF
 	var c := pressed(KEY_C)
 	var z := pressed(KEY_Z)
@@ -125,9 +146,12 @@ func _physics_process(delta: float) -> void:
 		air = GLIDE_TIME
 	if z: change()
 	var power := Suits.power()
-	aim = find_hold() if power == "hook" and pulling <= 0.0 and ready_now() else Vector2.INF
+	if power == "hook" and catching == null and hung == null and wait <= 0.0: ring = find_ring()
+	aim = ring.global_position if ring else (find_hold() if power == "hook" and pulling <= 0.0 and catching == null and hung == null and ready_now() else Vector2.INF)
+	if ring: ring.aimed = 1.0
 	if c and power != "":
-		if ready_now(): use(power)
+		if ring: catch_ring()
+		elif ready_now(): use(power)
 		elif power == "cell": Field.notice.emit("SPARE CELL   /   BACK IN %d SECONDS" % ceili(cell))
 	carry(delta)
 	glide(delta, power)
@@ -219,6 +243,7 @@ func carry(delta: float) -> void:
 		bursting -= delta
 		player.velocity = way * (760.0 if not player.in_water else 520.0)
 		if bursting <= 0.0: player.velocity *= 0.55
+	on_ring(delta)
 	if pulling > 0.0:
 		pulling -= delta
 		var to := hooked - (player.global_position - Vector2(0, 25 * player.scale.y * player.gravity_direction))
@@ -261,6 +286,90 @@ func find_hold() -> Vector2:
 		return hit.position
 	return Vector2.INF
 
+# ---------------------------------------------------------------- iron rings
+func chest_at() -> Vector2: return player.global_position - Vector2(0, 25 * player.scale.y * player.gravity_direction)
+
+## The ring the keys point at: up ahead when none is held.
+func find_ring() -> HookRing:
+	var p := pointing()
+	var g := player.gravity_direction
+	var to := Vector2(facing(), -g)
+	if p.x != 0.0: to = Vector2(p.x, p.y if p.y != 0.0 else -0.55 * g)
+	elif p.y != 0.0: to = Vector2(0, p.y)
+	var from := chest_at()
+	var best: HookRing = null
+	var least := INF
+	for r: HookRing in get_tree().get_nodes_in_group("hook_rings"):
+		if not r.open() or r == last_ring and ring_wait > 0.0: continue
+		var d := r.global_position - from
+		if d.length() > RING_REACH or d.length() < 36.0: continue
+		var off := absf(d.angle_to(to))
+		if off > 1.0: continue
+		var cost := off + d.length() / 900.0
+		if cost >= least: continue
+		var hit := get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(from, r.global_position, player.collision_mask, [player.get_rid()]))
+		if hit and hit.position.distance_to(r.global_position) > 26.0: continue
+		least = cost
+		best = r
+	return best
+
+func catch_ring() -> void:
+	catching = ring
+	pulling = 0.0
+	flying = 0.0
+	player.is_dashing = false
+	Sfx.play(player, preload("res://Assets/Sounds/dock_clamp.wav"), -18.0)
+
+func on_ring(delta: float) -> void:
+	var held_c := Input.is_physical_key_pressed(KEY_C)
+	if catching:
+		flying += delta
+		var to := catching.global_position - chest_at() if is_instance_valid(catching) else Vector2.ZERO
+		if not is_instance_valid(catching) or not catching.open() or flying > 1.1 or flying > 0.16 and player.get_real_velocity().length() < 60.0:
+			catching = null                                           # it came off, or something is in the way
+			player.velocity *= 0.4
+			wait = 0.15
+		elif to.length() < 36.0:
+			hung = catching
+			catching = null
+			spent = false
+			hung.on_catch()
+			if not held_c or not hung.open(): fling()
+		else: player.velocity = to.normalized() * HOOK_PULL + catching.speed
+	if hung == null: return
+	if not is_instance_valid(hung) or not held_c or not hung.bear(delta):
+		fling()
+		return
+	if hung.has_method("swing"):                                     # a spool: its line lets one down
+		hung.swing(player, chest_at(), delta)
+		player.jumps = maxi(player.jumps, 1)
+		return
+	var way_to := hung.global_position + Vector2(0, 32 * player.gravity_direction) - chest_at()
+	player.velocity = (way_to * 14.0).limit_length(700.0) + hung.speed - Vector2(0, player.gravity * delta * player.gravity_direction)
+	player.jumps = maxi(player.jumps, 1)
+
+## Off the ring, the way the keys point (none: straight down). One jump is left for the way.
+func fling() -> void:
+	var p := pointing()
+	var g := player.gravity_direction
+	var v := Vector2(p.x * FLING.x, 0)
+	if p.y * g < 0.0: v.y = -FLING.y * (1.0 if p.x != 0.0 else 1.2) * g
+	elif p.y == 0.0 and p.x != 0.0: v.y = -FLING.y * 0.8 * g
+	elif p.y != 0.0: v.y = 160.0 * g
+	if is_instance_valid(hung):
+		if hung.has_method("swing"): v = hung.thrown(p)
+		if hung.torn or hung.tired: v *= 0.35
+		v += hung.speed
+		hung.let_go()
+	last_ring = hung
+	ring_wait = 0.4
+	hung = null
+	wait = 0.06
+	spent = false
+	player.velocity = v
+	player.jumps = maxi(player.jumps, 1)
+	Sfx.play_part(player, "wind", -26.0, 1.2, 0.35, 1.8)
+
 func nearest_crate() -> Pushable:
 	var best: Pushable = null
 	var q := PhysicsShapeQueryParameters2D.new()
@@ -290,6 +399,10 @@ func _draw() -> void:
 		var h := hooked.snapped(Vector2(2, 2))
 		draw_rect(Rect2(h - Vector2(4, 4), Vector2(8, 8)), Color("2a2c3c"))
 		draw_rect(Rect2(h - Vector2(2, 2), Vector2(4, 4)), Color("dfe6ee"))
+	var on := hung if hung else catching
+	if is_instance_valid(on):
+		line(chest, on.global_position, Color("2a2c3c"), 4.0)
+		line(chest, on.global_position, Color("dfe6ee"), 2.0)
 	if tow > 0.0 and is_instance_valid(towing):
 		for i in 7:
 			var at := towing.global_position.lerp(chest, fposmod(i / 7.0 + clock * 1.6, 1.0)).snapped(Vector2(2, 2))

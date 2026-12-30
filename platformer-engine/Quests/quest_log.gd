@@ -106,7 +106,7 @@ func on_tab(i: int) -> Array[String]:
 	var out: Array[String] = []
 	match i:
 		0:
-			for id: String in Quests.ids("main"): if Quests.active(id): out.append(id)
+			for id: String in Quests.ids("main"): if Quests.active(id) or Quests.locked(id): out.append(id)
 			for id: String in Quests.ids("side"): if Quests.ready_to_hand_in(id): out.append(id)
 			for id: String in Quests.ids("side"): if Quests.active(id) and not Quests.ready_to_hand_in(id): out.append(id)
 		1: for id: String in Quests.ids("side"): if Quests.offered(id): out.append(id)
@@ -321,19 +321,22 @@ func draw_row(b: Button, i: int) -> void:
 		var met := Wildlife.knows("seen", id)
 		b.draw_rect(Rect2(12, 6, 50, 34), Color("16304a"))
 		b.draw_set_transform(Vector2.ZERO)
-		Wildlife.paint(b, id, Vector2(37, 22), {"snapjaw": 0.6, "saltplate": 0.34, "ray": 0.6, "deep": 0.5, "hillback": 0.36, "jelly": 0.9, "shoal": 0.8, "minnow": 0.8, "keeper": 0.5, "shrimp": 1.0, "crab": 1.0}[id], clock if on else 0.0, not met)
+		Wildlife.paint(b, id, Vector2(37, 22), {"mossback": 0.9, "leafwing": 2.0, "barkrunner": 1.4, "whistler": 2.0, "craggoat": 1.4, "drifthare": 1.8, "woolback": 0.42, "snowcat": 1.4, "fogmoth": 1.4, "snapjaw": 0.6, "saltplate": 0.34, "ray": 0.6, "deep": 0.5, "hillback": 0.36, "jelly": 0.9, "shoal": 0.8, "minnow": 0.8, "keeper": 0.5, "shrimp": 1.0, "crab": 1.0}[id], clock if on else 0.0, not met)
 		words(b, Vector2(74, 22), Wildlife.LIST[id].name if met else "? ? ?", 20, PixelUI.TEXT if on else PixelUI.TEXT_DIM)
 		words(b, Vector2(74, 37), Wildlife.LIST[id].where, 10, PixelUI.TEXT_DIM)
 		if Wildlife.friend(id): heart(b, Vector2(ROW.x - 28, 17))
 		return
 	var q: Dictionary = Quests.LIST[id]
 	var ready := Quests.ready_to_hand_in(id)
+	var shut := Quests.locked(id)
 	QuestLook.planet(b, Vector2(28, 22), q.planet, 11.0)
-	words(b, Vector2(52, 22), q.title, 20, PixelUI.GOLD if on else PixelUI.TEXT)
+	words(b, Vector2(52, 22), q.title, 20, PixelUI.GOLD if on else (PixelUI.TEXT_DIM if shut else PixelUI.TEXT))
 	var sub: String = Quests.next(id) if tab == 0 else ("%s, %s" % [People.name_of(q.from), People.home_of(q.from)] if q.kind == "side" else "THE STORY")
+	if shut: sub = "LOCKED.  %d OF %d THINGS DONE" % [q.locks.filter(Quests.lock_ok).size(), q.locks.size()]
 	while wide(sub, 10) > ROW.x - 66.0: sub = sub.left(-5).strip_edges() + "..."
 	words(b, Vector2(52, 37), sub, 10, PixelUI.GOOD if ready else PixelUI.TEXT_DIM)
-	if tab == 0:
+	if shut: padlock(b, Vector2(ROW.x - 26.0, 11), PixelUI.GOLD)
+	elif tab == 0:
 		var p := Quests.progress(id)
 		if q.kind == "main": words(b, Vector2(ROW.x - 12.0 - wide("STORY", 10), 20), "STORY", 10, PixelUI.TEAL)
 		elif p[1] > 1: QuestLook.pips(b, Vector2(ROW.x - 10.0, 13), p[0], p[1], PixelUI.GOOD if ready else PixelUI.GOLD)
@@ -342,6 +345,9 @@ func draw_row(b: Button, i: int) -> void:
 
 func tick(on: Control, at: Vector2, t := PixelUI.GOOD) -> void:
 	for q: Vector2 in [Vector2(0, 6), Vector2(2, 8), Vector2(4, 10), Vector2(6, 8), Vector2(8, 6), Vector2(10, 4), Vector2(12, 2), Vector2(14, 0)]: on.draw_rect(Rect2(at + q, Vector2(3, 4)), t)
+func padlock(on: Control, at: Vector2, c: Color) -> void:
+	for q: Array in [[2, 0, 8, 2], [0, 2, 2, 6], [10, 2, 2, 6], [-2, 8, 16, 12]]: on.draw_rect(Rect2(at + Vector2(q[0], q[1]), Vector2(q[2], q[3])), c)
+	on.draw_rect(Rect2(at + Vector2(5, 12), Vector2(2, 4)), Color("0a111b"))
 func heart(on: Control, at: Vector2) -> void:
 	for q: Array in [[0, 2, 14, 4], [2, 0, 4, 2], [8, 0, 4, 2], [2, 6, 10, 2], [4, 8, 6, 2], [6, 10, 2, 2]]: on.draw_rect(Rect2(at + Vector2(q[0], q[1]), Vector2(q[2], q[3])), Color("f0728a"))
 	on.draw_rect(Rect2(at + Vector2(2, 2), Vector2(2, 2)), Color("ffc4d0"))
@@ -382,6 +388,9 @@ func draw_quest(id: String) -> void:
 		page.draw_multiline_string(PixelUI.font(), Vector2(RIGHT, y + 36), where, HORIZONTAL_ALIGNMENT_LEFT, wide_page, 20, -1, PixelUI.TEXT)
 		QuestLook.pay(page, Vector2(RIGHT, 500), id)
 		return
+	if Quests.locked(id):
+		draw_locked(q, y, wide_page)
+		return
 	var text := TalkBox.plain(q.thanks if done and q.has("thanks") else q.text).to_upper()
 	page.draw_multiline_string(PixelUI.font(), Vector2(RIGHT, y), text, HORIZONTAL_ALIGNMENT_LEFT, wide_page, 20, -1, PixelUI.TEXT if not done else PixelUI.TEXT_DIM.lightened(0.2))
 	y += PixelUI.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, wide_page, 20).y + 8.0
@@ -408,17 +417,37 @@ func draw_quest(id: String) -> void:
 	if Quests.ready_to_hand_in(id): words(page, Vector2(RIGHT + 26, y + 2), Quests.next(id), 20, PixelUI.GOOD)
 	QuestLook.pay(page, Vector2(RIGHT + (266.0 if track_btn.visible else 0.0), 500), id)
 
+## What it still takes: a line for each, ticked off when it is done, and where to go for it.
+func draw_locked(q: Dictionary, y: float, wide_page: float) -> void:
+	var text := TalkBox.plain(q.locked).to_upper()
+	page.draw_multiline_string(PixelUI.font(), Vector2(RIGHT, y), text, HORIZONTAL_ALIGNMENT_LEFT, wide_page, 20, -1, PixelUI.TEXT_DIM.lightened(0.2))
+	y += PixelUI.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, wide_page, 20).y - 4.0
+	padlock(page, Vector2(RIGHT + 2, y - 6), PixelUI.GOLD)
+	words(page, Vector2(RIGHT + 26, y + 10), "TO UNLOCK THIS", 20, PixelUI.GOLD)
+	y += 36.0
+	for l: Dictionary in q.locks:
+		var ok := Quests.lock_ok(l)
+		page.draw_rect(Rect2(RIGHT, y - 11, 14, 14), Color(PixelUI.GOOD, 0.2) if ok else Color("0a111b"))
+		page.draw_rect(Rect2(RIGHT, y - 11, 14, 14), PixelUI.GOOD if ok else PixelUI.GOLD, false, 2.0)
+		if ok: tick(page, Vector2(RIGHT + 1, y - 13))
+		words(page, Vector2(RIGHT + 26, y + 2), l.text, 20, PixelUI.TEXT_DIM if ok else PixelUI.TEXT)
+		if not ok:
+			words(page, Vector2(RIGHT + 26, y + 15), Quests.lock_where(l), 10, PixelUI.TEAL)
+			y += 13.0
+		y += 24.0
+	foot = y - 18.0
+
 # ---------------------------------------------------------------- one animal
 func draw_animal(id: String) -> void:
 	var a: Dictionary = Wildlife.LIST[id]
 	var w := PAGE.x - 24.0 - RIGHT
 	var met := Wildlife.knows("seen", id)
 	var r := Rect2(RIGHT, 128, w, 196)
-	var land := id == "crab"
+	var land := id in ["crab", "mossback", "leafwing", "barkrunner", "whistler", "craggoat", "snowcat", "fogmoth", "drifthare", "woolback"]
 	for i in 14: page.draw_rect(Rect2(r.position + Vector2(0, i * 14), Vector2(w, 14)), (Color("3a4a78") if land else Color("2f7f9c")).lerp(Color("1a1c38") if land else Color("0d2440"), i / 13.0))
 	if not land: for i in 9: page.draw_rect(Rect2(r.position + Vector2(fposmod(i * 83.0 + sin(clock * 0.7 + i) * 6.0, w - 8.0), fposmod(i * 57.0 - clock * (9.0 + i), 190.0)).snapped(Vector2(2, 2)), Vector2(4, 4) if i % 3 else Vector2(2, 2)), Color(0.8, 0.95, 1.0, 0.35))
 	page.draw_rect(Rect2(r.position + Vector2(0, 184), Vector2(w, 12)), Color("29324e") if land else Color("1b2f42"))
-	Wildlife.paint(page, id, r.position + Vector2(w / 2.0, 96), {"snapjaw": 3.0, "saltplate": 2.0, "ray": 3.0, "deep": 2.0, "hillback": 1.6, "jelly": 4.0, "shoal": 5.0, "minnow": 5.0, "keeper": 2.4, "shrimp": 5.0, "crab": 5.0}[id], clock, not met)
+	Wildlife.paint(page, id, r.position + Vector2(w / 2.0, 96), {"mossback": 3.0, "leafwing": 6.0, "barkrunner": 3.6, "whistler": 8.0, "craggoat": 5.0, "drifthare": 7.0, "woolback": 1.7, "snowcat": 6.0, "fogmoth": 7.0, "snapjaw": 3.0, "saltplate": 2.0, "ray": 3.0, "deep": 2.0, "hillback": 1.6, "jelly": 4.0, "shoal": 5.0, "minnow": 5.0, "keeper": 2.4, "shrimp": 5.0, "crab": 5.0}[id], clock, not met)
 	page.draw_rect(r, PixelUI.BORDER_DIM, false, 2.0)
 	if Wildlife.knows("photo", id):
 		page.draw_rect(Rect2(r.end - Vector2(152, 34), Vector2(144, 26)), Color("0c1420", 0.9))

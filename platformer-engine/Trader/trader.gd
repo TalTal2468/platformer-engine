@@ -73,7 +73,10 @@ func draw_drone() -> Array:
 		bank.drones.shuffle()
 	return []
 
+## What was on the counter lately waits at the bottom of the next bag, so nothing stays away for long, however much there is.
+var lately := {}
 func draw_from(which: String, n: int) -> Array:
+	var old: Array = lately.get_or_add(which, [])
 	var out := []
 	var shuffled := false
 	while out.size() < n:
@@ -82,9 +85,14 @@ func draw_from(which: String, n: int) -> Array:
 			shuffled = true
 			bank[which] = Goods.keys(BANKS[which]).filter(func(k: String) -> bool: return wanted(k) and not out.has(k))
 			bank[which].shuffle()
+			var again: Array = old.slice(-int(bank[which].size() / 2.0)) if bank[which].size() > 1 else []
+			bank[which] = bank[which].filter(func(k: String) -> bool: return k in again) + bank[which].filter(func(k: String) -> bool: return k not in again)
 			if bank[which].is_empty(): break
 		var key: String = bank[which].pop_back()
-		if wanted(key) and not out.has(key): out.append(key)
+		if wanted(key) and not out.has(key):
+			out.append(key)
+			old.erase(key)
+			old.append(key)
 	return out
 
 func full_price(i: int) -> int:

@@ -14,10 +14,12 @@ const MIST := Color8(88, 84, 150)
 @export var ground := -240.0             # the camera's height down in the plaza (world y)
 
 var bands: ColorRect
+var view := Rect2()
 var ore := OreLine.new()                 # the ore train, across the valley
 var parts: Array[Node2D] = []            # the land in layers, each lit on its own
 
 func _ready() -> void:
+	process_priority = 100              # (after the camera)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	add_to_group("city_sky_self")
@@ -38,14 +40,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if ore.step(delta) and not Letterbox.cutscene(self):         # it blows its horn out there, and the mountains give it back
 		for i in 2: get_tree().create_timer(0.1 + i * 1.3, false).timeout.connect(func() -> void: Sfx.play_part(self, "diesel_horn", -30.0 - i * 8.0, 0.0, 0.0, 0.72, CitySound.far_bus()))
+	view = CityDay.pin(self)
 	queue_redraw()
 	for n in parts: n.queue_redraw()
 
 func _draw() -> void: layer(self, 0)
 
 func layer(on: Node2D, part: int) -> void:
-	var inv := get_global_transform_with_canvas().affine_inverse()
-	var view := Rect2(inv * Vector2.ZERO, Vector2.ZERO).expand(inv * get_viewport_rect().size)
+	if view.size.x < 1.0: return
 	paint(on, view, 2.0, Time.get_ticks_msec() / 1000.0, maxf(ground - view.get_center().y, 0.0), view.position.x, true, 2, part, bands)
 	if part == 1: ore.paint(on, view, maxf(ground - view.get_center().y, 0.0), view.position.x)
 
@@ -68,6 +70,7 @@ static func paint(c: CanvasItem, view: Rect2, p: float, t: float, high: float, s
 		if part == 2: far_birds(c, view, p, t, high, birds)
 		row(c, HILLS, view, at.y + tall * 1.28 + high * 0.055, p, slide * 0.08)
 		if city: row(c, CITY, view, at.y + tall * 1.2 + high * 0.16, p, slide * 0.2)
+		if city and part == 2: Neighbours.paint(c, view, roundf(at.y + tall * 1.2 + high * 0.16 - CITY.get_height() * p), floorf(slide * 0.2 / p), p, t)
 	if part == -1 or part == 3:
 		var up := 1.0 - smoothstep(700.0, 2000.0, high)                    # the cloud below: it comes up from under the picture
 		if up < 1.0:

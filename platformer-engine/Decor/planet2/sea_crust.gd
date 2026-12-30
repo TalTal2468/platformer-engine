@@ -4,7 +4,7 @@ class_name SeaCrust extends Node2D
 
 @export var area := Rect2()
 
-const STRENGTH := 250.0            # how far (px) a dash has to carry to break it
+const STRENGTH := 205.0            # how far (px) a dash has to carry to break it
 var broken := false
 var told := false
 var shake := 0.0

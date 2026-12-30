@@ -8,6 +8,8 @@ var on := -1               # the next light (-1: not running)
 var left := 0.0
 var lost := 0.0
 
+func shy() -> bool: return true
+
 func use() -> void:
 	on = 0
 	left = limit

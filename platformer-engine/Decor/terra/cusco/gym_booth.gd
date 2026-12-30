@@ -8,18 +8,38 @@ const CLOTH := [Color8(214, 60, 96), Color8(250, 184, 64), Color8(48, 160, 164),
 const IDS := [["jump_height", "air_jumps", "gravity", "coyote_time"], ["wall_push", "wall_cling", "wall_master"]]
 @export_range(0, 1) var kind := 0
 var clock := 0.0
+var act := 0.0                 # how far they are in showing it; they stop for the cadet
+var resting := false
+var keeper: Keeper
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	keeper = Keeper.new(self, "Jump" if kind == 0 else "Wall")
 
 func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam and cam.get_screen_center_position().distance_to(global_position) > 1300.0: return
 	clock += delta
+	keeper.tick(delta)
+	show_it(delta)
 	queue_redraw()
 
-func who(pose: String, at: Vector2, left: bool) -> void: Explorer.paint(self, at + Vector2(0, 24), "jump" if kind == 0 else "wall", pose, clock, 1.5, left)
+## Once round, and round again, until somebody comes in: then they land first, and stand still.
+func show_it(delta: float) -> void:
+	if resting:
+		if keeper.near: return
+		resting = false
+		act = 0.0
+	var was := act
+	if kind == 0:
+		act = fposmod(act + delta * 0.62, 1.0)
+		resting = keeper.near and act > 0.72
+	else:
+		act = fposmod(act + delta * (2.4 if keeper.near else 1.36), 4.9)
+		resting = keeper.near and act < was
+
+func who(pose: String, at: Vector2, left: bool) -> void: keeper.paint(self, at + Vector2(0, 24), pose, -1.0, left, pose == "idle")
 
 func _draw() -> void:
 	var accent: Color = CLOTH[2] if kind == 0 else CLOTH[1]
@@ -44,7 +64,7 @@ func _draw() -> void:
 	draw_rect(Rect2(-126, -8, 252, 8), Color8(60, 46, 74))
 	draw_rect(Rect2(-126, -8, 252, 2), accent)
 	if kind == 0:                                                              # up off a spring plate, twice
-		var u := fposmod(clock * 0.62, 1.0)
+		var u := act
 		var h := 96.0 * sin(PI * minf(u * 1.5, 1.0)) if u < 0.667 else 0.0
 		for i in 9: draw_rect(Rect2(-2, -44 - i * 13, 4, 6), Color(accent, 0.5 if i * 13 < h else 0.18))
 		var press := 6.0 if u > 0.667 or u < 0.04 else 0.0
@@ -58,13 +78,17 @@ func _draw() -> void:
 			draw_texture_rect_region(WALL, Rect2(0, 0, 14, 90), Rect2(20 + s * 9, 0, 14, 90))
 			draw_set_transform(Vector2.ZERO)
 			draw_rect(Rect2(s * 44 - (2 if s > 0 else 0), -180, 2, 180), Color8(255, 246, 196))
-		var u := fposmod(clock * 0.34, 1.0) * 4.0
-		var k := floori(u)
-		var f := u - k
+		var k := mini(floori(act), 3)
+		var f := minf(act - k, 1.0)
 		var side := -1.0 if k % 2 == 0 else 1.0
 		var hop := clampf((f - 0.35) / 0.65, 0.0, 1.0)
 		var at := Vector2(lerpf(side * 28.0, -side * 28.0, hop), -34.0 - (k + hop) * 30.0 - 10.0 * sin(PI * hop))
-		who("cling" if hop <= 0.0 else "jump", at, (side > 0.0) != (hop <= 0.0))
+		if resting: who("idle", Vector2(0, -32), false)
+		elif act >= 4.0:                                                       # down again, on a rope
+			var down := clampf((act - 4.0) / 0.9, 0.0, 1.0)
+			draw_rect(Rect2(8, -178, 2, 170), Color8(250, 232, 190))
+			who("fall", Vector2(lerpf(at.x, 0.0, minf(down * 4.0, 1.0)), lerpf(at.y, -32.0, down * down)), false)
+		else: who("cling" if hop <= 0.0 else "jump", at, (side > 0.0) != (hop <= 0.0))
 	for s: float in [-1.0, 1.0]:                                               # posts
 		draw_set_transform(Vector2(s * 122 - 16, -196), 0.0, Vector2(2, 2))
 		draw_texture_rect_region(WALL, Rect2(0, 0, 16, 98), Rect2(60 + s * 13, 10, 16, 98))

@@ -24,6 +24,24 @@ const LIST := {
 		"friend": ""},
 	"saltplate": {"name": "SALTPLATE", "planet": "arcadia", "where": "ARCADIA, THE LAKE BY THE WRECK", "text": "As long as six of you in a row, and older than ARRO. It feels along the bottom for food with four soft whiskers, and hears you with its whole skin. Every year adds a ring to its plates. The first six are salt. There is no salt in that lake.",
 		"friend": "It comes and goes through its gate now. It never once looked back, and that is how it should be."},
+	"mossback": {"name": "MOSSBACK", "planet": "arcadia", "where": "ARCADIA, THE GROWN WOOD", "text": "Moss grows on it, and it doesn't seem to mind. They graze in the open and one of them always looks up. If that one looks at you, all of them do. Come any nearer and they're gone, and the smallest runs in the middle.",
+		"friend": ""},
+	"leafwing": {"name": "LEAFWING", "planet": "arcadia", "where": "ARCADIA, THE TREETOPS", "text": "They sit so still that you walk right into them. Then they all go up at once, every one a different way, so that nothing can decide which to chase. It works on cadets too.",
+		"friend": ""},
+	"barkrunner": {"name": "BARKRUNNER", "planet": "arcadia", "where": "ARCADIA, THE GREAT TRUNKS", "text": "It never runs away from a tree, it runs around it. Whatever side you are on, it is on the other one, a little higher up, looking at you past the bark.",
+		"friend": ""},
+	"whistler": {"name": "WHISTLER", "planet": "arcadia", "where": "ARCADIA, THE FOOTHILLS", "text": "They sit up by their burrows and keep watch in turns. One whistle, and there is nobody on the meadow. Wait, and they come up again one by one, and the smallest is always first.",
+		"friend": ""},
+	"craggoat": {"name": "CRAG GOAT", "planet": "arcadia", "where": "ARCADIA, THE FOOTHILLS", "text": "It stands where there is nothing to stand on, and chews. Go after it, and it takes one step to a place that is worse. It has never needed a hook.",
+		"friend": ""},
+	"snowcat": {"name": "MOUNTAIN CAT", "planet": "arcadia", "where": "ARCADIA, THE GORGE", "text": "You never find it, it finds you. It lies on a ledge high up with its paws crossed and watches you do something difficult. When it has seen enough it gets up and goes. It isn't afraid. It just has other plans.",
+		"friend": ""},
+	"fogmoth": {"name": "FOG MOTH", "planet": "arcadia", "where": "ARCADIA, THE HALL IN THE FOG", "text": "They can't see in there either. When something makes a sound, they fly to whatever answers it, and sit down on it. Only on stone. Ice is too cold for their feet, and that is worth remembering.",
+		"friend": ""},
+	"drifthare": {"name": "DRIFTHARE", "planet": "arcadia", "where": "ARCADIA, THE ICY RIDGES", "text": "White on white. You don't see a hare, you see two eyes and wonder. When it has had enough of you it runs three corners and dives into the snow head first. The feet stay out for a moment.",
+		"friend": ""},
+	"woolback": {"name": "WOOLBACK", "planet": "arcadia", "where": "ARCADIA, IN THE WHITEOUT", "text": "You feel them in the ice before you see them. As big as a house, with wool down to their knees, always one behind the other and the small one last. A storm that stops everybody else is a walk to them. They have never looked round at anyone.",
+		"friend": ""},
 	"crab": {"name": "LANTERN CRAB", "where": "TERRA, BY ACCIDENT", "text": "It came along from TRITUS. It eats paper, and likes warm machines. Run, and it's gone. Stand still, and it takes you for a rock, and rocks are its favourite thing in the world.",
 		"friend": "Three of them run the old ticket booth in Retrania."},
 }
@@ -77,6 +95,12 @@ static func paint(c: CanvasItem, id: String, at: Vector2, k := 2.0, clock := 0.0
 		"keeper": sheet(c, KEEPER, Rect2(0, 0, 112, 80), at + bob * 0.5, k * 0.8, tint)
 		"hillback": Hillback.portrait(c, at + bob * 0.5, k * 0.5, clock, tint)
 		"saltplate": Saltplate.whole(c, at + bob * 0.5, k, 1.0, clock * 1.6, 0.0, clock, tint, 0.6)
+		"mossback": GroveLife.paint(c, 1 if fmod(clock, 6.0) > 3.6 else 0, at + Vector2(0, 20.0 * k), false, tint if not dark else Color(0.35, 0.5, 0.65), k)
+		"leafwing": BirdArt.paint(c, int(clock / 5.0) % 3, 1 if fmod(clock, 5.0) > 4.0 else 0, at + Vector2(0, 7.0 * k), false, tint if not dark else Color(0.2, 0.3, 0.4), k)
+		"barkrunner": GroveLife.squirrel(c, at, false, clock * 9.0 if fmod(clock, 6.0) < 3.0 else -1.0, tint, clock, k * 0.5)
+		"whistler", "craggoat": HillsLife.paint(c, id, at, k, clock, tint if not dark else Color(0.2, 0.3, 0.45))
+		"drifthare", "woolback": RidgeLife.paint(c, id, at, k, clock, tint if not dark else Color(0.2, 0.3, 0.45))
+		"snowcat", "fogmoth": GorgeCat.paint(c, id, at, k, clock, tint if not dark else Color(0.2, 0.3, 0.45))
 		"crab": Stowaway.crab(c, at + Vector2(0, 8.0 * k), k * 1.4, clock, 1.0, tint, dark)
 
 static func sheet(c: CanvasItem, tex: Texture2D, from: Rect2, at: Vector2, k: float, tint: Color) -> void:

@@ -9,15 +9,24 @@ const TURQ := Color8(84, 240, 226)
 const GOLD := Color8(255, 212, 108)
 @export_range(0, 1) var kind := 0
 var clock := 0.0
+var act := 0.0                 # how far they are in showing it; they stop for the cadet
+var pace := 1.0                # how fast the belt goes
+var keeper: Keeper
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	keeper = Keeper.new(self, "Movement" if kind == 0 else "Dash")
 
 func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam and cam.get_screen_center_position().distance_to(global_position) > 1300.0: return
 	clock += delta
+	keeper.tick(delta)
+	if kind == 0:
+		pace = move_toward(pace, 0.0 if keeper.near else 1.2 + 0.8 * sin(clock * 0.5), delta * 2.4)
+		act += delta * pace
+	elif not keeper.near or fposmod(act, 1.0) > 0.5: act += delta * 0.55
 	queue_redraw()
 
 func _draw() -> void:
@@ -60,11 +69,10 @@ func _draw() -> void:
 
 ## Running on a belt, faster and faster, before a wall of numbers.
 func lab(accent: Color) -> void:
-	var pace := 1.2 + 0.8 * sin(clock * 0.5)
 	draw_rect(Rect2(-118, -150, 58, 74), Color8(18, 14, 38))
 	draw_rect(Rect2(-114, -146, 50, 66), Color8(24, 62, 72))
 	for i in 12:
-		var h := roundf((8.0 + 22.0 * pace * absf(sin(clock * 4.0 * pace + i * 0.7))) / 2.0) * 2.0
+		var h := roundf((8.0 + 22.0 * pace * absf(sin(act * 4.0 + i * 0.7))) / 2.0) * 2.0
 		draw_rect(Rect2(-112 + i * 4, -84 - minf(h, 56.0), 2, minf(h, 56.0)), accent)
 	draw_rect(Rect2(66, -150, 52, 74), Color8(18, 14, 38))                         # boots and fins on the shelf
 	for j in 2:
@@ -74,23 +82,24 @@ func lab(accent: Color) -> void:
 			draw_rect(Rect2(74 + k * 22, -124 + j * 36, 14, 6), [TURQ, GOLD, accent, Color8(255, 128, 150)][j * 2 + k].darkened(0.2))
 	draw_rect(Rect2(-52, -22, 104, 12), Color8(34, 24, 66))
 	draw_rect(Rect2(-52, -22, 104, 4), Color8(150, 116, 170))
-	for i in 6: draw_rect(Rect2(floorf((-52.0 + fposmod(i * 17.0 - clock * 130.0 * pace, 98.0)) / 2.0) * 2.0, -22, 6, 4), TURQ)
+	for i in 6: draw_rect(Rect2(floorf((-52.0 + fposmod(i * 17.0 - act * 130.0, 98.0)) / 2.0) * 2.0, -22, 6, 4), TURQ)
 	draw_rect(Rect2(48, -78, 6, 58), Color8(150, 116, 170))
 	draw_rect(Rect2(36, -82, 20, 6), accent)
-	Explorer.paint(self, Vector2(-8, -22), "move", "walk", clock * pace, 1.5)
-	for i in 4: draw_rect(Rect2(-76 - (i * 13) % 20, -70 + i * 11, 12.0 + 8.0 * pace, 2), Color(1, 1, 1, 0.12 + 0.12 * pace))
+	keeper.paint(self, Vector2(-8, -22), "walk" if pace > 0.15 else "idle", act if pace > 0.15 else -1.0, false, pace <= 0.15)
+	if pace > 0.15: for i in 4: draw_rect(Rect2(-76 - (i * 13) % 20, -70 + i * 11, 12.0 + 8.0 * pace, 2), Color(1, 1, 1, 0.12 + 0.12 * pace))
 
 ## Across the shop in a blink, through a ring.
 func track(accent: Color) -> void:
-	var u := fposmod(clock * 0.55, 1.0)
-	var back := int(clock * 0.55) % 2 == 1
+	var u := fposmod(act, 1.0)
+	var back := int(act) % 2 == 1
 	var go := smoothstep(0.55, 0.68, u)
 	var x := lerpf(-84.0, 84.0, 1.0 - go if back else go)
 	for y in range(-52, 54, 4):
 		var w := roundf(sqrt(1.0 - pow(y / 56.0, 2.0)) * 9.0) * 2.0
 		draw_rect(Rect2(-w - 4, -72 + y, 6, 4), GOLD.darkened(0.25))
 	if go > 0.0 and go < 1.0: for i in 5: Explorer.paint(self, Vector2(x - (i + 1) * 16.0 * (-1.0 if back else 1.0), -10), "dash", "walk", clock, 1.5, back, Color(accent, 0.34 - i * 0.06))
-	Explorer.paint(self, Vector2(x, -10), "dash", "idle" if go <= 0.0 or go >= 1.0 else "walk", clock, 1.5, back)
+	var still := go <= 0.0 or go >= 1.0
+	keeper.paint(self, Vector2(x, -10), "idle" if still else "walk", -1.0, back, still)
 	var hit := 1.0 if go > 0.2 and go < 1.0 else maxf(0.0, 1.0 - (u - 0.68) * 5.0) if u > 0.68 else 0.0
 	for y in range(-52, 54, 4):
 		var w := roundf(sqrt(1.0 - pow(y / 56.0, 2.0)) * 9.0) * 2.0

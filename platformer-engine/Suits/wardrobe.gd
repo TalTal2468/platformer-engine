@@ -75,12 +75,12 @@ func _ready() -> void:
 		rare[kind] = {}
 		for i in Goods.SETS.size():
 			var id: String = Goods.SETS.keys()[i]
-			rare[kind][id] = button(Rect2(290 + i * 87, 100 + j * 77, 81, 71), true)
+			rare[kind][id] = button(Rect2(290 + i * 78, 100 + j * 77, 72, 71), true)
 			rare[kind][id].pressed.connect(choose.bind(kind, id))
 	for kind: String in GEMS:
 		gems[kind] = {}
 		for id: String in Goods.keys([kind]).filter(func(k: String) -> bool: return not Goods.SETS.has(k.get_slice(":", 1))).map(func(k: String) -> String: return k.get_slice(":", 1)):
-			gems[kind][id] = button(Rect2(GEMS[kind] + Vector2(gems[kind].size() % 9 * 78, 0), Vector2(72, 104)), true)
+			gems[kind][id] = button(Rect2(GEMS[kind] + Vector2(gems[kind].size() % 9 * 78, 0), Vector2(72, 104)) if kind == "drone" else Rect2(GEMS[kind] + Vector2(gems[kind].size() % 3 * 78, gems[kind].size() / 3 * 74), Vector2(72, 68)), true)
 			gems[kind][id].pressed.connect(choose.bind(kind, id))
 	for i in Field.DRONES.size():
 		var b := button(Rect2(440 + i * 78, 78, 74, 28), true)
@@ -419,11 +419,11 @@ func draw_sets() -> void:
 	niche(82.0, 448.0, look, true, id if kind == "skin" else Suits.shown(picked))
 	for i in Goods.SETS.size():
 		var one: String = Goods.SETS.keys()[i]
-		words(Vector2(330 + i * 87, 90), Goods.SETS[one].name, 10, Goods.COLORS[Goods.SETS[one].tier], true)
+		words(Vector2(326 + i * 78, 90), Goods.SETS[one].name, 10, Goods.shine(Goods.SETS[one].tier, clock), true)
 		for k: String in Goods.KINDS:
 			var box := Rect2(rare[k][one].position, rare[k][one].size)
 			var got := Suits.has_got(k, one)
-			var tint: Color = Goods.COLORS[Goods.tier(k, one)]
+			var tint: Color = Goods.shine(Goods.tier(k, one), clock)
 			page.draw_rect(box, PixelUI.BG_BTN_HOVER if at == [k, one] else PixelUI.BG_BTN)
 			if got: page.draw_rect(box, Color(tint, 0.12))
 			Goods.paint(page, k, one, box.get_center() + Vector2(0, 4 if k == "skin" else 0), 0.95, clock, Color.WHITE if got else Color(0.13, 0.17, 0.26))
@@ -461,7 +461,7 @@ func draw_gems() -> void:
 		for one: String in all_of(k):
 			var box := Rect2(gems[k][one].position, gems[k][one].size)
 			var got := Suits.has_got(k, one)
-			var tint: Color = Goods.COLORS[Goods.tier(k, one)]
+			var tint: Color = Goods.shine(Goods.tier(k, one), clock)
 			page.draw_rect(box, PixelUI.BG_BTN_HOVER if at == [k, one] else PixelUI.BG_BTN)
 			if got: page.draw_rect(box, Color(tint, 0.12))
 			page.draw_rect(Rect2(box.position, Vector2(box.size.x, 6)), tint.darkened(0.2 if got else 0.6))

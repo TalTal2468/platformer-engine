@@ -11,7 +11,9 @@ const LINES := 5                 # on one page
 const SPEED := 62.0              # letters a second
 ## Each speaker's own colour, and how high their voice is.
 const VOICE := {"mira": [Color("3f9a72"), 610.0], "ivo": [Color("9a5478"), 380.0], "wen": [Color("c8484e"), 330.0], "illari": [Color("c25a70"), 540.0],
-	"marisol": [Color("e07c4e"), 500.0], "astrid": [Color("c89a34"), 430.0], "samir": [Color("4a9aa6"), 350.0], "nila": [Color("5a7ee0"), 690.0]}
+	"marisol": [Color("e07c4e"), 500.0], "astrid": [Color("c89a34"), 430.0], "samir": [Color("4a9aa6"), 350.0], "nila": [Color("5a7ee0"), 690.0],
+	"drones": [Color("9478e0"), 720.0], "utility": [Color("e08a3c"), 300.0], "suit": [Color("4a80d8"), 460.0], "jump": [Color("34a8a4"), 640.0],
+	"wall": [Color("d09a3c"), 290.0], "tools": [Color("cc4a48"), 260.0], "move": [Color("6cb858"), 580.0], "dash": [Color("30b4b8"), 520.0]}
 
 var who := ""
 var radio := false               # over the buoy: a little noise in the picture
@@ -198,13 +200,13 @@ func _draw() -> void:
 	draw_rect(Rect2(r.position + Vector2(0, 3), Vector2(r.size.x, 5)), Color(c, 0.22))
 	draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 2)), PixelUI.BORDER_DIM)
 	# who it is: a tab on the box's edge
-	var title := People.name_of(who) if People.WHO.has(who) else who
+	var title := People.name_of(who) if People.known(who) else who
 	var w := wide_of(title, 20) + 28.0
 	var tab := Rect2(r.position + Vector2(TEXT_X - 14.0, -17), Vector2(w, 34))
 	draw_rect(tab, c.darkened(0.45))
 	draw_rect(Rect2(tab.position, Vector2(w, 3)), c.lightened(0.25))
 	put(self, tab.position + Vector2(14, 25), title, 20, Color.WHITE)
-	var job: String = People.WHO[who].job if People.WHO.has(who) else ""
+	var job: String = People.card(who).job if People.known(who) else ""
 	if radio and job != "": job += "  -  OVER THE RADIO"
 	put(self, Vector2(tab.end.x + 12.0, r.position.y + 21.0), job, 10, PixelUI.TEXT_DIM)
 	# the picture's frame
@@ -225,7 +227,7 @@ func draw_face() -> void:
 	for i in 8: face.draw_rect(Rect2(0, i * s.y / 8.0, s.x, s.y / 8.0 + 1.0), Color("101a2c").lerp(c.darkened(0.45), i / 9.0))
 	for i in 5: face.draw_rect(Rect2(0, 22 + i * 34, s.x, 2), Color(1, 1, 1, 0.035))
 	face.draw_rect(Rect2(0, s.y - 18, s.x, 18), c.darkened(0.6))
-	if not People.WHO.has(who):                       # nobody yet: the buoy itself, calling
+	if not People.known(who):                         # nobody yet: the buoy itself, calling
 		for q: Array in [[-3, 70, 6, 70], [-22, 136, 44, 8], [-14, 122, 28, 14], [-9, 60, 18, 12]]: face.draw_rect(Rect2(s.x / 2.0 + q[0], q[1], q[2], q[3]), c.lightened(0.25))
 		face.draw_rect(Rect2(s.x / 2.0 - 5, 62, 10, 8), PixelUI.GOLD if fmod(clock, 1.0) < 0.5 else c)
 		for i in 3: for side: float in [-1.0, 1.0]: for k in 7:

@@ -217,7 +217,7 @@ func films() -> Array:
 	return level.find_children("*", "", true, false).filter(func(n: Node) -> bool:
 		if not n.has_method("finish") or n.get_script() == null: return false
 		var from: String = n.get_script().resource_path.get_file()
-		return "intro" in from or "homecoming" in from or "small_film" in from or "cutscene" in from)
+		return "intro" in from or "homecoming" in from or "small_film" in from or "grove_film" in from or "cutscene" in from)
 
 func end_film() -> bool:
 	var any := false

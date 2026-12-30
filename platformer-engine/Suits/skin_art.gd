@@ -8,9 +8,14 @@ const PAL := {
 	"spartan": ["d99a4e", "8a5028", "ffd45c", "7a5a3a", "a8691a"], "dragon": ["e04a3e", "8c1e34", "ffcb4a", "7a3e34", "2a0a12"],
 	"leviathan": ["2a5e86", "12304e", "46f5cf", "35607c", "03121a"], "inti": ["ffd45a", "b87a26", "2fc9b8", "8e5c2c", "1e1020"],
 	"ronin": ["454064", "24203a", "ff4a80", "625c8a", "0d0a16"], "frost": ["b4d2e8", "6486ac", "f2fbff", "5c7090", "0c1e34"],
-	"corsair": ["c2404c", "72203a", "ffcf5c", "54404e", "160c14"], "astra": ["ece2c6", "a89a7c", "4a84d0", "706e66", "15181e"]}
-const EYE := {"spartan": "fffbe0", "dragon": "ffe45a", "leviathan": "a6fff0", "inti": "fff3b0", "ronin": "5cf2ff", "frost": "8fe8ff", "corsair": "ffb05c", "astra": "9cffb0"}
-const WINGED := ["spartan", "dragon", "inti"]
+	"corsair": ["c2404c", "72203a", "ffcf5c", "54404e", "160c14"], "astra": ["ece2c6", "a89a7c", "4a84d0", "706e66", "15181e"],
+	"starbound": ["9aa6ba", "4c5668", "cdd8e8", "333b4b", "ffc01e"]}
+const EYE := {"spartan": "fffbe0", "dragon": "ffe45a", "leviathan": "a6fff0", "inti": "fff3b0", "ronin": "5cf2ff", "frost": "8fe8ff", "corsair": "ffb05c", "astra": "9cffb0", "starbound": "ffc01e"}
+const WINGED := ["spartan", "dragon", "inti", "starbound"]
+## Skins whose visor shows no eyes.
+const BLIND := ["starbound"]
+static var boot := 1.0               # the starbound suit starting up: chest, wings, visor
+static var flare := 0.0              # its visor, at a dash
 
 static func has(id: String) -> bool: return PAL.has(id)
 
@@ -20,6 +25,14 @@ static func brow(x: int) -> float: return maxf(0.0, maxf(17.0 - x, x - 29.0)) if
 static func crown(c: CanvasItem, id: String, o: Vector2, clock: float, tint: Color) -> void:
 	var r := func(x: float, y: float, w: float, h: float, col: Color) -> void: c.draw_rect(Rect2(o + Vector2(x, y), Vector2(w, h)), col * tint)
 	match id:
+		"starbound":                                            # plates over the brow, a ridge, and two blades that listen
+			for x in range(13, 33): r.call(x, brow(x) - 1, 1, 3, Color("6d788c") if x < 24 else Color("55607a"))
+			for x in range(15, 30): r.call(x, brow(x) - 2, 1, 1, Color("b9c5d8"))
+			for q: Array in [[16, -4, 11, 2], [14, -3, 4, 2]]: r.call(q[0], q[1], q[2], q[3], Color("3d4658"))
+			for i in 10: r.call(17 + i, -4, 1, 1, Color("1d6cff").lerp(Color("c8fbff"), pow(maxf(0.0, cos(clock * 3.0 - i * 0.5)), 4.0)))
+			for q: Array in [[11, -3, 3, 4], [9, -6, 3, 4], [7, -9, 2, 4], [6, -11, 1, 3]]: r.call(q[0], q[1], q[2], q[3], Color("6d788c"))
+			for q: Array in [[11, -3, 1, 4], [9, -6, 1, 4], [7, -9, 1, 4], [6, -11, 1, 3]]: r.call(q[0], q[1], q[2], q[3], Color("5ce6ff") if fmod(clock, 1.8) > 0.12 else Color.WHITE)
+			r.call(28, 1, 4, 2, Color("3d4658"))
 		"spartan":                                              # a crest from the brow to the neck, that sways
 			for x in range(10, 31):
 				var tall := roundf(8.0 * pow(sin(PI * (x - 8.0) / 24.0), 0.5)) + (1 if x % 4 == 0 else 0)
@@ -99,10 +112,62 @@ static func wing(c: CanvasItem, root: Vector2, side: float, open: float, cols: A
 			last = p
 			k += 1.4
 
+## One blade of the starbound wings: from root, dark steel with a cutting edge of light that something runs along.
+static func shard(c: CanvasItem, root: Vector2, way: Vector2, long: float, wide: float, side: float, clock: float, tint: Color) -> void:
+	var over := Vector2(-way.y, way.x) * side
+	var tip := root + way * long
+	var a := root.min(tip) - Vector2(wide, wide)
+	var b := root.max(tip) + Vector2(wide, wide)
+	for y in range(int(a.y), int(b.y) + 1): for x in range(int(a.x), int(b.x) + 1):
+		var p := Vector2(x, y) - root
+		var u := p.dot(way) / long
+		if u < 0.0 or u > 1.0: continue
+		var v := p.dot(over) / wide                          # 1: the cutting edge, below 0: the back of the blade
+		var full := minf(u * 6.0 + 0.35, 1.0) * (1.0 - u)
+		if v > full or v < -0.45 * full: continue
+		var col := Color("1d6cff").lerp(Color("5ce6ff"), minf(u * 1.6, 1.0)).lerp(Color.WHITE, clampf(u * 4.0 - 3.0, 0.0, 1.0))
+		if v < full - 1.5 / wide:
+			col = [Color("465166"), Color("5d6a82"), Color("7f8da6"), Color("b4c1d6")][mini(int(u * 4.6), 3)]
+			if absf(u - 0.42) < 0.6 / long * 1.4: col = Color("232a38")
+			elif v < -0.1: col = col.darkened(0.25)
+		elif absf(u - fposmod(clock, 1.6)) < 0.09: col = Color.WHITE
+		c.draw_rect(Rect2(x, y, 1, 1), (col if side < 0.0 else col.darkened(0.22)) * tint)
+
+## Five a side. They let go of the back one after the other, and hang there on light alone.
+static func blades(c: CanvasItem, root: Vector2, side: float, open: float, clock: float, tint: Color, small := 1.0) -> void:
+	for i: int in [4, 0, 3, 1, 2]:
+		var go := clampf(open * 1.7 - (4 - i) * 0.16, 0.0, 1.0)
+		go = 1.0 - pow(1.0 - go, 2.0)
+		var a := lerpf(0.1 + 0.13 * i, 0.7 + 0.54 * i + sin(clock * 2.4 - i * 0.5) * 0.06, go)
+		var way := Vector2(side * sin(a), cos(a))
+		var from := root + way * (3.5 + sin(clock * 3.1 + i) * 0.6) * go + Vector2(-side * i * 0.4, i * 1.2) * (1.0 - go)
+		var long: float = lerpf([15.0, 16.0, 15.0, 13.0, 11.0][i], [14.0, 20.0, 27.0, 25.0, 18.0][i], go) * small
+		shard(c, from, way, long, lerpf(3.4, [6.0, 7.6, 8.4, 7.6, 6.0][i], go) * small, side, clock * 1.5 - i * 0.22, tint)
+		if go > 0.5:                                         # what holds it, and what comes off its tip
+			c.draw_rect(Rect2((root + way * 1.6).round(), Vector2(1, 1)), Color("c8fbff") * tint)
+			var u := fposmod(clock * 1.3 + i * 0.37, 1.0)
+			var bit := from + way * (long + u * 6.0) + Vector2(0, u * 3.0)
+			c.draw_rect(Rect2(bit.round(), Vector2(1, 1)), Color(0.36, 0.9, 1.0, (1.0 - u) * go) * tint)
+
 static func parts(c: CanvasItem, id: String, pal: Array, o: Vector2, clock: float, open: float, behind: bool, tint: Color) -> void:
 	var trim: Color = pal[2]
 	var r := func(x: float, y: float, w: float, h: float, col: Color) -> void: c.draw_rect(Rect2(o + Vector2(x, y), Vector2(w, h)), col * tint)
 	match id:
+		"starbound":
+			var on := clampf(boot * 4.0, 0.0, 1.0)
+			if behind:
+				var out := open * clampf(boot * 4.0 - 1.0, 0.0, 1.0)
+				if out > 0.1: blades(c, o + Vector2(31, 10), 1.0, out, clock + 0.4, tint, 0.86)
+				blades(c, o + Vector2(13, 9), -1.0, out, clock, tint)
+			else:
+				for q: Array in [[11, 10, 9, 1], [10, 11, 11, 3], [11, 14, 9, 1], [13, 15, 5, 1]]: r.call(q[0], q[1], q[2], q[3], Color("5b667c"))                # a heavy shoulder
+				for q: Array in [[11, 10, 9, 1], [10, 11, 2, 1]]: r.call(q[0], q[1], q[2], q[3], Color("c4d0e2"))
+				r.call(11, 13, 9, 1, Color("353e50"))
+				r.call(17, 11, 2, 2, Color("ffc01e").lerp(Color("5a4a20"), 1.0 - on))
+				for q: Array in [[20, 15, 1, 6], [14, 17, 1, 5], [15, 21, 6, 1]]: r.call(q[0], q[1], q[2], q[3], Color("353e50"))                        # where its plates meet
+				var beat := on * (0.55 + 0.45 * pow(0.5 + 0.5 * sin(clock * 2.6), 2.0))
+				for q: Array in [[16, 17, 3, 1], [15, 18, 5, 1], [16, 19, 3, 1], [17, 20, 1, 1]]: r.call(q[0], q[1], q[2], q[3], Color("1b3358").lerp(Color("5ce6ff"), beat))
+				r.call(17, 18, 1, 1, Color("5ce6ff").lerp(Color.WHITE, beat))
 		"spartan":
 			if behind:
 				var gold := [Color("ffc94a"), Color("e09a34"), Color("fff2b8")]
@@ -216,8 +281,30 @@ static func mask(c: CanvasItem, id: String, mid: Vector2, clock: float, tint: Co
 		"astra":
 			for q: Array in [[2, -7, 1, 2], [3, -5, 1, 2], [2, -3, 1, 1], [4, -4, 1, 1]]: r.call(q[0], q[1], q[2], q[3], Color(0.8, 0.9, 1.0, 0.6))
 
+## A visor that is one band of light, over every bit of the glass: plates above and below it, and a line that goes to and fro.
+static func band(c: CanvasItem, glass: Array, mid: Vector2, o: Vector2, clock: float, tint: Color) -> void:
+	var lit := clampf(boot * 3.0 - 2.0, 0.0, 1.0)
+	var line := sin(clock * 2.1) * 8.0
+	for p: Vector2 in glass:
+		var d := p - mid
+		var high := d.y + absf(d.x) * 0.28                   # the band is a shallow V
+		var col := Color("ffc01e")
+		if high < -4.0: col = Color("55607a") if high < -5.0 else Color("2b3240")
+		elif high > 4.4: col = Color("465166") if high > 5.4 else Color("2b3240")
+		else:
+			col = [Color("fff2a0"), Color("ffdc58"), Color("ffc01e"), Color("f79a14"), Color("d8720e")][clampi(int((high + 4.0) / 1.7), 0, 4)]
+			var off := absf(d.x - line)
+			if off < 2.6: col = col.lerp(Color.WHITE, 0.95 if off < 0.8 else 0.4)
+			if posmod(int(d.y), 3) == 0: col = col.darkened(0.08)
+			col = col.lerp(Color("fffbe0"), flare)
+			if absf(d.x) > lit * 9.0: col = Color("241c10")
+		c.draw_rect(Rect2(o + p, Vector2.ONE), col * tint)
+
 ## From behind (the bridge, the deck, the title), in the back picture's pixels: over: in front of it.
 static func from_behind(c: CanvasItem, id: String, clock: float, tint: Color, over: bool) -> void:
 	if not over or not id in WINGED: return
+	if id == "starbound":
+		for s: float in [-1.0, 1.0]: blades(c, Vector2(11.5 + s * 3.5, 10), s, 0.0, clock, tint)
+		return
 	var cols: Array = {"spartan": [Color("ffc94a"), Color("e09a34"), Color("fff2b8")], "dragon": [Color("c23040"), Color("a02238"), Color("ffcb4a")], "inti": [Color("e8483e"), Color("2fc9b8"), Color("ffe08a")]}[id]
 	for s: float in [-1.0, 1.0]: wing(c, Vector2(11.5 + s * 3.5, 10), s, 0.12, cols, 8, 20.0, clock, tint, id == "dragon")

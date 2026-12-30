@@ -196,7 +196,7 @@ func work(c: Dictionary, ship: Dictionary, delta: float) -> void:
 			if now[0] == "put": c.hold = []
 			c.rest = 0.45
 			c.plan.pop_front()
-			if is_inside_tree() and absf(c.at - traffic.view.position.x * FAR - traffic.view.size.x / 2.0) < 700.0: Sfx.play_part(self, "dock_clamp", -33.0, 0.0, 0.0, 0.8, Sfx.nature_bus())
+			if is_inside_tree() and absf(c.at - traffic.view.position.x * FAR - traffic.view.size.x / 2.0) < 700.0: Sfx.play(self, preload("res://Assets/Sounds/dock_clamp.wav"), -34.0)
 
 # ---------------------------------------------------------------- what it sounds like
 ## Wheels over the joints, two and two, and a low rumble; runs into itself without a seam.

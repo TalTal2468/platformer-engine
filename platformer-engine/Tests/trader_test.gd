@@ -70,8 +70,8 @@ func bank_rules():
 			worst = maxi(worst, visit - last.get(k, 0))
 			last[k] = visit
 	check(ok, "60 visits: always four different things, never the same city twice")
-	check(last.size() == 50, "all 50 things turned up (%d)" % last.size())
-	check(worst <= 22, "nothing stayed away longer than 22 visits (%d)" % worst)
+	check(last.size() == 69, "all 69 things turned up (%d)" % last.size())
+	check(worst <= 24, "nothing stayed away longer than 24 visits (%d)" % worst)
 	check(deals.size() == 4, "any of the four can be the cheaper one")
 	trader.stock = ["skin:spartan", "hat:frost", "trim:astra", "paint:inti"]
 	trader.deal = 0

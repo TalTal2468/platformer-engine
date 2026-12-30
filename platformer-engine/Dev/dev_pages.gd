@@ -13,7 +13,7 @@ extends RefCounted
 ## A new dev control is one more line in one of these pages. It can be searched for and pinned at once.
 
 const PAGES := [["quick", "QUICK"], ["travel", "TRAVEL"], ["cadet", "CADET"], ["gear", "GEAR"], ["suits", "SUITS"], ["quests", "QUESTS"], ["world", "WORLD"], ["merchant", "MERCHANT"], ["view", "VIEW"], ["saves", "SAVES"]]
-const PLACES := [["TUTORIAL", "res://level_1.tscn"], ["STAR MAP", "res://Ship/ship.tscn"], ["YOUR SHIP", "res://Ship/crew_deck.tscn"], ["ARCADIA", "res://planet_1.tscn"], ["TRITUS", "res://tritus.tscn"], ["VULCAN", "res://vulcan.tscn"], ["PLAYGROUND", "res://main_world.tscn"], ["TITLE", "res://welcome_screen.tscn"]]
+const PLACES := [["TUTORIAL", "res://level_1.tscn"], ["STAR MAP", "res://Ship/ship.tscn"], ["YOUR SHIP", "res://Ship/crew_deck.tscn"], ["ARCADIA", "res://planet_1.tscn"], ["GROWN WOOD", "res://grove.tscn"], ["FOOTHILLS", "res://hills.tscn"], ["THE GORGE", "res://gorge.tscn"], ["ICY RIDGES", "res://ridges.tscn"], ["ABOVE THE CLOUDS", "res://summit.tscn"], ["TRITUS", "res://tritus.tscn"], ["VULCAN", "res://vulcan.tscn"], ["PLAYGROUND", "res://main_world.tscn"], ["TITLE", "res://welcome_screen.tscn"]]
 const KINDS := {"PEOPLE AND SHOPS": ["VendorStation", "TraderStop", "TrainStation", "Explorer"],
 	"SECRETS": ["SeaSecret", "SecretRoom", "SunkenVault", "RootChamber", "Sanctum", "OrreryRoom", "LifePond", "DeepWorks", "BuilderStones"],
 	"DOORS AND ROOMS": ["RoomDoor", "SeaDoor", "TrailDoor", "MinersLift"],
@@ -56,6 +56,7 @@ func page_quick() -> Array:
 		key("film_end", "END THIS FILM", func() -> String: return "ON WE GO" if tools.end_film() else "NO FILM IS RUNNING", {"shut": true, "free": true, "off": func() -> bool: return not Letterbox.cutscene(panel)}),
 		key("loose", "LET ME MOVE", loose, {"free": true, "off": no_cadet, "shut": true}),
 		key("reload", "START THIS LEVEL AGAIN", again, {"free": true}),
+		key("puzzle_new", "PLAY THE NEAREST PUZZLE AGAIN", puzzle_new, {"off": func() -> bool: return nearest_solved() == null}),
 		key("back", "PUT MY GAME BACK", panel.put_back, {"free": true, "tint": PixelUI.GOLD, "off": func() -> bool: return panel.before.is_empty()}),
 		key("close", "CLOSE", func() -> void: pass, {"free": true, "shut": true}),
 		head("MOST USED"), safe(), flying(), endless(),
@@ -84,6 +85,24 @@ func loose() -> String:
 	return "THE CADET IS YOURS"
 
 func again() -> void: panel.travel(tools.level.scene_file_path)
+
+## The solved puzzle room closest to the cadet (in the wood and on the mountain).
+func nearest_solved() -> Node2D:
+	if tools.player == null or tools.level == null: return null
+	var rooms: Array = tools.level.find_children("*", "Node2D", true, false).filter(func(n: Node) -> bool: return n is GrovePuzzle and GroveKit.solved(n.name))
+	var me: Vector2 = tools.player.global_position
+	rooms.sort_custom(func(a: GrovePuzzle, b: GrovePuzzle) -> bool: return off(a, me) < off(b, me))
+	return null if rooms.is_empty() else rooms[0]
+
+func off(r: GrovePuzzle, me: Vector2) -> float:
+	var p := r.to_local(me)
+	return p.distance_to(p.clamp(r.room.position, r.room.end))
+
+func puzzle_new() -> void:
+	var r := nearest_solved()
+	GameState.grove.solved.erase(String(r.name))
+	Progress.touch()
+	again()
 
 # ================================================================ TRAVEL
 func page_travel() -> Array:
@@ -404,6 +423,7 @@ func make_ready(id: String) -> String:
 	for s: Dictionary in Quests.LIST[id].steps:
 		if s.has("find"):
 			var have: Array = Quests.found.get(id, [])
+			for i in int(s.find): if Quests.step(id, Quests.LIST[id].steps.find(s))[0] < int(s.find): have.append("%sdev%d" % [s.get("of", ""), i])
 			while have.size() < int(s.find): have.append("dev%d" % have.size())
 			Quests.found[id] = have
 		elif s.has("read"): Quests.read[s.read] = true
@@ -462,7 +482,7 @@ func page_world() -> Array:
 	var bay := panel.get_tree().get_first_node_in_group("harbour_traffic") as HarbourTraffic
 	if bay != null:
 		out.append(head("CALL A SHIP", "IT COMES INTO THE PICTURE AT ONCE"))
-		for k: Array in [["giant", "GIANT", HarbourTraffic.LINES], ["cruise", "CRUISE SHIP", HarbourTraffic.CRUISES], ["cargo", "TO THE CRANES", HarbourTraffic.LINES], ["feeder", "FEEDER", HarbourTraffic.LINES], ["tug", "TUG", HarbourTraffic.TUGS]]:
+		for k: Array in [["liner", "CRUISE LINER", HarbourTraffic.LINERS], ["giant", "GIANT", HarbourTraffic.LINES], ["ferry", "FERRY", HarbourTraffic.FERRIES], ["cargo", "TO THE CRANES", HarbourTraffic.LINES], ["feeder", "FEEDER", HarbourTraffic.LINES], ["tug", "TUG", HarbourTraffic.TUGS]]:
 			var keys := []
 			for i: int in k[2].size(): keys.append(key("ship:%s:%d" % [k[0], i], k[2][i][0], call_ship.bind(bay, k[0], i), {"shut": true, "free": true}))
 			out.append(line(k[1], "", keys))
@@ -496,7 +516,7 @@ func call_ship(bay: HarbourTraffic, kind: String, which: int) -> String:
 		var from: float = bay.view.position.x * HarbourTraffic.FAR
 		var by: float = (from - s.long + 40.0 if s.way > 0.0 else from + bay.view.size.x - 40.0) - s.x
 		s.x += by
-		if kind == "giant": for t: Dictionary in bay.ships.slice(-2): if t.led: t.x += by
+		if kind == "giant" or kind == "liner": for t: Dictionary in bay.ships.slice(-2): if t.led: t.x += by
 	return ""
 
 # ================================================================ MERCHANT

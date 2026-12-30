@@ -49,7 +49,7 @@ const FLIGHT_STATS := {
 }
 
 const REGEN := 4.5                      # power a second
-const SHIELD_WAIT := [150.0, 80.0]       # seconds until the shield is back, per level
+const SHIELD_WAIT := [240.0, 150.0]      # seconds until the shield is back, per level
 
 var active := ""                        # the main drone ("": only the Scout)
 var support := ""                       # and the one that helps
@@ -149,7 +149,7 @@ func cost(id: String) -> float:
 
 func drone_stat(id: String, rank: int) -> int: return int(stat(id, "reach", rank))
 
-func max_power() -> float: return 100.0 + 25.0 * Upgrades.get_level("power_cell")
+func max_power() -> float: return 100.0 + Upgrades.get_bonus("power_cell")
 
 func spend(amount: float) -> bool:
 	if power < amount: return false

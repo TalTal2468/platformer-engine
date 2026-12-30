@@ -9,8 +9,8 @@ func test():
 	await frames(60)
 	var t = get_first_node_in_group("north_sky").traffic
 	check(t != null and t.ships.is_empty(), "at first the bay is empty")
-	for kind in ["cargo", "giant", "feeder", "cruise", "tug"]:
-		for i in {"cruise": t.CRUISES, "tug": t.TUGS}.get(kind, t.LINES).size(): check(t.picture(kind, i).get_width() > 90, "a picture of every ship")
+	for kind in ["cargo", "giant", "liner", "feeder", "ferry", "tug"]:
+		for i in {"ferry": t.FERRIES, "liner": t.LINERS, "tug": t.TUGS}.get(kind, t.LINES).size(): check(t.picture(kind, i).get_width() > 90, "a picture of every ship")
 	Engine.time_scale = 1.0
 	var line = get_first_node_in_group("north_sky").line
 	check(line != null, "there is a freight line")
@@ -51,13 +51,16 @@ func test():
 			if s.kind == "cargo" and not s.berth: loose += 1
 		if i % 500 == 0: await process_frame
 	check(loose == 0, "every middling container ship makes fast here")
-	check(kinds.size() == 5, "all five kinds come: %s" % [kinds.keys()])
+	check(kinds.keys().filter(func(k): return k != "liner").size() == 5, "all five everyday kinds come: %s" % [kinds.keys()])
+	var rare := 0
+	for i in 1500: if t.next() == "liner": rare += 1
+	check(rare > 85 and rare < 115, "a liner about once in fifteen: %d in 1500" % rare)
 	check(empty / all > 0.65, "the bay is mostly empty: %d%%" % (100.0 * empty / all))
 	check(most <= 3, "one at a time, and its tugs: %d" % most)
 	check(traded >= 2, "ships and trains trade: %d times" % traded)
 	check(trains > traded + 5, "and trains pass: %d" % trains)
 	check(stays < t.STAYS, "nobody has to give up waiting: %d s" % stays)
-	for kind in ["giant", "feeder", "cruise", "tug"]:        # each comes all the way past, and is gone
+	for kind in ["giant", "liner", "feeder", "ferry", "tug"]:        # each comes all the way past, and is gone
 		t.ships.clear()
 		var s = t.send(kind)
 		var was = false

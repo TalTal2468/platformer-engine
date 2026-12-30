@@ -7,7 +7,12 @@ const TOP := Color8(16, 20, 54)
 
 var bands: ColorRect
 
+var view := Rect2()
+var home := Vector2.ZERO
+
 func _ready() -> void:
+	process_priority = 100              # (after the camera)
+	home = position
 	add_to_group("city_sky_self")
 	bands = CityDay.sky_rect(self)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -19,11 +24,12 @@ func _ready() -> void:
 	add_child(waves)
 	waves.play()
 
-func _process(_delta: float) -> void: queue_redraw()
+func _process(_delta: float) -> void:
+	view = CityDay.pin(self, home, 2.0, false)
+	queue_redraw()
 
 func _draw() -> void:
-	var inv := get_global_transform_with_canvas().affine_inverse()
-	var view := Rect2(inv * Vector2.ZERO, Vector2.ZERO).expand(inv * get_viewport_rect().size)
+	if view.size.x < 1.0: return
 	CityDay.fit(bands, view, -SKY.get_height() * 2.0, 0.0)
 	if CityDay.stars() > 0.02: stars(self, view, 0.0, 2.0, Time.get_ticks_msec() / 1000.0, CityDay.stars())
 	CityDay.draw_moon(self, view, 0.0, 2.0)

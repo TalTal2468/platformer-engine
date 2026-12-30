@@ -28,6 +28,7 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Player
 
 func _process(delta: float) -> void:
+	if player == null: player = get_tree().get_first_node_in_group("player") as Player      # (it can stand in the scene before the cadet does)
 	if player == null or absf(player.global_position.x - global_position.x) > 1300.0: return
 	clock += delta
 	var near := player.can_move and not player.is_dead and player.global_position.distance_to(global_position + Vector2(0, 10)) < reach and not Letterbox.busy(self)

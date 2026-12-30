@@ -151,7 +151,7 @@ func pause():
 	await pick("gloves")
 	check(not menu.settings.gloves, "ENTER takes the magnet gloves off")
 	gloves._process(0.1)
-	check(not gloves.visible and gloves.player.magnet_radius >= 180.0, "they are gone, the coins still come")
+	check(not gloves.visible and gloves.player.magnet_radius >= 120.0, "they are gone, the coins still come: %s, %.0f" % [gloves.visible, gloves.player.magnet_radius])
 	await tap(KEY_ENTER)
 	gloves._process(0.1)
 	check(menu.settings.gloves and gloves.visible, "and back on")

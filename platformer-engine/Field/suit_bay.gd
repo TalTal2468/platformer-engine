@@ -1,13 +1,16 @@
 extends Node2D
 ## The Suit Works: ARRO's newest suit in a glass tube, and whoever volunteered to wear it, arms going over it, gauges for what has been fitted.
 var clock := 0.0
+var keeper: Keeper
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	keeper = Keeper.new(self, "Suit")
 
 func _process(delta: float) -> void:
 	if get_viewport().get_camera_2d() and absf(get_viewport().get_camera_2d().get_screen_center_position().x-global_position.x) > 950: return
 	clock += delta
+	keeper.tick(delta)
 	queue_redraw()
 
 func _draw() -> void:
@@ -25,7 +28,7 @@ func _draw() -> void:
 	draw_rect(Rect2(-44,-158,88,146),dark)                                     # the tube
 	draw_rect(Rect2(-40,-154,80,138),Color("173a55"))
 	for i in 6: draw_rect(Rect2(-36+i*3,-30-i*20,72-i*6,20),Color(0.4,0.9,1.0,0.05))
-	Explorer.paint(self, Vector2(0, -20), "suit", "idle", clock * 0.7, 1.5)
+	keeper.paint(self, Vector2(0, -20))
 	var sweep := -150.0 + 126.0 * (0.5 + 0.5 * sin(clock * 0.9))
 	draw_rect(Rect2(-40,roundf(sweep/2.0)*2.0,80,2),Color(0.6,1.0,1.0,0.8))      # a light going over it
 	draw_rect(Rect2(-40,roundf(sweep/2.0)*2.0+2,80,10),Color(0.4,0.9,1.0,0.12))

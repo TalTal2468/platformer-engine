@@ -298,7 +298,7 @@ func shop_front() -> void:
 		if stall < 0.7 + i * 0.07 or Trader.sold(i): continue
 		var k: PackedStringArray = Trader.stock[i].split(":")
 		var at := Vector2(COUNTER.x - 44.0 + i * 30.0, -52.0)
-		var tint: Color = Goods.COLORS[Goods.tier(k[0], k[1])]
+		var tint: Color = Goods.shine(Goods.tier(k[0], k[1]), clock)
 		for g in 3: box(at.x - 13 + g * 3, at.y + 10 - g * 10, 26 - g * 6, 10, Color(tint, 0.2 - g * 0.05))
 		box(at.x - 12, at.y + 10, 24, 4, tint)
 		Goods.paint(self, k[0], k[1], at + Vector2(0, -2.0 + roundf(sin(clock * 2.0 + i)) if k[0] != "skin" else 0.0), 0.5 if k[0] != "skin" else 0.6, clock)

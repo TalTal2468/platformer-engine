@@ -236,6 +236,9 @@
 [ext_resource type="Script" path="res://Quests/frozen_machine.gd" id="923_machine"]
 [ext_resource type="Script" path="res://Quests/salt_gate.gd" id="q_sgate"]
 [ext_resource type="Script" path="res://Quests/saltplate.gd" id="q_splate"]
+[ext_resource type="Script" path="res://Decor/planet1/downdraft.gd" id="downdraft"]
+[ext_resource type="Script" path="res://Decor/planet1/grove/falls_door.gd" id="falls_door"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/rubble_gate.gd" id="rubble_gate"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyaim"]
 shader = ExtResource("1_dq8ai")
@@ -23248,14 +23251,16 @@ script = ExtResource("crew_tracks")
 [node name="EmberCrystal1" type="Node2D" parent="Gameplay"]
 position = Vector2(36980, 352)
 script = ExtResource("q_crystal")
+kind = 0
 quest = "spare"
 words = "F - DRILL IT OUT"
 prompt_layer = NodePath("../Caves/CaveGlow")
 puzzled = "Ember crystal. A pick would shatter it. Mira would know how to get it out whole."
 
 [node name="EmberCrystal2" type="Node2D" parent="Gameplay"]
-position = Vector2(38200, 400)
+position = Vector2(38336, 400)
 script = ExtResource("q_crystal")
+kind = 1
 quest = "spare"
 words = "F - DRILL IT OUT"
 prompt_layer = NodePath("../Caves/CaveGlow")
@@ -23264,6 +23269,7 @@ puzzled = "Ember crystal. A pick would shatter it. Mira would know how to get it
 [node name="EmberCrystal3" type="Node2D" parent="Gameplay"]
 position = Vector2(42720, 400)
 script = ExtResource("q_crystal")
+kind = 2
 quest = "spare"
 words = "F - DRILL IT OUT"
 prompt_layer = NodePath("../Caves/CaveGlow")
@@ -23526,3 +23532,34 @@ look = 0
 quest = "salt"
 words = "F - READ ITS PLATES"
 prompt_height = 150.0
+
+[node name="CliffWind" type="Node2D" parent="Gameplay"]
+script = ExtResource("downdraft")
+area = Rect2(9500, -1700, 560, 1130)
+until = NodePath("../TotemPuzzle")
+
+[node name="FallsDoor" type="Node2D" parent="Gameplay"]
+z_index = -1
+position = Vector2(10538, -896)
+script = ExtResource("falls_door")
+totems = NodePath("../TotemPuzzle")
+intro = NodePath("../IntroCutscene")
+rim = 374.0
+bridge = Rect2(5088, -384, 768, 32)
+
+[node name="MesaTopEdgeHigh" type="StaticBody2D" parent="Gameplay"]
+
+[node name="Shape" type="CollisionShape2D" parent="Gameplay/MesaTopEdgeHigh"]
+position = Vector2(20408, -3264)
+shape = SubResource("RectangleShape2D_cclvh")
+
+[node name="Shape2" type="CollisionShape2D" parent="Gameplay/MesaTopEdgeHigh"]
+position = Vector2(20408, -4192)
+shape = SubResource("RectangleShape2D_cclvh")
+
+[node name="RubbleGate" type="Node2D" parent="Gameplay"]
+z_index = 2
+position = Vector2(20440, -1850)
+script = ExtResource("rubble_gate")
+intro = NodePath("../IntroCutscene")
+walls = Array[NodePath]([NodePath("../MesaTopEdge/Shape")])

@@ -1,7 +1,7 @@
 extends "res://Tests/quest_test.gd"
 ## Run with --headless --fixed-fps 60 --script res://Tests/dev_test.gd -- part   (part: tools, game, places, all:<scene>)
 ## The dev panel: its keyboard, its live tools, its saves, and in all:<scene> every single thing on every page of it there.
-const AWAY := ["to:", "film:", "go:", "load:", "made:", "photo", "reload", "die", "wardrobe", "back", "close"]
+const AWAY := ["to:", "film:", "go:", "load:", "made:", "photo", "reload", "puzzle_new", "die", "wardrobe", "back", "close"]
 var d
 var t
 
@@ -199,6 +199,19 @@ func places():
 	d.press("film_end")
 	await frames(10)
 	check(not film.visible, "and ended")
+
+## A solved puzzle room can be played again, and only that one.
+func rooms():
+	bank.grove["solved"] = {"Whiteout": true, "Cornice": true, "Shelf": true, "Ridge": true}
+	await to("res://ridges.tscn")
+	p.global_position = current_scene.get_node("CampShelf").global_position
+	await frames(5)
+	check(current_scene.get_node("Shelf").solved, "the shelf is climbed")
+	d.press("puzzle_new")
+	await scene_changed
+	await frames(60)
+	check(not current_scene.get_node("Shelf").solved and current_scene.get_node("Shelf").rings[8].open(), "and then it is new")
+	check(current_scene.get_node("Ridge").solved and current_scene.get_node("Whiteout").solved, "the others are not")
 
 ## Every single thing on every page.
 func everything(scene):

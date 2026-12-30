@@ -16,7 +16,7 @@ const LIST := {
 		"good": ["12% FASTER", "DASH IS BACK 40% SOONER"], "bad": ["COLD AND THIN AIR BITE 25% HARDER"]},
 	"hook": {"name": "HOOK SUIT", "dash": false, "power": "hook",
 		"say": "Why run when you can be pulled?",
-		"does": "A grappling hook. It flies up ahead, or straight up with W held, and pulls you in. Once until you land.",
+		"does": "A grappling hook. It flies up ahead, or straight up with W held, and pulls you in. Once until you land. Iron rings make it ready again, and hold for five seconds.",
 		"good": ["REACHES LEDGES NO JUMP REACHES"], "bad": ["NO DASH"]},
 	"deep": {"name": "DEEP SUIT", "speed": 0.92, "drain": 0.6, "refill": 1.4, "lamp": 1.3, "deep": true, "power": "cell",
 		"say": "Made for places that don't want you.",

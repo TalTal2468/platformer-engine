@@ -10,11 +10,13 @@ const PORT := preload("res://Assets/earth/nordhavn/port.png")
 const P := 2.0
 
 @export var ground := -240.0             # the camera's height down on the quay (world y)
-@export var bay := 130.0                 # the ice (world y)
 
 var film := false
 var box := Vector2(1152, 648)
-var high := 0.0
+const LIFT := 0.055                      # the town stands this much of the picture higher in the level than in the film: seen from the lowest quay, too, the bay is in front of it
+const MOST := 450.0                      # however high the cadet gets, the town and its ships stay in the picture
+var high := 0.0                          # how far the camera is above the quay (below it: less than 0), eased and never more than MOST
+var was_x := INF
 var slide := 0.0
 var power := 1.0                         # of the northern lights
 var surge := 0.0                         # a burst of them (1 .. 0)
@@ -31,6 +33,7 @@ var line: FreightLine                      # and the freight trains
 var traffic: HarbourTraffic                 # who passes by, out on the bay
 
 func _ready() -> void:
+	process_priority = 100              # (after the camera, or it all trembles a frame behind)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	add_to_group("north_sky")
@@ -72,9 +75,8 @@ func _process(delta: float) -> void:
 	surge = move_toward(surge, 0.0, delta / 14.0)
 	if film: view = Rect2(Vector2.ZERO, box)
 	else:
-		var inv := get_global_transform_with_canvas().affine_inverse()
-		view = Rect2(inv * Vector2.ZERO, Vector2.ZERO).expand(inv * get_viewport_rect().size)
-		high = maxf(ground - view.get_center().y, 0.0)
+		view = CityDay.pin(self)
+		follow(delta)
 		slide = view.position.x
 	lights.position = view.position
 	lights.size = Vector2(view.size.x, view.size.y * 0.9)
@@ -86,9 +88,20 @@ func _process(delta: float) -> void:
 	land.queue_redraw()
 	air.queue_redraw()
 
+## A hop does not move the bay, a climb does: it follows the camera with some delay, the sooner the further it is behind.
+func follow(delta: float) -> void:
+	var up := ground - view.get_center().y
+	var to := MOST * (1.0 - exp(-up / MOST)) if up > 0.0 else maxf(up, -MOST)
+	if absf(view.position.x - was_x) > 700.0: high = to           # (put down somewhere else)
+	was_x = view.position.x
+	high = lerpf(high, to, 1.0 - exp(-delta * (2.2 + maxf(absf(to - high) - 90.0, 0.0) / 25.0)))
+
+## A height in the picture (0 top, 1 bottom), in the level.
+func level(part: float, rate: float) -> float: return view.position.y + roundf((view.size.y * (part - (0.0 if film else LIFT)) + high * rate + sink * (1.0 if rate == 0.14 else 0.0)) / P) * P
+
 func _draw() -> void:
 	var at := view.position
-	var foot := at.y + view.size.y * 0.74 + high * 0.03
+	var foot := level(0.74, 0.03)
 	var top := roundf(foot - SKY.get_height() * P)
 	var night := 1.0 if film else CityDay.stars()
 	if not film:
@@ -114,11 +127,11 @@ func sky_bands(top: float, foot: float) -> void:
 	draw_texture_rect(SKY, Rect2(0, 0, ceilf(view.size.x / P), SKY.get_height()), true)
 	draw_set_transform(Vector2.ZERO)
 
-func shore() -> float: return roundf((view.position.y + view.size.y * 0.85 + high * 0.14 + sink) / P) * P
+func shore() -> float: return level(0.85, 0.14)
 
 func draw_land() -> void:
 	var at := view.position
-	var foot := at.y + view.size.y * 0.8 + high * 0.05 + minf(sink, 700.0) * 0.2
+	var foot := level(0.8, 0.05) + minf(sink, 700.0) * 0.2
 	AndesSky.row(land, FAR, view, foot, P, slide * 0.05)
 	if foot < view.end.y: land.draw_rect(Rect2(at.x, foot - 2.0, view.size.x, view.end.y - foot + 2.0), Color8(24, 44, 66))
 	for i in 9:                                               # the wind farm, along the ridge
@@ -129,8 +142,8 @@ func draw_land() -> void:
 	AndesSky.row(land, TOWN, view, y - 64.0, P, slide * 0.13, Color(0.74, 0.8, 0.94) if not film else Color.WHITE)
 	land.draw_rect(Rect2(at.x, y - 66.0, view.size.x, 70), Color8(40, 58, 100))
 	AndesSky.row(land, PORT, view, y + 6.0, P, slide * 0.2, Color(0.84, 0.88, 0.98) if not film else Color.WHITE)
-	if y > view.end.y: return
-	var end := maxf(view.end.y, bay if not film else 0.0)      # the ice of the bay, out to the town
+	if film and y > view.end.y: return
+	var end := view.end.y if film else y + view.size.y * (0.15 + LIFT) + 90.0      # the water of the bay, out to the town: always as deep
 	for i in 9:
 		var k := i / 8.0
 		land.draw_rect(Rect2(at.x, floorf(lerpf(y, end, k * k * 0.92)), view.size.x, end - y + 4.0), Color8(38, 74, 112).lerp(Color8(122, 172, 208), k))
@@ -158,7 +171,7 @@ func draw_land() -> void:
 		var lit := 0.5 + 0.5 * sin(clock * (1.4 + u) + i * 2.6)
 		var w := roundf((6.0 + 40.0 * u) * (0.4 + 0.6 * lit)) * P * 0.5
 		land.draw_rect(Rect2(floorf((at.x + x + sin(clock * 1.2 + i) * 4.0) / P) * P, floorf((y + 6.0 + (end - y) * u * u + 2.0 * sin(clock * 1.7 + i)) / P) * P, w, P), Color(1.0, 0.82, 0.5, 0.6 * (1.0 - u) * lit))
-	if traffic: traffic.lay(view, minf(y + (end - y) * 0.2 + 12.0, bay - 8.0))
+	if traffic: traffic.lay(view, y + roundf((30.0 + high * 0.07) / P) * P)
 	if line: line.queue_redraw()
 
 func mill(at: Vector2, turn: float) -> void:

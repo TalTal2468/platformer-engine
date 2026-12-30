@@ -16,7 +16,8 @@ var base_max_coyote_time: float = 0.1
 var base_growth_rate: float = 1.5
 var base_max_size: float = 2.0
 var base_min_size: float = 0.5
-var base_inf_wall_jumps := false
+var max_wall_climbs := 0              # Wall Demon: wall jumps up one and the same wall, until the cadet lands
+var wall_climbs := 0
 var base_aquatic := false
 var base_triple_dash := false
 
@@ -24,6 +25,7 @@ var base_triple_dash := false
 var push_power := 1.0
 var gravity_multiplier := 1.0
 var coin_value_multiplier := 1.0
+var coin_change := 0.0
 var magnet_radius := 0.0
 var last_safe_position := Vector2.ZERO
 
@@ -170,6 +172,7 @@ var triple_dash := false
 ## DEV, temporary: the better-aquatics upgrade (no depth limit in water, faster swimming). On in dev builds (DevWarp).
 var aquatic := false
 var dash_bursts := 0
+var three_spent := false
 var can_dash_internal := true
 
 # Wall Mechanics
@@ -309,7 +312,7 @@ func swim(delta: float, input_direction: float) -> void:
 	var swim_speed: float = SWIM_SPEED * speed / base_speed
 	var swim_accel: float = SWIM_ACCEL * acceleration / base_acceleration
 	var target_y := SWIM_SINK
-	var fins := 1.3 if aquatic else 1.0
+	var fins := (1.3 if base_aquatic else 1.0) + (0.12 if Upgrades.get_level("fins") > 0 or Suits.has("deep") else 0.0)     # (TRITUS fits the pack for its sea)
 	if up: target_y = -swim_speed * fins
 	elif down: target_y = swim_speed * fins
 	velocity.y = move_toward(velocity.y, target_y, swim_accel * delta)
@@ -337,6 +340,8 @@ func handle_ground_air_state(delta: float) -> void:
 		just_wall_jumped = false
 		
 	if is_on_floor():
+		wall_climbs = max_wall_climbs
+		three_spent = false
 		if just_respawned and not Input.is_action_pressed("jump"): just_respawned = false   # respawned standing on the ground: jumping works again
 		coyote_timer = max_coyote_time
 		jumps = max_jumps - 1
@@ -373,7 +378,7 @@ func handle_wall_logic(delta: float) -> void:
 			var is_zig_zag = jump_direction != last_wall_normal and last_wall_normal != 0 and allow_zig_zag
 			var is_free_wall_jump = free_first_wall_jump and not has_wall_jumped_since_ground
 			
-			if (inf_wall_jumps or is_zig_zag or jumps > 0 or is_free_wall_jump) and (not limited_wall_slide or wall_slide_timer < max_wall_slide_time):
+			if (inf_wall_jumps or is_zig_zag or wall_climbs > 0 or jumps > 0 or is_free_wall_jump) and (not limited_wall_slide or wall_slide_timer < max_wall_slide_time):
 				velocity.x = jump_direction * wall_pushback
 				velocity.y = -jump_force * gravity_direction
 				just_wall_jumped = true
@@ -385,7 +390,8 @@ func handle_wall_logic(delta: float) -> void:
 					jump_particles.restart()
 					jump_particles.emitting = true
 				if not inf_wall_jumps and not is_zig_zag:
-					jumps -= 1
+					if wall_climbs > 0: wall_climbs -= 1
+					else: jumps -= 1
 					
 	wall_slide_particles.emitting = currently_sliding and particles
 	if not is_on_wall():
@@ -558,8 +564,10 @@ func start_dash(direction: float) -> void:
 	is_dashing = true
 	dash_particles.direction.x = -direction
 	dash_timer = dash_duration
-	dash_cooldown_timer = dash_cooldown
-	dash_bursts = 2 if triple_dash else 0
+	var three := triple_dash and (in_water or not three_spent)             # Power Dash: once, until the cadet lands or is in water
+	if three: three_spent = not in_water
+	dash_cooldown_timer = dash_cooldown * (1.8 if three else 1.0)
+	dash_bursts = 2 if three else 0
 	dash_direction = Vector2(direction, 0)
 	tap_timer = 0
 	can_dash_internal = false
@@ -668,25 +676,24 @@ func capture_base_stats() -> void:
 	base_growth_rate = growth_rate
 	base_max_size = max_size
 	base_min_size = min_size
-	base_inf_wall_jumps = inf_wall_jumps
 	base_aquatic = aquatic
 	base_triple_dash = triple_dash
 
 # Re-reads every purchased upgrade from Upgrades. Safe to call any time.
 func apply_upgrades() -> void:
 	max_jumps = base_max_jumps + Upgrades.get_level("air_jumps")
-	dash_duration = base_dash_duration + Upgrades.get_level("dash_reach") * 0.03
+	dash_duration = base_dash_duration + Upgrades.get_bonus("dash_reach")
 	dash_cooldown = base_dash_cooldown * Upgrades.get_multiplier("dash_cooldown") * Suits.num("recover")
-	max_wall_slide_time = base_max_wall_slide_time + Upgrades.get_level("wall_cling") * 0.25
-	max_coyote_time = base_max_coyote_time + Upgrades.get_level("coyote_time") * 0.03
+	max_wall_slide_time = base_max_wall_slide_time + Upgrades.get_bonus("wall_cling")
+	max_coyote_time = base_max_coyote_time + Upgrades.get_bonus("coyote_time")
 	growth_rate = base_growth_rate * Upgrades.get_multiplier("elasticity")
 	max_size = base_max_size
-	min_size = maxf(0.2, base_min_size - Upgrades.get_level("elasticity") * 0.08)
-	inf_wall_jumps = base_inf_wall_jumps or Upgrades.get_level("wall_master") > 0
+	min_size = maxf(0.2, base_min_size - Upgrades.get_level("elasticity") * 0.05)
+	max_wall_climbs = int(Upgrades.get_bonus("wall_master"))
 	gravity_multiplier = Upgrades.get_multiplier("gravity")
 	push_power = Upgrades.get_multiplier("push_power") * Field.push() * Suits.num("push")
 	coin_value_multiplier = Upgrades.get_multiplier("greed")
-	magnet_radius = Upgrades.get_level("magnet") * 60.0 + Field.magnet_reach()
+	magnet_radius = Upgrades.get_bonus("magnet") + Field.magnet_reach()
 	aquatic = base_aquatic or Upgrades.get_level("fins") > 0 or Suits.has("deep")
 	triple_dash = base_triple_dash or Upgrades.get_level("phantom_dash") > 0
 	update_movement_stats()
@@ -830,7 +837,9 @@ func reset_player() -> void:
 #endregion
 
 func collect_coin(amount: int) -> void:
-	var gained: int = maxi(1, roundi(amount * coin_value_multiplier))
+	coin_change += amount * (coin_value_multiplier - 1.0)          # Greed: what is less than a coin is kept for the next one
+	var gained: int = amount + int(coin_change + 0.001)
+	coin_change = maxf(coin_change - (gained - amount), 0.0)
 	# Lucky Coin: a chance for the pickup to pay double
 	var luck: float = Upgrades.get_multiplier("crit_coins") - 1.0
 	if luck > 0.0 and randf() < luck:

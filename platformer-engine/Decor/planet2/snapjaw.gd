@@ -10,6 +10,8 @@ class_name Snapjaw extends Node2D
 @export var bite := 14.0
 ## If set (world px), it never leaves this.
 @export var pen := Rect2()
+## If set (world px), something there makes a noise: it goes to look, and takes hardly any notice of the cadet.
+var lure := Vector2.INF
 enum { CRUISE, WARN, LUNGE, REST }
 const SHEET := preload("res://Assets/Planet2/kelp_fish_sheet.png")
 const CELL := Vector2(70, 46)
@@ -60,9 +62,17 @@ func _physics_process(delta: float) -> void:
 	var to := me - global_position
 	if to.length() > 1400.0: return
 	var prey := pl.in_water and not pl.is_dead and pl.can_move and ocean.sheltered <= 0.0
+	if lure != Vector2.INF and to.length() > 95.0: prey = false
 	var tilt := 0.0
 	var was := position
 	match state:
+		CRUISE, REST when lure != Vector2.INF:
+			var there := lure + Vector2(cos(clock * 1.9) * 58.0, sin(clock * 1.9) * 30.0) - global_position
+			speed = move_toward(speed, minf(250.0, there.length() * 4.0), 300.0 * delta)
+			position += there.normalized() * speed * delta
+			if absf(there.x) > 6.0: way = signf(there.x)
+			tilt = lean(there) * 0.6
+			if prey and t > 0.6: go(WARN)
 		CRUISE:
 			# a few strokes, then a glide
 			var kick := 0.5 + 0.5 * sin(clock * 1.3 + home.x)

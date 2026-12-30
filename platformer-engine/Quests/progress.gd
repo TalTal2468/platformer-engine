@@ -36,7 +36,7 @@ func pack() -> Dictionary:
 		"coins": GameState.coins, "wood": GameState.wood_count, "style": GameState.style_coins, "taken": GameState.taken.keys(),
 		"upgrades": Upgrades.levels, "main": Field.active, "support": Field.support,
 		"archive": Crew.archive, "met": Crew.met.keys(), "cities": Crew.cities.keys(), "trim": Crew.trim, "owned": Crew.owned.keys(),
-		"installed": Crew.installed, "quests": Quests.pack(), "suits": Suits.pack(), "trader": Trader.pack()}
+		"installed": Crew.installed, "quests": Quests.pack(), "suits": Suits.pack(), "trader": Trader.pack(), "grove": GameState.grove}
 
 func unpack(d: Dictionary) -> void:
 	begun = d.get("begun", false) == true
@@ -63,6 +63,7 @@ func unpack(d: Dictionary) -> void:
 	Quests.unpack(as_dict(d.get("quests")))
 	Suits.unpack(as_dict(d.get("suits")))
 	Trader.unpack(as_dict(d.get("trader")))
+	GameState.grove = as_dict(d.get("grove"))
 
 static func as_dict(v: Variant) -> Dictionary: return v if v is Dictionary else {}
 

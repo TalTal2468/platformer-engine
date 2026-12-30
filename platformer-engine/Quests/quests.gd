@@ -39,6 +39,30 @@ const LIST := {
 		"text": "Somebody gave ARCADIA its rain. Find out who, and find a way off it again.",
 		"steps": [{"text": "FIND A WAY DOWN INTO THE CAVES", "flag": "arcadia_caves"}, {"text": "GET RIG M-7 RUNNING", "flag": "arcadia_rig"},
 			{"text": "CLEAR THE PAD ON THE SUMMIT", "flag": "arcadia_pad"}, {"text": "LEAVE ARCADIA", "flag": "arcadia_done"}]},
+	"grove": {"kind": "main", "title": "THE GROWN WOOD", "planet": "arcadia", "opens": "arcadia", "xp": 100, "coins": 20, "style": 6,
+		"text": "A stream that wasn't there before runs to ARCADIA's storm canyon, over a rock with a gap in it. Something green shines behind the water.",
+		"steps": [{"text": "GO BEHIND THE NEW FALLS AT THE STORM CANYON", "flag": "grove_in"}, {"text": "WAKE THE HOLLOW TREE", "flag": "grove_hollow"}, {"text": "OPEN THE HEART OF THE WOOD", "flag": "grove_heart"}]},
+	"climb": {"kind": "main", "title": "THE MOUNTAIN EXPEDITION", "planet": "arcadia", "opens": "grove", "xp": 150, "coins": 20, "style": 10,
+		"text": "The stars in the bowl drew an open door, and it has to stand somewhere. Above the falls the builders cut a warning into a stone. Behind it the hills only go one way: up.",
+		"locked": "There is a mountain behind the falls that nobody has climbed. Nobody goes up there alone, without the right gear, and without having seen worse. *Get ready first.*",
+		"locks": [{"text": "BRING THE HEAT CORE OUT OF THE GROWN WOOD", "done": "grove", "say": "I'm not done in the wood behind the stream.", "where": "THE GROWN WOOD, ON ARCADIA"},
+			{"text": "FINISH A WORLD OF WATER", "done": "tritus", "say": "Nobody goes up there as a beginner. Command wants TRITUS finished first.", "where": "THE STORY ON TRITUS"},
+			{"text": "GET THE HEATING WORKS RUNNING", "done": "gears", "say": "I need climbing gear. Astrid knows about that... and Astrid's heating works stand still.", "where": "FROZEN GEARS, A QUEST FROM ASTRID. HAND IT IN, TOO"},
+			{"text": "PICK UP THE CLIMBING GEAR", "flag": "gear_got", "say": "Astrid has the climbing gear for me, in Nordhavn. I'm not going up without it.", "where": "FROM ASTRID IN NORDHAVN, IN PERSON, AFTER FROZEN GEARS"},
+			{"text": "JOIN THE STARS THAT GO OUT", "done": "blink", "found": true, "say": "That bowl of water by the dial... I should look into that first.", "where": "THE WORLD THAT BLINKS, A QUEST FROM ILLARI"},
+			{"text": "EARN THE HOOK SUIT", "suit": "hook", "say": "Those cliffs need a grappling hook. I haven't earned the Hook Suit yet.", "where": ""}],
+		"steps": [{"text": "GO UP PAST THE WARNING STONE, ABOVE THE FALLS", "flag": "climb_in"}, {"text": "CROSS THE FOOTHILLS", "flag": "climb_hills"}, {"text": "CLIMB THE FIRST WALL", "flag": "climb_wall"},
+			{"text": "GO DOWN INTO THE GORGE", "flag": "climb_gorge_in"}, {"text": "FIND A WAY THROUGH THE GORGE", "flag": "climb_gap"},
+			{"text": "TELL ASTRID ABOUT THE GAP, ON THE FIELD RADIO", "flag": "gap_called"}, {"text": "FETCH THE CHARGES FROM ASTRID IN NORDHAVN", "flag": "gap_charges"},
+			{"text": "MEASURE THE SNOW AT THE THREE STAKES BY THE GAP", "flag": "gap_snow"}, {"text": "CALL ASTRID AGAIN FROM THE GAP", "flag": "gap_astrid"},
+			{"text": "FILL THE GAP WITH SNOW, AND CROSS IT", "flag": "climb_gorge"}, {"text": "GO UP THE ROPE, TO THE ICY RIDGES", "flag": "climb_ridges_in"},
+			{"text": "CROSS THE FIELD OF CREVASSES", "flag": "climb_field"}, {"text": "GET DOWN TO THE FOOT OF THE SHELF", "flag": "climb_slide"}, {"text": "CLIMB THE ICE SHELF", "flag": "climb_shelf"}, {"text": "CROSS THE LAST RIDGE", "flag": "climb_ridges"},
+			{"text": "GO UP THE ROPE, INTO THE CLOUDS", "flag": "climb_sky_in"},
+			{"text": "BUILD A WAY OUT OF ICE ON THE POLES", "flag": "climb_rime"}, {"text": "LOOK AT THE MELTING BRIDGE", "flag": "climb_melts"},
+			{"text": "TELL ILLARI ABOUT THE ICE, ON THE FIELD RADIO", "flag": "shade_called"}, {"text": "SOLVE ILLARI'S LIGHT BOARD IN ALTO CUSCO", "flag": "shade_board"},
+			{"text": "TALK TO ILLARI IN ALTO CUSCO", "flag": "shade_cord"}, {"text": "CALL ILLARI AGAIN FROM THE BRIDGE", "flag": "shade_illari"},
+			{"text": "SHADE THE BRIDGE, MORNING AND EVENING", "flag": "climb_shade"}, {"text": "CROSS THE CORNICE", "flag": "climb_notes"}, {"text": "GET UP THE CLIFF", "flag": "climb_cat"}, {"text": "OPEN THE DOOR IN THE MOUNTAIN", "flag": "climb_door"},
+			{"text": "IT GOES ON INSIDE THE MOUNTAIN. NOT TODAY", "flag": "climb_inside"}]},
 	"tritus": {"kind": "main", "title": "A WORLD OF WATER", "planet": "tritus", "xp": 120, "coins": 15, "style": 6,
 		"text": "The builders kept something down here. Find their laboratory, and what they locked away.",
 		"steps": [{"text": "FIND THE OLD LABORATORY", "flag": "tritus_lab"}, {"text": "REACH THE MOORING BELOW IT", "flag": "tritus_mooring"},
@@ -46,6 +70,7 @@ const LIST := {
 	# ---- on the side
 	"spare": {"kind": "side", "from": "mira", "title": "SPARE PARTS", "planet": "arcadia", "xp": 40, "coins": 8, "style": 3,
 		"text": "The star drive runs on ember crystal, and I'm down to my last piece. ARCADIA's caves have it. A pick shatters it, so take my hand drill. Stop the needle in the green, three times, and it comes out whole.",
+		"hint": "The first one is plain drilling. The second gets *hot*: wait between strokes until it has cooled. The third *hangs*: watch where the small stones land, and push the cart *there* before the last stroke.",
 		"steps": [{"text": "DRILL OUT EMBER CRYSTAL IN THE CAVES", "find": 3}],
 		"thanks": "Not one crack in them! You've got steadier hands than I have. Keep the drill's trick in mind: slow is fast."},
 	"signals": {"kind": "side", "from": "ivo", "title": "LAST SIGNALS", "planet": "arcadia", "xp": 60, "coins": 10, "style": 4,
@@ -69,18 +94,20 @@ const LIST := {
 		"thanks": "Yes. No name is on both lists. Half of them stayed to dig, and half went on ahead to listen. And after day 31, neither half ever wrote again."},
 	# ---- TERRA
 	"line": {"kind": "side", "from": "wen", "title": "LOST ON THE LINE", "planet": "earth", "xp": 40, "coins": 10, "style": 4,
-		"text": "Four parcels fell off my trains, one in each of the other cities. Alto Cusco: up on the stone terraces. Cape Meridian: at the end of the pier. Nordhavn: on the lighthouse rock. Solhara: on somebody's roof. I can't leave the line. You can.",
-		"steps": [{"text": "FIND A PARCEL IN EACH OTHER CITY", "find": 4}],
+		"text": "Four parcels fell off my trains, one in each of the other cities. Alto Cusco: up on the stone terraces. Cape Meridian: at the end of the pier. Nordhavn: on the lighthouse rock. Solhara: on somebody's roof. The rain has taken the *labels* off. So look inside, and work out who each one *belongs* to.",
+		"steps": [{"text": "FIND A PARCEL IN EACH OTHER CITY", "find": 4, "of": "Parcel"}, {"text": "GIVE EACH ONE TO ITS OWNER", "find": 4, "of": "to_"}],
+		"hint": "All four live on the line. Not the shops, they get theirs by drone. Look at the people *out in the open*, at what they do and what they wear. Two of the parcels have to do with *paint*, so mind which is which.",
 		"thanks": "Four out of four, and not one dent. The timetable thanks you. So do four people who've been ringing me all week."},
 	"oldline": {"kind": "side", "from": "wen", "title": "THE OLD LINE", "planet": "earth", "needs": ["line"], "xp": 60, "coins": 10, "style": 4,
 		"text": "Under this street is the line my grandmother drove. The last train never left: the power died with it standing at the platform. The way down is right behind me. Turn the old rails until the current gets through, and give it one more evening.",
 		"steps": [{"text": "GO DOWN INTO THE OLD LINE", "flag": "oldline"}, {"text": "BRING THE POWER BACK", "find": 1}],
 		"thanks": "I felt it through my boots. The lamps are on down there, aren't they? She always said that train was only running late."},
 	"signs": {"kind": "side", "from": "illari", "title": "THREE OLD SIGNS", "planet": "earth", "rank": 1, "xp": 80, "coins": 12, "style": 5,
-		"text": "ARCADIA isn't the only place with their signs. There is one in a hollow high in this mountain. There is one under the quay in Nordhavn, and one under a house in Solhara. Each has groups of marks. Count them for me.",
+		"text": "ARCADIA isn't the only place with their signs. There is one in a hollow high in this mountain. There is one under the quay in Nordhavn, and one under a house in Solhara. Each has marks on it, and each *hides* them in its own way. Count them for me.",
 		"steps": [{"text": "COUNT THE MARKS UNDER THREE CITIES", "find": 3}],
-		"ask": "Two and three here. Five in Nordhavn. Seven in Solhara. They were counting something, and the last sign is missing. What number was on it?",
-		"answers": ["EIGHT", "NINE", "ELEVEN"], "right": 2,
+		"hint": "The builders wrote with *light*. My stone up here is blank at noon, and I've never climbed up to it at *breakfast*. In Nordhavn look down, not up. In Solhara let the *wind* do the digging.",
+		"ask": "Two and three here. Five in Nordhavn. Seven in Solhara. They were counting something, and the last stone is blank. What number belongs on it?",
+		"dial": 11,
 		"wrong": "Hm. Two, three, five, seven. Each of them can only be shared out by one, or by itself. Yours can't be next.",
 		"thanks": "Eleven. Of course. My grandfather had a rule: never count past ten out loud at night. He couldn't say why. I'm going to go on keeping it."},
 	"sunroom": {"kind": "side", "from": "illari", "title": "THE ROOM OF MIRRORS", "planet": "arcadia", "xp": 60, "coins": 10, "style": 4,
@@ -92,8 +119,9 @@ const LIST := {
 		"steps": [{"text": "MEASURE OUT EXACTLY 4 ON THE PIER", "find": 1}],
 		"thanks": "Did you see her go? You did that. You and a bit of subtraction."},
 	"capsules": {"kind": "side", "from": "marisol", "title": "LOST CAPSULES", "planet": "tritus", "xp": 60, "coins": 10, "style": 4,
-		"text": "We dropped three supply capsules on TRITUS before you flew. All three sank. I've put a sonar in your suit: it pings faster the closer you get, and turns gold when you're nearly on top of one. Look along the seabed, from the shallows to the dim.",
-		"steps": [{"text": "FOLLOW THE SONAR TO THE CAPSULES", "find": 3}],
+		"text": "We dropped three supply capsules on TRITUS before you flew. All three sank. I've put a sonar in your suit: it pings faster the closer you get, and turns gold when you're nearly on top of one. Look along the seabed, from the shallows to the dim. Finding them is half of it. Getting them *up* is the other half.",
+		"hint": "Air swells as it rises, so a lifting bag gets quicker and quicker: let some *out* on the way. In the forest, use the *current*. And if something lives on top of one, give it something else to *listen* to.",
+		"steps": [{"text": "SEND THREE CAPSULES UP", "find": 3}],
 		"thanks": "All three! One has bite marks on it. I'm going to pretend I didn't see how big they are."},
 	"cold": {"kind": "side", "from": "astrid", "title": "COLD STORE", "planet": "earth", "xp": 70, "coins": 12, "style": 5,
 		"text": "My cold store froze over, floor and all, with three crates in the wrong places. Push one and it slides till it hits something. The cranes still work, so do it from the desks. Get each crate to stop on its hatch.",
@@ -140,6 +168,24 @@ const LIST := {
 		"steps": [{"text": "GET ASTRA-4'S HEATING WORKS RUNNING, ON THE PEAKS", "find": 1}],
 		"hint": "It stands *between the second shelter and the avalanche slope*. The blue arrows show where the water goes *next*. Water that runs into the *fire* comes up as steam and freezes the big gear, so leave the big gear until nothing more will run into the fire.",
 		"thanks": "Ha! Listen to it! That's the sound of my childhood. Every winter, five in the morning. I hated it. Leave the line open a moment longer, will you?"},
+	"warm": {"kind": "side", "from": "mira", "title": "KEEP IT WARM", "planet": "arcadia", "needs": ["grove"], "xp": 120, "coins": 18, "style": 8,
+		"text": "Your scans show an ASTRA-4 *core drill* in that wood, standing on the Trunks. It isn't broken. Its burner needs something hot that *stays* hot, and out there that's *sap*. There's a tap in the Hollow, and I've had a pan put next to it. It's an open pan, Cadet. So walk like it.",
+		"steps": [{"text": "CARRY HOT SAP FROM THE HOLLOW BACK TO THE CORE DRILL IN THE TRUNKS", "flag": "coredrill"}, {"text": "LOOK AT THE CORE IT BROUGHT UP", "find": 1}],
+		"hint": "The tap is *left of the rising sap*, the drill stands *where the Trunks begin*. Don't drop far: slide down the walls, and land on every pillar. The wind in the *Break* cools it twice as fast, but two old *roots* there still run warm. Six drops have to arrive.",
+		"ask": "ASTRA-4 cored forty trees, and wrote: *that isn't a forest, that's a date*. You've had the last core under the glass, from the bark to the heart. So what's wrong with it?",
+		"answers": ["THE RINGS GET WIDER TOWARDS THE BARK", "THE RINGS STOP LONG BEFORE THE BARK", "THERE IS A RING MISSING IN THE MIDDLE"], "right": 1,
+		"wrong": "Hm. No, I've got your picture here. Start at the bark and go *in*. What comes first?",
+		"thanks": "So they all grew in step, and then they all stopped in step. Trees don't *stop*, Cadet. Machines do. When they're *finished*."},
+	"eleventh": {"kind": "side", "from": "samir", "title": "THE ELEVENTH", "planet": "arcadia", "needs": ["grove"], "xp": 120, "coins": 18, "style": 8,
+		"text": "I counted the animals in your pictures of that wood. Three by the way in, five and two under the great tree. *Ten*. But everything there comes in elevens, no? One of them has left the others, and an animal leaves its herd for a reason. Read the ground, Cadet. Look for the one that *limps*.",
+		"steps": [{"text": "READ THE PRINTS ON THE FLOOR OF THE WOOD", "find": 3, "of": "Prints"}, {"text": "COME NEAR TO THE ELEVENTH, AND STAND STILL", "find": 1, "of": "Eleventh"}],
+		"hint": "The first prints are *on the Floor, past the high caps*. Three deep ones, then one that drags. When you've found it: move while it *grazes*, a little at a time, and be a stone when its head comes up. If it runs, step back. It will come out again. And never touch it.",
+		"thanks": "Beside the young tree. The one nobody planted, and the one that can't keep up. No, I wouldn't bring it back to the others either. Noor sat very still while you told me that."},
+	"lights": {"kind": "side", "from": "astrid", "title": "LIGHTS TO STEER BY", "planet": "arcadia", "needs": ["grove"], "xp": 130, "coins": 20, "style": 10,
+		"text": "There are three *harbour lights* missing from our stores, signed out to ASTRA-4. What does anybody want with harbour lights in a *forest*? But I know how one uses them. A light like that is *white* along one line only. Beside it, it's red or green. Where two of them are white, the lines *cross*. And that's where you look.",
+		"steps": [{"text": "FLY THE SEED, AND FIND THE THREE PLACES WHERE TWO LIGHTS ARE WHITE", "find": 3}],
+		"hint": "They stand over *the long flight*. Watch the three colours while you fly. In the *middle* of the way the wind blows out up high and back down low, so you can go round and round there, like a ship waiting for its pilot. Fold the threads to go slower. *Two white*, then *F*.",
+		"thanks": "Okonjo's mother ran this harbour before me. She left a light burning on the quay every night, and never said for whom. I'll write *lent* in the book. Not *lost*."},
 	"salt": {"kind": "side", "from": "nila", "title": "THE SALT IN ITS BONES", "planet": "arcadia", "after": "tritus", "xp": 130, "coins": 20, "style": 10,
 		"text": "Something is stirring up *mud* in ARCADIA's lake, by ASTRA-4's wreck. Nothing we know there is big enough. Find it for me, but *slowly*. If it has plates on its back, they'll have rings, one for every year, just like a tree. A fish's whole life is written in there, Cadet.",
 		"steps": [{"text": "FOLLOW THE MUD IN THE LAKE BY THE WRECK", "flag": "salt_met"}, {"text": "SWIM SLOWLY, AND READ ITS PLATES", "flag": "salt_read"}, {"text": "TRITUS: FIND THE SPRING WITH ITS BEAT", "flag": "salt_spring"}, {"text": "PLAY THE BEAT AT THE GATE IN THE LAKE", "flag": "salt_gate"}],
@@ -219,9 +265,9 @@ const LIST := {
 		"hint": "Lift the *grates*. Knock on what looks thinner than the rest. And one of them is at the bottom of the *drop*, so take your time.",
 		"thanks": "Somebody living under the floor. Something kept from the others. One who stayed to the end. They weren't one mind, Cadet. They were *people*. They argued."},
 	"crab": {"kind": "side", "from": "wen", "title": "THE STOWAWAY", "planet": "earth", "after": "tritus", "xp": 40, "coins": 10, "style": 5,
-		"text": "Something small rode home in your boots from TRITUS, and now it's on my trains. It has been seen in *Retrania*, *Nordhavn* and *Solhara*. It glows, and it has eaten a timetable. Chase it, and it hides. Stand still and look harmless, and it may come to you.",
+		"text": "Something small rode home in your boots from TRITUS, and now it's on my trains. It has been seen in *Retrania*, *Nordhavn* and *Solhara*. It glows, and it has eaten a timetable. Chase it, and it hides. Find out what it *wants*, and it comes by itself.",
 		"steps": [{"text": "COAX THE LANTERN CRAB OUT IN THREE CITIES", "find": 3}],
-		"hint": "It likes warm corners near the ground. When you see it, *stop*. Don't move at all until it's at your feet.",
+		"hint": "In Retrania it sits under the *warmest* lantern, and they're all on one cable. In Nordhavn it jumps when the *horn* blows, always the same round: be at the next box *just in time*, too early and it sees you. In Solhara it only walks in the *shade*. And whatever you do, *stand still* at the end.",
 		"thanks": "Three? There were *three* of them? I've been blaming one crab for everything. They can have the old ticket booth. It's warm, and nobody needs tickets."},
 }
 
@@ -240,6 +286,7 @@ var wait := 0.0
 
 func _ready() -> void:
 	Crew.changed.connect(records)
+	changed.connect(unlock)
 	add_child(preload("res://Quests/quest_log.gd").new())
 
 func ids(kind: String) -> Array: return LIST.keys().filter(func(id: String) -> bool: return LIST[id].kind == kind)
@@ -248,8 +295,38 @@ func ids(kind: String) -> Array: return LIST.keys().filter(func(id: String) -> b
 func done(id: String) -> bool: return state.get(id, "") == "done"
 func active(id: String) -> bool:
 	if not LIST.has(id): return false                # (something that belongs to no quest)
-	if LIST[id].kind == "main": return not done(id) and GameState.planets_reached.has(LIST[id].planet)
+	if LIST[id].kind == "main": return not done(id) and GameState.planets_reached.has(LIST[id].planet) and (not LIST[id].has("opens") or done(LIST[id].opens)) and not locked(id)
 	return state.get(id, "") == "active"
+
+## A part of the story that stands in the log with what it still takes ("locks").
+func locked(id: String) -> bool:
+	var q: Dictionary = LIST[id]
+	return q.has("locks") and not done(id) and done(q.opens) and GameState.planets_reached.has(q.planet) and not q.locks.all(lock_ok)
+func lock_ok(l: Dictionary) -> bool:
+	if l.has("suit"): return Suits.open(l.suit)
+	if l.has("flag"): return flags.has(l.flag)
+	return done(l.done) or (l.get("found", false) and not found.get(l.done, []).is_empty())
+func lock_where(l: Dictionary) -> String: return "%s: %d OF %d XP" % [RANKS[Suits.rank_of(l.suit)][0], mini(xp, RANKS[Suits.rank_of(l.suit)][1]), RANKS[Suits.rank_of(l.suit)][1]] if l.has("suit") else l.where
+func unlock() -> void:
+	for id: String in ids("main"):
+		if LIST[id].has("locks") and active(id) and not flags.has("open_" + id):
+			flags["open_" + id] = true
+			toast.emit("UNLOCKED: " + LIST[id].title, LIST[id].steps[0].text, PixelUI.GOLD)
+## Astrid keeps the climbing gear for whoever got the heating works running, and hands it over in person.
+func gear_waits() -> bool: return done("gears") and not flags.has("gear_got")
+## What Astrid has to say about the gap in the gorge, here and now ("" for nothing): "call", "charges" or "come". See SnowGap.
+func gap_talk(radio: bool) -> String:
+	if not flags.has("climb_gap") or flags.has("gap_astrid"): return ""
+	if radio and not flags.has("gap_called"): return "call"
+	if not radio and flags.has("gap_called") and not flags.has("gap_charges"): return "charges"
+	return "come" if radio and flags.has("gap_charges") and flags.has("gap_snow") and scene != null and scene.scene_file_path == "res://gorge.tscn" else ""
+
+## The same for Illari and the ice that melts: "call", "board", "cord" or "come". See ColdShade.
+func shade_talk(radio: bool) -> String:
+	if not flags.has("climb_melts") or flags.has("shade_illari"): return ""
+	if radio and not flags.has("shade_called"): return "call"
+	if not radio and flags.has("shade_called") and not flags.has("shade_cord"): return "cord" if flags.has("shade_board") else "board"
+	return "come" if radio and flags.has("shade_cord") and scene != null and scene.scene_file_path == "res://summit.tscn" else ""
 
 ## Can be taken on now.
 func offered(id: String) -> bool:
@@ -261,7 +338,7 @@ func offered(id: String) -> bool:
 ## [how much is done, of how much] of one step.
 func step(id: String, i: int) -> Array:
 	var s: Dictionary = LIST[id].steps[i]
-	if s.has("find"): return [mini(found.get(id, []).size(), int(s.find)), int(s.find)]
+	if s.has("find"): return [mini(found.get(id, []).filter(func(k: String) -> bool: return k.begins_with(s.get("of", ""))).size(), int(s.find)), int(s.find)]
 	if s.has("secret"): return [int(done(id) or GameState.taken.has(HIDDEN + str(s.secret))), 1]
 	if s.has("wild"): return [Wildlife.guide().size() if done(id) else Wildlife.met(), Wildlife.guide().size()]
 	return [int(done(id) or (read.has(s.read) if s.has("read") else flags.has(s.flag))), 1]
@@ -296,6 +373,8 @@ func of_person(who: String) -> Array: return ids("side").filter(func(id: String)
 ## The sign over a giver's head: "!" something new, "?" something to hand in.
 func badge(who: String) -> String:
 	var mine := of_person(who)
+	if who == "astrid" and (gear_waits() and air == "" or gap_talk(air != "") != ""): return "!"
+	if who == "illari" and shade_talk(air != "") not in ["", "board"]: return "!"
 	if mine.any(ready_to_hand_in): return "?"
 	return "!" if mine.any(offered) else ""
 
@@ -322,6 +401,7 @@ func finish(id: String) -> bool:
 	GameState.add_style(q.style)
 	toast.emit("QUEST DONE", "%s   +%d COINS   +%d STYLE" % [q.title, q.coins, q.style], PixelUI.GOLD)
 	earn("quest:" + id, q.xp, "")
+	if id == "gears": toast.emit("ASTRID HAS SOMETHING FOR YOU", "PICK IT UP IN NORDHAVN, IN PERSON", PixelUI.TEAL)
 	changed.emit()
 	return true
 
@@ -332,6 +412,7 @@ func on_the_air() -> Array:
 	var out := []
 	if air == "": return out
 	for id: String in ids("side"): if LIST[id].planet == air and LIST[id].from not in out: out.append(LIST[id].from)
+	if shade_talk(true) != "" and "illari" not in out: out.append("illari")
 	if air == "arcadia": for who: String in People.WHO: if who not in out and Crew.met.has(who): out.append(who)
 	return out
 
@@ -411,7 +492,7 @@ func _process(delta: float) -> void:
 
 func look_round(now: Node) -> void:
 	scene = now
-	air = {"res://tritus.tscn": "tritus", "res://planet_1.tscn": "arcadia"}.get(now.scene_file_path, "") if now != null else ""
+	air = {"res://tritus.tscn": "tritus", "res://planet_1.tscn": "arcadia", "res://grove.tscn": "arcadia", "res://hills.tscn": "arcadia", "res://gorge.tscn": "arcadia", "res://ridges.tscn": "arcadia", "res://summit.tscn": "arcadia"}.get(now.scene_file_path, "") if now != null else ""
 	watched.clear()
 	if now == null: return
 	var todo: Array[Node] = [now]

@@ -91,8 +91,16 @@ func test():
 	if part.is_empty() or "terra1" in part: await terra1()
 	if part.is_empty() or "terra2" in part: await terra2()
 	if part.is_empty() or "terra3" in part: await terra3()
+	if part.is_empty() or "capsules" in part: await capsules()
 	print("QUEST FAILURES: ", failures)
 	quit(failures)
+
+## Strikes while the needle is in the green; with care, only once it has cooled.
+func drill(c, most, care):
+	for k in most:
+		if not c.busy: break
+		if c.needle > c.zone + 8.0 and c.needle < c.zone + c.ZONES[c.hits] - 8.0 and c.flare <= 0.0 and (not care or c.heat < 0.5): await tap(KEY_F)
+		else: await process_frame
 
 func saves():
 	var keep = root.get_node("Progress")
@@ -175,10 +183,26 @@ func arcadia():
 			await tap(KEY_ESCAPE)
 			check(not c.busy and p.can_move and not quests.has("spare", c.name), "ESC puts the drill away")
 			await tap(KEY_F)
-		for k in 900:
-			if not c.busy: break
-			if c.needle > c.zone + 8.0 and c.needle < c.zone + c.ZONES[c.hits] - 8.0: await tap(KEY_F)
-			else: await process_frame
+		if i == 2:
+			await drill(c, 200, false)
+			check(c.flare > 0.0 or c.heat > 0.5, "in a hurry it gets hot: %d%%" % (c.heat * 100.0))
+		if i == 3:
+			await drill(c, 900, false)
+			await frames(100)
+			check(c.broken > 0.0 and not quests.has("spare", c.name) and p.can_move, "with nothing under it, it breaks")
+			await frames(200)
+			await stand(c.global_position + Vector2(c.cart - 60.0, -4))
+			await frames(20)
+			await key(KEY_D, true)
+			for k in 600: if c.cart < 112.0: await process_frame
+			await key(KEY_D, false)
+			await frames(20)
+			check(absf(c.cart - 118.0) < 24.0, "the cart rolls to where the stones land: %d" % c.cart)
+			await stand(c.global_position + Vector2(-20, -4))
+			await frames(20)
+			await tap(KEY_F)
+		await drill(c, 1500, true)
+		for k in 120: if not quests.has("spare", c.name): await process_frame
 		check(quests.has("spare", c.name) and p.can_move, "crystal %d is out" % i)
 		await frames(6)
 		await tap(KEY_F)
@@ -304,7 +328,11 @@ func hand(who, id):
 	check(quests.ready_to_hand_in(id) and quests.badge(who.to_lower()) == "?", id + " is ready to hand in")
 	await talk(who)
 	check(await press("DONE: " + quests.LIST[id].title), "handing it in")
-	if quests.LIST[id].has("ask"):
+	if quests.LIST[id].has("dial"):
+		check(await press("THE NUMBER IS 0") and not quests.done(id), "a wrong number costs nothing")
+		for k in quests.LIST[id].dial: await press("ONE MORE")
+		check(await press("THE NUMBER IS %d" % quests.LIST[id].dial), "the right number")
+	elif quests.LIST[id].has("ask"):
 		check(await press(quests.LIST[id].answers[0]) and not quests.done(id), "a wrong answer costs nothing")
 		check(await press(quests.LIST[id].answers[quests.LIST[id].right]), "the right answer")
 	check(paid(id, c, s), "paid: " + id)
@@ -327,7 +355,7 @@ func people():
 		check(not paused, "and stop")
 		for v in node("Vendors").get_children(): check(absf(v.global_position.x - n.global_position.x) > 200.0 or absf(v.global_position.y - n.global_position.y) > 200.0, "clear of " + v.name)
 		names += 1
-	check(names == 6 and quests.ids("side").size() == 35, "six people, thirty-five side quests")
+	check(names == 6 and quests.ids("side").size() == 38, "six people, thirty-eight side quests")
 	for id in quests.ids("side"):
 		var from: String = quests.LIST[id].from
 		check(FileAccess.file_exists("res://Quests/quests.gd") and quests.LIST[id].text.length() < 430, "%s (%s): %d letters" % [id, from, quests.LIST[id].text.length()])
@@ -360,7 +388,30 @@ func terra1():
 		await go("res://%s.tscn" % e[0])
 		await at(node(e[1]))
 		await tap(KEY_F)
-		check(quests.has("line", e[1]), "parcel in " + e[0])
+		check(node(e[1]).busy and not quests.has("line", e[1]), "looking inside")
+		await frames(50)
+		await tap(KEY_F)
+		check(quests.has("line", e[1]) and p.can_move, "parcel in " + e[0])
+		if e[0] == "cape": await offer(node("Artist/Owner"), "Parcel2", false)
+		if e[0] == "cape": await offer(node("Artist/Owner"), "Parcel1", true)
+	check(quests.step("line", 0) == [4, 4] and quests.step("line", 1) == [1, 4], "found and given are counted apart: %s %s" % [quests.step("line", 0), quests.step("line", 1)])
+	await go("res://nordhavn.tscn")
+	await offer(node("Hands/Counter/Owner"), "Parcel3", false)
+	await offer(node("Hands/Painter/Owner"), "Parcel2", true, -12.0)
+	await go("res://cusco.tscn")
+	await offer(node("Weaver/Owner"), "Parcel3", true)
+	await go("res://terra.tscn")
+	var street = node("Passers")
+	var kid = street.all.filter(func(o): return o.who == 7)[0]
+	for k in 1200: if street.shown(kid) < 1.0: await process_frame
+	await stand(Vector2(kid.x, -4))
+	for k in 60:
+		p.global_position.x = kid.x
+		await process_frame
+		if node("Passers/Owner").who == "child": break
+	await offer(node("Passers/Owner"), "Parcel4", true, 0.0, false)
+	check(street.held == null, "and the child walks on")
+	check(quests.ready_to_hand_in("line"), "all four are where they belong")
 	await hand("Wen", "line")
 	await take_on("Wen", ["oldline"])
 	await through(node("OldLineDown"), "OldLine")
@@ -376,6 +427,18 @@ func terra1():
 	check(node("OldLine").lit > 0.9, "the lamps are on")
 	await through_back(node("OldLineUp"), "OldLine")
 	await hand("Wen", "oldline")
+
+## Shows somebody a parcel; theirs or not.
+func offer(o, what, right, off := -20.0, walk := true):
+	if walk: await stand(o.global_position + Vector2(off, -4))
+	if walk: await frames(25)
+	await tap(KEY_F)
+	check(o.busy, "asks the " + o.who)
+	for k in 4: if o.busy and o.bag()[o.pick] != what: await tap(KEY_D)
+	await tap(KEY_F)
+	check(o.won == right, "%s for the %s: %s" % [what, o.who, o.says.left(30)])
+	await tap(KEY_F if right else KEY_ESCAPE)
+	check(not o.busy and p.can_move and quests.has("line", "to_" + o.who) == right, "and goes on")
 
 func through_back(door, room):
 	await at(door, 0.0)
@@ -417,9 +480,31 @@ func terra2():
 	for e in [["cusco", "Sign1"], ["nordhavn", "Sign2"], ["solhara", "Sign3"]]:
 		if not current_scene.has_node(e[1]): await go("res://%s.tscn" % e[0])
 		await at(node(e[1]))
+		var stone = node(e[1])
 		await tap(KEY_F)
-		await frames(120)
-		check(node(e[1]).won, "counted in " + e[0])
+		check(stone.busy and stone.PLACES[stone.kind].size() == Array(stone.marks).reduce(func(a, b): return a + b), "as many marks as it should have")
+		if stone.kind == 0:
+			var sides := {}
+			var day = load("res://Decor/terra/city_day.gd")
+			day.hour = 210.0
+			await key(KEY_D, true)
+			for k in 500:
+				if stone.lowness() > 0.9: sides[stone.sun() < 0.5] = true
+				await process_frame
+			await key(KEY_D, false)
+			check(sides.size() == 2, "the sun gets low on both sides while D is held: %s" % [sides.keys()])
+		if stone.kind == 2:
+			await tap(KEY_A)
+			await tap(KEY_D)
+			await frames(90)
+			check(stone.wind == Vector2.ONE, "both shutters stand open")
+		await tap(KEY_F)
+		if stone.group > 0: await tap(KEY_F)
+		check(not stone.won and stone.group == 0, "nothing counted, nothing won")
+		for m in stone.marks:
+			for k in m: await tap(KEY_W)
+			await tap(KEY_F)
+		check(stone.won, "counted in " + e[0])
 		await tap(KEY_F)
 	await hand("Illari", "signs")
 	await go("res://solhara.tscn")
@@ -521,6 +606,18 @@ func terra3():
 		await tap(KEY_F)
 	await through_back(node("ColdOut"), "ColdStore")
 	await hand("Astrid", "cold")
+	for i in [1, 2, 3]: quests.collect("capsules", "LostCapsule%d" % i)          # (see capsules())
+	await go("res://cusco.tscn")
+	await photo(node("Camera2"))
+	await go("res://solhara.tscn")
+	await photo(node("Camera3"))
+	await hand("Marisol", "capsules")
+	await hand("Astrid", "photos")
+
+## Three capsules, three ways up.
+func capsules():
+	fresh()
+	quests.state["capsules"] = "active"
 	await go("res://tritus.tscn")
 	for i in [1, 2, 3]:
 		var c = node("Gameplay/LostCapsule%d" % i)
@@ -532,15 +629,74 @@ func terra3():
 		var probe := PhysicsPointQueryParameters2D.new()
 		probe.position = c.global_position + Vector2(-20, -50)
 		check(space.intersect_point(probe).is_empty(), "it lies in the open")
-		await stand(c.global_position + Vector2(-20, -30))
-		await tap(KEY_F)
-		check(quests.has("capsules", c.name), "dug out")
-	await go("res://cusco.tscn")
-	await photo(node("Camera2"))
-	await go("res://solhara.tscn")
-	await photo(node("Camera3"))
-	await hand("Marisol", "capsules")
-	await hand("Astrid", "photos")
+		if i < 3:
+			await stand(c.global_position + Vector2(-20, -30))
+			await tap(KEY_F)
+			check(c.busy, "opened")
+		if i == 1: await lift_bag(c)
+		if i == 2: await old_fins(c)
+		if i == 3: await lure_away(c)
+		check(quests.has("capsules", c.name) and p.can_move and c.rise >= 0.0, "capsule %d is on its way up" % i)
+	check(quests.ready_to_hand_in("capsules"), "all three are up")
+
+## Full of air it bursts; let out in time, it gets there.
+func lift_bag(c):
+	await key(KEY_W, true)
+	for k in 900: if c.burst <= 0.0: await process_frame
+	await key(KEY_W, false)
+	check(c.burst > 0.0 and not c.won, "nothing but air in: it bursts at %d m" % c.depth)
+	var held := 0
+	for k in 4000:
+		if c.won: break
+		var want := KEY_W if c.speed < 1.8 and c.swell() < 1.25 and c.burst <= 0.0 else (KEY_S if c.speed > 2.6 else 0)
+		if want != held:
+			if held: await key(held, false)
+			if want: await key(want, true)
+			held = want
+		await process_frame
+	if held: await key(held, false)
+	check(c.won, "with care it reaches the top: %d m left" % c.depth)
+	await tap(KEY_F)
+
+func old_fins(c):
+	await tap(KEY_F)
+	for k in 600: if c.drift >= 0.0: await process_frame
+	check(not c.won and c.said != "", "as they stand, it gets stuck")
+	var turned := 0
+	for n in 8:
+		var i: int = c.wrong_fin()
+		if i < 0: break
+		while c.chosen != i: await tap(KEY_D)
+		await tap(KEY_W if c.tilts[i] == 1 else KEY_S)
+		turned += 1
+	check(turned >= 3, "fins to turn over: %d" % turned)
+	await tap(KEY_F)
+	for k in 700: if not c.won: await process_frame
+	check(c.won, "it drifts to the float")
+	await tap(KEY_F)
+
+func lure_away(c):
+	await frames(30)
+	check(is_instance_valid(c.guard), "something lives there")
+	await stand(c.global_position + Vector2(-20, -30))
+	await key(KEY_F, true)
+	await frames(60)
+	await key(KEY_F, false)
+	check(c.dug == 0.0, "no digging while it is about")
+	await stand(c.global_position + Vector2(480, -260))
+	await frames(4)
+	await tap(KEY_F)
+	check(c.bait != Vector2.INF, "the sonar stays behind")
+	await stand(c.global_position + Vector2(-20, -30))
+	await key(KEY_F, true)
+	var n := 0
+	for k in 900:
+		if quests.has("capsules", c.name): break
+		p.global_position = c.global_position + Vector2(-20, -30)
+		n += 1
+		await process_frame
+	await key(KEY_F, false)
+	check(quests.has("capsules", c.name) and n > 190, "dug out while it looks the other way, %d frames" % n)
 
 func photo(c):
 	await at(c)

@@ -18,12 +18,14 @@ static func paint(c: CanvasItem, at: Vector2, who: String, pose := "idle", clock
 ## Those who have eyes behind the visor, like the cadet's: their colour, where the two are across the visor, and how wide.
 const EYES := {"mira": [Color8(255, 196, 96), [3, 8], [2, 2]], "ivo": [Color8(122, 232, 250), [1, 7], [2, 3]],
 	"wen": [Color8(255, 120, 112), [2, 7], [2, 2]], "illari": [Color8(255, 226, 130), [2, 7], [3, 3]], "marisol": [Color8(130, 255, 226), [3, 8], [2, 2]],
-	"astrid": [Color8(190, 226, 255), [2, 8], [2, 2]], "samir": [Color8(255, 178, 90), [3, 8], [2, 2]], "nila": [Color8(150, 216, 255), [2, 7], [3, 3]]}
+	"astrid": [Color8(190, 226, 255), [2, 8], [2, 2]], "samir": [Color8(255, 178, 90), [3, 8], [2, 2]], "nila": [Color8(150, 216, 255), [2, 7], [3, 3]],
+	"drones": [Color8(255, 158, 214), [2, 7], [3, 3]], "utility": [Color8(255, 190, 110), [3, 8], [2, 2]], "suit": [Color8(38, 52, 104), [2, 7], [2, 2]], "jump": [Color8(255, 236, 130), [3, 8], [2, 2]],
+	"wall": [Color8(255, 206, 120), [2, 7], [3, 2]], "tools": [Color8(196, 236, 255), [2, 8], [2, 2]], "move": [Color8(214, 255, 150), [3, 8], [2, 2]], "dash": [Color8(120, 255, 240), [2, 7], [3, 3]]}
 const VISOR := {"idle": [17, 17, 17, 18, 18, 18, 19, 19], "walk": [18, 18, 17, 17, 18, 18, 18, 17]}       # its top edge, picture by picture
 
 ## Their eyes, over paint() with the same numbers. look: which way they glance, in art pixels; mood: "", "happy", "wide", "busy" or "up".
 static func eyes(c: CanvasItem, at: Vector2, who: String, pose := "idle", clock := 0.0, k := 1.5, left := false, look := 0, mood := "", blink := 0.0) -> void:
-	if not EYES.has(who): return
+	if not EYES.has(who) or not VISOR.has(pose): return      # (climbing or in the air, they look where they go)
 	var p: Array = POSE[pose]
 	var top := float(VISOR[pose][int(clock * float(p[2])) % int(p[1])]) - FOOT.y + 5.0
 	var col: Color = EYES[who][0]

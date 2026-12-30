@@ -208,7 +208,13 @@ func talk_page() -> void:
 	var who := mode
 	var first := Crew.meet(who)
 	var here: Array = People.WHO[who].get("arcadia", []) if radio and Quests.air == "arcadia" else []
-	if not here.is_empty() and (not first or not People.WHO[who].has("first") or People.WHO[who].has("first_call")):
+	if who == "astrid" and not radio and Quests.gear_waits():
+		Quests.flag("gear_got")
+		Quests.toast.emit("CLIMBING GEAR", "FOUR ANCHORS, A HAMMER AND A LOT OF ROPE", PixelUI.GOLD)
+		speak(who, "There you are. You thawed a works that froze before you were born, so you can be trusted with *this*. Four anchors, a hammer, rope. They were my mother's. Solid rock holds. Cracked rock lies. And ice only holds as long as the *sun* doesn't look at it.", "happy")
+	elif who == "astrid" and Quests.gap_talk(radio) != "": gap_page(Quests.gap_talk(radio))
+	elif who == "illari" and Quests.shade_talk(radio) != "": shade_page(Quests.shade_talk(radio))
+	elif not here.is_empty() and (not first or not People.WHO[who].has("first") or People.WHO[who].has("first_call")):
 		speak(who, People.WHO[who].first_call if first and People.WHO[who].has("first_call") else here[(Crew.calls.get(who, 0)) % here.size()], "happy")
 		if not first: Crew.calls[who] = Crew.calls.get(who, 0) + 1
 	elif People.WHO[who].has("first"):
@@ -224,6 +230,35 @@ func talk_page() -> void:
 	if People.WHO[who].has("ask"): talk.add_choice("LET'S TALK", show_page.bind("topics:" + who))
 	if who == "ivo" and not radio: talk.add_choice("OPEN THE ARCHIVE", show_page.bind("archive"))
 	talk.add_choice("CALL SOMEBODY ELSE" if radio else "SEE YOU", show_page.bind("radio") if radio else close)
+
+## Astrid and the gap in the gorge (SnowGap): she hears of it, hands over the charges, and comes along herself.
+func gap_page(what: String) -> void:
+	match what:
+		"call":
+			Quests.flag("gap_called")
+			speak("astrid", "How wide? ... *How* wide? Then you don't climb over it, you *fill* it. You've got a mountain full of snow up there. I've got three charges here, for when the harbour freezes shut. I don't post those, so *come and get them*. And I need to know how deep the snow lies: ASTRA-4 will have left *stakes*, they always did. Read all three.", "wide")
+		"charges":
+			Quests.flag("gap_charges")
+			Quests.toast.emit("THREE CHARGES", "FOR ICE IN THE HARBOUR. OR SNOW ON A MOUNTAIN", PixelUI.GOLD)
+			speak("astrid", "Three. Count them. My mother opened this harbour with them every spring, and she had all ten fingers. *Nobody* fires them without me, you hear? When you're back at the gap and the snow is measured, *call me*. I'm coming up there myself.", "happy")
+		"come":
+			Quests.flag("gap_astrid")
+			speak("astrid", "You have the charges, and the snow is measured? Good. Don't touch anything. *I'm on my way*. I've never been to another planet. Is it cold? ... That was a joke.", "happy")
+
+## Illari and the ice above the clouds (ColdShade): the light board first, then the shadow cord, then in person.
+func shade_page(what: String) -> void:
+	match what:
+		"call":
+			Quests.flag("shade_called")
+			speak("illari", "Ice that melts by day, and *sails* over it? Oh, that isn't ice, that's a *sundial* somebody walks on. I can help you. But first I need to know if you can read a shadow. The family's *light board* stands behind the wall gym, in Alto Cusco. Sixteen stones. Nobody but my grandfather ever set it. Come and try.", "wide")
+		"board": speak("illari", "It's on the old table behind the wall gym. Sixteen stones, four heights. The little suns at the edge say how many stones they can *see*. Start where one sees only a single stone. And take your time, the sun does too.", "happy")
+		"cord":
+			Quests.flag("shade_cord")
+			Quests.toast.emit("SHADOW CORD", "KNOTS FOR EVERY HOUR OF THE DAY", PixelUI.GOLD)
+			speak("illari", "You set it. *You set it!* Forgive me, I need to sit down. ... Here, this is a *shadow cord*. One knot for every hour. Take it up there, tie it to the first pole, and call me. I have looked at your ARCADIA from down here all my life. I think it is time I looked *back*.", "happy")
+		"come":
+			Quests.flag("shade_illari")
+			speak("illari", "The cord is tied? Then stay where you are and touch *nothing*. The shuttle leaves in an hour and I have been packed since you left. ... Yes, I'm bringing a coat. I live on a mountain.", "happy")
 
 ## What they have for the cadet, that of the planet they are on first.
 func offers(who: String) -> Array:
@@ -298,11 +333,24 @@ func quest_page(what: String, id: String) -> void:
 			talk.add_choice("I'LL GET BACK TO IT", show_page.bind(q.from))
 		"ask", "wrong":
 			speak(q.from, q.wrong if what == "wrong" else q.ask, "busy" if what == "wrong" else "")
-			for i in q.answers.size(): talk.add_choice(q.answers[i], answer.bind(id, i))
+			if q.has("dial"): number_page(id)
+			else: for i in q.answers.size(): talk.add_choice(q.answers[i], answer.bind(id, i))
 		"thanks":
 			speak(q.from, q.thanks, "happy")
 			talk.quest = id
 			talk.stamp = "DONE"
+
+## No answers to choose from: the cadet sets a number themselves.
+func number_page(id: String) -> void:
+	var it := [0]
+	var say := func(by: int) -> void:
+		it[0] = clampi(it[0] + by, 0, 20)
+		talk.choices[2].text = "THE NUMBER IS %d" % it[0]
+	talk.add_choice("ONE MORE", say.bind(1))
+	talk.add_choice("ONE LESS", say.bind(-1))
+	talk.add_choice("THE NUMBER IS 0", func() -> void:
+		if it[0] != Quests.LIST[id].dial: show_page("wrong:" + id)
+		elif Quests.finish(id): show_page("thanks:" + id))
 
 func hand_in(id: String) -> void:
 	if Quests.LIST[id].has("ask"): show_page("ask:" + id)

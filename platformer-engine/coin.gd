@@ -19,6 +19,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if player == null: player = get_tree().get_first_node_in_group("player") as Player   # on TRITUS the coins load before the cadet
 	if is_collected or not is_instance_valid(player):
 		return
 	if player.magnet_radius <= 0.0 and not fetched:

@@ -736,12 +736,12 @@ area = Rect2(9302, 4234, 44, 78)
 [node name="DashGate3" type="Node2D" parent="Map"]
 script = ExtResource("47")
 area = Rect2(7312, 1900, 236, 88)
-push = Vector2(640, 0)
+push = Vector2(860, 0)
 
 [node name="DashGate4" type="Node2D" parent="Map"]
 script = ExtResource("47")
 area = Rect2(23166, 4186, 250, 78)
-push = Vector2(640, 0)
+push = Vector2(860, 0)
 
 [node name="LabGoals" type="Node2D" parent="Map/Laboratory"]
 script = ExtResource("48")
@@ -1454,29 +1454,32 @@ perches = Array[Vector2]([Vector2(4760, 800), Vector2(4900, 870), Vector2(4840, 
 [node name="LostCapsule1" type="Node2D" parent="Gameplay"]
 position = Vector2(2300, 543)
 script = ExtResource("q_capsule")
+kind = 0
+look = 0
 quest = "capsules"
-words = "F - DIG IT OUT"
+words = "F - BLOW UP THE LIFTING BAG"
 reach = 90.0
 prompt_height = 70.0
-puzzled = "An ARRO supply capsule! Marisol at Cape Meridian would want to know."
 
 [node name="LostCapsule2" type="Node2D" parent="Gameplay"]
 position = Vector2(4500, 1028)
 script = ExtResource("q_capsule")
+kind = 1
+look = 0
 quest = "capsules"
-words = "F - DIG IT OUT"
+words = "F - LOOK AT THE CURRENT"
 reach = 90.0
 prompt_height = 70.0
-puzzled = "An ARRO supply capsule! Marisol at Cape Meridian would want to know."
 
 [node name="LostCapsule3" type="Node2D" parent="Gameplay"]
 position = Vector2(7750, 2165)
 script = ExtResource("q_capsule")
+kind = 2
+look = 0
 quest = "capsules"
-words = "F - DIG IT OUT"
+words = "HOLD F - DIG IT OUT"
 reach = 90.0
 prompt_height = 70.0
-puzzled = "An ARRO supply capsule! Marisol at Cape Meridian would want to know."
 
 [node name="WildWatch" type="Node2D" parent="Gameplay"]
 script = ExtResource("w_watch")

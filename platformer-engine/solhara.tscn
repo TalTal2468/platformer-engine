@@ -39,6 +39,7 @@
 [ext_resource type="Script" path="res://Quests/feather_run.gd" id="q_feather"]
 [ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
 [ext_resource type="Script" path="res://Quests/stowaway.gd" id="q_crab"]
+[ext_resource type="Script" path="res://Decor/terra/solhara/camel.gd" id="camel"]
 
 [sub_resource type="Resource" id="line1"]
 script = ExtResource("e26")
@@ -613,15 +614,16 @@ answers = PackedStringArray("31", "07", "11")
 position = Vector2(3490, -300)
 script = ExtResource("q_parcel")
 quest = "line"
-words = "F - PICK IT UP"
+words = "F - LOOK INSIDE"
 puzzled = "Somebody's parcel. It has a bullet line label on it."
 prompt_height = 60.0
 
 [node name="Sign3" type="Node2D" parent="."]
 position = Vector2(2980, 180)
 script = ExtResource("q_sign")
+kind = 2
 quest = "signs"
-words = "F - COUNT THE MARKS"
+words = "F - LOOK CLOSER"
 puzzled = "The same signs as on ARCADIA. Under a house."
 prompt_height = 100.0
 reach = 80.0
@@ -664,6 +666,62 @@ script = ExtResource("trader_stop")
 city = "solhara"
 
 [node name="CrabSolhara" type="Node2D" parent="."]
-position = Vector2(-630, 0)
+position = Vector2(1790, 180)
 script = ExtResource("q_crab")
+kind = 2
 quest = "crab"
+
+[node name="Camels" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Plaza" type="Node2D" parent="Camels"]
+position = Vector2(-800, 0)
+script = ExtResource("camel")
+coat = 1
+roam = 60.0
+resting = true
+
+[node name="Saddled" type="Node2D" parent="Camels"]
+position = Vector2(1800, 180)
+script = ExtResource("camel")
+coat = 0
+roam = 220.0
+
+[node name="Mother" type="Node2D" parent="Camels"]
+position = Vector2(2260, 180)
+script = ExtResource("camel")
+coat = 2
+roam = 200.0
+
+[node name="Calf" type="Node2D" parent="Camels"]
+position = Vector2(2200, 180)
+script = ExtResource("camel")
+coat = 3
+roam = 60.0
+mother = NodePath("../Mother")
+
+[node name="Brown" type="Node2D" parent="Camels"]
+position = Vector2(2560, 180)
+script = ExtResource("camel")
+coat = 1
+roam = 120.0
+resting = true
+
+[node name="Pale" type="Node2D" parent="Camels"]
+position = Vector2(3960, 180)
+script = ExtResource("camel")
+coat = 2
+roam = 150.0
+
+[node name="Tower" type="Node2D" parent="Camels"]
+position = Vector2(5000, 180)
+script = ExtResource("camel")
+coat = 0
+roam = 190.0
+
+[node name="Tower2" type="Node2D" parent="Camels"]
+position = Vector2(5230, 180)
+script = ExtResource("camel")
+coat = 3
+roam = 40.0
+mother = NodePath("../Tower")

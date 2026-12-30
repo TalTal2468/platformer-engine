@@ -68,6 +68,7 @@ var ship_seen := false     # the opening cutscene aboard the ship has played
 var news := ""             # a planet finished since the star map was last open (it plays the unlock)
 var planets_reached := {}  # planets the cadet has landed on: those stay open for good
 var taken := {}            # coins picked up and ore paid for, so revisiting a planet doesn't pay twice
+var grove := {}            # ARCADIA's second path: what is solved and seen there, and the last camp (see Decor/planet1/grove)
 
 ## Which planets are finished and reached is kept on disk, so closing the game (or starting it in the middle) doesn't
 ## lock them again. (Coins, upgrades, quests and the rest: Quests/progress.gd.) Not while a tool script runs the game, so tests never touch it.

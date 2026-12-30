@@ -56,6 +56,7 @@
 [ext_resource type="Script" path="res://Quests/rail_puzzle.gd" id="q_rail"]
 [ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
 [ext_resource type="Script" path="res://Quests/stowaway.gd" id="q_crab"]
+[ext_resource type="Script" path="res://Decor/terra/passers.gd" id="passers"]
 
 [sub_resource type="ShaderMaterial" id="neon"]
 shader = ExtResource("r1")
@@ -765,6 +766,13 @@ script = ExtResource("trader_stop")
 city = "retrania"
 
 [node name="CrabRetrania" type="Node2D" parent="."]
-position = Vector2(-270, 0)
+position = Vector2(-330, 0)
 script = ExtResource("q_crab")
+kind = 0
 quest = "crab"
+
+[node name="Passers" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("passers")
+doors = Array[float]([-1290.0, -330.0, 330.0, 620.0, 1370.0, 1700.0, 2050.0, 2590.0, 2960.0, 3180.0])
+sights = Array[float]([-560.0, 60.0, 430.0, 760.0, 1130.0, 1480.0, 1900.0, 2300.0, 2760.0, 3080.0])

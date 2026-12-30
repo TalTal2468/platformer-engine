@@ -20,7 +20,7 @@ const PAINT := {
 	"arro": ["f9f9f9", "a19f9f", "f79762", "6f6e6e", "151313"], "moss": ["a8c47c", "5d7a4c", "f3e6b4", "5f6650", "14200f"],
 	"coral": ["ff9c94", "c2566a", "fff0dc", "7a5866", "2a1020"], "night": ["48507e", "272b50", "ffb45c", "555c86", "0a0c1c"],
 	"ice": ["d8f6ff", "7fb2d6", "3f8fe0", "5d7690", "0e2034"], "candy": ["ff9ed8", "b85fb0", "7cf0ff", "6d5a90", "220e34"],
-	"gold": ["ffdf7c", "bd8630", "fff8e0", "8a6430", "1e120a"]}
+	"gold": ["ffdf7c", "bd8630", "fff8e0", "8a6430", "1e120a"], "starbound": ["9aa6ba", "4c5668", "5ce6ff", "333b4b", "0a1420"]}
 const EYES := {"": "f79762", "cyan": "63f2ff", "green": "8cf59a", "pink": "ff8ed0", "white": "ffffff", "red": "ff5a50"}
 const PAINT_NAMES := {"": "AS IT COMES", "arro": "ARRO WHITE", "moss": "MOSS", "coral": "CORAL", "night": "NIGHT SHIFT", "ice": "ICE", "candy": "CANDY", "gold": "GOLD LEAF"}
 const EYE_NAMES := {"": "EMBER", "cyan": "CYAN", "green": "GREEN", "pink": "PINK", "white": "WHITE", "red": "RED"}
@@ -47,7 +47,7 @@ static func plain(suit: String, look: Dictionary) -> bool: return look.get("eyes
 static func light(suit: String, look: Dictionary) -> Color: return Color(EYES[look.get("eyes", "")]) if look.get("eyes", "") != "" or not SkinArt.has(suit) else Color(SkinArt.EYE[suit])
 
 ## The eyes painted on the pictures: their colour, or the visor's where another face is drawn over them.
-static func eye(suit: String, look: Dictionary) -> Color: return light(suit, look) if look.get("face", "") == "" else palette(suit, look.get("paint", ""))[4]
+static func eye(suit: String, look: Dictionary) -> Color: return palette(suit, look.get("paint", ""))[4] if suit in SkinArt.BLIND else light(suit, look) if look.get("face", "") == "" else palette(suit, look.get("paint", ""))[4]
 
 ## For the cadet in the level. Nothing at all in the first suit: the pictures as they were painted.
 static func dress(anim: CanvasItem, suit: String, look: Dictionary) -> void:
@@ -125,6 +125,8 @@ static func top_of(t: Texture2D) -> int:
 
 ## The cadet standing, in a suit. at: under the feet; k: how big an art pixel is.
 static func paint(c: CanvasItem, at: Vector2, suit: String, look := {}, clock := 0.0, k := 1.5, left := false, tint := Color.WHITE, open := 0.0) -> void:
+	var started := SkinArt.boot                          # (a still picture never starts up)
+	SkinArt.boot = 1.0
 	var f := int(clock * 9.0) % 8
 	var part := Rect2i(IDLE + f * 48, 0, 48, 48)
 	var foot := Vector2(23, 42)
@@ -143,6 +145,7 @@ static func paint(c: CanvasItem, at: Vector2, suit: String, look := {}, clock :=
 	StyleArt.visor(c, stills[f], top, look, -foot, clock, tint, suit)
 	parts(c, suit, pal, o, clock, open, false, tint, bare)
 	StyleArt.hat(c, look.get("hat", ""), o, clock, tint)
+	SkinArt.boot = started
 	c.draw_set_transform(Vector2.ZERO)
 
 ## What a suit has that the others don't, in art pixels from the helmet's top edge. behind: what the body hides; bare: no hat,

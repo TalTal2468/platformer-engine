@@ -52,5 +52,8 @@ const WHO := {
 			["YOU", "I failed my swimming test twice. Marisol passed me the third time because I'd named all the fish in the tank. I can't go down there. You can. So look *closely*, all right?"]]},
 }
 
-static func name_of(id: String) -> String: return WHO[id].name if WHO.has(id) else id.to_upper()
+static func known(id: String) -> bool: return WHO.has(id) or Keepers.is_one(id)
+## Everything about them: somebody of WHO, or behind a counter (Keepers).
+static func card(id: String) -> Dictionary: return WHO[id] if WHO.has(id) else Keepers.card(id)
+static func name_of(id: String) -> String: return card(id).name if known(id) else id.to_upper()
 static func home_of(id: String) -> String: return WHO[id].home if WHO.has(id) else ""

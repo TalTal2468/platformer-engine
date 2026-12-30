@@ -14,8 +14,9 @@ const READERS := {
 	"TideChamber": "tides", "SignalLock": "signals", "LanternRoom": "lanterns", "FloodedWard": "ward", "PumpHall": "pipes", "FloatYard": "floats",
 	"RingVault": "rings", "CoreValves": "gauges", "JetRun": "jets", "MarkSafe": "dials", "Mooring": "boat", "Cradle": "carvings", "TideLocks": "locks",
 	"EventButton": "button", "DiveTank": "tank", "SunClimb": "climb", "HarbourLight": "harbour", "SunRun": "falcon",
-	"SunMirrors": "mirrors", "RailPuzzle": "console", "FuelPuzzle": "console", "IcePuzzle": "console", "NumberLock": "console", "Saltplate": "console", "SaltSpring": "console", "SaltGate": "console", "FrozenMachine": "console", "CrewLocker": "console", "StarBowl": "console", "CartTable": "console", "SongBird": "console",
+	"SunMirrors": "mirrors", "BuilderSign": "console", "LightBoard": "console", "LostCapsule": "console", "RailPuzzle": "console", "FuelPuzzle": "console", "IcePuzzle": "console", "NumberLock": "console", "Saltplate": "console", "SaltSpring": "console", "SaltGate": "console", "FrozenMachine": "console", "CrewLocker": "console", "StarBowl": "console", "CartTable": "console", "SongBird": "console", "CoreDrill": "console", "TrackPrints": "console", "SectorLights": "console",
 	"WorksEngine": "works",
+	"CapRing": "grown", "Rime": "grown", "ColdShade": "grown", "FourNotes": "grown", "CatWait": "grown", "RingCrossing": "grown", "ChainRoom": "grown", "Ropeway": "grown", "AnchorWall": "grown", "StillPond": "grown", "GoatPath": "grown", "RootScale": "grown", "FallCrossing": "grown", "RiverTurn": "grown", "LongFlight": "grown", "AmberBlock": "grown", "SapWorks": "grown", "GustGarden": "grown", "LeaningTree": "grown", "SapClimb": "grown", "HeartChain": "grown", "WayDown": "grown", "EchoHall": "grown", "SwingingSlabs": "grown", "FrozenFalls": "grown", "SnowGap": "grown", "Whiteout": "grown", "LongSlide": "grown", "IceShelf": "grown", "LastRidge": "grown",
 }
 const FEET := Vector2(0, -25)
 const SYMBOLS := ["MOON", "SUN", "BLOOD"]
@@ -500,6 +501,8 @@ func console(c: Variant) -> Dictionary:
 	if not c.wanted(): return {}
 	var at: Vector2 = c.global_position + Vector2(0, -70)
 	return {"title": String(c.title).replace("  /  ", ", "), "goal": c.hint, "steps": [[at, c.advice()]], "done": 0, "of": 1, "pieces": [[at, "HERE"]]}
+## The rooms of the grown wood tell it themselves.
+func grown(p: Variant) -> Dictionary: return {} if p.solved else p.eye()
 # ================================================================ VULCAN
 ## The five engines of the glass city, read from the machine itself: what it wants, what it has,
 ## and the one move that is next. The rule is also carved beside every one of them.

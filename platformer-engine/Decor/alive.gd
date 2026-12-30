@@ -6,8 +6,8 @@ class_name Alive
 ## What goes on, by class name; or by script, for those without one.
 const GOES_ON := ["BulletRail", "BeachTrain", "SkyRoad", "SkyDrone", "AeroPort", "RocketLaunch", "HoloDragon", "Condor", "CityDay",
 	"RetraniaSky", "CapeSky", "AndesSky", "NorthSky", "DesertSky", "LitProp", "CapeProp", "CuscoProp", "NordProp", "SolProp",
-	"StreetShop", "SpeedBooth", "GymBooth", "ToolHouse", "PetDrone"]
-const SCRIPTS := ["res://Crew/crew_station.gd", "res://Crew/crew_deck.gd"]
+	"Passers", "DockHand", "StreetShop", "SpeedBooth", "GymBooth", "ToolHouse", "PetDrone"]
+const SCRIPTS := ["res://Crew/crew_station.gd", "res://Crew/crew_deck.gd", "res://Field/suit_bay.gd", "res://Decor/terra/solhara/camel.gd"]
 ## These too, unless the cadet is standing on them.
 const RIDES := ["BasketLine", "SkyGondola", "PortCrane", "HarbourIce", "HoverPallet"]
 

@@ -61,20 +61,24 @@ func test():
 	p = current_scene.get_node("Player")
 	var shop = current_scene.get_node("UpgradeShop")
 	await tap(KEY_TAB)
-	check(shop.is_open and not shop.can_shop and shop.rows["finch"].button.disabled, "Tab browse only")
+	check(shop.is_open and not shop.can_shop and not shop.screen.buying and shop.screen.talk == null, "Tab browse only")
 	await tap(KEY_TAB)
 	bank.add_coins(900)
 	for v in current_scene.get_node("Vendors").get_children():
 		await move_to(v.position.x, -2)
 		await tap(KEY_F)
 		check(shop.is_open and shop.can_shop and shop.filter_category == v.category, "station "+v.category)
+		check(shop.screen.talk != null, "they say hello")
+		await tap(KEY_ESCAPE)
+		check(shop.is_open and shop.screen.talk == null, "to the counter")
 		if v.category == "Drones":
 			check(f.active == "" and f.support == "", "nothing equipped yet")
 			for id in f.DRONES:
 				for rank in range(1,4):
 					var cost = up.get_cost(id)
 					var coins_before = bank.coins
-					shop.rows[id].button.pressed.emit()
+					shop.screen.choose(shop.screen.ids.find(id))
+					shop.screen.buy_btn.pressed.emit()
 					check(up.get_level(id) == rank and bank.coins == coins_before - cost, id + " rank " + str(rank))
 				check(not up.buy(id), id + " max rank")
 			check(f.DRONES[0] == "ojos" and f.active == "ojos" and f.support == "finch", "Ojos comes first, and the first two go along")

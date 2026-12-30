@@ -1,0 +1,2199 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills_view.gd" id="h1"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills_ground.gd" id="h2"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills_scenery.gd" id="h3"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/ravine_mist.gd" id="h4"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="h5"]
+[ext_resource type="Script" path="res://Decor/planet1/gorge/gorge_door.gd" id="h6"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills_door.gd" id="h7"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hill_camp.gd" id="h8"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/ring_post.gd" id="h9"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hook_ring.gd" id="h10"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/ring_crossing.gd" id="h11"]
+[ext_resource type="Script" path="res://Decor/planet1/downdraft.gd" id="h12"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/still_pond.gd" id="h13"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/steel_gate.gd" id="h14"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/goat_path.gd" id="h15"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/chain_room.gd" id="h16"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/ropeway.gd" id="h17"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hill_gale.gd" id="h18"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/anchor_wall.gd" id="h19"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hill_nook.gd" id="h20"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills_prop.gd" id="h21"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills_plant.gd" id="h22"]
+[ext_resource type="Script" path="res://Decor/planet1/sway_tree.gd" id="h23"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_b0.png" id="h24"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_c0.png" id="h25"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_a0.png" id="h26"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_c1.png" id="h27"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_a1.png" id="h28"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_d1.png" id="h29"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_a2.png" id="h30"]
+[ext_resource type="Texture2D" path="res://Assets/Planet1/hills/pine_c2.png" id="h31"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills_life.gd" id="h32"]
+[ext_resource type="Script" path="res://Quests/field_radio.gd" id="h33"]
+[ext_resource type="PackedScene" path="res://coin.tscn" id="h34"]
+[ext_resource type="PackedScene" path="res://rpg_hud.tscn" id="h35"]
+[ext_resource type="Script" path="res://Field/field_kit.gd" id="h36"]
+[ext_resource type="PackedScene" path="res://upgrade_shop.tscn" id="h37"]
+[ext_resource type="Script" path="res://Ship/planet_link.gd" id="h38"]
+[ext_resource type="Script" path="res://narrator.gd" id="h39"]
+[ext_resource type="Script" path="res://subtitle_box.gd" id="h40"]
+[ext_resource type="Script" path="res://Decor/planet1/dev_warp.gd" id="h41"]
+[ext_resource type="Script" path="res://Decor/planet1/hills/hills.gd" id="h42"]
+
+[node name="Hills" type="Node2D"]
+script = ExtResource("h42")
+pass_x = 15960.0
+gorge = 21200.0
+
+[node name="View" type="CanvasLayer" parent="."]
+script = ExtResource("h1")
+tint = NodePath("../Tint")
+
+[node name="Tint" type="CanvasModulate" parent="."]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Growth" type="Node2D" parent="."]
+z_index = 1
+
+[node name="WestCliff" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(-1700, -1500, -560, -1500, -580, -1100, -520, -700, -560, -300, -500, 0, -500, 1500, -1700, 1500)
+look = 2
+great = true
+
+[node name="Arrival" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(-500, 0, 560, 0, 700, -30, 1080, -30, 1200, 0, 1500, 0, 1500, 1500, -500, 1500)
+look = 0
+
+[node name="Step" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(1500, -560, 2300, -560, 2300, -330, 2110, -330, 2080, -240, 2100, -150, 2300, -150, 2260, 300, 2310, 900, 2280, 1500, 1500, 1500)
+look = 2
+great = true
+
+[node name="Plateau" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(6700, -560, 7360, -560, 7440, -530, 7570, -502, 7720, -484, 9280, -484, 9322, -490, 9328, -560, 11960, -560, 11960, 1500, 6720, 1500, 6690, 700, 6740, 100)
+look = 2
+wet = Vector2(7430, 9330)
+great = true
+
+[node name="ArchLeft" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(9760, -1930, 11380, -1930, 11380, -1750, 9960, -1750, 9940, -1100, 9960, -770, 9820, -770, 9780, -1300)
+look = 2
+great = true
+
+[node name="ArchRight" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(11530, -1930, 11780, -1930, 11800, -1300, 11760, -710, 11640, -710, 11650, -1500, 11640, -1750, 11530, -1750)
+look = 2
+great = true
+
+[node name="Meadow" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(11960, -560, 12700, -560, 12700, 1500, 11960, 1500)
+look = 0
+
+[node name="Pillar1" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(13330, -890, 13430, -890, 13450, -500, 13490, 1500, 13270, 1500, 13320, -400)
+look = 2
+great = true
+
+[node name="Pillar2" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(13980, -900, 14220, -900, 14210, -700, 14260, 1500, 13940, 1500, 14000, -600)
+look = 2
+great = true
+
+[node name="ToothHigh" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(14940, -1560, 15260, -1560, 15190, -1300, 15136, -1060, 15064, -1060, 15030, -1300)
+look = 2
+great = true
+
+[node name="ToothLow" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(15068, -930, 15132, -930, 15132, -884, 15112, -852, 15088, -852, 15068, -884)
+look = 2
+
+[node name="Pillar3" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(15250, -490, 15360, -490, 15355, -250, 15390, 1500, 15220, 1500, 15250, -250)
+look = 2
+great = true
+
+[node name="Ridge" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(17960, -1690, 18360, -1690, 18370, -1420, 18440, -1420, 18450, -1100, 18510, -1100, 18520, -760, 18130, -760, 18150, -1400, 18090, -1610, 17960, -1640)
+look = 2
+great = true
+
+[node name="RidgeTop" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(18030, -2530, 18290, -2530, 18350, -1890, 17970, -1890, 17950, -2060)
+look = 2
+great = true
+
+[node name="Meadow2" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(15900, -760, 19800, -760, 19800, 1500, 15900, 1500)
+look = 0
+
+[node name="Wall" type="StaticBody2D" parent="Ground"]
+script = ExtResource("h2")
+points = PackedVector2Array(19800, -2660, 21200, -2660, 21200, 200, 19800, 200, 19800, -760, 19830, -1500, 19810, -2300, 19800, -2500)
+look = 2
+great = true
+
+[node name="ArchLegs" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.82, 0.86, 0.88, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(14700, -1500, 14960, -1660, 15280, -1660, 15580, -1500, 15680, -1100, 15700, 1500, 15530, 1500, 15500, -1000, 15420, -1360, 15260, -1500, 14960, -1500, 14860, -1360, 14790, -1000, 14770, 1500, 14600, 1500, 14610, -1100)
+look = 2
+great = true
+
+[node name="ToothBack" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.55, 0.56, 0.62, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(15046, -1100, 15154, -1100, 15144, -896, 15056, -896)
+look = 2
+bare = true
+
+[node name="Notch" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.6, 0.6, 0.66, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(2060, -340, 2300, -340, 2300, -140, 2060, -140)
+look = 2
+bare = true
+
+[node name="Face" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.8, 0.84, 0.86, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(18960, -760, 19000, -1200, 19070, -1500, 19030, -2000, 19160, -2500, 19240, -2720, 19900, -2720, 19900, -760)
+look = 2
+great = true
+
+[node name="DoorL" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.6, 0.62, 0.68, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(9800, -800, 9980, -800, 9990, -560, 9790, -560)
+look = 2
+bare = true
+
+[node name="DoorR" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.6, 0.62, 0.68, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(11630, -740, 11775, -740, 11785, -560, 11620, -560)
+look = 2
+bare = true
+
+[node name="ArchFar" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.9, 0.95, 1, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(9940, -1760, 11380, -1760, 11370, -1690, 11180, -1715, 10700, -1722, 10300, -1700, 10100, -1660, 9960, -1520)
+look = 2
+bare = true
+
+[node name="Scree" type="StaticBody2D" parent="Behind"]
+modulate = Color(1, 1, 1, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(16380, -760, 16400, -980, 16520, -1110, 16580, -1340, 16760, -1450, 16930, -1650, 17200, -1720, 17420, -1870, 17700, -2180, 17880, -2480, 18080, -2620, 18230, -2560, 18240, -760)
+look = 2
+far_off = true
+
+[node name="CragA" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.86, 0.9, 0.9, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(620, -20, 640, -150, 760, -150, 770, -270, 880, -270, 890, -400, 1010, -400, 1030, -250, 1110, -250, 1130, -20)
+look = 2
+
+[node name="Mist1" type="Node2D" parent="."]
+position = Vector2(2240, 250)
+z_index = 4
+script = ExtResource("h4")
+wide = 4560.0
+
+[node name="Mist2" type="Node2D" parent="."]
+position = Vector2(12680, 150)
+z_index = 4
+script = ExtResource("h4")
+wide = 3240.0
+
+[node name="Fog" type="Node2D" parent="."]
+position = Vector2(21196, -2690)
+z_index = 4
+script = ExtResource("h4")
+wide = 2400.0
+tall = 2600.0
+thick = true
+
+[node name="Player" parent="." instance=ExtResource("h5")]
+z_index = 3
+position = Vector2(-160, -2)
+floor_constant_speed = true
+floor_snap_length = 12.0
+base_zoom = 0.85
+can_toggle_gravity = false
+
+[node name="PlayerCamera" type="Camera2D" parent="Player"]
+ignore_rotation = false
+zoom = Vector2(0.85, 0.85)
+position = Vector2(0, -240)
+position_smoothing_enabled = true
+
+[node name="WayDown" type="Node2D" parent="."]
+position = Vector2(21130, -2660)
+z_index = 1
+script = ExtResource("h6")
+words = "DOWN INTO THE GORGE"
+to = "res://gorge.tscn"
+
+[node name="WayOut" type="Node2D" parent="."]
+position = Vector2(-400, 0)
+z_index = 1
+script = ExtResource("h7")
+
+[node name="CampMeadow" type="Node2D" parent="."]
+position = Vector2(12185, -560)
+script = ExtResource("h8")
+bare = true
+
+[node name="CampFoot" type="Node2D" parent="."]
+position = Vector2(300, 0)
+script = ExtResource("h8")
+
+[node name="CampLedge" type="Node2D" parent="."]
+position = Vector2(1740, -560)
+script = ExtResource("h8")
+
+[node name="CampPlateau" type="Node2D" parent="."]
+position = Vector2(6930, -560)
+script = ExtResource("h8")
+
+[node name="CampFar" type="Node2D" parent="."]
+position = Vector2(16030, -760)
+script = ExtResource("h8")
+
+[node name="CampWall" type="Node2D" parent="."]
+position = Vector2(18800, -760)
+script = ExtResource("h8")
+
+[node name="CampTop" type="Node2D" parent="."]
+position = Vector2(20160, -2660)
+script = ExtResource("h8")
+
+[node name="RingPost" type="Node2D" parent="."]
+position = Vector2(1290, 0)
+script = ExtResource("h9")
+tall = 440.0
+arm = 90.0
+
+[node name="Ring1" type="Node2D" parent="RingPost"]
+position = Vector2(90, -360)
+script = ExtResource("h10")
+chain = 66.0
+
+[node name="Cable" type="Node2D" parent="."]
+position = Vector2(2300, -560)
+script = ExtResource("h11")
+title = "THE OLD CABLE"
+goal = "CROSS THE RAVINE ON THE RINGS"
+first_line = "That's a hundred metres of nothing, with a cable over it. Nobody jumps that."
+hints = Array[String](["Every ring makes the hook ready again. And there's still a jump in my boots when I let go.", "The later ones are too far for a swing alone. Let go upwards, jump at the top, and then the hook.", "If I keep C down I can hang there and look where to go next."])
+room = Rect2(-300, -1100, 5100, 2200)
+posts = PackedVector2Array(-80, -400, 4490, -450)
+feet = PackedFloat32Array(400, 450)
+sag = 60.0
+far = 4395.0
+
+[node name="Ring1" type="Node2D" parent="Cable"]
+position = Vector2(180, -200)
+script = ExtResource("h10")
+
+[node name="Ring2" type="Node2D" parent="Cable"]
+position = Vector2(560, -240)
+script = ExtResource("h10")
+
+[node name="Ring3" type="Node2D" parent="Cable"]
+position = Vector2(1060, -200)
+script = ExtResource("h10")
+
+[node name="Ring4" type="Node2D" parent="Cable"]
+position = Vector2(1800, -270)
+script = ExtResource("h10")
+
+[node name="Ring5" type="Node2D" parent="Cable"]
+position = Vector2(2560, -220)
+script = ExtResource("h10")
+
+[node name="Ring6" type="Node2D" parent="Cable"]
+position = Vector2(3120, -290)
+script = ExtResource("h10")
+
+[node name="Ring7" type="Node2D" parent="Cable"]
+position = Vector2(3840, -240)
+script = ExtResource("h10")
+
+[node name="Ring8" type="Node2D" parent="Cable"]
+position = Vector2(150, 170)
+script = ExtResource("h10")
+
+[node name="Wind" type="Node2D" parent="."]
+script = ExtResource("h12")
+area = Rect2(2760, -330, 3930, 560)
+until = NodePath("../Cable")
+line = "The wind falls into the ravine down here. Whatever flies, it takes along."
+over_line = ""
+
+[node name="Pond" type="Node2D" parent="."]
+position = Vector2(7200, -560)
+script = ExtResource("h13")
+title = "THE STILL POND"
+goal = "MAKE ENOUGH RIPPLES MEET AT THE RAFT TO LIFT IT"
+first_line = "A pond, dead still. And ASTRA-4 hung stones over it. That raft wants to go up... but how?"
+hints = Array[String](["One ripple only rocks the raft. They have to get there at the same time.", "Every stake is one beat for a small ripple. The big stone's ripple does two stakes in a beat.", "The rock on the right throws the ripples back. A stone can count on its way back, too."])
+room = Rect2(-60, -500, 2300, 700)
+
+[node name="PondGate" type="StaticBody2D" parent="."]
+position = Vector2(9895, -560)
+script = ExtResource("h14")
+needs = NodePath("../Pond")
+tall = 212.0
+
+[node name="Goats" type="Node2D" parent="."]
+position = Vector2(16360, -760)
+script = ExtResource("h15")
+title = "THE GOAT PATH"
+goal = "GET OVER THE RIDGE. ONLY WHERE A GOAT HAS STOOD DOES IT HOLD"
+first_line = "The whole slope is loose. But there are goats on it. So it can't be loose everywhere."
+hints = Array[String](["They always go to the ledge that's farthest from me. So I choose where they go, by where I land.", "If they've gone the wrong way, I jump down. They come back to where they were, and I start again.", "The way up doesn't only go up. Sometimes I have to go back down, to get behind them."])
+room = Rect2(-40, -1300, 2120, 1330)
+ledges = PackedVector2Array(170, -100, 570, -130, 810, -100, 1040, -130, 1310, -110, 440, -230, 700, -240, 930, -240, 1180, -240, 1390, -260, 1660, -230, 400, -360, 640, -380, 830, -380, 1050, -390, 1520, -400, 950, -510, 1400, -530, 130, -650, 1580, -650, 230, -810, 480, -800, 680, -770, 1150, -810, 1440, -790)
+solid = PackedInt32Array(0, 4)
+herd = PackedInt32Array(7, 8)
+whistler = 15
+edge = Vector2(1600, -930)
+last = 24
+top = Rect2(1700, -1000, 330, 90)
+z_index = 1
+
+[node name="Gap" type="StaticBody2D" parent="Behind"]
+modulate = Color(0.6, 0.62, 0.68, 1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("h3")
+points = PackedVector2Array(17976, -1900, 18344, -1900, 18344, -1680, 17976, -1680)
+look = 2
+bare = true
+
+[node name="Chains" type="Node2D" parent="."]
+position = Vector2(10800, -560)
+script = ExtResource("h16")
+title = "THE CHAINS"
+goal = "TOUCH ALL THREE MARKED RINGS WITHOUT STANDING ON THE GROUND"
+first_line = "Those clips are worn through. I don't think any of them takes me twice."
+hints = Array[String](["Each one tears off as soon as I let go. So I can't go back the way I came.", "The orange tags: those are the ones ASTRA-4 marked. One low, two high.", "If I start in the wrong corner, the low tag is out of reach at the end. Or I end above it, and let myself fall."])
+room = Rect2(-900, -1200, 1800, 1300)
+way = PackedInt32Array(3, 2, 1, 4, 5, 6)
+
+[node name="Ring1" type="Node2D" parent="Chains"]
+position = Vector2(-550, -330)
+script = ExtResource("h10")
+chain = 858.0
+
+[node name="Ring2" type="Node2D" parent="Chains"]
+position = Vector2(-220, -560)
+script = ExtResource("h10")
+chain = 628.0
+
+[node name="Ring3" type="Node2D" parent="Chains"]
+position = Vector2(160, -420)
+script = ExtResource("h10")
+chain = 768.0
+
+[node name="Ring4" type="Node2D" parent="Chains"]
+position = Vector2(500, -330)
+script = ExtResource("h10")
+chain = 858.0
+tag = true
+
+[node name="Ring5" type="Node2D" parent="Chains"]
+position = Vector2(-220, -930)
+script = ExtResource("h10")
+chain = 258.0
+tag = true
+
+[node name="Ring6" type="Node2D" parent="Chains"]
+position = Vector2(160, -800)
+script = ExtResource("h10")
+chain = 388.0
+
+[node name="Ring7" type="Node2D" parent="Chains"]
+position = Vector2(500, -980)
+script = ExtResource("h10")
+chain = 208.0
+tag = true
+
+[node name="Grate" type="StaticBody2D" parent="."]
+position = Vector2(11700, -560)
+script = ExtResource("h14")
+needs = NodePath("../Chains")
+
+[node name="Ropeway" type="Node2D" parent="."]
+position = Vector2(12680, -560)
+script = ExtResource("h17")
+title = "THE ROPEWAY"
+goal = "LET THE BRAKE GO, AND RIDE ACROSS"
+first_line = "A ropeway. For crates... but I'm about as heavy as a crate."
+hints = Array[String](["Hold C and the ring takes me along, but only for five seconds. The next ring ahead is just in reach.", "The first rock is as high as my knees. Off the ring, over it, and onto the next one.", "The cable goes through the hanging rock. I don't. Let go early, drop under it, and catch the next ring on the other side."])
+room = Rect2(-300, -1300, 3700, 2500)
+posts = PackedVector2Array(-50, -340, 1420, -480, 3310, -440)
+feet = PackedFloat32Array(340, 140, 240)
+far = 3215.0
+brake = Vector2(-170, 0)
+
+[node name="GaleCliff" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(1410, -6000, 76, 5700)
+
+[node name="GaleCable" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(5600, -6000, 110, 7000)
+
+[node name="GaleArch" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(9650, -6000, 110, 5000)
+
+[node name="GaleRope1" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(13140, -6000, 100, 7400)
+sock = Vector2(13346, -886)
+
+[node name="GaleRope2" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(13790, -6000, 100, 7400)
+sock = Vector2(14004, -896)
+
+[node name="GaleRope3" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(14600, -6000, 100, 7400)
+
+[node name="GaleRope4" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(15690, -6000, 100, 7400)
+
+[node name="GaleWall" type="Node2D" parent="."]
+script = ExtResource("h18")
+area = Rect2(18360, -2470, 1540, 110)
+blow = Vector2(0, 1)
+
+[node name="FirstWall" type="Node2D" parent="."]
+position = Vector2(19500, -760)
+script = ExtResource("h19")
+title = "THE FIRST WALL"
+goal = "SET FOUR ANCHORS THAT HOLD, AND CLIMB THEM"
+first_line = "There it is. The first wall. No ledges, no roots, no old rings. If I want something to hold on to, I have to put it there myself."
+hints = Array[String](["Solid rock holds. Cracked rock breaks as soon as I hang on it.", "Ice holds in the shade. In the sun it lets go.", "The rope is only so long. The orange circle shows how far I get from a place."])
+room = Rect2(-700, -2300, 1200, 2400)
+spots = PackedVector2Array(-120, -640, -330, -960, -60, -1250, 140, -1590, 60, -900, 120, -1240, 250, -860, -380, -1400, -200, -1560)
+kinds = PackedInt32Array(0, 2, 0, 0, 1, 1, 0, 0, 2)
+beam = PackedVector2Array(-420, -1780, 420, -1260, 420, -1000, -420, -1520)
+top = Rect2(230, -2000, 600, 120)
+way = PackedInt32Array(0, 1, 2, 3)
+board = Vector2(-500, 0)
+
+[node name="NookHill" type="Node2D" parent="."]
+position = Vector2(2150, -150)
+script = ExtResource("h20")
+kind = 0
+words = Array[String](["A door, no higher than my knee. And in it stands this mountain, cut out of stone.", "There's a hole in its side. And in the hole stands a smaller mountain. That one is lit.", "A hill in the hill. Is that a picture... or a map?"])
+
+[node name="NookChair" type="Node2D" parent="."]
+position = Vector2(11100, -1930)
+script = ExtResource("h20")
+kind = 1
+words = Array[String](["Somebody carried a folding chair all the way up here. And a table. And a mug.", "\"Best seat on the planet. Reserved for whoever does the dishes.\" That's Vex's handwriting.", "All right. Five minutes."])
+
+[node name="Prop1" type="Node2D" parent="Growth"]
+position = Vector2(-20, 0)
+script = ExtResource("h21")
+what = 0
+words = "\"ASTRA-4, DAY 38. ROUTE TO THE MOUNTAIN. Hooks only! Whoever jumps, walks home.\""
+
+[node name="Prop2" type="Node2D" parent="Growth"]
+position = Vector2(2060, -560)
+script = ExtResource("h21")
+what = 0
+words = "\"We hung a cable over the ravine. It holds. Don't look at the mist.\""
+
+[node name="Prop3" type="Node2D" parent="Growth"]
+position = Vector2(10060, -560)
+script = ExtResource("h21")
+what = 0
+words = "\"The rings in the arch are worn out. We put orange tags on the three that open the grate from the other side. ALL THREE. Vex insists.\""
+
+[node name="Prop4" type="Node2D" parent="Growth"]
+position = Vector2(12456, -560)
+script = ExtResource("h21")
+what = 0
+words = "\"Ropeway to the wall. Brake is the lever. For crates only. (Everybody rides it.)\""
+
+[node name="Prop5" type="Node2D" parent="Growth"]
+position = Vector2(7255, -560)
+script = ExtResource("h21")
+what = 0
+words = "\"Raft up, grate up. Mori worked it out with a cup of water. It took the rest of us all day.\""
+
+[node name="Prop6" type="Node2D" parent="Growth"]
+position = Vector2(16340, -760)
+script = ExtResource("h21")
+what = 0
+words = "\"Loose! All of it. We went round, that's two days. The goats think it's funny.\""
+
+[node name="Prop7" type="Node2D" parent="Growth"]
+position = Vector2(19120, -760)
+script = ExtResource("h21")
+what = 0
+words = "\"The first wall. We took our anchors out again when we left. Sorry.\""
+
+[node name="Prop8" type="Node2D" parent="Growth"]
+position = Vector2(20980, -2660)
+script = ExtResource("h21")
+what = 0
+words = "\"DAY 40. Fog in the gorge. We're going in anyway.\""
+
+[node name="Prop9" type="Node2D" parent="Growth"]
+position = Vector2(21080, -2660)
+script = ExtResource("h21")
+what = 1
+
+[node name="Prop10" type="Node2D" parent="Growth"]
+position = Vector2(520, 0)
+script = ExtResource("h21")
+what = 6
+
+[node name="Prop11" type="Node2D" parent="Growth"]
+position = Vector2(2230, -560)
+script = ExtResource("h21")
+what = 6
+
+[node name="Prop12" type="Node2D" parent="Growth"]
+position = Vector2(11850, -560)
+script = ExtResource("h21")
+what = 6
+
+[node name="Prop13" type="Node2D" parent="Growth"]
+position = Vector2(20840, -2660)
+script = ExtResource("h21")
+what = 6
+
+[node name="Prop14" type="Node2D" parent="Growth"]
+position = Vector2(11260, -1930)
+script = ExtResource("h21")
+what = 6
+
+[node name="Plant1" type="Node2D" parent="Growth"]
+position = Vector2(-288, 0)
+script = ExtResource("h22")
+what = 2
+flip = true
+
+[node name="Plant2" type="Node2D" parent="Growth"]
+position = Vector2(-238, 0)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Plant3" type="Node2D" parent="Growth"]
+position = Vector2(-204, 0)
+script = ExtResource("h22")
+what = 2
+flip = true
+
+[node name="Plant4" type="Node2D" parent="Growth"]
+position = Vector2(-148, 0)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Prop15" type="Node2D" parent="Growth"]
+position = Vector2(-142, 0)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant5" type="Node2D" parent="Growth"]
+position = Vector2(-116, 0)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant6" type="Node2D" parent="Growth"]
+position = Vector2(1144, 0)
+script = ExtResource("h22")
+what = 2
+flip = true
+
+[node name="Plant7" type="Node2D" parent="Growth"]
+position = Vector2(1194, 0)
+script = ExtResource("h22")
+what = 6
+
+[node name="Prop16" type="Node2D" parent="Growth"]
+position = Vector2(1232, 0)
+script = ExtResource("h21")
+what = 4
+kind = 3
+
+[node name="Plant8" type="Node2D" parent="Growth"]
+position = Vector2(1224, 0)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant9" type="Node2D" parent="Growth"]
+position = Vector2(1148, 0)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Prop17" type="Node2D" parent="Growth"]
+position = Vector2(1294, 0)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant10" type="Node2D" parent="Growth"]
+position = Vector2(1344, 0)
+script = ExtResource("h22")
+what = 3
+flip = true
+
+[node name="Plant11" type="Node2D" parent="Growth"]
+position = Vector2(1396, 0)
+script = ExtResource("h22")
+what = 1
+
+[node name="Plant12" type="Node2D" parent="Growth"]
+position = Vector2(1446, 0)
+script = ExtResource("h22")
+what = 1
+
+[node name="Prop18" type="Node2D" parent="Growth"]
+position = Vector2(1406, 0)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant13" type="Node2D" parent="Growth"]
+position = Vector2(1432, 0)
+script = ExtResource("h22")
+what = 2
+
+[node name="Plant14" type="Node2D" parent="Growth"]
+position = Vector2(1348, 0)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Prop19" type="Node2D" parent="Growth"]
+position = Vector2(2010, -560)
+script = ExtResource("h21")
+what = 4
+kind = 1
+
+[node name="Plant15" type="Node2D" parent="Growth"]
+position = Vector2(2140, -560)
+script = ExtResource("h22")
+what = 7
+
+[node name="Plant16" type="Node2D" parent="Growth"]
+position = Vector2(2170, -560)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Plant17" type="Node2D" parent="Growth"]
+position = Vector2(2120, -560)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant18" type="Node2D" parent="Growth"]
+position = Vector2(7170, -560)
+script = ExtResource("h22")
+what = 0
+
+[node name="Plant19" type="Node2D" parent="Growth"]
+position = Vector2(7170, -560)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant20" type="Node2D" parent="Growth"]
+position = Vector2(7352, -560)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant21" type="Node2D" parent="Growth"]
+position = Vector2(9354, -560)
+script = ExtResource("h22")
+what = 0
+
+[node name="Plant22" type="Node2D" parent="Growth"]
+position = Vector2(9402, -560)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Prop20" type="Node2D" parent="Growth"]
+position = Vector2(9456, -560)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant23" type="Node2D" parent="Growth"]
+position = Vector2(9422, -560)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant24" type="Node2D" parent="Growth"]
+position = Vector2(9474, -560)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant25" type="Node2D" parent="Growth"]
+position = Vector2(9340, -560)
+script = ExtResource("h22")
+what = 4
+
+[node name="Prop21" type="Node2D" parent="Growth"]
+position = Vector2(9502, -560)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant26" type="Node2D" parent="Growth"]
+position = Vector2(9524, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant27" type="Node2D" parent="Growth"]
+position = Vector2(9574, -560)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant28" type="Node2D" parent="Growth"]
+position = Vector2(9442, -560)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant29" type="Node2D" parent="Growth"]
+position = Vector2(9628, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant30" type="Node2D" parent="Growth"]
+position = Vector2(9398, -560)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Prop22" type="Node2D" parent="Growth"]
+position = Vector2(9592, -560)
+script = ExtResource("h21")
+what = 4
+kind = 1
+
+[node name="Plant31" type="Node2D" parent="Growth"]
+position = Vector2(9658, -560)
+script = ExtResource("h22")
+what = 0
+
+[node name="Plant32" type="Node2D" parent="Growth"]
+position = Vector2(9718, -560)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant33" type="Node2D" parent="Growth"]
+position = Vector2(16180, -760)
+script = ExtResource("h22")
+what = 7
+
+[node name="Plant34" type="Node2D" parent="Growth"]
+position = Vector2(16230, -760)
+script = ExtResource("h22")
+what = 6
+
+[node name="Prop23" type="Node2D" parent="Growth"]
+position = Vector2(16290, -760)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant35" type="Node2D" parent="Growth"]
+position = Vector2(16262, -760)
+script = ExtResource("h22")
+what = 8
+
+[node name="Plant36" type="Node2D" parent="Growth"]
+position = Vector2(16186, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant37" type="Node2D" parent="Growth"]
+position = Vector2(16436, -760)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant38" type="Node2D" parent="Growth"]
+position = Vector2(16496, -760)
+script = ExtResource("h22")
+what = 4
+
+[node name="Prop24" type="Node2D" parent="Growth"]
+position = Vector2(16542, -760)
+script = ExtResource("h21")
+what = 4
+
+[node name="Plant39" type="Node2D" parent="Growth"]
+position = Vector2(16594, -760)
+script = ExtResource("h22")
+what = 3
+
+[node name="Plant40" type="Node2D" parent="Growth"]
+position = Vector2(16644, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant41" type="Node2D" parent="Growth"]
+position = Vector2(16512, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant42" type="Node2D" parent="Growth"]
+position = Vector2(16698, -760)
+script = ExtResource("h22")
+what = 9
+
+[node name="Plant43" type="Node2D" parent="Growth"]
+position = Vector2(16734, -760)
+script = ExtResource("h22")
+what = 7
+
+[node name="Plant44" type="Node2D" parent="Growth"]
+position = Vector2(16782, -760)
+script = ExtResource("h22")
+what = 9
+
+[node name="Plant45" type="Node2D" parent="Growth"]
+position = Vector2(16660, -760)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant46" type="Node2D" parent="Growth"]
+position = Vector2(16826, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant47" type="Node2D" parent="Growth"]
+position = Vector2(16610, -760)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant48" type="Node2D" parent="Growth"]
+position = Vector2(16854, -760)
+script = ExtResource("h22")
+what = 7
+flip = true
+
+[node name="Plant49" type="Node2D" parent="Growth"]
+position = Vector2(16914, -760)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant50" type="Node2D" parent="Growth"]
+position = Vector2(17066, -760)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant51" type="Node2D" parent="Growth"]
+position = Vector2(17128, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant52" type="Node2D" parent="Growth"]
+position = Vector2(16986, -760)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant53" type="Node2D" parent="Growth"]
+position = Vector2(17164, -760)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant54" type="Node2D" parent="Growth"]
+position = Vector2(16948, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant55" type="Node2D" parent="Growth"]
+position = Vector2(17192, -760)
+script = ExtResource("h22")
+what = 8
+
+[node name="Plant56" type="Node2D" parent="Growth"]
+position = Vector2(17252, -760)
+script = ExtResource("h22")
+what = 6
+
+[node name="Prop25" type="Node2D" parent="Growth"]
+position = Vector2(17298, -760)
+script = ExtResource("h21")
+what = 4
+
+[node name="Plant57" type="Node2D" parent="Growth"]
+position = Vector2(17326, -760)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant58" type="Node2D" parent="Growth"]
+position = Vector2(17380, -760)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant59" type="Node2D" parent="Growth"]
+position = Vector2(17246, -760)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant60" type="Node2D" parent="Growth"]
+position = Vector2(17428, -760)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant61" type="Node2D" parent="Growth"]
+position = Vector2(17210, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Prop26" type="Node2D" parent="Growth"]
+position = Vector2(17442, -760)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant62" type="Node2D" parent="Growth"]
+position = Vector2(17524, -760)
+script = ExtResource("h22")
+what = 3
+flip = true
+
+[node name="Plant63" type="Node2D" parent="Growth"]
+position = Vector2(17580, -760)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant64" type="Node2D" parent="Growth"]
+position = Vector2(17444, -760)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant65" type="Node2D" parent="Growth"]
+position = Vector2(17628, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant66" type="Node2D" parent="Growth"]
+position = Vector2(17408, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Prop27" type="Node2D" parent="Growth"]
+position = Vector2(17636, -760)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant67" type="Node2D" parent="Growth"]
+position = Vector2(17646, -760)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant68" type="Node2D" parent="Growth"]
+position = Vector2(17708, -760)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant69" type="Node2D" parent="Growth"]
+position = Vector2(17562, -760)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant70" type="Node2D" parent="Growth"]
+position = Vector2(17740, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant71" type="Node2D" parent="Growth"]
+position = Vector2(17830, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant72" type="Node2D" parent="Growth"]
+position = Vector2(17890, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant73" type="Node2D" parent="Growth"]
+position = Vector2(17752, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant74" type="Node2D" parent="Growth"]
+position = Vector2(17932, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Prop28" type="Node2D" parent="Growth"]
+position = Vector2(17934, -760)
+script = ExtResource("h21")
+what = 4
+kind = 3
+
+[node name="Plant75" type="Node2D" parent="Growth"]
+position = Vector2(17950, -760)
+script = ExtResource("h22")
+what = 3
+flip = true
+
+[node name="Plant76" type="Node2D" parent="Growth"]
+position = Vector2(18012, -760)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant77" type="Node2D" parent="Growth"]
+position = Vector2(17870, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant78" type="Node2D" parent="Growth"]
+position = Vector2(18052, -760)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant79" type="Node2D" parent="Growth"]
+position = Vector2(18088, -760)
+script = ExtResource("h22")
+what = 3
+
+[node name="Plant80" type="Node2D" parent="Growth"]
+position = Vector2(18010, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant81" type="Node2D" parent="Growth"]
+position = Vector2(17994, -1690)
+script = ExtResource("h22")
+what = 7
+flip = true
+
+[node name="Plant82" type="Node2D" parent="Growth"]
+position = Vector2(18046, -1690)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant83" type="Node2D" parent="Growth"]
+position = Vector2(18104, -1690)
+script = ExtResource("h22")
+what = 8
+
+[node name="Plant84" type="Node2D" parent="Growth"]
+position = Vector2(18154, -1690)
+script = ExtResource("h22")
+what = 9
+
+[node name="Plant85" type="Node2D" parent="Growth"]
+position = Vector2(18032, -1690)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant86" type="Node2D" parent="Growth"]
+position = Vector2(18200, -1690)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant87" type="Node2D" parent="Growth"]
+position = Vector2(17990, -1690)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant88" type="Node2D" parent="Growth"]
+position = Vector2(18200, -1690)
+script = ExtResource("h22")
+what = 3
+flip = true
+
+[node name="Plant89" type="Node2D" parent="Growth"]
+position = Vector2(18250, -1690)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant90" type="Node2D" parent="Growth"]
+position = Vector2(18128, -1690)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant91" type="Node2D" parent="Growth"]
+position = Vector2(18334, -1690)
+script = ExtResource("h22")
+what = 8
+
+[node name="Plant92" type="Node2D" parent="Growth"]
+position = Vector2(18252, -1690)
+script = ExtResource("h22")
+what = 9
+
+[node name="Plant93" type="Node2D" parent="Growth"]
+position = Vector2(18214, -1690)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant94" type="Node2D" parent="Growth"]
+position = Vector2(9876, -560)
+script = ExtResource("h22")
+what = 3
+
+[node name="Plant95" type="Node2D" parent="Growth"]
+position = Vector2(9932, -560)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant96" type="Node2D" parent="Growth"]
+position = Vector2(9994, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant97" type="Node2D" parent="Growth"]
+position = Vector2(9914, -560)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant98" type="Node2D" parent="Growth"]
+position = Vector2(10190, -560)
+script = ExtResource("h22")
+what = 2
+flip = true
+
+[node name="Plant99" type="Node2D" parent="Growth"]
+position = Vector2(10238, -560)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant100" type="Node2D" parent="Growth"]
+position = Vector2(10290, -560)
+script = ExtResource("h22")
+what = 1
+
+[node name="Prop29" type="Node2D" parent="Growth"]
+position = Vector2(10288, -560)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant101" type="Node2D" parent="Growth"]
+position = Vector2(10422, -560)
+script = ExtResource("h22")
+what = 0
+
+[node name="Plant102" type="Node2D" parent="Growth"]
+position = Vector2(10480, -560)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant103" type="Node2D" parent="Growth"]
+position = Vector2(10550, -560)
+script = ExtResource("h22")
+what = 7
+
+[node name="Plant104" type="Node2D" parent="Growth"]
+position = Vector2(10602, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant105" type="Node2D" parent="Growth"]
+position = Vector2(10476, -560)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant106" type="Node2D" parent="Growth"]
+position = Vector2(10648, -560)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Prop30" type="Node2D" parent="Growth"]
+position = Vector2(10664, -560)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant107" type="Node2D" parent="Growth"]
+position = Vector2(10730, -560)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant108" type="Node2D" parent="Growth"]
+position = Vector2(10660, -560)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant109" type="Node2D" parent="Growth"]
+position = Vector2(10912, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant110" type="Node2D" parent="Growth"]
+position = Vector2(10968, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Prop31" type="Node2D" parent="Growth"]
+position = Vector2(11002, -560)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant111" type="Node2D" parent="Growth"]
+position = Vector2(11092, -560)
+script = ExtResource("h22")
+what = 8
+flip = true
+
+[node name="Plant112" type="Node2D" parent="Growth"]
+position = Vector2(11150, -560)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant113" type="Node2D" parent="Growth"]
+position = Vector2(11014, -560)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant114" type="Node2D" parent="Growth"]
+position = Vector2(11184, -560)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant115" type="Node2D" parent="Growth"]
+position = Vector2(11346, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant116" type="Node2D" parent="Growth"]
+position = Vector2(11404, -560)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Prop32" type="Node2D" parent="Growth"]
+position = Vector2(11410, -560)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant117" type="Node2D" parent="Growth"]
+position = Vector2(11554, -560)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant118" type="Node2D" parent="Growth"]
+position = Vector2(11480, -560)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Plant119" type="Node2D" parent="Growth"]
+position = Vector2(11826, -560)
+script = ExtResource("h22")
+what = 7
+
+[node name="Plant120" type="Node2D" parent="Growth"]
+position = Vector2(11886, -560)
+script = ExtResource("h22")
+what = 6
+
+[node name="Prop33" type="Node2D" parent="Growth"]
+position = Vector2(11914, -560)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant121" type="Node2D" parent="Growth"]
+position = Vector2(11872, -560)
+script = ExtResource("h22")
+what = 1
+
+[node name="Plant122" type="Node2D" parent="Growth"]
+position = Vector2(11830, -560)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant123" type="Node2D" parent="Growth"]
+position = Vector2(11914, -560)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant124" type="Node2D" parent="Growth"]
+position = Vector2(12576, -560)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant125" type="Node2D" parent="Growth"]
+position = Vector2(19200, -760)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant126" type="Node2D" parent="Growth"]
+position = Vector2(19260, -760)
+script = ExtResource("h22")
+what = 3
+
+[node name="Plant127" type="Node2D" parent="Growth"]
+position = Vector2(19310, -760)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Prop34" type="Node2D" parent="Growth"]
+position = Vector2(19358, -760)
+script = ExtResource("h21")
+what = 4
+
+[node name="Plant128" type="Node2D" parent="Growth"]
+position = Vector2(19372, -760)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant129" type="Node2D" parent="Growth"]
+position = Vector2(19424, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant130" type="Node2D" parent="Growth"]
+position = Vector2(19502, -760)
+script = ExtResource("h22")
+what = 7
+flip = true
+
+[node name="Plant131" type="Node2D" parent="Growth"]
+position = Vector2(19552, -760)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant132" type="Node2D" parent="Growth"]
+position = Vector2(19420, -760)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant133" type="Node2D" parent="Growth"]
+position = Vector2(19606, -760)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant134" type="Node2D" parent="Growth"]
+position = Vector2(19378, -760)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant135" type="Node2D" parent="Growth"]
+position = Vector2(19618, -760)
+script = ExtResource("h22")
+what = 8
+
+[node name="Plant136" type="Node2D" parent="Growth"]
+position = Vector2(19676, -760)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant137" type="Node2D" parent="Growth"]
+position = Vector2(19536, -760)
+script = ExtResource("h22")
+what = 9
+
+[node name="Plant138" type="Node2D" parent="Growth"]
+position = Vector2(19718, -760)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant139" type="Node2D" parent="Growth"]
+position = Vector2(19502, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant140" type="Node2D" parent="Growth"]
+position = Vector2(19746, -760)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant141" type="Node2D" parent="Growth"]
+position = Vector2(19666, -760)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant142" type="Node2D" parent="Growth"]
+position = Vector2(19840, -2660)
+script = ExtResource("h22")
+what = 3
+flip = true
+
+[node name="Plant143" type="Node2D" parent="Growth"]
+position = Vector2(19888, -2660)
+script = ExtResource("h22")
+what = 5
+
+[node name="Prop35" type="Node2D" parent="Growth"]
+position = Vector2(19916, -2660)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant144" type="Node2D" parent="Growth"]
+position = Vector2(19888, -2660)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Prop36" type="Node2D" parent="Growth"]
+position = Vector2(20384, -2660)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant145" type="Node2D" parent="Growth"]
+position = Vector2(20452, -2660)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant146" type="Node2D" parent="Growth"]
+position = Vector2(20550, -2660)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant147" type="Node2D" parent="Growth"]
+position = Vector2(20602, -2660)
+script = ExtResource("h22")
+what = 9
+
+[node name="Plant148" type="Node2D" parent="Growth"]
+position = Vector2(20476, -2660)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant149" type="Node2D" parent="Growth"]
+position = Vector2(20648, -2660)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant150" type="Node2D" parent="Growth"]
+position = Vector2(20428, -2660)
+script = ExtResource("h22")
+what = 5
+
+[node name="Prop37" type="Node2D" parent="Growth"]
+position = Vector2(20652, -2660)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant151" type="Node2D" parent="Growth"]
+position = Vector2(20630, -2660)
+script = ExtResource("h22")
+what = 3
+flip = true
+
+[node name="Plant152" type="Node2D" parent="Growth"]
+position = Vector2(20680, -2660)
+script = ExtResource("h22")
+what = 5
+
+[node name="Prop38" type="Node2D" parent="Growth"]
+position = Vector2(20712, -2660)
+script = ExtResource("h21")
+what = 4
+kind = 4
+
+[node name="Plant153" type="Node2D" parent="Growth"]
+position = Vector2(20796, -2660)
+script = ExtResource("h22")
+what = 3
+flip = true
+
+[node name="Plant154" type="Node2D" parent="Growth"]
+position = Vector2(20714, -2660)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant155" type="Node2D" parent="Growth"]
+position = Vector2(20900, -2660)
+script = ExtResource("h22")
+what = 9
+
+[node name="Plant156" type="Node2D" parent="Growth"]
+position = Vector2(20670, -2660)
+script = ExtResource("h22")
+what = 5
+
+[node name="Prop39" type="Node2D" parent="Growth"]
+position = Vector2(20868, -2660)
+script = ExtResource("h21")
+what = 4
+kind = 1
+
+[node name="Prop40" type="Node2D" parent="Growth"]
+position = Vector2(21048, -2660)
+script = ExtResource("h21")
+what = 4
+kind = 1
+
+[node name="Plant157" type="Node2D" parent="Growth"]
+position = Vector2(21122, -2660)
+script = ExtResource("h22")
+what = 9
+
+[node name="Prop41" type="Node2D" parent="Growth"]
+position = Vector2(21136, -2660)
+script = ExtResource("h21")
+what = 4
+kind = 1
+
+[node name="Plant158" type="Node2D" parent="Growth"]
+position = Vector2(21144, -2660)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant159" type="Node2D" parent="Growth"]
+position = Vector2(9836, -1930)
+script = ExtResource("h22")
+what = 2
+flip = true
+
+[node name="Plant160" type="Node2D" parent="Growth"]
+position = Vector2(9892, -1930)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant161" type="Node2D" parent="Growth"]
+position = Vector2(9940, -1930)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant162" type="Node2D" parent="Growth"]
+position = Vector2(9950, -1930)
+script = ExtResource("h22")
+what = 0
+
+[node name="Plant163" type="Node2D" parent="Growth"]
+position = Vector2(10008, -1930)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant164" type="Node2D" parent="Growth"]
+position = Vector2(9870, -1930)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Plant165" type="Node2D" parent="Growth"]
+position = Vector2(10148, -1930)
+script = ExtResource("h22")
+what = 7
+
+[node name="Plant166" type="Node2D" parent="Growth"]
+position = Vector2(10208, -1930)
+script = ExtResource("h22")
+what = 1
+
+[node name="Plant167" type="Node2D" parent="Growth"]
+position = Vector2(10068, -1930)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant168" type="Node2D" parent="Growth"]
+position = Vector2(10326, -1930)
+script = ExtResource("h22")
+what = 7
+flip = true
+
+[node name="Plant169" type="Node2D" parent="Growth"]
+position = Vector2(10386, -1930)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant170" type="Node2D" parent="Growth"]
+position = Vector2(10242, -1930)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant171" type="Node2D" parent="Growth"]
+position = Vector2(10494, -1930)
+script = ExtResource("h22")
+what = 7
+flip = true
+
+[node name="Plant172" type="Node2D" parent="Growth"]
+position = Vector2(10548, -1930)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Plant173" type="Node2D" parent="Growth"]
+position = Vector2(10654, -1930)
+script = ExtResource("h22")
+what = 0
+
+[node name="Plant174" type="Node2D" parent="Growth"]
+position = Vector2(10706, -1930)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant175" type="Node2D" parent="Growth"]
+position = Vector2(10582, -1930)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Prop42" type="Node2D" parent="Growth"]
+position = Vector2(10726, -1930)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant176" type="Node2D" parent="Growth"]
+position = Vector2(10776, -1930)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant177" type="Node2D" parent="Growth"]
+position = Vector2(10832, -1930)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant178" type="Node2D" parent="Growth"]
+position = Vector2(10696, -1930)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant179" type="Node2D" parent="Growth"]
+position = Vector2(10880, -1930)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant180" type="Node2D" parent="Growth"]
+position = Vector2(10888, -1930)
+script = ExtResource("h22")
+what = 7
+flip = true
+
+[node name="Plant181" type="Node2D" parent="Growth"]
+position = Vector2(10940, -1930)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant182" type="Node2D" parent="Growth"]
+position = Vector2(10964, -1930)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant183" type="Node2D" parent="Growth"]
+position = Vector2(11308, -1930)
+script = ExtResource("h22")
+what = 5
+
+[node name="Prop43" type="Node2D" parent="Growth"]
+position = Vector2(11322, -1930)
+script = ExtResource("h21")
+what = 4
+kind = 2
+
+[node name="Plant184" type="Node2D" parent="Growth"]
+position = Vector2(14028, -900)
+script = ExtResource("h22")
+what = 5
+flip = true
+
+[node name="Plant185" type="Node2D" parent="Growth"]
+position = Vector2(14084, -900)
+script = ExtResource("h22")
+what = 6
+
+[node name="Plant186" type="Node2D" parent="Growth"]
+position = Vector2(14132, -900)
+script = ExtResource("h22")
+what = 9
+flip = true
+
+[node name="Plant187" type="Node2D" parent="Growth"]
+position = Vector2(14142, -900)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant188" type="Node2D" parent="Growth"]
+position = Vector2(14192, -900)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant189" type="Node2D" parent="Growth"]
+position = Vector2(14064, -900)
+script = ExtResource("h22")
+what = 4
+flip = true
+
+[node name="Plant190" type="Node2D" parent="Growth"]
+position = Vector2(14028, -900)
+script = ExtResource("h22")
+what = 6
+flip = true
+
+[node name="Plant191" type="Node2D" parent="Growth"]
+position = Vector2(15276, -490)
+script = ExtResource("h22")
+what = 8
+flip = true
+
+[node name="Plant192" type="Node2D" parent="Growth"]
+position = Vector2(15326, -490)
+script = ExtResource("h22")
+what = 5
+
+[node name="Plant193" type="Node2D" parent="Growth"]
+position = Vector2(15334, -490)
+script = ExtResource("h22")
+what = 4
+
+[node name="Plant194" type="Node2D" parent="Growth"]
+position = Vector2(662, -150)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant195" type="Node2D" parent="Growth"]
+position = Vector2(716, -150)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant196" type="Node2D" parent="Growth"]
+position = Vector2(716, -150)
+script = ExtResource("h22")
+what = 0
+
+[node name="Plant197" type="Node2D" parent="Growth"]
+position = Vector2(810, -270)
+script = ExtResource("h22")
+what = 7
+
+[node name="Plant198" type="Node2D" parent="Growth"]
+position = Vector2(868, -270)
+script = ExtResource("h22")
+what = 1
+flip = true
+
+[node name="Plant199" type="Node2D" parent="Growth"]
+position = Vector2(856, -270)
+script = ExtResource("h22")
+what = 3
+
+[node name="Plant200" type="Node2D" parent="Growth"]
+position = Vector2(780, -270)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant201" type="Node2D" parent="Growth"]
+position = Vector2(936, -400)
+script = ExtResource("h22")
+what = 0
+flip = true
+
+[node name="Plant202" type="Node2D" parent="Growth"]
+position = Vector2(988, -400)
+script = ExtResource("h22")
+what = 1
+
+[node name="Plant203" type="Node2D" parent="Growth"]
+position = Vector2(966, -400)
+script = ExtResource("h22")
+what = 2
+
+[node name="Tree1" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(-282, 9)
+script = ExtResource("h23")
+texture = ExtResource("h24")
+period = 3.79323509954131
+
+[node name="Tree2" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(-206, 9)
+script = ExtResource("h23")
+texture = ExtResource("h25")
+period = 3.20784272522771
+
+[node name="Tree3" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(-162, 9)
+script = ExtResource("h23")
+texture = ExtResource("h25")
+period = 4.08468998230311
+
+[node name="Tree4" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(150, 9)
+script = ExtResource("h23")
+texture = ExtResource("h26")
+period = 4.16487798904488
+
+[node name="Tree5" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(494, 9)
+script = ExtResource("h23")
+texture = ExtResource("h26")
+period = 3.67103829500402
+
+[node name="Tree6" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(558, 9)
+script = ExtResource("h23")
+texture = ExtResource("h25")
+period = 3.26571312019616
+
+[node name="Tree7" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(1540, -551)
+script = ExtResource("h23")
+texture = ExtResource("h26")
+period = 3.43361840266101
+
+[node name="Tree8" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(1856, -551)
+script = ExtResource("h23")
+texture = ExtResource("h24")
+period = 3.87926176251002
+
+[node name="Tree9" type="Node2D" parent="Growth"]
+z_index = -1
+modulate = Color(1, 1, 1, 1)
+position = Vector2(6730, -551)
+script = ExtResource("h23")
+texture = ExtResource("h27")
+period = 3.96088994188718
+
+[node name="Tree10" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(9370, -551)
+script = ExtResource("h23")
+texture = ExtResource("h28")
+period = 3.07048904929205
+
+[node name="Tree11" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(9436, -551)
+script = ExtResource("h23")
+texture = ExtResource("h29")
+period = 3.2238765419414
+
+[node name="Tree12" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(9566, -551)
+script = ExtResource("h23")
+texture = ExtResource("h28")
+period = 3.91786137075771
+
+[node name="Tree13" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(9670, -551)
+script = ExtResource("h23")
+texture = ExtResource("h27")
+period = 3.35031541848156
+
+[node name="Tree14" type="Node2D" parent="Growth"]
+z_index = -1
+modulate = Color(1, 1, 1, 1)
+position = Vector2(11800, -551)
+script = ExtResource("h23")
+texture = ExtResource("h28")
+period = 3.21178583832462
+
+[node name="Tree15" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(11884, -551)
+script = ExtResource("h23")
+texture = ExtResource("h28")
+period = 3.93596546977708
+
+[node name="Tree16" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(15920, -751)
+script = ExtResource("h23")
+texture = ExtResource("h30")
+period = 3.36092981458899
+
+[node name="Tree17" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(18580, -751)
+script = ExtResource("h23")
+texture = ExtResource("h31")
+period = 3.01390901611612
+
+[node name="Tree18" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(19870, -2651)
+script = ExtResource("h23")
+texture = ExtResource("h31")
+period = 3.93228646242049
+
+[node name="Tree19" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(20012, -2651)
+script = ExtResource("h23")
+texture = ExtResource("h30")
+period = 4.18261659148227
+
+[node name="Tree20" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(20456, -2651)
+script = ExtResource("h23")
+texture = ExtResource("h31")
+period = 3.42127706443105
+
+[node name="Tree21" type="Node2D" parent="Behind"]
+modulate = Color(0.86, 0.92, 0.92, 1)
+position = Vector2(20566, -2651)
+script = ExtResource("h23")
+texture = ExtResource("h31")
+period = 3.83947366554102
+
+[node name="Tree22" type="Node2D" parent="Growth"]
+z_index = -1
+modulate = Color(1, 1, 1, 1)
+position = Vector2(20710, -2651)
+script = ExtResource("h23")
+texture = ExtResource("h31")
+period = 3.66181506534341
+
+[node name="Life1" type="Node2D" parent="Growth"]
+position = Vector2(-250, 0)
+script = ExtResource("h32")
+kind = 0
+many = 2
+
+[node name="Life2" type="Node2D" parent="Growth"]
+position = Vector2(11880, -560)
+script = ExtResource("h32")
+kind = 0
+many = 2
+
+[node name="Life3" type="Node2D" parent="Growth"]
+position = Vector2(19300, -760)
+script = ExtResource("h32")
+kind = 0
+many = 3
+
+[node name="Life4" type="Node2D" parent="Growth"]
+position = Vector2(20660, -2660)
+script = ExtResource("h32")
+kind = 0
+many = 3
+
+[node name="Life5" type="Node2D" parent="Growth"]
+position = Vector2(9560, -560)
+script = ExtResource("h32")
+kind = 0
+many = 3
+
+[node name="Life6" type="Node2D" parent="Growth"]
+position = Vector2(880, -20)
+script = ExtResource("h32")
+kind = 1
+many = 2
+ledges = PackedVector2Array(-180, -130, -60, -250, 70, -380, 190, -230)
+z_index = -1
+
+[node name="FieldRadio" type="Node2D" parent="."]
+position = Vector2(12000, -560)
+script = ExtResource("h33")
+
+[node name="Coins" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Coin1" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(1380, -470)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(1440, -640)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(2670, -930)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(3110, -960)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(3710, -1000)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(4560, -1050)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(10300, -1330)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(11180, -1300)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(11450, -1980)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(12200, -700)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(16100, -900)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(16155, -900)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(13380, -1060)
+
+[node name="Coin14" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(14100, -980)
+
+[node name="Coin15" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(15100, -740)
+
+[node name="Coin16" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(19440, -1560)
+
+[node name="Coin17" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(19300, -1960)
+
+[node name="Coin18" parent="Coins" instance=ExtResource("h34")]
+position = Vector2(19900, -2720)
+
+[node name="RpgHud" parent="." instance=ExtResource("h35")]
+align_right = true
+show_wood = false
+show_hint = false
+
+[node name="FieldKit" type="CanvasLayer" parent="."]
+script = ExtResource("h36")
+
+[node name="UpgradeShop" parent="." instance=ExtResource("h37")]
+
+[node name="PlanetLink" type="CanvasLayer" parent="."]
+script = ExtResource("h38")
+planet = "arcadia"
+
+[node name="Narrator" type="AudioStreamPlayer" parent="."]
+script = ExtResource("h39")
+
+[node name="Subtitles" type="CanvasLayer" parent="."]
+script = ExtResource("h40")
+thought_speakers = PackedStringArray("CADET")
+
+[node name="DevWarp" type="Node" parent="."]
+script = ExtResource("h41")
+points = Array[Vector2]([Vector2(300, -4), Vector2(1740, -564), Vector2(6930, -564), Vector2(10060, -564), Vector2(12185, -564), Vector2(16030, -764), Vector2(18800, -764), Vector2(20160, -2664)])
+names = PackedStringArray("FOOT", "CABLE", "POND", "CHAINS", "ROPEWAY", "GOATS", "WALL", "TOP")

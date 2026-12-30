@@ -248,6 +248,7 @@ func powers():
 	await stand(Vector2(900, -2030))
 	await tap(KEY_Z)
 	check(suits.worn == "pioneer", "nothing packed, nothing to change into")
+	suits.packed = ""
 	suits.pack_suit("hook")
 	p.global_position.y = -2400
 	await tap(KEY_Z)
@@ -329,6 +330,7 @@ func water():
 	await frames(30)
 	await tap(KEY_C)
 	check(kit.cell > 50.0, "the spare cell gives air")
+	suits.packed = ""
 	suits.pack_suit("hook")
 	kit.swap_wait = 0.0
 	await tap(KEY_Z)

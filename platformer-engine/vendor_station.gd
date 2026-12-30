@@ -1,6 +1,6 @@
 class_name VendorStation extends Node2D
 ## A booth on Terra that sells one category of upgrades. Walk up and press F:
-## the upgrade shop opens filtered to this booth's category.
+## the shop opens (upgrade_shop.gd), with whoever runs it behind the counter (Keepers).
 
 @export var category := "Movement"
 @export var title := "MOVEMENT LAB"
@@ -20,11 +20,12 @@ func _ready() -> void:
 	prompt = get_node_or_null("Prompt") as WallSign
 	if prompt == null:
 		prompt = WallSign.new()
-		prompt.text = "F - SHOP"
 		prompt.accent = accent
 		prompt.position = Vector2(-52, -66)
 		prompt.z_index = 5
 		add_child(prompt)
+	prompt.text = "F - TALK TO " + String(Keepers.SHOPS[category].name)
+	prompt.position = Vector2(-96, 14)                           # on the pavement: not over anybody's face
 	prompt.modulate.a = 0.0
 
 

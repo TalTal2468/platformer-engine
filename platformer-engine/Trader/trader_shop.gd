@@ -173,12 +173,12 @@ func niche() -> void:
 
 func card(i: int, box: Rect2) -> void:
 	var tier := Goods.tier(kind(i), id(i))
-	var tint: Color = Goods.COLORS[tier]
+	var tint: Color = Goods.shine(tier, clock)
 	var on := i == at
 	var gone := Trader.sold(i)
 	page.draw_rect(box, Color("2c2044") if on else Color("1e1630"))
 	for k in 6: page.draw_rect(Rect2(box.position + Vector2(4 + k * 6, 236 - k * 30), Vector2(box.size.x - 8 - k * 12, 30)), Color(tint, 0.1 - k * 0.013))
-	if tier == Goods.LEGENDARY and not gone:                               # sparks, going up
+	if tier >= Goods.LEGENDARY and not gone:                               # sparks, going up
 		for k in 9:
 			var u := fposmod(clock * 0.35 + k * 0.37, 1.0)
 			page.draw_rect(Rect2((box.position + Vector2(14 + (k * 53) % 126, 240 - u * 180)).snapped(Vector2(2, 2)), Vector2(3, 3)), Color(tint, 0.8 * (1.0 - u)))

@@ -62,6 +62,29 @@ const HATS := {
 		"..kk................kk..", ".kKKkk..kkkkkkkk..kkKKk.", "kKKKKKkkkKKKKKKkkkKKKKKk", "kyyKKKKKKKKKKKKKKKKKKyyk", ".kkyyKKKKKwwwKKKKKKyykk.", "..kkkyyKKKwkwKKKKyykkk..", "....kkkyyKKwKKKyykkk....", "......kkkyyyyyyykkk.....", ".......kkkkkkkkkkk......"]},
 	"astra": {"at": Vector2(15, -9), "ink": {"o": "ff8a3c", "O": "ffd08a", "g": "706e66", "w": "ece2c6", "W": "c4b898", "b": "4a84d0"}, "rows": [
 		"......oooo......", ".....oOOOOo.....", ".....oOOOOo.....", ".....oOOOOo.....", "....gggggggg....", "...wwwwwwwwww...", "..wwwwwwwwwwww..", ".wwwwwwwwwwwwww.", ".bbbbbbbbbbbbbb.", "WWWWWWWWWWWWWWWW"]},
+	"starbound": {"at": Vector2(10, -9), "ink": {}, "rows": ["..........................", "..........................", "..........................", "..........................", "..........................", "..........................", ".........................."]},
+	"ram": {"at": Vector2(6, -8), "ink": {}, "rows": ["..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", "..................................", ".................................."]},
+	"cloudsea": {"at": Vector2(9, -14), "ink": {}, "rows": ["............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................"]},
+	"sail": {"at": Vector2(9, -13), "ink": {}, "rows": ["............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................"]},
+	"icicles": {"at": Vector2(11, -10), "ink": {}, "rows": [".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", ".........................", "........................."]},
+	"hare": {"at": Vector2(13, -11), "ink": {"w": "ffffff", "W": "d4e0ee", "k": "2c3650", "p": "ff9ab0", "s": "a8bcd4"}, "rows": [
+		"......................",
+		"......................",
+		"......................",
+		"......................",
+		"............kkkkkk....",
+		"...........kwwwwwwk...",
+		"...........kwwwwkwwk..",
+		"...kkkkkk..kwwwwkwwpk.",
+		"..kwwwwwwkkkwwwwwwwwk.",
+		".kwwwwwwwwwwwwwwwwWk..",
+		"kwwwwwwwwwwwwwwwwWk...",
+		"kwwwwwwwwwwwWwwwWk....",
+		"kwwwWWwwwwwWWWwwWk....",
+		".kWWWWWWWWWWsWWWk.....",
+		"..kkkkkkkkkkkkkk......"]},
+	"snowdrift": {"at": Vector2(13, -6), "ink": {"w": "ffffff", "W": "dcecfa", "s": "b4d0ea"}, "rows": [
+		"......www...........", "....wwwwwww.........", "...wwwwwwwwww..ww...", "..wwwwwWwwwwwwwwww..", ".wwwWwwwwwwWwwwwwww.", ".wWWWWwwWWWWWwwWWWw.", "wWsWWWWWsWWWWWWsWWWw", "Ws.sWWs..sWWs.s.sWWs", "s...ss....ss.....ss."]},
 	"everflame": {"at": Vector2(15, -11), "ink": {"y": "ffd45c", "d": "8a4a1c"}, "rows": ["................", "................", "................", "................", "................", "................", "................", "................", "................", "................", ".yyyyyyyyyyyyyy.", "dddddddddddddddd"]},
 	"smallworld": {"at": Vector2(12, -17), "ink": {"b": "3c7cd8", "B": "2a549c", "g": "6cc468", "w": "f4fbff"}, "rows": ["......................", ".......wwwwwww........", "......bbggwbbbb.......", ".....bbgggbbbbbb......", ".....bggggbbggbB......", ".....bbggbbbgggB......", ".....bbbgbbbbggB......", ".....bbbbbbbbbBB......", "......bbggbbbBB.......", ".......wwwwwBB........", "......................", "......................", "......................"]},
 	"orbit": {"at": Vector2(9, -11), "ink": {}, "rows": ["............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................", "............................"]},
@@ -98,6 +121,90 @@ static func hat(c: CanvasItem, id: String, o: Vector2, clock: float, tint := Col
 		var turn := sin(clock * 4.0)
 		c.draw_rect(Rect2(o + Vector2(22 + roundf(turn * 1.5), -8), Vector2(2, 3)), Color.WHITE * tint)
 		if cos(clock * 4.0) > 0.0: for k in 5: c.draw_rect(Rect2(o + Vector2(23 + signf(turn) * (4 + k * 2) - (2 if turn < 0.0 else 0), -8 - k * 0.5), Vector2(2, 3 + k)), Color(1.0, 0.75, 0.4, (0.4 - k * 0.07) * absf(turn)) * tint)
+	elif id == "starbound":                              # a broken ring that turns, over the head and behind it
+		for i in 44:
+			var a := i / 44.0 * TAU
+			if posmod(i + int(clock * 12.0), 11) > 7: continue
+			var near := sin(a) > 0.0
+			var p := (o + Vector2(23 + cos(a) * 12.5, -5.5 + sin(a) * 2.8 + sin(clock * 2.0) * 0.6)).round()
+			c.draw_rect(Rect2(p, Vector2.ONE), (Color("5ce6ff") if near else Color("1d6cff")) * tint)
+			if near: c.draw_rect(Rect2(p + Vector2(0, 1), Vector2.ONE), Color("1d6cff") * tint)
+			if near and posmod(i + int(clock * 12.0), 11) == 7: c.draw_rect(Rect2(p, Vector2(1, 2)), Color("ffdc58") * tint)
+	elif id == "ram":                                    # two horns, wound up
+		for far: int in [1, 0]:
+			var hub := o + (Vector2(12.5, 2.0) if far == 0 else Vector2(33.5, 0.0))
+			var big := 6.4 if far == 0 else 4.6
+			for k in 46:
+				var u := k / 45.0
+				var a := (-0.6 - u * 6.6) if far == 0 else (PI + 0.6 + u * 6.0)
+				var p := (hub + Vector2(cos(a), sin(a)) * big * (1.0 - u * 0.72)).round()
+				var fat := roundf(lerpf(4.0, 1.0, u)) - far * 0.0
+				var ridge := int(u * 15.0) % 2 == 0
+				var col := (Color("e2cfa6") if ridge else Color("b0936a")).darkened(0.22 * far + 0.18 * u)
+				c.draw_rect(Rect2(p - Vector2(fat, fat) / 2.0, Vector2(fat, fat)).abs(), col * tint)
+				if fat > 2.0 and ridge: c.draw_rect(Rect2((p - Vector2(fat, fat) / 2.0).round(), Vector2(1, 1)), Color("fff3d6") * tint)
+	elif id == "icicles":                                # they stand up like a crown, and one at the brim keeps coming loose
+		for i in 5:
+			var high: int = [7, 10, 15, 10, 7][i]
+			var x := 15.0 + i * 4.5
+			for y in high:
+				var wide := ceilf((1.0 - float(y) / high) * 5.0)
+				var p := (o + Vector2(x - wide / 2.0, 2 - y)).floor()
+				c.draw_rect(Rect2(p - Vector2(1, 1), Vector2(wide + 2.0, 2)), Color("28508c") * tint)
+			for y in high:
+				var wide := ceilf((1.0 - float(y) / high) * 5.0)
+				var p := (o + Vector2(x - wide / 2.0, 2 - y)).floor()
+				for q in int(wide): c.draw_rect(Rect2(p + Vector2(q, 0), Vector2.ONE), Color(["f4fdff", "c4ecff", "8cd0f6", "6cb4ea", "4c90d0"][q + (0 if wide > 3.0 else int(q > 0))]) * tint)
+			var glint := fposmod(clock * 0.7 - i * 0.12, 1.8)
+			if glint < 0.5: c.draw_rect(Rect2((o + Vector2(x - 1.0, 2.0 - glint * 2.0 * high)).floor(), Vector2(2, 1)), Color.WHITE * tint)
+		c.draw_rect(Rect2(o + Vector2(12, 3), Vector2(24, 3)), Color("28508c") * tint)
+		c.draw_rect(Rect2(o + Vector2(12, 3), Vector2(24, 2)), Color("dff4ff") * tint)
+		for i in 4:
+			var u := fposmod(clock * 0.16 + i * 0.37, 1.0)            # grows, waits, falls
+			var p := (o + Vector2(13 + i * 3.4, 5)).floor()
+			if u < 0.86: for y in int(minf(u * 12.0, [3.0, 5.0, 4.0, 3.0][i])) + 1: c.draw_rect(Rect2(p + Vector2(0, y), Vector2(2 if y < 2 else 1, 1)), (Color("eafaff") if y < 2 else Color("8accf4")) * tint)
+			else: c.draw_rect(Rect2((p + Vector2(0, pow((u - 0.86) / 0.14, 2.0) * 34.0)).floor(), Vector2(1, 4)), Color(0.75, 0.92, 1.0, minf((1.0 - u) * 20.0, 1.0)) * tint)
+	elif id == "cloudsea":                               # a white sea that rolls, two peaks in it, and a sun that rises and sets
+		var day := fposmod(clock / 9.0, 1.0)
+		var sun := o + Vector2(12.0 + day * 21.0, 0.0 - sin(day * PI) * 11.0)
+		for y in range(-2, 3): c.draw_rect(Rect2((sun + Vector2(-1.0 if absi(y) == 2 else -2.0, y)).round(), Vector2(3 if absi(y) == 2 else 5, 1)), Color("ffb84a").lerp(Color("fff3b8"), sin(day * PI)) * tint)
+		for q: Array in [[17, 8, "6f93bd", "4d6f9c"], [28, 6, "86a8cc", "5f83ae"]]:
+			for y in int(q[1]):
+				var w := 1.0 + floorf(y * 0.75)
+				var at := o + Vector2(float(q[0]), -float(q[1]) + y)
+				c.draw_rect(Rect2(at - Vector2(w, 0), Vector2(w, 1)), (Color.WHITE if y < 3 else Color(str(q[2]))) * tint)
+				c.draw_rect(Rect2(at, Vector2(w, 1)), (Color("cfe0f2") if y < 2 else Color(str(q[3]))) * tint)
+		for layer in 2: for x in 26:
+			var top := roundf(sin(x * 0.55 + clock * (1.1 - layer * 1.9) + layer * 2.0) * 1.3) - 1.0 + layer * 2.0
+			var edge := maxf(absf(x - 12.5) - 9.0, 0.0) * 0.7
+			c.draw_rect(Rect2(o + Vector2(10 + x, top + edge), Vector2(1, maxf(4.0 - edge - top, 1.0))), [Color("dcebfa"), Color.WHITE][layer] * tint)
+			if layer == 1 and x > 0 and x < 25: c.draw_rect(Rect2(o + Vector2(10 + x, 4), Vector2(1, 1)), Color("b4d0ea") * tint)
+	elif id == "sail":                                   # striped cloth on a mast, and never a calm day
+		c.draw_rect(Rect2(o + Vector2(17, -13), Vector2(3, 15)), Color("3a2c30") * tint)
+		c.draw_rect(Rect2(o + Vector2(18, -12), Vector2(1, 14)), Color("c89060") * tint)
+		c.draw_rect(Rect2(o + Vector2(14, 1), Vector2(9, 2)), Color("3a2c30") * tint)
+		c.draw_rect(Rect2(o + Vector2(15, 1), Vector2(7, 1)), Color("8a5c40") * tint)
+		for pass_ in 2: for x in 14:
+			var y := roundf(sin(clock * 5.0 - x * 0.6) * (0.3 + x * 0.12)) - 11.0
+			if pass_ == 0: c.draw_rect(Rect2(o + Vector2(19 + x, y - 1), Vector2(2 if x == 13 else 1, 10)), Color("3a2c30") * tint)
+			else:
+				var stripe := Color("e87a3a") if int(x / 3.0) % 2 == 0 else Color("fad6aa")
+				c.draw_rect(Rect2(o + Vector2(19 + x, y), Vector2(1, 8)), stripe.darkened(0.12 + 0.12 * sin(clock * 5.0 - x * 0.6)) * tint)
+				c.draw_rect(Rect2(o + Vector2(19 + x, y), Vector2(1, 1)), stripe.lightened(0.3) * tint)
+	elif id == "hare":                                   # its ears never quite stand still, and sometimes it ducks
+		var beat := fposmod(clock, 6.0)
+		var low := beat > 4.6 and beat < 5.4
+		for k in 2:
+			var root := o + Vector2(26 + k * 3, -7)
+			var tip := root + (Vector2(-8, -1 + k) if low else Vector2(-2.0 + k * 2.0 + (2.0 * sin(clock * 22.0) if k == 1 and beat > 1.5 and beat < 1.9 else 0.0), -7))
+			for q in 9: c.draw_rect(Rect2(root.lerp(tip, q / 8.0).round() - Vector2(1, 1), Vector2(4, 3)), Color("2c3650") * tint)
+			for q in 8: c.draw_rect(Rect2(root.lerp(tip, q / 8.0).round(), Vector2(2, 1)), (Color("d4e0ee") if k == 0 else Color.WHITE) * tint)
+			for q in 4: c.draw_rect(Rect2(root.lerp(tip, 0.25 + q / 8.0).round() + Vector2(1, 0), Vector2.ONE), Color("ff9ab0") * tint)
+		if low or beat < 0.15: c.draw_rect(Rect2(o + Vector2(29, -5), Vector2(1, 1)), Color.WHITE * tint)
+	elif id == "snowdrift":
+		for i in 3:
+			var u := fposmod(clock * 0.5 + i * 0.33, 1.0)
+			c.draw_rect(Rect2((o + Vector2(13 + i * 9 + sin(clock * 2.0 + i * 2.0) * 1.5, 1 + u * 12.0)).round(), Vector2.ONE), Color(1, 1, 1, 1.0 - u) * tint)
 	elif id == "everflame":
 		for x in 14:                                     # tongues of it, hotter inside
 			var high := (1.0 - pow(absf(x - 6.5) / 7.5, 2.0)) * (7.5 + 2.5 * sin(clock * 9.0 + x * 1.3) + 1.8 * sin(clock * 15.0 - x * 2.1))
@@ -151,7 +258,15 @@ static func read(t: Texture2D, top: int) -> Dictionary:
 				b = b.max(Vector2(x, y))
 			elif x >= 21 and glass_near(im, x, y): rim.append(Vector3(x, y, 0))
 		elif c.v > 0.1 and c.v < 0.5 and x >= 21 and y < top + 20 and glass_near(im, x, y): rim.append(Vector3(x, y, 1))
-	known[t] = {"see": b.x >= a.x, "eyes": Vector2(maxf((a.x + b.x) / 2.0, 29.0), roundf((a.y + b.y) / 2.0)), "blink": b.y - a.y < 2.0, "rim": rim}
+	var glass := []                                   # every bit of the visor, eyes and all
+	var edge := [Vector2i(roundi((a.x + b.x) / 2.0), roundi((a.y + b.y) / 2.0))]
+	while not edge.is_empty() and b.x >= a.x and glass.size() < 400:
+		var p: Vector2i = edge.pop_back()
+		if Vector2(p) in glass or p.x < 20 or p.x > 39 or p.y < top or p.y > top + 22: continue
+		if not (SuitArt.ink(im, p.x, p.y) or (p.x >= a.x and p.x <= b.x and p.y >= a.y and p.y <= b.y) or (im.get_pixelv(p).v > 0.5 and ((SuitArt.ink(im, p.x - 1, p.y) and SuitArt.ink(im, p.x + 1, p.y)) or (SuitArt.ink(im, p.x, p.y - 1) and SuitArt.ink(im, p.x, p.y + 1))))): continue
+		glass.append(Vector2(p))
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]: edge.append(p + d)
+	known[t] = {"glass": glass, "see": b.x >= a.x, "eyes": Vector2(maxf((a.x + b.x) / 2.0, 29.0), roundf((a.y + b.y) / 2.0)), "blink": b.y - a.y < 2.0, "rim": rim}
 	return known[t]
 
 static func glass_near(im: Image, x: int, y: int) -> bool:
@@ -187,6 +302,25 @@ static func rim_colour(id: String, p: Vector2, clock: float) -> Color:
 			if behind < 0.55: return Color("ffe08a").lerp(Color("ff5a3c"), behind * 2.4).lerp(Color("241c4c"), clampf(behind * 2.2 - 0.3, 0.0, 1.0))
 			return Color("a8b8ff") if posmod(int(p.x * 5.0 + p.y * 3.0), 13) == 0 else Color("1c1840")
 		"aurora": return Color("1c7c78").lerp(Color("3cffa8"), 0.5 + 0.5 * sin(turn * TAU * 2.0 + clock * 1.6)).lerp(Color("c060ff"), pow(0.5 + 0.5 * sin(turn * TAU * 3.0 - clock * 1.1), 2.0) * 0.85)
+		"starbound":                                     # two charges chase each other round it
+			var run := fposmod(turn * 2.0 - clock * 0.8, 1.0)
+			return Color.WHITE if run > 0.94 else Color("3a4254").lerp(Color("5ce6ff") if fposmod(turn - clock * 0.4, 1.0) < 0.5 else Color("ffc01e"), pow(run, 3.0))
+		"echo":                                          # a call goes down both sides; a fainter one comes back
+			var down := absf(fposmod(turn - 0.25, 1.0) - 0.5) * 2.0
+			var u := fposmod(clock * 0.45, 1.0) * 2.0
+			var near := 1.0 - minf(absf((1.0 - down) - (u if u < 1.0 else 2.0 - u)) * 5.0, 1.0)
+			return Color("24406e").lerp(Color("e8fbff") if u < 1.0 else Color("7fb8e8"), near)
+		"daylight":                                      # noon on one side, midnight on the other, and round it goes
+			var far := absf(fposmod(turn - clock * 0.16 + 0.5, 1.0) - 0.5) * 2.0
+			if far < 0.1: return Color.WHITE
+			if far > 0.62 and posmod(int(p.x * 5.0 + p.y * 3.0), 6) == 0: return Color("e8ecff")
+			return Color("ffe27a").lerp(Color("ff8a4a"), far / 0.45) if far < 0.45 else Color("a04a78").lerp(Color("1c2456"), clampf((far - 0.45) / 0.2, 0.0, 1.0))
+		"paws":                                          # one print after the other, and the snow fills them in again
+			var slot := int(turn * 10.0)
+			var age := posmod(int(clock * 2.5) - slot, 10)
+			if absf(fposmod(turn * 10.0, 1.0) - 0.5) < 0.32 and age < 7: return Color("1c3460").lerp(Color("e6f0fa"), age / 8.0)
+			return Color("ffffff") if posmod(int(p.x * 3.0 + p.y * 5.0), 7) == 0 else Color("e4eefa").lerp(Color("c4d6ea"), clampf((p.y - 16.0) / 18.0, 0.0, 1.0))
+		"rope": return [Color("e2503e"), Color("e2503e"), Color("fff0dc"), Color("ffd06a"), Color("8c2c34")][posmod(int(p.x + p.y), 5)]
 		"astra": return Color("9cffb0") if fposmod(sin(p.x * 12.9 + p.y * 78.2 + floorf(clock * 9.0) * 3.7) * 43758.5, 1.0) > 0.6 else Color("2c5a44")
 	return Color.WHITE
 
@@ -198,6 +332,9 @@ static func visor(c: CanvasItem, t: Texture2D, top: int, look: Dictionary, o: Ve
 		for p: Vector3 in at.rim:
 			var col := rim_colour(look.trim, Vector2(p.x, p.y), clock)
 			c.draw_rect(Rect2(o + Vector2(p.x, p.y), Vector2.ONE), (col.darkened(0.45) if p.z > 0.0 else col) * tint)
+	if suit in SkinArt.BLIND:
+		if at.see: SkinArt.band(c, at.glass, at.eyes, o, clock, tint)
+		return
 	if look.get("face", "") != "" and at.see: face(c, look.face, o + at.eyes, SuitArt.light(suit, look) * tint, clock, at.blink)
 	if at.see: SkinArt.mask(c, suit, o + at.eyes, clock, tint)
 
@@ -207,6 +344,14 @@ static func face(c: CanvasItem, id: String, mid: Vector2, col: Color, clock: flo
 		var x := roundf(sin(clock * 3.2) * 4.0)
 		c.draw_rect(Rect2(mid + Vector2(-5, -1), Vector2(11, 2)), Color(col, col.a * 0.35))
 		c.draw_rect(Rect2(mid + Vector2(x - 1, -1), Vector2(3, 2)), col)
+		return
+	if id == "whiteout":                                 # snow drifts by, and when it blows the eyes squeeze shut
+		var gust := fposmod(clock, 5.0) > 3.6
+		for k in 9:
+			var u := fposmod(clock * (1.9 if gust else 0.35 + 0.05 * (k % 3)) + k * 0.37, 1.0)
+			var q := Vector2(4.9 - u * 10.0, fposmod(k * 2.3 + (0.0 if gust else u * 4.0), 9.0) - 4.5).floor()
+			c.draw_rect(Rect2((mid + q).floor(), Vector2(3 if gust and q.x < 2.0 else 1, 1)), Color(0.86, 0.94, 1.0, col.a * (0.75 if k % 2 else 0.45)))
+		for side in 2: c.draw_rect(Rect2((mid + Vector2(-4 + side * 6, 0 if gust or shut else -1)).floor(), Vector2(3, 1 if gust or shut else 3)), col)
 		return
 	if not FACES.has(id):
 		for side in 2: rare_eye(c, id, side, (mid + Vector2(-3 + side * 6, 0)).floor(), col, clock, shut)
@@ -230,12 +375,28 @@ static func rare_eye(c: CanvasItem, id: String, side: int, at: Vector2, col: Col
 		for y in range(-2, 3): c.draw_rect(Rect2(at + Vector2(-1 if absi(y) == 2 else -2, y), Vector2(3 if absi(y) == 2 else 5, 1)), col)
 		return
 	match id:
+		"sunmoon":                                       # a sun in one, a moon in the other, and then the other way round
+			var beat := clock / 4.0
+			var day := (int(beat) + side) % 2 == 0
+			var small := fposmod(beat, 1.0) < 0.05 or fposmod(beat, 1.0) > 0.95
+			for y in range(-3, 4): for x in range(-2, 3):
+				if small and absi(y) > 0: continue
+				var d := Vector2(x, y * 0.8).length()
+				if day:
+					var ray := (x == 0 and absi(y) == 3) or (absi(x) == 2 and absi(y) == 2 and int(clock * 3.0) % 2 == 0) or (absi(x) == 2 and y == 0 and int(clock * 3.0) % 2)
+					if d < 1.9 or ray: c.draw_rect(Rect2(at + Vector2(x, y), Vector2.ONE), Color(Color("fff6c8") if d < 1.0 else (Color("ffd24a") if d < 1.9 else Color("ff9a3a")), col.a))
+				elif d < 2.6 and Vector2(x - 1.4, (y + 0.7) * 0.8).length() > 1.7: c.draw_rect(Rect2(at + Vector2(x, y), Vector2.ONE), Color(Color("f0f4ff") if x < 0 else Color("a8b8ec"), col.a))
 		"galaxy":
 			for y in range(-3, 4): for x in range(-2, 3):
 				var d := Vector2(x, y * 0.8).length()
 				if d > 2.7: continue
 				var arm := fposmod(Vector2(x, y).angle() / TAU * 2.0 + d * 0.3 - clock * 0.8, 1.0)
 				c.draw_rect(Rect2(at + Vector2(x, y), Vector2.ONE), Color(Color.WHITE if d < 0.8 else (Color("ffb0f0") if arm < 0.35 else (Color("9a6cff") if arm < 0.65 else Color("3c2c9c"))), col.a))
+		"goat":                                          # a bar for a pupil, that looks to and fro
+			for y in range(-3, 4): for x in range(-2, 3):
+				if absi(x) == 2 and absi(y) > 2: continue
+				var bar := y in [0, 1] and absi(x - int(roundf(sin(clock * 0.9)))) < 2
+				c.draw_rect(Rect2(at + Vector2(x, y), Vector2.ONE), Color(Color("2a1608") if bar else (Color("ffe07a") if y < 0 else Color("f0a030")), col.a))
 		"blaze":
 			for x in range(-2, 3):
 				var high := 6.5 - absf(x) * 1.5 + 1.4 * sin(clock * 11.0 + x * 1.9 + side) + 0.8 * sin(clock * 17.0 - x)

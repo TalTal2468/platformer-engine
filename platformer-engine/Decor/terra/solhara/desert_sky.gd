@@ -9,6 +9,7 @@ const TOWN := preload("res://Assets/earth/solhara/town.png")
 const OFF := preload("res://Assets/earth/solhara/town_off.png")           # with nobody home yet
 const LIT := preload("res://Assets/earth/solhara/town_lit.png")
 const DUNES := preload("res://Assets/earth/solhara/dunes.png")
+const CARAVAN := preload("res://Assets/earth/solhara/caravan.png")
 const P := 2.0
 const FOOT := Color8(150, 74, 88)
 
@@ -28,8 +29,10 @@ var land: Node2D
 var sand: Node2D                         # the dunes in front: near enough to have the light of what is near
 var glow: Node2D
 var bands: ColorRect
+var crest := PackedFloat32Array()        # how high the dunes in front are, column by column
 
 func _ready() -> void:
+	process_priority = 100              # (after the camera, or it all trembles a frame behind)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	add_to_group("desert_sky")
@@ -49,6 +52,7 @@ func _ready() -> void:
 	add_child(sand)
 	add_child(glow)
 	if film: return
+	find_crest()
 	var wind := AudioStreamPlayer.new()
 	wind.stream = Sfx.looped("wind")
 	wind.volume_db = -34.0
@@ -61,8 +65,7 @@ func _process(delta: float) -> void:
 	surge = move_toward(surge, 0.0, delta / 9.0)
 	if film: view = Rect2(Vector2.ZERO, box)
 	else:
-		var inv := get_global_transform_with_canvas().affine_inverse()
-		view = Rect2(inv * Vector2.ZERO, Vector2.ZERO).expand(inv * get_viewport_rect().size)
+		view = CityDay.pin(self)
 		high = maxf(ground - view.get_center().y, 0.0)
 		slide = view.position.x
 		sun = 1.0 - clampf((hills() - sun_at().y) / 330.0, 0.0, 1.0)
@@ -134,8 +137,44 @@ func draw_land() -> void:
 func draw_sand() -> void:
 	var at := view.position
 	var near := roundf((at.y + view.size.y * 1.02 + high * 0.22) / P) * P
+	if not film: caravan(near)
 	AndesSky.row(sand, DUNES, view, near, P, slide * 0.26)
 	if near < view.end.y: sand.draw_rect(Rect2(at.x, near - 2.0, view.size.x, view.end.y - near + 2.0), Color8(96, 46, 84))
+
+## A caravan far out, along the top of the dunes: a guide on foot and six camels. Drawn column by column, so that they
+## go up and down with the sand.
+func caravan(near: float) -> void:
+	var wide := DUNES.get_width()
+	var round_trip := float(wide)                                  # (in art pixels)
+	var lead := fposmod(clock * 4.0 + 120.0, round_trip)
+	for i in 7:
+		var x0 := fposmod(lead - i * 27.0 - floorf(slide * 0.26 / P), round_trip)
+		if x0 > view.size.x / P + 20.0: x0 -= round_trip
+		if x0 < -20.0 or x0 > view.size.x / P: continue
+		var col := floori(x0)
+		var pic := int(clock * 3.2 + i * 1.7) % 4
+		var under := col + floori(slide * 0.26 / P)
+		var row := 16 if i == 0 else 0
+		var mid := crest[posmod(under + (3 if i == 0 else 8), wide)]
+		for k in 8 if i == 0 else 20:                             # the body stays nearly level, the legs reach down to the sand
+			var high_here := crest[posmod(under + k, wide)]
+			var body := near - roundf(lerpf(mid, high_here, 0.3)) * P - 32.0
+			var x := view.position.x + (col + k) * P
+			sand.draw_texture_rect_region(CARAVAN, Rect2(x, body, P, 22), Rect2(pic * 20 + k, row, 1, 11))
+			sand.draw_texture_rect_region(CARAVAN, Rect2(x, body + 22.0, P, maxf(near - high_here * P + 2.0 - body - 22.0, 2.0)), Rect2(pic * 20 + k, row + 11, 1, 5))
+
+func find_crest() -> void:
+	var im := DUNES.get_image()
+	if im.is_compressed(): im.decompress()
+	var raw := PackedFloat32Array()
+	for x in im.get_width():
+		var y := 0
+		while y < im.get_height() - 1 and im.get_pixel(x, y).a < 0.5: y += 1
+		raw.append(im.get_height() - y)
+	for x in raw.size():                                           # (a little smoother than the sand is)
+		var s := 0.0
+		for k in range(-4, 5): s += raw[posmod(x + k, raw.size())]
+		crest.append(roundf(s / 9.0))
 
 func bright() -> Color: return Color(1.0 / modulate.r, 1.0 / modulate.g, 1.0 / modulate.b)      # (the dark is not for them)
 

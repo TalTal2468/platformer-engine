@@ -9,6 +9,8 @@ const LOOKS := {
 	"blossom": {"line": ["3a1c38"], "body": ["b84a82", "f08cb4", "ffd0e0"], "belly": ["d8a8b8", "fff0f0", "ffffff"], "trim": ["7a9c54", "b8dc80"], "light": ["ff6a9c", "ffe0ec"], "eyes": "heart"},
 	"oldgrowth": {"line": ["1c2418"], "body": ["3e5a30", "6c8c44", "a8c46c"], "belly": ["6a5038", "a08058", "d0b88c"], "trim": ["8a4a2c", "d08850"], "light": ["ffb840", "fff0a8"], "eyes": "slit"},
 	"koi": {"line": ["2c2030"], "body": ["c8b8b0", "f4ece4", "ffffff"], "belly": ["c8b8b0", "f4ece4", "ffffff"], "trim": ["c03a24", "ff7840"], "light": ["ffc040", "fff4c0"], "eyes": "ring", "mark": "koi"},
+	"cloudlet": {"line": ["4a6a9c"], "body": ["9cbce4", "d4e6fa", "ffffff"], "belly": ["88a8d8", "b4cef0", "dcecfc"], "trim": ["6c90c8", "a4c4ee"], "light": ["ffb63c", "fff4c0"], "eyes": "ring", "mark": "puffs"},
+	"snowcat": {"line": ["2a3044"], "body": ["8c98b0", "c0cbdc", "f0f5fb"], "belly": ["b8c2d2", "e8eef6", "ffffff"], "trim": ["545e76", "8a96ac"], "light": ["58d8b0", "e4fff4"], "eyes": "slit", "mark": "spots"},
 	"builders": {"line": ["0c1a20"], "body": ["24404a", "3c6470", "64909a"], "belly": ["1c343c", "345a64", "54808a"], "trim": ["806838", "c8a860"], "light": ["2cc8b0", "b0fff0"], "eyes": "square", "mark": "lines"},
 	"nightline": {"line": ["0c0a1c"], "body": ["1c1a3c", "34305c", "5a5488"], "belly": ["2c3050", "4c5478", "8890b8"], "trim": ["a01c60", "ff3c90"], "light": ["ff3c90", "ffc8e8"], "eyes": "scan", "mark": "stripes"},
 	"emberwing": {"line": ["240c0c"], "body": ["6c1c14", "c84020", "ff9038"], "belly": ["802c18", "e87030", "ffd060"], "trim": ["ffb030", "fff0a0"], "light": ["ff7820", "ffffc0"], "eyes": "flame", "mark": "embers"},
@@ -83,6 +85,13 @@ static func mark(skin: String, x: int, y: int, c: Color, bright: float) -> Color
 	var n := noise.get_noise_2d(x * 1.0, y * 1.25)
 	match LOOKS[skin].get("mark", ""):
 		"koi": if n > 0.1: return ramp(skin, "trim", 0.35 + bright * 0.7) if n < 0.36 else Color("3a2c3c").lightened(bright * 0.2)
+		"spots":                                       # rosettes: dark rings, a little darker inside than out
+			var q := Vector2(fposmod(x + (y / 6) % 2 * 4, 8), posmod(y, 6)) - Vector2(3.5, 2.5)
+			var h := fposmod(sin((x + (y / 6) % 2 * 4) / 8 * 12.99 + y / 6 * 78.23) * 43758.5, 1.0)
+			if h > 0.22 and q.length() < 2.9: return Color("4c566e").lightened(bright * 0.15) if q.length() > 1.4 and fposmod(q.angle() + h * 9.0, 2.2) > 0.5 else (c.darkened(0.14) if q.length() < 1.5 else c)
+		"puffs":                                       # heaped up, one bank on the other
+			var q := Vector2(fposmod(x + (y / 5) % 2 * 4, 8) - 3.5, posmod(y, 5) - 3.4)
+			if bright > 0.25: return Color.WHITE if q.length() < 2.3 and q.y < 0.0 else c.lerp(Color("a8c6ec"), 0.45 if q.length() > 3.3 else 0.0)
 		"lines":
 			var on := (posmod(x, 7) == 3 and posmod(y / 4 + x, 3) != 0) or (posmod(y, 6) == 2 and posmod(x / 5 + y, 3) != 1)
 			if on: return Color(ramp(skin, "light", 0.15 + 0.5 * bright), 2.0)
@@ -193,6 +202,14 @@ static func paint(c: CanvasItem, at: Vector2, skin: String, drone: String, rank:
 				var u := fposmod(time * 0.7 + i * 0.37, 1.0)
 				var p := Vector2(10 + (i * 11) % 17 + sin(time * 3.0 + i * 2.0) * 1.5, 13.0 - u * 15.0).round()
 				c.draw_rect(Rect2(corner + p * size, Vector2(size, size) * (1.0 if u > 0.4 else 1.5)), Color(Color("ffe890").lerp(Color("ff5a20"), u), 1.0 - u) * tint)
+		"puffs":                                       # a little rain, and a rainbow when it thinks nobody looks
+			for i in 5:
+				var u := fposmod(time * 0.9 + i * 0.43, 1.0)
+				c.draw_rect(Rect2(corner + Vector2(10 + (i * 7) % 18, 22.0 + u * 11.0).round() * size, Vector2(size, size * 2.0)), Color(0.45, 0.72, 1.0, (1.0 - u) * 0.9) * tint)
+			var show := clampf(sin(time * 0.7) * 3.0 - 1.6, 0.0, 1.0)
+			if show > 0.0: for k in 4: for i in 48:
+				var a := PI + PI * i / 47.0
+				c.draw_rect(Rect2(corner + (Vector2(18, 15) + Vector2(cos(a), sin(a)) * (17.0 - k)).round() * size, Vector2(size, size)), Color([Color("ff7a7a"), Color("ffd45c"), Color("7ce08c"), Color("6cb0ff")][k], 0.7 * show) * tint)
 		"stars":                                       # one falls round it, now and then two twinkle
 			var u := fposmod(time * 0.45, 1.0)
 			for i in 6:

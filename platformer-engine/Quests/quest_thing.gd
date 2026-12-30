@@ -1,6 +1,6 @@
 class_name QuestThing extends Node2D
-## Something a side quest asks for, standing in a planet (see Quests.LIST). It is always there, so it can be seen before
-## the quest is taken; only with the quest can the cadet do something with it. Subclasses: what it looks like, and use().
+## Something a side quest asks for, standing in a planet (see Quests.LIST). Landmarks and animals are always there,
+## small things (shy) only once the quest is taken; only with the quest can the cadet do something with it. Subclasses: what it looks like, and use().
 
 const ART := preload("res://Quests/quest_art.png")
 
@@ -39,12 +39,20 @@ func _ready() -> void:
 ## How near the cadet has to be for it to do anything at all.
 func awake() -> float: return 1400.0
 func gone() -> bool: return Quests.has(quest, name)            # done with this one
+## Not to be seen until the quest is taken.
+func shy() -> bool: return false
 ## Whether the gold arrow may show where it is.
 func pointed() -> bool: return true
 func wanted() -> bool: return Quests.active(quest) and not gone()
 func near() -> bool: return player != null and not player.is_dead and player.global_position.distance_to(global_position) < reach
 
 func _process(delta: float) -> void:
+	if shy():
+		visible = Quests.active(quest) or Quests.done(quest)
+		if not visible:
+			prompt.modulate.a = 0.0
+			key_was_down = true
+			return
 	if player == null or absf(player.global_position.x - global_position.x) > awake():
 		prompt.modulate.a = 0.0
 		return

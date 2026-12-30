@@ -36,6 +36,7 @@
 [ext_resource type="Script" path="res://Quests/fuel_puzzle.gd" id="q_fuel"]
 [ext_resource type="Script" path="res://Quests/feather_run.gd" id="q_feather"]
 [ext_resource type="Script" path="res://Trader/trader_stop.gd" id="trader_stop"]
+[ext_resource type="Script" path="res://Decor/terra/nordhavn/dock_hand.gd" id="dockhand"]
 
 [sub_resource type="Resource" id="line1"]
 script = ExtResource("e27")
@@ -489,7 +490,7 @@ sign_up = 24.0
 position = Vector2(3476, 0)
 script = ExtResource("q_parcel")
 quest = "line"
-words = "F - PICK IT UP"
+words = "F - LOOK INSIDE"
 puzzled = "Somebody's parcel. It has a bullet line label on it."
 prompt_height = 60.0
 
@@ -535,3 +536,8 @@ role = "nila"
 stops = PackedFloat32Array(0, 34, -30)
 title = "NILA - SEA BIOLOGIST"
 outdoor = true
+
+[node name="Artist" type="Node2D" parent="."]
+position = Vector2(3640, 0)
+script = ExtResource("dockhand")
+job = 9

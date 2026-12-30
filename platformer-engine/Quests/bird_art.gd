@@ -35,6 +35,9 @@ static func sheet(which: int) -> ImageTexture:
 
 ## frame: 0 sits, 1 sings, 2 and 3 fly (the old one: 0 asleep, 1 awake). `at`: its feet.
 static func paint(c: CanvasItem, which: int, frame: int, at: Vector2, left := false, tint := Color.WHITE, k := 2.0) -> void:
+	if which < 3:                          # the three with leaf wings have a sheet of their own
+		HillsLife.cell(c, GroveLife.LEAFWING, Rect2([0, 1, 6, 9][frame] * 36, which * 32, 36, 32), at + Vector2(0, 1.5 * k), left, k * 0.75, tint)
+		return
 	var tex := sheet(which)
 	var size := Vector2(16, 14) if which < 3 else Vector2(24, 24)
 	var r := Rect2(at - Vector2(size.x * k / 2.0, size.y * k), size * k)

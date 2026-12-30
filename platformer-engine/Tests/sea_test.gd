@@ -6,7 +6,7 @@ func test():
 	quests = root.get_node("Quests")
 	bank = root.get_node("GameState")
 	var part = OS.get_cmdline_user_args()
-	for n in ["songs", "rays", "shoals", "giant", "eggs", "night", "others", "talks", "every1", "every2", "arcadia"]: if part.is_empty() or n in part: await call(n)
+	for n in ["songs", "rays", "shoals", "giant", "eggs", "night", "others", "crabs", "talks", "every1", "every2", "every3", "arcadia"]: if part.is_empty() or n in part: await call(n)
 	print("SEA FAILURES: ", failures)
 	quit(failures)
 
@@ -428,23 +428,47 @@ func others():
 		quests.secret(n)
 	await radio_hand("marisol", "hollows")
 	check(quests.offered("walls"), "and then the walls")
+
+func crabs():
+	fresh()
 	quests.state["crab"] = "active"
 	for e in [["terra", "CrabRetrania"], ["nordhavn", "CrabNordhavn"], ["solhara", "CrabSolhara"]]:
 		await go("res://%s.tscn" % e[0])
 		var c = node(e[1])
-		await at(c, 170.0)
-		for k in 240: if c.out < 1.0: await process_frame
-		check(c.out >= 1.0, "it comes out")
-		p.velocity.x = 200.0
-		await key(KEY_D, true)
-		await frames(20)
-		await key(KEY_D, false)
-		await frames(20)
-		check(c.out < 1.0, "and is gone when the cadet moves")
-		await at(c, 150.0)
-		for k in 900: if not c.gone(): await process_frame
-		check(c.gone(), "stood still: it climbs in, " + e[0])
+		await at(c, 60.0)
+		await stowed(c)
+		check(c.gone(), "it climbs in, " + e[0])
 	await hand("Wen", "crab")
+
+## Its own trick in each city.
+func stowed(c):
+	match c.kind:
+		0:
+			check(c.lit.has(true) and not c.gone(), "lanterns are lit")
+			for i in [0, 1, 2]:                                # (one cable: this is the only way to have them all out)
+				await stand(Vector2(c.spot(i), c.home.y - 4))
+				await frames(6)
+				await tap(KEY_F)
+			check(not c.lit.has(true), "all four are out: %s" % [c.lit])
+			for k in 700: if not c.gone(): await process_frame
+		1:
+			await stand(Vector2(c.box_x(2), c.home.y - 4))
+			for k in 2100: if not c.gone(): await process_frame
+			check(not c.gone(), "waiting at one box doesn't do it")
+			for k in 900:
+				if c.gone(): break
+				if c.leap >= 0.0 and c.leap < 0.1:
+					for w in 60: await process_frame
+					await stand(Vector2(c.box_x((c.at_box + 1) % 5), c.home.y - 4))
+				await process_frame
+		2:
+			for i in [0, 1, 2, 3, 2, 3]:
+				await stand(Vector2(c.spot(i), c.home.y - 4))
+				await frames(6)
+				await tap(KEY_F)
+				await frames(150)
+			check(c.turned == [0, 0, 1, 1] and (c.part_now == 4 or c.gone()), "from shade to shade: %d" % c.part_now)
+			for k in 300: if not c.gone(): await process_frame
 
 func talks():
 	fresh()
@@ -500,12 +524,13 @@ func talks():
 		await tap(KEY_E)
 	check(book.tab == 0, "and round again")
 	await tap(KEY_Q)
-	check(book.tab == 3 and book.shown.size() == 11, "Q goes back")
+	check(book.tab == 3 and book.shown.size() == load("res://Quests/wildlife.gd").LIST.size(), "Q goes back")
 	await tap(KEY_L)
 	check(not paused, "closed")
 
 func every1(): await every(["tritus", "cape"])
-func every2(): await every(["planet_1", "terra", "cusco", "nordhavn", "solhara"])
+func every2(): await every(["planet_1", "terra", "cusco"])
+func every3(): await every(["nordhavn", "solhara"])
 
 ## F at everything of a quest, without the quests and with all of them: nothing may break (a script error stops the
 ## game in the editor), and the cadet always gets away again.
